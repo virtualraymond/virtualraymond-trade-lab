@@ -15,3 +15,65 @@ tl_is_watched = {
 		target = this
 	}
 }
+
+# ======== Reserved trigger names (stubs) ========
+tl_trx01 = {
+	always = no
+}
+tl_trx02 = {
+	always = no
+}
+tl_trx03 = {
+	always = no
+}
+tl_trx04 = {
+	always = no
+}
+tl_trx05 = {
+	always = no
+}
+tl_trx06 = {
+	always = no
+}
+tl_trx07 = {
+	always = no
+}
+tl_trx08 = {
+	always = no
+}
+tl_trx09 = {
+	always = no
+}
+tl_trx10 = {
+	always = no
+}
+tl_trx11 = {
+	always = no
+}
+tl_trx12 = {
+	always = no
+}
+tl_trx13 = {
+	always = no
+}
+tl_trx14 = {
+	always = no
+}
+tl_trx15 = {
+	always = no
+}
+tl_trx16 = {
+	always = no
+}
+tl_trx17 = {
+	always = no
+}
+tl_trx18 = {
+	always = no
+}
+tl_trx19 = {
+	always = no
+}
+tl_trx20 = {
+	always = no
+}

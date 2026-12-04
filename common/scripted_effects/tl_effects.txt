@@ -20823,3 +20823,113 @@ tl_adv_eval = {
 	}
 }
 
+
+# ======== Reserved effect names (stubs; filled by later Stage 2 steps without a restart) ========
+tl_adv_run = {
+}
+tl_adv_pick = {
+}
+tl_adv_cap = {
+}
+tl_adv_log = {
+}
+tl_adv_dir = {
+}
+tl_adv_good = {
+}
+tl_hub_scan = {
+}
+tl_hub_row = {
+}
+tl_hub_best = {
+}
+tl_des_log = {
+}
+tl_gsplit = {
+}
+tl_mute_apply = {
+}
+tl_stale_mark = {
+}
+tl_settings_apply = {
+}
+tl_fx01 = {
+}
+tl_fx02 = {
+}
+tl_fx03 = {
+}
+tl_fx04 = {
+}
+tl_fx05 = {
+}
+tl_fx06 = {
+}
+tl_fx07 = {
+}
+tl_fx08 = {
+}
+tl_fx09 = {
+}
+tl_fx10 = {
+}
+tl_fx11 = {
+}
+tl_fx12 = {
+}
+tl_fx13 = {
+}
+tl_fx14 = {
+}
+tl_fx15 = {
+}
+tl_fx16 = {
+}
+tl_fx17 = {
+}
+tl_fx18 = {
+}
+tl_fx19 = {
+}
+tl_fx20 = {
+}
+tl_fx21 = {
+}
+tl_fx22 = {
+}
+tl_fx23 = {
+}
+tl_fx24 = {
+}
+tl_fx25 = {
+}
+tl_fx26 = {
+}
+tl_fx27 = {
+}
+tl_fx28 = {
+}
+tl_fx29 = {
+}
+tl_fx30 = {
+}
+tl_fx31 = {
+}
+tl_fx32 = {
+}
+tl_fx33 = {
+}
+tl_fx34 = {
+}
+tl_fx35 = {
+}
+tl_fx36 = {
+}
+tl_fx37 = {
+}
+tl_fx38 = {
+}
+tl_fx39 = {
+}
+tl_fx40 = {
+}

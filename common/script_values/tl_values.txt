@@ -44,3 +44,149 @@ tl_sv_watched = {
 		value = 1
 	}
 }
+
+# ======== Reserved script-value names (stubs; GUI fallback fields per design 3.3 and later steps) ========
+tl_gvf01 = {
+	value = 0
+}
+tl_gvf02 = {
+	value = 0
+}
+tl_gvf03 = {
+	value = 0
+}
+tl_gvf04 = {
+	value = 0
+}
+tl_gvf05 = {
+	value = 0
+}
+tl_gvf06 = {
+	value = 0
+}
+tl_gvf07 = {
+	value = 0
+}
+tl_gvf08 = {
+	value = 0
+}
+tl_gvf09 = {
+	value = 0
+}
+tl_gvf10 = {
+	value = 0
+}
+tl_gvf11 = {
+	value = 0
+}
+tl_gvf12 = {
+	value = 0
+}
+tl_gvf13 = {
+	value = 0
+}
+tl_gvf14 = {
+	value = 0
+}
+tl_gvf15 = {
+	value = 0
+}
+tl_gvf16 = {
+	value = 0
+}
+tl_gvf17 = {
+	value = 0
+}
+tl_gvf18 = {
+	value = 0
+}
+tl_gvf19 = {
+	value = 0
+}
+tl_gvf20 = {
+	value = 0
+}
+tl_gvf21 = {
+	value = 0
+}
+tl_gvf22 = {
+	value = 0
+}
+tl_gvf23 = {
+	value = 0
+}
+tl_gvf24 = {
+	value = 0
+}
+tl_gvf25 = {
+	value = 0
+}
+tl_gvf26 = {
+	value = 0
+}
+tl_gvf27 = {
+	value = 0
+}
+tl_gvf28 = {
+	value = 0
+}
+tl_gvf29 = {
+	value = 0
+}
+tl_gvf30 = {
+	value = 0
+}
+tl_gvf31 = {
+	value = 0
+}
+tl_gvf32 = {
+	value = 0
+}
+tl_svx01 = {
+	value = 0
+}
+tl_svx02 = {
+	value = 0
+}
+tl_svx03 = {
+	value = 0
+}
+tl_svx04 = {
+	value = 0
+}
+tl_svx05 = {
+	value = 0
+}
+tl_svx06 = {
+	value = 0
+}
+tl_svx07 = {
+	value = 0
+}
+tl_svx08 = {
+	value = 0
+}
+tl_svx09 = {
+	value = 0
+}
+tl_svx10 = {
+	value = 0
+}
+tl_svx11 = {
+	value = 0
+}
+tl_svx12 = {
+	value = 0
+}
+tl_svx13 = {
+	value = 0
+}
+tl_svx14 = {
+	value = 0
+}
+tl_svx15 = {
+	value = 0
+}
+tl_svx16 = {
+	value = 0
+}
