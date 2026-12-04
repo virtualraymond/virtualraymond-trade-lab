@@ -6142,6 +6142,7 @@ tl_week = {
 		if = {
 			limit = { has_law_or_variant = law_type:law_mercantilism }
 			set_variable = { name = tl_law value = 0 }
+			set_variable = { name = tl_ownlaw value = 0 }
 			set_variable = { name = tl_rate_ok value = 1 }
 			set_variable = { name = tl_bti value = 0.5 }
 			set_variable = { name = tl_bte value = 0.2 }
@@ -6151,6 +6152,7 @@ tl_week = {
 		else_if = {
 			limit = { has_law_or_variant = law_type:law_protectionism }
 			set_variable = { name = tl_law value = 1 }
+			set_variable = { name = tl_ownlaw value = 1 }
 			set_variable = { name = tl_rate_ok value = 1 }
 			set_variable = { name = tl_bti value = 0.5 }
 			set_variable = { name = tl_bte value = 0.5 }
@@ -6160,6 +6162,7 @@ tl_week = {
 		else_if = {
 			limit = { has_law_or_variant = law_type:law_free_trade }
 			set_variable = { name = tl_law value = 2 }
+			set_variable = { name = tl_ownlaw value = 2 }
 			set_variable = { name = tl_rate_ok value = 1 }
 			set_variable = { name = tl_bti value = 0 }
 			set_variable = { name = tl_bte value = 0 }
@@ -6169,6 +6172,7 @@ tl_week = {
 		else_if = {
 			limit = { has_law_or_variant = law_type:law_isolationism }
 			set_variable = { name = tl_law value = 3 }
+			set_variable = { name = tl_ownlaw value = 3 }
 			set_variable = { name = tl_rate_ok value = 1 }
 			set_variable = { name = tl_bti value = 0 }
 			set_variable = { name = tl_bte value = 0 }
@@ -6178,6 +6182,7 @@ tl_week = {
 		else_if = {
 			limit = { has_law_or_variant = law_type:law_canton_system }
 			set_variable = { name = tl_law value = 4 }
+			set_variable = { name = tl_ownlaw value = 4 }
 			set_variable = { name = tl_rate_ok value = 1 }
 			set_variable = { name = tl_bti value = 0.5 }
 			set_variable = { name = tl_bte value = 0.5 }
@@ -6187,6 +6192,7 @@ tl_week = {
 		else_if = {
 			limit = { has_law_or_variant = law_type:law_sakoku }
 			set_variable = { name = tl_law value = 5 }
+			set_variable = { name = tl_ownlaw value = 5 }
 			set_variable = { name = tl_rate_ok value = 1 }
 			set_variable = { name = tl_bti value = 0.5 }
 			set_variable = { name = tl_bte value = 0.5 }
@@ -6195,6 +6201,7 @@ tl_week = {
 		}
 		else = {
 			set_variable = { name = tl_law value = 6 }
+			set_variable = { name = tl_ownlaw value = 6 }
 			set_variable = { name = tl_rate_ok value = 0 }
 		}
 		if = {
@@ -6204,6 +6211,85 @@ tl_week = {
 				owner = {
 					save_scope_as = tl_own
 				}
+			}
+			if = {
+				limit = { exists = scope:tl_own }
+				scope:tl_own = {
+					if = {
+						limit = { has_law_or_variant = law_type:law_mercantilism }
+						ROOT = {
+							set_variable = { name = tl_law value = 0 }
+							set_variable = { name = tl_rate_ok value = 1 }
+							set_variable = { name = tl_bti value = 0.5 }
+							set_variable = { name = tl_bte value = 0.2 }
+							set_variable = { name = tl_bsi value = 0.2 }
+							set_variable = { name = tl_bse value = 0.5 }
+						}
+					}
+					else_if = {
+						limit = { has_law_or_variant = law_type:law_protectionism }
+						ROOT = {
+							set_variable = { name = tl_law value = 1 }
+							set_variable = { name = tl_rate_ok value = 1 }
+							set_variable = { name = tl_bti value = 0.5 }
+							set_variable = { name = tl_bte value = 0.5 }
+							set_variable = { name = tl_bsi value = 0.5 }
+							set_variable = { name = tl_bse value = 0.5 }
+						}
+					}
+					else_if = {
+						limit = { has_law_or_variant = law_type:law_free_trade }
+						ROOT = {
+							set_variable = { name = tl_law value = 2 }
+							set_variable = { name = tl_rate_ok value = 1 }
+							set_variable = { name = tl_bti value = 0 }
+							set_variable = { name = tl_bte value = 0 }
+							set_variable = { name = tl_bsi value = 0.5 }
+							set_variable = { name = tl_bse value = 0.5 }
+						}
+					}
+					else_if = {
+						limit = { has_law_or_variant = law_type:law_isolationism }
+						ROOT = {
+							set_variable = { name = tl_law value = 3 }
+							set_variable = { name = tl_rate_ok value = 1 }
+							set_variable = { name = tl_bti value = 0 }
+							set_variable = { name = tl_bte value = 0 }
+							set_variable = { name = tl_bsi value = 0 }
+							set_variable = { name = tl_bse value = 0 }
+						}
+					}
+					else_if = {
+						limit = { has_law_or_variant = law_type:law_canton_system }
+						ROOT = {
+							set_variable = { name = tl_law value = 4 }
+							set_variable = { name = tl_rate_ok value = 1 }
+							set_variable = { name = tl_bti value = 0.5 }
+							set_variable = { name = tl_bte value = 0.5 }
+							set_variable = { name = tl_bsi value = 0.2 }
+							set_variable = { name = tl_bse value = 0.2 }
+						}
+					}
+					else_if = {
+						limit = { has_law_or_variant = law_type:law_sakoku }
+						ROOT = {
+							set_variable = { name = tl_law value = 5 }
+							set_variable = { name = tl_rate_ok value = 1 }
+							set_variable = { name = tl_bti value = 0.5 }
+							set_variable = { name = tl_bte value = 0.5 }
+							set_variable = { name = tl_bsi value = 0.2 }
+							set_variable = { name = tl_bse value = 0.2 }
+						}
+					}
+					else = {
+						ROOT = {
+							set_variable = { name = tl_law value = 6 }
+							set_variable = { name = tl_rate_ok value = 0 }
+						}
+					}
+				}
+			}
+			else = {
 			}
 			if = {
 				limit = { scope:tl_own = THIS }
@@ -6432,46 +6518,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_ammunition_ir
-							has_variable = tl_ammunition_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_ammunition_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_ammunition_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_ammunition_ir
+								has_variable = tl_ammunition_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_ammunition_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_ammunition_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_ammunition_er
+								has_variable = tl_ammunition_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_ammunition_er }
+							change_variable = { name = tl_r_d subtract = var:tl_ammunition_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_ammunition_er
-							has_variable = tl_ammunition_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_ammunition_er }
-						change_variable = { name = tl_r_d subtract = var:tl_ammunition_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_ammunition_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_ammunition_ir
+								var:tl_ammunition_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_ammunition_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_ammunition_er
+								var:tl_ammunition_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_ammunition_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_ammunition_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -6634,46 +6748,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_small_arms_ir
-							has_variable = tl_small_arms_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_small_arms_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_small_arms_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_small_arms_ir
+								has_variable = tl_small_arms_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_small_arms_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_small_arms_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_small_arms_er
+								has_variable = tl_small_arms_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_small_arms_er }
+							change_variable = { name = tl_r_d subtract = var:tl_small_arms_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_small_arms_er
-							has_variable = tl_small_arms_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_small_arms_er }
-						change_variable = { name = tl_r_d subtract = var:tl_small_arms_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_small_arms_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_small_arms_ir
+								var:tl_small_arms_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_small_arms_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_small_arms_er
+								var:tl_small_arms_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_small_arms_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 60 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_small_arms_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -6836,46 +6978,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_artillery_ir
-							has_variable = tl_artillery_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_artillery_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_artillery_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_artillery_ir
+								has_variable = tl_artillery_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_artillery_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_artillery_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_artillery_er
+								has_variable = tl_artillery_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_artillery_er }
+							change_variable = { name = tl_r_d subtract = var:tl_artillery_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_artillery_er
-							has_variable = tl_artillery_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_artillery_er }
-						change_variable = { name = tl_r_d subtract = var:tl_artillery_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_artillery_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_artillery_ir
+								var:tl_artillery_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_artillery_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_artillery_er
+								var:tl_artillery_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_artillery_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 70 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_artillery_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -7038,46 +7208,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_tanks_ir
-							has_variable = tl_tanks_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_tanks_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_tanks_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_tanks_ir
+								has_variable = tl_tanks_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_tanks_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_tanks_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tanks_er
+								has_variable = tl_tanks_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_tanks_er }
+							change_variable = { name = tl_r_d subtract = var:tl_tanks_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_tanks_er
-							has_variable = tl_tanks_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_tanks_er }
-						change_variable = { name = tl_r_d subtract = var:tl_tanks_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_tanks_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tanks_ir
+								var:tl_tanks_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_tanks_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_tanks_er
+								var:tl_tanks_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_tanks_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 80 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_tanks_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -7240,46 +7438,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_aeroplanes_ir
-							has_variable = tl_aeroplanes_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_aeroplanes_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_aeroplanes_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_aeroplanes_ir
+								has_variable = tl_aeroplanes_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_aeroplanes_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_aeroplanes_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_aeroplanes_er
+								has_variable = tl_aeroplanes_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_aeroplanes_er }
+							change_variable = { name = tl_r_d subtract = var:tl_aeroplanes_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_aeroplanes_er
-							has_variable = tl_aeroplanes_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_aeroplanes_er }
-						change_variable = { name = tl_r_d subtract = var:tl_aeroplanes_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_aeroplanes_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_aeroplanes_ir
+								var:tl_aeroplanes_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_aeroplanes_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_aeroplanes_er
+								var:tl_aeroplanes_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_aeroplanes_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 80 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_aeroplanes_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -7442,46 +7668,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_manowars_ir
-							has_variable = tl_manowars_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_manowars_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_manowars_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_manowars_ir
+								has_variable = tl_manowars_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_manowars_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_manowars_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_manowars_er
+								has_variable = tl_manowars_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_manowars_er }
+							change_variable = { name = tl_r_d subtract = var:tl_manowars_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_manowars_er
-							has_variable = tl_manowars_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_manowars_er }
-						change_variable = { name = tl_r_d subtract = var:tl_manowars_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_manowars_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_manowars_ir
+								var:tl_manowars_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_manowars_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_manowars_er
+								var:tl_manowars_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_manowars_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 70 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_manowars_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -7644,46 +7898,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_ironclads_ir
-							has_variable = tl_ironclads_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_ironclads_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_ironclads_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_ironclads_ir
+								has_variable = tl_ironclads_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_ironclads_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_ironclads_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_ironclads_er
+								has_variable = tl_ironclads_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_ironclads_er }
+							change_variable = { name = tl_r_d subtract = var:tl_ironclads_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_ironclads_er
-							has_variable = tl_ironclads_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_ironclads_er }
-						change_variable = { name = tl_r_d subtract = var:tl_ironclads_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_ironclads_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_ironclads_ir
+								var:tl_ironclads_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_ironclads_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_ironclads_er
+								var:tl_ironclads_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_ironclads_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 80 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_ironclads_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -7846,46 +8128,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_grain_ir
-							has_variable = tl_grain_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_grain_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_grain_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_grain_ir
+								has_variable = tl_grain_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_grain_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_grain_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_grain_er
+								has_variable = tl_grain_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_grain_er }
+							change_variable = { name = tl_r_d subtract = var:tl_grain_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_grain_er
-							has_variable = tl_grain_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_grain_er }
-						change_variable = { name = tl_r_d subtract = var:tl_grain_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_grain_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_grain_ir
+								var:tl_grain_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_grain_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_grain_er
+								var:tl_grain_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_grain_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 20 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_grain_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -8048,46 +8358,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_fish_ir
-							has_variable = tl_fish_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_fish_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_fish_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_fish_ir
+								has_variable = tl_fish_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_fish_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_fish_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fish_er
+								has_variable = tl_fish_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_fish_er }
+							change_variable = { name = tl_r_d subtract = var:tl_fish_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_fish_er
-							has_variable = tl_fish_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_fish_er }
-						change_variable = { name = tl_r_d subtract = var:tl_fish_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_fish_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fish_ir
+								var:tl_fish_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_fish_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_fish_er
+								var:tl_fish_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_fish_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 20 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_fish_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -8250,46 +8588,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_fabric_ir
-							has_variable = tl_fabric_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_fabric_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_fabric_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_fabric_ir
+								has_variable = tl_fabric_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_fabric_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_fabric_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fabric_er
+								has_variable = tl_fabric_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_fabric_er }
+							change_variable = { name = tl_r_d subtract = var:tl_fabric_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_fabric_er
-							has_variable = tl_fabric_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_fabric_er }
-						change_variable = { name = tl_r_d subtract = var:tl_fabric_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_fabric_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fabric_ir
+								var:tl_fabric_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_fabric_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_fabric_er
+								var:tl_fabric_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_fabric_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 20 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_fabric_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -8452,46 +8818,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_wood_ir
-							has_variable = tl_wood_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_wood_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_wood_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_wood_ir
+								has_variable = tl_wood_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_wood_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_wood_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_wood_er
+								has_variable = tl_wood_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_wood_er }
+							change_variable = { name = tl_r_d subtract = var:tl_wood_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_wood_er
-							has_variable = tl_wood_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_wood_er }
-						change_variable = { name = tl_r_d subtract = var:tl_wood_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_wood_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_wood_ir
+								var:tl_wood_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_wood_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_wood_er
+								var:tl_wood_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_wood_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 20 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_wood_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -8654,46 +9048,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_groceries_ir
-							has_variable = tl_groceries_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_groceries_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_groceries_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_groceries_ir
+								has_variable = tl_groceries_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_groceries_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_groceries_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_groceries_er
+								has_variable = tl_groceries_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_groceries_er }
+							change_variable = { name = tl_r_d subtract = var:tl_groceries_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_groceries_er
-							has_variable = tl_groceries_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_groceries_er }
-						change_variable = { name = tl_r_d subtract = var:tl_groceries_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_groceries_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_groceries_ir
+								var:tl_groceries_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_groceries_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_groceries_er
+								var:tl_groceries_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_groceries_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_groceries_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -8856,46 +9278,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_clothes_ir
-							has_variable = tl_clothes_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_clothes_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_clothes_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_clothes_ir
+								has_variable = tl_clothes_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_clothes_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_clothes_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_clothes_er
+								has_variable = tl_clothes_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_clothes_er }
+							change_variable = { name = tl_r_d subtract = var:tl_clothes_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_clothes_er
-							has_variable = tl_clothes_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_clothes_er }
-						change_variable = { name = tl_r_d subtract = var:tl_clothes_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_clothes_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_clothes_ir
+								var:tl_clothes_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_clothes_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_clothes_er
+								var:tl_clothes_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_clothes_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_clothes_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -9058,46 +9508,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_furniture_ir
-							has_variable = tl_furniture_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_furniture_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_furniture_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_furniture_ir
+								has_variable = tl_furniture_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_furniture_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_furniture_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_furniture_er
+								has_variable = tl_furniture_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_furniture_er }
+							change_variable = { name = tl_r_d subtract = var:tl_furniture_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_furniture_er
-							has_variable = tl_furniture_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_furniture_er }
-						change_variable = { name = tl_r_d subtract = var:tl_furniture_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_furniture_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_furniture_ir
+								var:tl_furniture_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_furniture_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_furniture_er
+								var:tl_furniture_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_furniture_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_furniture_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -9260,46 +9738,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_paper_ir
-							has_variable = tl_paper_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_paper_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_paper_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_paper_ir
+								has_variable = tl_paper_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_paper_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_paper_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_paper_er
+								has_variable = tl_paper_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_paper_er }
+							change_variable = { name = tl_r_d subtract = var:tl_paper_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_paper_er
-							has_variable = tl_paper_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_paper_er }
-						change_variable = { name = tl_r_d subtract = var:tl_paper_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_paper_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_paper_ir
+								var:tl_paper_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_paper_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_paper_er
+								var:tl_paper_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_paper_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_paper_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -9462,46 +9968,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_services_ir
-							has_variable = tl_services_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_services_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_services_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_services_ir
+								has_variable = tl_services_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_services_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_services_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_services_er
+								has_variable = tl_services_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_services_er }
+							change_variable = { name = tl_r_d subtract = var:tl_services_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_services_er
-							has_variable = tl_services_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_services_er }
-						change_variable = { name = tl_r_d subtract = var:tl_services_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_services_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_services_ir
+								var:tl_services_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_services_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_services_er
+								var:tl_services_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_services_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_services_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -9664,46 +10198,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_transportation_ir
-							has_variable = tl_transportation_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_transportation_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_transportation_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_transportation_ir
+								has_variable = tl_transportation_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_transportation_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_transportation_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_transportation_er
+								has_variable = tl_transportation_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_transportation_er }
+							change_variable = { name = tl_r_d subtract = var:tl_transportation_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_transportation_er
-							has_variable = tl_transportation_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_transportation_er }
-						change_variable = { name = tl_r_d subtract = var:tl_transportation_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_transportation_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_transportation_ir
+								var:tl_transportation_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_transportation_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_transportation_er
+								var:tl_transportation_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_transportation_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_transportation_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -9866,46 +10428,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_electricity_ir
-							has_variable = tl_electricity_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_electricity_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_electricity_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_electricity_ir
+								has_variable = tl_electricity_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_electricity_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_electricity_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_electricity_er
+								has_variable = tl_electricity_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_electricity_er }
+							change_variable = { name = tl_r_d subtract = var:tl_electricity_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_electricity_er
-							has_variable = tl_electricity_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_electricity_er }
-						change_variable = { name = tl_r_d subtract = var:tl_electricity_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_electricity_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_electricity_ir
+								var:tl_electricity_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_electricity_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_electricity_er
+								var:tl_electricity_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_electricity_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_electricity_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -10068,46 +10658,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_merchant_marine_ir
-							has_variable = tl_merchant_marine_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_merchant_marine_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_merchant_marine_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_merchant_marine_ir
+								has_variable = tl_merchant_marine_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_merchant_marine_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_merchant_marine_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_merchant_marine_er
+								has_variable = tl_merchant_marine_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_merchant_marine_er }
+							change_variable = { name = tl_r_d subtract = var:tl_merchant_marine_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_merchant_marine_er
-							has_variable = tl_merchant_marine_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_merchant_marine_er }
-						change_variable = { name = tl_r_d subtract = var:tl_merchant_marine_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_merchant_marine_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_merchant_marine_ir
+								var:tl_merchant_marine_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_merchant_marine_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_merchant_marine_er
+								var:tl_merchant_marine_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_merchant_marine_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_merchant_marine_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -10270,46 +10888,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_clippers_ir
-							has_variable = tl_clippers_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_clippers_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_clippers_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_clippers_ir
+								has_variable = tl_clippers_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_clippers_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_clippers_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_clippers_er
+								has_variable = tl_clippers_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_clippers_er }
+							change_variable = { name = tl_r_d subtract = var:tl_clippers_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_clippers_er
-							has_variable = tl_clippers_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_clippers_er }
-						change_variable = { name = tl_r_d subtract = var:tl_clippers_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_clippers_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_clippers_ir
+								var:tl_clippers_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_clippers_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_clippers_er
+								var:tl_clippers_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_clippers_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 60 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_clippers_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -10472,46 +11118,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_steamers_ir
-							has_variable = tl_steamers_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_steamers_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_steamers_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_steamers_ir
+								has_variable = tl_steamers_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_steamers_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_steamers_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_steamers_er
+								has_variable = tl_steamers_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_steamers_er }
+							change_variable = { name = tl_r_d subtract = var:tl_steamers_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_steamers_er
-							has_variable = tl_steamers_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_steamers_er }
-						change_variable = { name = tl_r_d subtract = var:tl_steamers_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_steamers_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_steamers_ir
+								var:tl_steamers_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_steamers_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_steamers_er
+								var:tl_steamers_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_steamers_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 70 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_steamers_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -10674,46 +11348,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_silk_ir
-							has_variable = tl_silk_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_silk_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_silk_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_silk_ir
+								has_variable = tl_silk_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_silk_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_silk_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_silk_er
+								has_variable = tl_silk_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_silk_er }
+							change_variable = { name = tl_r_d subtract = var:tl_silk_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_silk_er
-							has_variable = tl_silk_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_silk_er }
-						change_variable = { name = tl_r_d subtract = var:tl_silk_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_silk_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_silk_ir
+								var:tl_silk_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_silk_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_silk_er
+								var:tl_silk_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_silk_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_silk_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -10876,46 +11578,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_dye_ir
-							has_variable = tl_dye_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_dye_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_dye_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_dye_ir
+								has_variable = tl_dye_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_dye_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_dye_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_dye_er
+								has_variable = tl_dye_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_dye_er }
+							change_variable = { name = tl_r_d subtract = var:tl_dye_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_dye_er
-							has_variable = tl_dye_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_dye_er }
-						change_variable = { name = tl_r_d subtract = var:tl_dye_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_dye_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_dye_ir
+								var:tl_dye_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_dye_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_dye_er
+								var:tl_dye_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_dye_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_dye_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -11078,46 +11808,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_sulfur_ir
-							has_variable = tl_sulfur_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_sulfur_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_sulfur_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_sulfur_ir
+								has_variable = tl_sulfur_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_sulfur_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_sulfur_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_sulfur_er
+								has_variable = tl_sulfur_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_sulfur_er }
+							change_variable = { name = tl_r_d subtract = var:tl_sulfur_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_sulfur_er
-							has_variable = tl_sulfur_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_sulfur_er }
-						change_variable = { name = tl_r_d subtract = var:tl_sulfur_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_sulfur_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_sulfur_ir
+								var:tl_sulfur_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_sulfur_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_sulfur_er
+								var:tl_sulfur_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_sulfur_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_sulfur_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -11280,46 +12038,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_coal_ir
-							has_variable = tl_coal_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_coal_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_coal_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_coal_ir
+								has_variable = tl_coal_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_coal_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_coal_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_coal_er
+								has_variable = tl_coal_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_coal_er }
+							change_variable = { name = tl_r_d subtract = var:tl_coal_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_coal_er
-							has_variable = tl_coal_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_coal_er }
-						change_variable = { name = tl_r_d subtract = var:tl_coal_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_coal_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_coal_ir
+								var:tl_coal_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_coal_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_coal_er
+								var:tl_coal_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_coal_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_coal_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -11482,46 +12268,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_iron_ir
-							has_variable = tl_iron_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_iron_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_iron_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_iron_ir
+								has_variable = tl_iron_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_iron_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_iron_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_iron_er
+								has_variable = tl_iron_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_iron_er }
+							change_variable = { name = tl_r_d subtract = var:tl_iron_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_iron_er
-							has_variable = tl_iron_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_iron_er }
-						change_variable = { name = tl_r_d subtract = var:tl_iron_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_iron_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_iron_ir
+								var:tl_iron_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_iron_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_iron_er
+								var:tl_iron_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_iron_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_iron_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -11684,46 +12498,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_lead_ir
-							has_variable = tl_lead_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_lead_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_lead_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_lead_ir
+								has_variable = tl_lead_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_lead_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_lead_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_lead_er
+								has_variable = tl_lead_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_lead_er }
+							change_variable = { name = tl_r_d subtract = var:tl_lead_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_lead_er
-							has_variable = tl_lead_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_lead_er }
-						change_variable = { name = tl_r_d subtract = var:tl_lead_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_lead_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_lead_ir
+								var:tl_lead_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_lead_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_lead_er
+								var:tl_lead_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_lead_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_lead_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -11886,46 +12728,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_copper_ir
-							has_variable = tl_copper_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_copper_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_copper_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_copper_ir
+								has_variable = tl_copper_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_copper_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_copper_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_copper_er
+								has_variable = tl_copper_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_copper_er }
+							change_variable = { name = tl_r_d subtract = var:tl_copper_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_copper_er
-							has_variable = tl_copper_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_copper_er }
-						change_variable = { name = tl_r_d subtract = var:tl_copper_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_copper_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_copper_ir
+								var:tl_copper_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_copper_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_copper_er
+								var:tl_copper_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_copper_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_copper_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -12088,46 +12958,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_hardwood_ir
-							has_variable = tl_hardwood_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_hardwood_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_hardwood_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_hardwood_ir
+								has_variable = tl_hardwood_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_hardwood_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_hardwood_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_hardwood_er
+								has_variable = tl_hardwood_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_hardwood_er }
+							change_variable = { name = tl_r_d subtract = var:tl_hardwood_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_hardwood_er
-							has_variable = tl_hardwood_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_hardwood_er }
-						change_variable = { name = tl_r_d subtract = var:tl_hardwood_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_hardwood_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_hardwood_ir
+								var:tl_hardwood_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_hardwood_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_hardwood_er
+								var:tl_hardwood_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_hardwood_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_hardwood_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -12290,46 +13188,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_rubber_ir
-							has_variable = tl_rubber_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_rubber_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_rubber_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_rubber_ir
+								has_variable = tl_rubber_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_rubber_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_rubber_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_rubber_er
+								has_variable = tl_rubber_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_rubber_er }
+							change_variable = { name = tl_r_d subtract = var:tl_rubber_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_rubber_er
-							has_variable = tl_rubber_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_rubber_er }
-						change_variable = { name = tl_r_d subtract = var:tl_rubber_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_rubber_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_rubber_ir
+								var:tl_rubber_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_rubber_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_rubber_er
+								var:tl_rubber_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_rubber_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_rubber_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -12492,46 +13418,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_oil_ir
-							has_variable = tl_oil_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_oil_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_oil_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_oil_ir
+								has_variable = tl_oil_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_oil_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_oil_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_oil_er
+								has_variable = tl_oil_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_oil_er }
+							change_variable = { name = tl_r_d subtract = var:tl_oil_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_oil_er
-							has_variable = tl_oil_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_oil_er }
-						change_variable = { name = tl_r_d subtract = var:tl_oil_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_oil_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_oil_ir
+								var:tl_oil_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_oil_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_oil_er
+								var:tl_oil_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_oil_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_oil_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -12694,46 +13648,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_engines_ir
-							has_variable = tl_engines_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_engines_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_engines_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_engines_ir
+								has_variable = tl_engines_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_engines_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_engines_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_engines_er
+								has_variable = tl_engines_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_engines_er }
+							change_variable = { name = tl_r_d subtract = var:tl_engines_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_engines_er
-							has_variable = tl_engines_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_engines_er }
-						change_variable = { name = tl_r_d subtract = var:tl_engines_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_engines_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_engines_ir
+								var:tl_engines_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_engines_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_engines_er
+								var:tl_engines_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_engines_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 60 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_engines_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -12896,46 +13878,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_steel_ir
-							has_variable = tl_steel_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_steel_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_steel_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_steel_ir
+								has_variable = tl_steel_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_steel_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_steel_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_steel_er
+								has_variable = tl_steel_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_steel_er }
+							change_variable = { name = tl_r_d subtract = var:tl_steel_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_steel_er
-							has_variable = tl_steel_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_steel_er }
-						change_variable = { name = tl_r_d subtract = var:tl_steel_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_steel_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_steel_ir
+								var:tl_steel_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_steel_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_steel_er
+								var:tl_steel_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_steel_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_steel_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -13098,46 +14108,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_glass_ir
-							has_variable = tl_glass_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_glass_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_glass_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_glass_ir
+								has_variable = tl_glass_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_glass_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_glass_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_glass_er
+								has_variable = tl_glass_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_glass_er }
+							change_variable = { name = tl_r_d subtract = var:tl_glass_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_glass_er
-							has_variable = tl_glass_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_glass_er }
-						change_variable = { name = tl_r_d subtract = var:tl_glass_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_glass_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_glass_ir
+								var:tl_glass_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_glass_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_glass_er
+								var:tl_glass_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_glass_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_glass_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -13300,46 +14338,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_fertilizer_ir
-							has_variable = tl_fertilizer_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_fertilizer_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_fertilizer_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_fertilizer_ir
+								has_variable = tl_fertilizer_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_fertilizer_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_fertilizer_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fertilizer_er
+								has_variable = tl_fertilizer_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_fertilizer_er }
+							change_variable = { name = tl_r_d subtract = var:tl_fertilizer_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_fertilizer_er
-							has_variable = tl_fertilizer_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_fertilizer_er }
-						change_variable = { name = tl_r_d subtract = var:tl_fertilizer_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_fertilizer_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fertilizer_ir
+								var:tl_fertilizer_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_fertilizer_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_fertilizer_er
+								var:tl_fertilizer_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_fertilizer_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_fertilizer_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -13502,46 +14568,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_tools_ir
-							has_variable = tl_tools_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_tools_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_tools_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_tools_ir
+								has_variable = tl_tools_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_tools_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_tools_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tools_er
+								has_variable = tl_tools_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_tools_er }
+							change_variable = { name = tl_r_d subtract = var:tl_tools_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_tools_er
-							has_variable = tl_tools_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_tools_er }
-						change_variable = { name = tl_r_d subtract = var:tl_tools_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_tools_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tools_ir
+								var:tl_tools_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_tools_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_tools_er
+								var:tl_tools_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_tools_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_tools_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -13704,46 +14798,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_explosives_ir
-							has_variable = tl_explosives_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_explosives_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_explosives_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_explosives_ir
+								has_variable = tl_explosives_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_explosives_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_explosives_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_explosives_er
+								has_variable = tl_explosives_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_explosives_er }
+							change_variable = { name = tl_r_d subtract = var:tl_explosives_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_explosives_er
-							has_variable = tl_explosives_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_explosives_er }
-						change_variable = { name = tl_r_d subtract = var:tl_explosives_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_explosives_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_explosives_ir
+								var:tl_explosives_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_explosives_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_explosives_er
+								var:tl_explosives_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_explosives_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_explosives_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -13906,46 +15028,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_porcelain_ir
-							has_variable = tl_porcelain_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_porcelain_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_porcelain_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_porcelain_ir
+								has_variable = tl_porcelain_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_porcelain_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_porcelain_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_porcelain_er
+								has_variable = tl_porcelain_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_porcelain_er }
+							change_variable = { name = tl_r_d subtract = var:tl_porcelain_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_porcelain_er
-							has_variable = tl_porcelain_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_porcelain_er }
-						change_variable = { name = tl_r_d subtract = var:tl_porcelain_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_porcelain_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_porcelain_ir
+								var:tl_porcelain_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_porcelain_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_porcelain_er
+								var:tl_porcelain_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_porcelain_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 70 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_porcelain_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -14108,46 +15258,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_meat_ir
-							has_variable = tl_meat_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_meat_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_meat_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_meat_ir
+								has_variable = tl_meat_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_meat_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_meat_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_meat_er
+								has_variable = tl_meat_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_meat_er }
+							change_variable = { name = tl_r_d subtract = var:tl_meat_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_meat_er
-							has_variable = tl_meat_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_meat_er }
-						change_variable = { name = tl_r_d subtract = var:tl_meat_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_meat_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_meat_ir
+								var:tl_meat_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_meat_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_meat_er
+								var:tl_meat_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_meat_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_meat_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -14310,46 +15488,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_fruit_ir
-							has_variable = tl_fruit_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_fruit_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_fruit_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_fruit_ir
+								has_variable = tl_fruit_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_fruit_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_fruit_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fruit_er
+								has_variable = tl_fruit_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_fruit_er }
+							change_variable = { name = tl_r_d subtract = var:tl_fruit_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_fruit_er
-							has_variable = tl_fruit_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_fruit_er }
-						change_variable = { name = tl_r_d subtract = var:tl_fruit_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_fruit_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fruit_ir
+								var:tl_fruit_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_fruit_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_fruit_er
+								var:tl_fruit_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_fruit_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_fruit_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -14512,46 +15718,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_liquor_ir
-							has_variable = tl_liquor_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_liquor_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_liquor_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_liquor_ir
+								has_variable = tl_liquor_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_liquor_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_liquor_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_liquor_er
+								has_variable = tl_liquor_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_liquor_er }
+							change_variable = { name = tl_r_d subtract = var:tl_liquor_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_liquor_er
-							has_variable = tl_liquor_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_liquor_er }
-						change_variable = { name = tl_r_d subtract = var:tl_liquor_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_liquor_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_liquor_ir
+								var:tl_liquor_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_liquor_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_liquor_er
+								var:tl_liquor_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_liquor_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_liquor_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -14714,46 +15948,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_wine_ir
-							has_variable = tl_wine_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_wine_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_wine_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_wine_ir
+								has_variable = tl_wine_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_wine_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_wine_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_wine_er
+								has_variable = tl_wine_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_wine_er }
+							change_variable = { name = tl_r_d subtract = var:tl_wine_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_wine_er
-							has_variable = tl_wine_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_wine_er }
-						change_variable = { name = tl_r_d subtract = var:tl_wine_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_wine_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_wine_ir
+								var:tl_wine_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_wine_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_wine_er
+								var:tl_wine_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_wine_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_wine_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -14916,46 +16178,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_tea_ir
-							has_variable = tl_tea_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_tea_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_tea_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_tea_ir
+								has_variable = tl_tea_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_tea_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_tea_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tea_er
+								has_variable = tl_tea_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_tea_er }
+							change_variable = { name = tl_r_d subtract = var:tl_tea_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_tea_er
-							has_variable = tl_tea_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_tea_er }
-						change_variable = { name = tl_r_d subtract = var:tl_tea_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_tea_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tea_ir
+								var:tl_tea_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_tea_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_tea_er
+								var:tl_tea_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_tea_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_tea_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -15118,46 +16408,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_coffee_ir
-							has_variable = tl_coffee_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_coffee_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_coffee_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_coffee_ir
+								has_variable = tl_coffee_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_coffee_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_coffee_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_coffee_er
+								has_variable = tl_coffee_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_coffee_er }
+							change_variable = { name = tl_r_d subtract = var:tl_coffee_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_coffee_er
-							has_variable = tl_coffee_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_coffee_er }
-						change_variable = { name = tl_r_d subtract = var:tl_coffee_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_coffee_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_coffee_ir
+								var:tl_coffee_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_coffee_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_coffee_er
+								var:tl_coffee_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_coffee_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_coffee_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -15320,46 +16638,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_sugar_ir
-							has_variable = tl_sugar_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_sugar_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_sugar_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_sugar_ir
+								has_variable = tl_sugar_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_sugar_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_sugar_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_sugar_er
+								has_variable = tl_sugar_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_sugar_er }
+							change_variable = { name = tl_r_d subtract = var:tl_sugar_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_sugar_er
-							has_variable = tl_sugar_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_sugar_er }
-						change_variable = { name = tl_r_d subtract = var:tl_sugar_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_sugar_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_sugar_ir
+								var:tl_sugar_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_sugar_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_sugar_er
+								var:tl_sugar_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_sugar_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 30 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_sugar_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -15522,46 +16868,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_tobacco_ir
-							has_variable = tl_tobacco_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_tobacco_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_tobacco_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_tobacco_ir
+								has_variable = tl_tobacco_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_tobacco_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_tobacco_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tobacco_er
+								has_variable = tl_tobacco_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_tobacco_er }
+							change_variable = { name = tl_r_d subtract = var:tl_tobacco_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_tobacco_er
-							has_variable = tl_tobacco_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_tobacco_er }
-						change_variable = { name = tl_r_d subtract = var:tl_tobacco_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_tobacco_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_tobacco_ir
+								var:tl_tobacco_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_tobacco_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_tobacco_er
+								var:tl_tobacco_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_tobacco_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 40 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_tobacco_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -15724,46 +17098,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_opium_ir
-							has_variable = tl_opium_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_opium_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_opium_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_opium_ir
+								has_variable = tl_opium_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_opium_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_opium_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_opium_er
+								has_variable = tl_opium_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_opium_er }
+							change_variable = { name = tl_r_d subtract = var:tl_opium_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_opium_er
-							has_variable = tl_opium_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_opium_er }
-						change_variable = { name = tl_r_d subtract = var:tl_opium_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_opium_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_opium_ir
+								var:tl_opium_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_opium_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_opium_er
+								var:tl_opium_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_opium_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 50 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_opium_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -15926,46 +17328,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_automobiles_ir
-							has_variable = tl_automobiles_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_automobiles_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_automobiles_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_automobiles_ir
+								has_variable = tl_automobiles_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_automobiles_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_automobiles_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_automobiles_er
+								has_variable = tl_automobiles_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_automobiles_er }
+							change_variable = { name = tl_r_d subtract = var:tl_automobiles_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_automobiles_er
-							has_variable = tl_automobiles_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_automobiles_er }
-						change_variable = { name = tl_r_d subtract = var:tl_automobiles_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_automobiles_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_automobiles_ir
+								var:tl_automobiles_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_automobiles_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_automobiles_er
+								var:tl_automobiles_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_automobiles_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 100 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_automobiles_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -16128,46 +17558,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_telephones_ir
-							has_variable = tl_telephones_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_telephones_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_telephones_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_telephones_ir
+								has_variable = tl_telephones_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_telephones_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_telephones_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_telephones_er
+								has_variable = tl_telephones_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_telephones_er }
+							change_variable = { name = tl_r_d subtract = var:tl_telephones_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_telephones_er
-							has_variable = tl_telephones_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_telephones_er }
-						change_variable = { name = tl_r_d subtract = var:tl_telephones_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_telephones_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_telephones_ir
+								var:tl_telephones_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_telephones_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_telephones_er
+								var:tl_telephones_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_telephones_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 70 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_telephones_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -16330,46 +17788,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_radios_ir
-							has_variable = tl_radios_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_radios_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_radios_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_radios_ir
+								has_variable = tl_radios_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_radios_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_radios_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_radios_er
+								has_variable = tl_radios_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_radios_er }
+							change_variable = { name = tl_r_d subtract = var:tl_radios_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_radios_er
-							has_variable = tl_radios_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_radios_er }
-						change_variable = { name = tl_r_d subtract = var:tl_radios_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_radios_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_radios_ir
+								var:tl_radios_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_radios_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_radios_er
+								var:tl_radios_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_radios_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 80 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_radios_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -16532,46 +18018,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_luxury_clothes_ir
-							has_variable = tl_luxury_clothes_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_luxury_clothes_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_luxury_clothes_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_luxury_clothes_ir
+								has_variable = tl_luxury_clothes_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_luxury_clothes_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_luxury_clothes_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_luxury_clothes_er
+								has_variable = tl_luxury_clothes_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_luxury_clothes_er }
+							change_variable = { name = tl_r_d subtract = var:tl_luxury_clothes_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_luxury_clothes_er
-							has_variable = tl_luxury_clothes_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_luxury_clothes_er }
-						change_variable = { name = tl_r_d subtract = var:tl_luxury_clothes_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_luxury_clothes_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_luxury_clothes_ir
+								var:tl_luxury_clothes_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_luxury_clothes_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_luxury_clothes_er
+								var:tl_luxury_clothes_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_luxury_clothes_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 60 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_luxury_clothes_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -16734,46 +18248,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_luxury_furniture_ir
-							has_variable = tl_luxury_furniture_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_luxury_furniture_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_luxury_furniture_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_luxury_furniture_ir
+								has_variable = tl_luxury_furniture_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_luxury_furniture_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_luxury_furniture_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_luxury_furniture_er
+								has_variable = tl_luxury_furniture_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_luxury_furniture_er }
+							change_variable = { name = tl_r_d subtract = var:tl_luxury_furniture_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_luxury_furniture_er
-							has_variable = tl_luxury_furniture_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_luxury_furniture_er }
-						change_variable = { name = tl_r_d subtract = var:tl_luxury_furniture_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_luxury_furniture_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_luxury_furniture_ir
+								var:tl_luxury_furniture_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_luxury_furniture_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_luxury_furniture_er
+								var:tl_luxury_furniture_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_luxury_furniture_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 60 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_luxury_furniture_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -16936,46 +18478,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_gold_ir
-							has_variable = tl_gold_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_gold_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_gold_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_gold_ir
+								has_variable = tl_gold_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_gold_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_gold_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_gold_er
+								has_variable = tl_gold_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_gold_er }
+							change_variable = { name = tl_r_d subtract = var:tl_gold_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_gold_er
-							has_variable = tl_gold_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_gold_er }
-						change_variable = { name = tl_r_d subtract = var:tl_gold_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_gold_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_gold_ir
+								var:tl_gold_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_gold_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_gold_er
+								var:tl_gold_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_gold_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 100 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_gold_tx divide = var:tl_r_vol } }
 						}
 					}
 				}
@@ -17138,46 +18708,74 @@ tl_week = {
 						set_variable = { name = tl_r_gso value = -999 }
 					}
 					set_variable = { name = tl_rchk value = -1 }
+					set_variable = { name = tl_r_effr value = -999 }
 					if = {
-						limit = {
-							has_variable = tl_fine_art_ir
-							has_variable = tl_fine_art_bir
-						}
-						set_variable = { name = tl_r_d value = var:tl_fine_art_ir }
-						change_variable = { name = tl_r_d subtract = var:tl_fine_art_bir }
+						limit = { NOT = { has_variable = tl_not_owner } }
 						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
+							limit = {
+								has_variable = tl_fine_art_ir
+								has_variable = tl_fine_art_bir
+							}
+							set_variable = { name = tl_r_d value = var:tl_fine_art_ir }
+							change_variable = { name = tl_r_d subtract = var:tl_fine_art_bir }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fine_art_er
+								has_variable = tl_fine_art_ber
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_d value = var:tl_fine_art_er }
+							change_variable = { name = tl_r_d subtract = var:tl_fine_art_ber }
+							if = {
+								limit = { var:tl_rchk < 0 }
+								set_variable = { name = tl_rchk value = 0 }
+							}
+							if = {
+								limit = {
+									OR = {
+										var:tl_r_d > 0.005
+										var:tl_r_d < -0.005
+									}
+								}
+								set_variable = { name = tl_rchk value = 1 }
+							}
 						}
 					}
 					if = {
-						limit = {
-							has_variable = tl_fine_art_er
-							has_variable = tl_fine_art_ber
-						}
-						set_variable = { name = tl_r_d value = var:tl_fine_art_er }
-						change_variable = { name = tl_r_d subtract = var:tl_fine_art_ber }
-						if = {
-							limit = { var:tl_rchk < 0 }
-							set_variable = { name = tl_rchk value = 0 }
-						}
+						limit = { has_variable = tl_not_owner has_variable = tl_fine_art_tx }
+						set_variable = { name = tl_r_vol value = 0 }
 						if = {
 							limit = {
-								OR = {
-									var:tl_r_d > 0.005
-									var:tl_r_d < -0.005
-								}
+								has_variable = tl_fine_art_ir
+								var:tl_fine_art_ir != 0
 							}
-							set_variable = { name = tl_rchk value = 1 }
+							set_variable = { name = tl_r_vol value = var:tl_fine_art_imp }
+						}
+						else_if = {
+							limit = {
+								has_variable = tl_fine_art_er
+								var:tl_fine_art_er != 0
+							}
+							set_variable = { name = tl_r_vol value = var:tl_fine_art_exp }
+						}
+						if = {
+							limit = { var:tl_r_vol > 0 }
+							change_variable = { name = tl_r_vol multiply = 200 }
+							set_variable = { name = tl_r_effr value = 0 }
+							change_variable = { name = tl_r_effr add = { value = var:tl_fine_art_tx divide = var:tl_r_vol } }
 						}
 					}
 				}

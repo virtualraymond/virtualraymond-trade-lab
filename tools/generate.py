@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Trade Lab generator (Stage 1). The only hand-written source for mod files.
 Writes every generated file in place, only when its content changed.
 
@@ -10,7 +10,7 @@ Usage: python tools\\generate.py [--target DIR] [--prod] [--game GAMEDIR] [--onl
 """
 import os, re, sys, json
 
-BUILD = "S1 1.5 13:47"
+BUILD = "S1 1.6 14:08"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -47,6 +47,18 @@ def goods_keys():
 
 ALL = goods_keys()
 assert len(ALL) == 54, len(ALL)
+
+# base price per good (GAME common/goods/00_goods.txt `cost`)
+PRICE = {}
+_cur = None
+for _l in gread("common/goods/00_goods.txt").splitlines():
+    _m = re.match(r"^([a-z_]+) = \{", _l)
+    if _m:
+        _cur = _m.group(1)
+    _m = re.match(r"^\s*cost = ([0-9.]+)", _l)
+    if _m and _cur and _cur not in PRICE:
+        PRICE[_cur] = _m.group(1)
+assert all(g in PRICE for g in ALL)
 
 def V(name, fmt="|2"):
     """loc-style variable read usable in debug_log (probe-proven)."""
@@ -235,6 +247,36 @@ def level_block(w, g, kind, s):
     w.c()
     w.l(sv(var, "var:tl_lv"))
 
+def owner_law_chain(w):
+    """Market-wide tariff/subvention revenue uses the MARKET OWNER's trade-policy law (acceptance evidence, Ukraine non-owner run).
+    Overrides tl_law / base rates set from the player's own law above; falls back to the own law if the owner scope is missing."""
+    w.o("if")
+    w.l("limit = { exists = scope:tl_own }")
+    w.o("scope:tl_own")
+    for i, lw in enumerate(LAWS):
+        w.o("if" if i == 0 else "else_if")
+        w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
+        w.o("ROOT")
+        w.l(sv("tl_law", i))
+        w.l(sv("tl_rate_ok", 1))
+        for var, key in (("tl_bti", "state_tariff_import_add"), ("tl_bte", "state_tariff_export_add"),
+                         ("tl_bsi", "state_subvention_import_add"), ("tl_bse", "state_subvention_export_add")):
+            w.l(sv(var, fnum(lawrate(lw, key))))
+        w.c()
+        w.c()
+    w.o("else")
+    w.o("ROOT")
+    w.l(sv("tl_law", 6))
+    w.l(sv("tl_rate_ok", 0))
+    w.l('debug_log = "tl ERR %s rate-unknown owner"' % D)
+    w.c()
+    w.c()
+    w.c()
+    w.c()
+    w.o("else")
+    w.l('debug_log = "tl ERR %s law-owner-missing"' % D)
+    w.c()
+
 def gen_week():
     """returns (effect text, set of names always set, names set per good, names set only when watched, level-change names)"""
     w = Out()
@@ -274,6 +316,7 @@ def gen_week():
         w.o("if" if i == 0 else "else_if")
         w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
         w.l(sv("tl_law", i))
+        w.l(sv("tl_ownlaw", i))
         w.l(sv("tl_rate_ok", 1))
         for var, key in (("tl_bti", "state_tariff_import_add"), ("tl_bte", "state_tariff_export_add"),
                          ("tl_bsi", "state_subvention_import_add"), ("tl_bse", "state_subvention_export_add")):
@@ -281,6 +324,7 @@ def gen_week():
         w.c()
     w.o("else")
     w.l(sv("tl_law", 6))
+    w.l(sv("tl_ownlaw", 6))
     w.l(sv("tl_rate_ok", 0))
     w.l('debug_log = "tl ERR %s rate-unknown other"' % D)
     w.c()
@@ -293,6 +337,7 @@ def gen_week():
     w.l("save_scope_as = tl_own")
     w.c()
     w.c()
+    owner_law_chain(w)
     w.o("if")
     w.l("limit = { scope:tl_own = THIS }")
     w.o("if")
@@ -346,10 +391,10 @@ def gen_week():
     w.c()
     w.o("if")
     w.l("limit = { has_variable = tl_not_owner }")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s owner=no watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=no watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
     w.c()
     w.o("else")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s owner=yes watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
     w.c()
     w.c()  # if is_player
     w.c()  # tl_week
@@ -440,6 +485,9 @@ def good_block(w, g):
         w.l(sv(sc, -999))
         w.c()
     w.l(sv("tl_rchk", -1))
+    w.l(sv("tl_r_effr", -999))
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tl_not_owner } }")
     for rt, brt in (("ir", "bir"), ("er", "ber")):
         w.o("if")
         w.o("limit")
@@ -462,12 +510,38 @@ def good_block(w, g):
         w.l(sv("tl_rchk", 1))
         w.c()
         w.c()
-    row = ("tl ROW %s %s il=%s el=%s ir=%s er=%s imp=%s imp_m=%s exp=%s pd=%s pd_m=%s bo=%s so=%s cons=%s prod=%s sh=%s rn=%s mp=%s tx=%s bir=%s ber=%s rchk=%s G=%s gso=%s" % (
+    w.c()  # if owner
+    # non-owner: effective market rate = tx / (base price x script volume on the side with a nonzero rate)
+    w.o("if")
+    w.l("limit = { has_variable = tl_not_owner has_variable = %stx }" % P)
+    w.l(sv("tl_r_vol", 0))
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = %sir" % P)
+    w.l("var:%sir != 0" % P)
+    w.c()
+    w.l(sv("tl_r_vol", "var:%simp" % P))
+    w.c()
+    w.o("else_if")
+    w.o("limit")
+    w.l("has_variable = %ser" % P)
+    w.l("var:%ser != 0" % P)
+    w.c()
+    w.l(sv("tl_r_vol", "var:%sexp" % P))
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_r_vol > 0 }")
+    w.l("change_variable = { name = tl_r_vol multiply = %s }" % PRICE[g])
+    w.l(sv("tl_r_effr", 0))
+    w.l("change_variable = { name = tl_r_effr add = { value = var:%stx divide = var:tl_r_vol } }" % P)
+    w.c()
+    w.c()
+    row = ("tl ROW %s %s il=%s el=%s ir=%s er=%s imp=%s imp_m=%s exp=%s pd=%s pd_m=%s bo=%s so=%s cons=%s prod=%s sh=%s rn=%s mp=%s tx=%s bir=%s ber=%s rchk=%s effr=%s G=%s gso=%s" % (
         D, g, V(P + "il", "|0"), V(P + "el", "|0"), V(P + "ir", "|3"), V(P + "er", "|3"),
         V(P + "imp", "|0"), V(P + "imp_m", "|0"), V(P + "exp", "|0"),
         V(P + "pd", "|3"), V(P + "pd_m", "|3"), V(P + "bo", "|0"), V(P + "so", "|0"),
         V(P + "cons", "|0"), V(P + "prod", "|0"), V(P + "sh", "|3"), V(P + "rn", "|0"),
-        V("tl_r_mp", "|3"), V("tl_r_tx", "|3"), V("tl_r_bir", "|4"), V("tl_r_ber", "|4"), V("tl_rchk", "|0"), V("tl_r_g", "|2"), V("tl_r_gso", "|2")))
+        V("tl_r_mp", "|3"), V("tl_r_tx", "|3"), V("tl_r_bir", "|4"), V("tl_r_ber", "|4"), V("tl_rchk", "|0"), V("tl_r_effr", "|4"), V("tl_r_g", "|2"), V("tl_r_gso", "|2")))
     w.l('debug_log = "%s"' % row)
     w.c()  # if watched
     w.o("else")
@@ -570,7 +644,7 @@ def _begin(w):
     w.l(sv("tl_scan_starts", 0))
     w.l(sv("tl_scan_items", 0))
     w.l(sv("tl_scan_gstarts", 0))
-    for v in ("tl_rec1", "tl_rec2", "tl_rec3"):
+    for v in ("tl_rec1", "tl_rec2", "tl_rec3") + tuple("tl_rec3_" + n for n in REC3_NAMES):
         w.l(sv(v, 0))
     for g in ALL:  # G accumulators: removed (not zeroed) to save variable slots
         for a in ("ga", "ca", "sa"):
@@ -663,16 +737,17 @@ def class_comment():
     c.append("#   class 3: everything else (railway, port, power plant, canal, skyscraper, trade center, monuments, ...)")
     return "\n".join(c) + "\n"
 
-PRICE = {}
-_cur = None
-for _l in gread("common/goods/00_goods.txt").splitlines():
-    _m = re.match(r"^([a-z_]+) = \{", _l)
-    if _m:
-        _cur = _m.group(1)
-    _m = re.match(r"^\s*cost = ([0-9.]+)", _l)
-    if _m and _cur and _cur not in PRICE:
-        PRICE[_cur] = _m.group(1)
-assert all(g in PRICE for g in ALL)
+
+# REC3: class-3 sub-buckets by building key (cites: common/buildings/11_private_infrastructure.txt:3 building_port, :51 building_railway,
+# :338 building_trade_center; 06_urban_center.txt:96 building_power_plant; 07_government.txt:163 building_skyscraper;
+# 10_canals.txt:1/:50/:99 building_suez_canal/building_panama_canal/building_kiel_canal).
+REC3_TYPES = [("rail", ["building_railway"]), ("port", ["building_port"]), ("power", ["building_power_plant"]),
+              ("sky", ["building_skyscraper"]), ("canal", ["building_suez_canal", "building_panama_canal", "building_kiel_canal"]),
+              ("trade", ["building_trade_center"])]
+REC3_NAMES = [n for n, _ in REC3_TYPES] + ["other"]
+for _n, _ts in REC3_TYPES:
+    for _b in _ts:
+        assert _b in BGMAP and _b not in CLASS1, _b
 
 def _gstart(w):
     w.o("if")
@@ -740,6 +815,32 @@ def _g_add(w):
             w.l("change_variable = { name = %s add = { value = scope:v multiply = var:tl_px } }" % rec)
             w.c()
         w.c()
+    # REC3: class-3 value (units x price, same tl_px as tl_rec3) split by building type; accumulators guarded against unset (hot reload mid-scan)
+    w.o("if")
+    w.l("limit = { var:tl_cls = 3 }")
+    w.l(sv("tl_amt", 0))
+    w.l("change_variable = { name = tl_amt add = { value = scope:v multiply = var:tl_px } }")
+    for k, (nm, types) in enumerate(REC3_TYPES + [("other", None)]):
+        acc = "tl_rec3_" + nm
+        w.o("if" if k == 0 else ("else_if" if types else "else"))
+        if types:
+            w.o("limit")
+            w.o("scope:b")
+            w.o("OR")
+            for b in types:
+                w.l("is_building_type = %s" % b)
+            w.c()
+            w.c()
+            w.c()
+        w.o("if")
+        w.l("limit = { has_variable = %s }" % acc)
+        w.l("change_variable = { name = %s add = var:tl_amt }" % acc)
+        w.c()
+        w.o("else")
+        w.l(sv(acc, "var:tl_amt"))
+        w.c()
+        w.c()
+    w.c()
     w.l(cv("tl_scan_items", 1))
     w.c()
     w.c()
@@ -791,6 +892,15 @@ def _publish(w):
     w.l('debug_log = "tl REC %s gen=%s gstarts=%s items=%s c1=%s gov_mil=%s r1=%s c2=%s con=%s share_raw=%s share=%s c3=%s r13=%s"' % (
         D, V("tl_scan_run", "|0"), V("tl_scan_gstarts", "|0"), V("tl_scan_items", "|0"), V("tl_c1", "|2"), V("tl_gm", "|2"),
         V("tl_r1", "|4"), V("tl_c2", "|2"), V("tl_con", "|2"), V("tl_share_raw", "|4"), V("tl_share", "|4"), V("tl_c3", "|2"), V("tl_r13", "|4")))
+    for nm in REC3_NAMES:
+        acc = "tl_rec3_" + nm
+        w.o("if")
+        w.l("limit = { NOT = { has_variable = %s } }" % acc)
+        w.l(sv(acc, 0))
+        w.c()
+        w.l("change_variable = { name = %s divide = var:tl_scan_gstarts }" % acc)
+    _f3 = "tl REC3 %s gen=%s " + " ".join("%s=%%s" % n for n in REC3_NAMES) + " gov_mil=%s c1=%s"
+    w.l('debug_log = "%s"' % (_f3 % (D, V("tl_scan_run", "|0"), *[V("tl_rec3_" + n, "|2") for n in REC3_NAMES], V("tl_gm", "|2"), V("tl_c1", "|2"))))
     for g in ALL:
         P = "tl_%s_" % g
         w.o("if")
@@ -1305,7 +1415,10 @@ _age = sub(val("tl_wk"), val("tl_scan_done_wk"))
 _lines = []
 _lines += hrow(None, "Trade Lab " + BUILD)
 _lines += hrow(None, "Law index: %s    Watched goods: %s    Week: %s" % (GV("tl_law"), GV("tl_wn"), GV("tl_wk")))
-_lines += hrow(isset("tl_not_owner"), "Not market owner " + DASH + " policy set by market owner")
+_lname = Q("law index " + "?")
+for _i, _nm in reversed(list(enumerate(["mercantilism", "protectionism", "free trade", "isolationism", "canton system", "sakoku"]))):
+    _lname = SEL(eq(val("tl_law"), _i), Q(_nm), _lname)
+_lines += hrow(isset("tl_not_owner"), "Not market owner " + DASH + " levels and rates are the market owner's ([%s])" % _lname)
 _lines += pair(isset("tl_scan_done_wk"), "Last scan: [%s|0] weeks ago[%s]" % (_age, SEL(gt(_age, 2), Q("  " + DASH + "  scanner stale"), Q(""))),
                "Last scan: none yet", "Observed by script: weeks since the scanner last completed (weekly pulse counter minus the week of the last scan). Scanner stale = more than 2 weeks.")
 _lines += pair(isset("tl_cap"), "Trade capacity used / total: [%s|0] / [%s|0]" % (val("tl_capu"), val("tl_cap")),
