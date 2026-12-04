@@ -8951,3 +8951,2256 @@ tl_intent = {
 		debug_log = "tl INTENT [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetName] dir=[THIS.GetCountry.MakeScope.Var('tl_int_dir').GetValue|0] lvl=[THIS.GetCountry.MakeScope.Var('tl_int_lvl').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0]"
 	}
 }
+
+# tl_selftest: Stage 2 step 1 self-test (main build only). Inputs are embedded from tools/tl_cases.json; outputs are logged as `tl SELF <case> ...`.
+tl_selftest = {
+	scope = country
+	effect = {
+		if = {
+			limit = { NOT = { has_variable = tl_st_run } }
+			set_variable = { name = tl_st_run value = 0 }
+		}
+		change_variable = { name = tl_st_run add = 1 }
+		set_variable = { name = tl_st_n value = 0 }
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S2 2.1 15:35 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		# ---- S2-001-anchor
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 20 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-001-anchor code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-002-try-import-likely
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-002-try-import-likely code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-003-try-headroom-short
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 800 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-003-try-headroom-short code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-004-try-pess-never
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 12000 }
+		set_variable = { name = tl_ae_G1 value = 10800 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-004-try-pess-never code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-005-try-capacity-full
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 1 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-005-try-capacity-full code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-006-export-try
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 40 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-006-export-try code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-007-export-raise-revenue
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 50 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-007-export-raise-revenue code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-008-export-cut-subsidy
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 50 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-008-export-cut-subsidy code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-009-cut-subvention-tolerance
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-009-cut-subvention-tolerance code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-010-raise-import-go
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 1 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-010-raise-import-go code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-011-tolerance-all-lost
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 0 }
+		set_variable = { name = tl_ae_G1 value = 0 }
+		set_variable = { name = tl_ae_Gc value = 0 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-011-tolerance-all-lost code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-012-free-trade-cut
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-012-free-trade-cut code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-013-free-trade-raise
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-013-free-trade-raise code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-014-untraded-try
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 20000 }
+		set_variable = { name = tl_ae_G1 value = 18000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 0 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-014-untraded-try code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-015-untraded-never-go
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 0 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-015-untraded-never-go code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-016-beyond-clamp
+		set_variable = { name = tl_ae_B value = 10000 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 7.5 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 25000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 0 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-016-beyond-clamp code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-017-not-owner
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 0 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-017-not-owner code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-018-isvalid
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 0 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-018-isvalid code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-019-muted
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 1 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-019-muted code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-020-shortage-raise
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0.2 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-020-shortage-raise code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-021-shortage-try-ok
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0.2 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-021-shortage-try-ok code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-022-b-zero
+		set_variable = { name = tl_ae_B value = 0 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-022-b-zero code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-023-s-zero
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 0 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-023-s-zero code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-024-stale
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 1 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-024-stale code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-025-g-q0
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 0 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-025-g-q0 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-026-rates-unknown
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 0 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-026-rates-unknown code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-027-p6-paper-negative
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 45.75 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-027-p6-paper-negative code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-028-p6-uncalibrated
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 0 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 45.75 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-028-p6-uncalibrated code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-029-uncal-band
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 0 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 25 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.01 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-029-uncal-band code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-030-uncal-clear
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 0 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-030-uncal-clear code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-031-d-mid-traded
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 20 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-031-d-mid-traded code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-032-d-mid-untraded
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 0 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 26 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.0625 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-032-d-mid-untraded code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-033-d-low
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 27 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-033-d-low code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-034-tol-shrink-possible
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 28 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-034-tol-shrink-possible code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-035-tol-shrink-unlikely
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 22 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-035-tol-shrink-unlikely code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-036-tol-shrink-survives
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 0 }
+		set_variable = { name = tl_ae_G1 value = 0 }
+		set_variable = { name = tl_ae_Gc value = 0 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 22 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-036-tol-shrink-survives code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-037-absent-good
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 0 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 0 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 0 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-037-absent-good code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-038-share-term
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0.02 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-038-share-term code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-039-customs-union-k
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 0.25 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-039-customs-union-k code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-040-k-neutral-fallback
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 0.6 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-040-k-neutral-fallback code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-041-g-interval
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8470 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-041-g-interval code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-042-k-measured
+		set_variable = { name = tl_ae_ktx value = 2000 }
+		set_variable = { name = tl_ae_kr0 value = 0.125 }
+		set_variable = { name = tl_ae_kP0 value = 30 }
+		set_variable = { name = tl_ae_kV0 value = 600 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		set_variable = { name = tl_ae_khas value = 0 }
+		tl_ae_kh = yes
+		debug_log = "tl SELF S2-042-k-measured k=[THIS.GetCountry.MakeScope.Var('tl_ae_kk').GetValue|4] flag=[THIS.GetCountry.MakeScope.Var('tl_ae_kflag').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-043-k-union-floor
+		set_variable = { name = tl_ae_ktx value = 100 }
+		set_variable = { name = tl_ae_kr0 value = 0.125 }
+		set_variable = { name = tl_ae_kP0 value = 30 }
+		set_variable = { name = tl_ae_kV0 value = 600 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		set_variable = { name = tl_ae_khas value = 0 }
+		tl_ae_kh = yes
+		debug_log = "tl SELF S2-043-k-union-floor k=[THIS.GetCountry.MakeScope.Var('tl_ae_kk').GetValue|4] flag=[THIS.GetCountry.MakeScope.Var('tl_ae_kflag').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-044-k-cap-one
+		set_variable = { name = tl_ae_ktx value = 5000 }
+		set_variable = { name = tl_ae_kr0 value = 0.125 }
+		set_variable = { name = tl_ae_kP0 value = 30 }
+		set_variable = { name = tl_ae_kV0 value = 600 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		set_variable = { name = tl_ae_khas value = 0 }
+		tl_ae_kh = yes
+		debug_log = "tl SELF S2-044-k-cap-one k=[THIS.GetCountry.MakeScope.Var('tl_ae_kk').GetValue|4] flag=[THIS.GetCountry.MakeScope.Var('tl_ae_kflag').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-045-k-subsidy
+		set_variable = { name = tl_ae_ktx value = -1500 }
+		set_variable = { name = tl_ae_kr0 value = -0.125 }
+		set_variable = { name = tl_ae_kP0 value = 30 }
+		set_variable = { name = tl_ae_kV0 value = 600 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		set_variable = { name = tl_ae_khas value = 0 }
+		tl_ae_kh = yes
+		debug_log = "tl SELF S2-045-k-subsidy k=[THIS.GetCountry.MakeScope.Var('tl_ae_kk').GetValue|4] flag=[THIS.GetCountry.MakeScope.Var('tl_ae_kflag').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-046-k-neutral-last
+		set_variable = { name = tl_ae_ktx value = 0 }
+		set_variable = { name = tl_ae_kr0 value = 0 }
+		set_variable = { name = tl_ae_kP0 value = 30 }
+		set_variable = { name = tl_ae_kV0 value = 600 }
+		set_variable = { name = tl_ae_klast value = 0.6 }
+		set_variable = { name = tl_ae_khas value = 1 }
+		tl_ae_kh = yes
+		debug_log = "tl SELF S2-046-k-neutral-last k=[THIS.GetCountry.MakeScope.Var('tl_ae_kk').GetValue|4] flag=[THIS.GetCountry.MakeScope.Var('tl_ae_kflag').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-047-k-neutral-none
+		set_variable = { name = tl_ae_ktx value = 0 }
+		set_variable = { name = tl_ae_kr0 value = 0 }
+		set_variable = { name = tl_ae_kP0 value = 30 }
+		set_variable = { name = tl_ae_kV0 value = 600 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		set_variable = { name = tl_ae_khas value = 0 }
+		tl_ae_kh = yes
+		debug_log = "tl SELF S2-047-k-neutral-none k=[THIS.GetCountry.MakeScope.Var('tl_ae_kk').GetValue|4] flag=[THIS.GetCountry.MakeScope.Var('tl_ae_kflag').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-048-solver-hyperbolic-import
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_B value = 10000 }
+		set_variable = { name = tl_ae_Sl value = 10000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.05 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_sG value = 8000 }
+		set_variable = { name = tl_ae_sm value = 1 }
+		tl_ae_solvecase = yes
+		set_variable = { name = tl_st_t value = 1 }
+		change_variable = { name = tl_st_t subtract = var:tl_ae_xfound }
+		debug_log = "tl SELF S2-048-solver-hyperbolic-import xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xr').GetValue|3] none=[THIS.GetCountry.MakeScope.Var('tl_st_t').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-049-solver-linear-import
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_B value = 10000 }
+		set_variable = { name = tl_ae_Sl value = 12000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.05 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_sG value = 8000 }
+		set_variable = { name = tl_ae_sm value = 1 }
+		tl_ae_solvecase = yes
+		set_variable = { name = tl_st_t value = 1 }
+		change_variable = { name = tl_st_t subtract = var:tl_ae_xfound }
+		debug_log = "tl SELF S2-049-solver-linear-import xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xr').GetValue|3] none=[THIS.GetCountry.MakeScope.Var('tl_st_t').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-050-solver-export-required
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_B value = 9000 }
+		set_variable = { name = tl_ae_Sl value = 10000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_r0 value = 0.25 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_sG value = 500 }
+		set_variable = { name = tl_ae_sm value = 1 }
+		tl_ae_solvecase = yes
+		set_variable = { name = tl_st_t value = 1 }
+		change_variable = { name = tl_st_t subtract = var:tl_ae_xfound }
+		debug_log = "tl SELF S2-050-solver-export-required xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xr').GetValue|3] none=[THIS.GetCountry.MakeScope.Var('tl_st_t').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-051-solver-first-root
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_B value = 10000 }
+		set_variable = { name = tl_ae_Sl value = 9000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.1 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_sG value = 2000 }
+		set_variable = { name = tl_ae_sm value = 1 }
+		tl_ae_solvecase = yes
+		set_variable = { name = tl_st_t value = 1 }
+		change_variable = { name = tl_st_t subtract = var:tl_ae_xfound }
+		debug_log = "tl SELF S2-051-solver-first-root xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xr').GetValue|3] none=[THIS.GetCountry.MakeScope.Var('tl_st_t').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-052-solver-tolerance-import
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_B value = 12000 }
+		set_variable = { name = tl_ae_Sl value = 10000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.05 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_sG value = 8000 }
+		set_variable = { name = tl_ae_sm value = 1 }
+		tl_ae_solvecase = yes
+		set_variable = { name = tl_st_t value = 1 }
+		change_variable = { name = tl_st_t subtract = var:tl_ae_xfound }
+		debug_log = "tl SELF S2-052-solver-tolerance-import xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xr').GetValue|3] none=[THIS.GetCountry.MakeScope.Var('tl_st_t').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-053-cap-pass
+		debug_log = "tl SELF S2-053-cap-pass skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-054-raise-off
+		debug_log = "tl SELF S2-054-raise-off skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-055-raise-on
+		debug_log = "tl SELF S2-055-raise-on skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-056-go-over-test
+		debug_log = "tl SELF S2-056-go-over-test skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-057-hold
+		debug_log = "tl SELF S2-057-hold skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-058-max-level-single
+		debug_log = "tl SELF S2-058-max-level-single skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-059-tie-by-n0
+		debug_log = "tl SELF S2-059-tie-by-n0 skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
+		set_variable = { name = tl_sn_p13 value = 1 }
+		change_variable = { name = tl_sn_p13 divide = 3 }
+		set_variable = { name = tl_sn_p23 value = 2 }
+		change_variable = { name = tl_sn_p23 divide = 3 }
+		set_variable = { name = tl_sn_n23 value = -2 }
+		change_variable = { name = tl_sn_n23 divide = 3 }
+		set_variable = { name = tl_sn_n72 value = -7 }
+		change_variable = { name = tl_sn_n72 divide = 2 }
+		set_variable = { name = tl_sn_n73 value = -7 }
+		change_variable = { name = tl_sn_n73 divide = 3 }
+		set_variable = { name = tl_sn_mh1 value = 0.00003 }
+		change_variable = { name = tl_sn_mh1 multiply = 0.5 }
+		set_variable = { name = tl_sn_mh2 value = 0.00001 }
+		change_variable = { name = tl_sn_mh2 multiply = 0.5 }
+		set_variable = { name = tl_sn_l3 value = 1000 }
+		set_variable = { name = tl_sn_l4 value = var:tl_sn_l3 }
+		change_variable = { name = tl_sn_l4 multiply = 10 }
+		set_variable = { name = tl_sn_l5 value = var:tl_sn_l4 }
+		change_variable = { name = tl_sn_l5 multiply = 10 }
+		set_variable = { name = tl_sn_l6 value = var:tl_sn_l5 }
+		change_variable = { name = tl_sn_l6 multiply = 10 }
+		set_variable = { name = tl_sn_l7 value = var:tl_sn_l6 }
+		change_variable = { name = tl_sn_l7 multiply = 10 }
+		set_variable = { name = tl_sn_l8 value = var:tl_sn_l7 }
+		change_variable = { name = tl_sn_l8 multiply = 10 }
+		set_variable = { name = tl_sn_l9 value = var:tl_sn_l8 }
+		change_variable = { name = tl_sn_l9 multiply = 10 }
+		set_variable = { name = tl_sn_l10 value = var:tl_sn_l9 }
+		change_variable = { name = tl_sn_l10 multiply = 10 }
+		set_variable = { name = tl_sn_l11 value = var:tl_sn_l10 }
+		change_variable = { name = tl_sn_l11 multiply = 10 }
+		set_variable = { name = tl_sn_l12 value = var:tl_sn_l11 }
+		change_variable = { name = tl_sn_l12 multiply = 10 }
+		set_variable = { name = tl_sn_l13 value = var:tl_sn_l12 }
+		change_variable = { name = tl_sn_l13 multiply = 10 }
+		set_variable = { name = tl_sn_l14 value = var:tl_sn_l13 }
+		change_variable = { name = tl_sn_l14 multiply = 10 }
+		set_variable = { name = tl_sn_l15 value = var:tl_sn_l14 }
+		change_variable = { name = tl_sn_l15 multiply = 10 }
+		debug_log = "tl SELFNUM [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] part=prec prec=[THIS.GetCountry.MakeScope.Var('tl_sn_p13').GetValue|5] p23=[THIS.GetCountry.MakeScope.Var('tl_sn_p23').GetValue|5] negp23=[THIS.GetCountry.MakeScope.Var('tl_sn_n23').GetValue|5] negdiv=[THIS.GetCountry.MakeScope.Var('tl_sn_n72').GetValue|5] neg73=[THIS.GetCountry.MakeScope.Var('tl_sn_n73').GetValue|5] mulh=[THIS.GetCountry.MakeScope.Var('tl_sn_mh1').GetValue|5] mulh2=[THIS.GetCountry.MakeScope.Var('tl_sn_mh2').GetValue|5]"
+		debug_log = "tl SELFNUM [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] part=ladder l3=[THIS.GetCountry.MakeScope.Var('tl_sn_l3').GetValue|0] l4=[THIS.GetCountry.MakeScope.Var('tl_sn_l4').GetValue|0] l5=[THIS.GetCountry.MakeScope.Var('tl_sn_l5').GetValue|0] l6=[THIS.GetCountry.MakeScope.Var('tl_sn_l6').GetValue|0] l7=[THIS.GetCountry.MakeScope.Var('tl_sn_l7').GetValue|0] l8=[THIS.GetCountry.MakeScope.Var('tl_sn_l8').GetValue|0] l9=[THIS.GetCountry.MakeScope.Var('tl_sn_l9').GetValue|0] l10=[THIS.GetCountry.MakeScope.Var('tl_sn_l10').GetValue|0] l11=[THIS.GetCountry.MakeScope.Var('tl_sn_l11').GetValue|0] l12=[THIS.GetCountry.MakeScope.Var('tl_sn_l12').GetValue|0] l13=[THIS.GetCountry.MakeScope.Var('tl_sn_l13').GetValue|0] l14=[THIS.GetCountry.MakeScope.Var('tl_sn_l14').GetValue|0] l15=[THIS.GetCountry.MakeScope.Var('tl_sn_l15').GetValue|0]"
+		set_variable = { name = tl_sn_rexp value = 0 }
+		if = {
+			limit = { var:tl_sn_l3 = 1000 }
+			set_variable = { name = tl_sn_rexp value = 3 }
+		}
+		if = {
+			limit = { var:tl_sn_l4 = 10000 }
+			set_variable = { name = tl_sn_rexp value = 4 }
+		}
+		if = {
+			limit = { var:tl_sn_l5 = 100000 }
+			set_variable = { name = tl_sn_rexp value = 5 }
+		}
+		if = {
+			limit = { var:tl_sn_l6 = 1000000 }
+			set_variable = { name = tl_sn_rexp value = 6 }
+		}
+		if = {
+			limit = { var:tl_sn_l7 = 10000000 }
+			set_variable = { name = tl_sn_rexp value = 7 }
+		}
+		if = {
+			limit = { var:tl_sn_l8 = 100000000 }
+			set_variable = { name = tl_sn_rexp value = 8 }
+		}
+		if = {
+			limit = { var:tl_sn_l9 = 1000000000 }
+			set_variable = { name = tl_sn_rexp value = 9 }
+		}
+		if = {
+			limit = { var:tl_sn_l10 = 10000000000 }
+			set_variable = { name = tl_sn_rexp value = 10 }
+		}
+		if = {
+			limit = { var:tl_sn_l11 = 100000000000 }
+			set_variable = { name = tl_sn_rexp value = 11 }
+		}
+		if = {
+			limit = { var:tl_sn_l12 = 1000000000000 }
+			set_variable = { name = tl_sn_rexp value = 12 }
+		}
+		if = {
+			limit = { var:tl_sn_l13 = 10000000000000 }
+			set_variable = { name = tl_sn_rexp value = 13 }
+		}
+		if = {
+			limit = { var:tl_sn_l14 = 100000000000000 }
+			set_variable = { name = tl_sn_rexp value = 14 }
+		}
+		if = {
+			limit = { var:tl_sn_l15 = 1000000000000000 }
+			set_variable = { name = tl_sn_rexp value = 15 }
+		}
+		set_variable = { name = tl_sn_u0 value = 21474 }
+		set_variable = { name = tl_sn_u1 value = 21475 }
+		set_variable = { name = tl_sn_u2 value = 100000 }
+		set_variable = { name = tl_sn_u3 value = 1000000 }
+		set_variable = { name = tl_sn_u4 value = 1000000000 }
+		set_variable = { name = tl_sn_u5 value = 3000000000 }
+		set_variable = { name = tl_sn_u6 value = 10000000000 }
+		set_variable = { name = tl_sn_u7 value = 1000000000000 }
+		set_variable = { name = tl_sn_u8 value = 10000000000000 }
+		set_variable = { name = tl_sn_u9 value = 90000000000000 }
+		set_variable = { name = tl_sn_u10 value = 100000000000000 }
+		set_variable = { name = tl_sn_u11 value = 1000000000000000 }
+		debug_log = "tl SELFNUM [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] part=literals u0=[THIS.GetCountry.MakeScope.Var('tl_sn_u0').GetValue|0] u1=[THIS.GetCountry.MakeScope.Var('tl_sn_u1').GetValue|0] u2=[THIS.GetCountry.MakeScope.Var('tl_sn_u2').GetValue|0] u3=[THIS.GetCountry.MakeScope.Var('tl_sn_u3').GetValue|0] u4=[THIS.GetCountry.MakeScope.Var('tl_sn_u4').GetValue|0] u5=[THIS.GetCountry.MakeScope.Var('tl_sn_u5').GetValue|0] u6=[THIS.GetCountry.MakeScope.Var('tl_sn_u6').GetValue|0] u7=[THIS.GetCountry.MakeScope.Var('tl_sn_u7').GetValue|0] u8=[THIS.GetCountry.MakeScope.Var('tl_sn_u8').GetValue|0] u9=[THIS.GetCountry.MakeScope.Var('tl_sn_u9').GetValue|0] u10=[THIS.GetCountry.MakeScope.Var('tl_sn_u10').GetValue|0] u11=[THIS.GetCountry.MakeScope.Var('tl_sn_u11').GetValue|0]"
+		set_variable = { name = tl_sn_pa value = 100000 }
+		change_variable = { name = tl_sn_pa multiply = 100000 }
+		set_variable = { name = tl_sn_pb value = 50000 }
+		change_variable = { name = tl_sn_pb multiply = 50000 }
+		set_variable = { name = tl_sn_pc value = 30000 }
+		change_variable = { name = tl_sn_pc multiply = 30000 }
+		set_variable = { name = tl_sn_pd value = 31000 }
+		change_variable = { name = tl_sn_pd multiply = 31000 }
+		set_variable = { name = tl_sn_dv7 value = 10000000 }
+		change_variable = { name = tl_sn_dv7 divide = 3 }
+		set_variable = { name = tl_sn_dv8 value = 100000000 }
+		change_variable = { name = tl_sn_dv8 divide = 3 }
+		set_variable = { name = tl_sn_dv9 value = 1000000000 }
+		change_variable = { name = tl_sn_dv9 divide = 3 }
+		set_variable = { name = tl_sn_dv10 value = 10000000000 }
+		change_variable = { name = tl_sn_dv10 divide = 3 }
+		debug_log = "tl SELFNUM [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] part=prod pa=[THIS.GetCountry.MakeScope.Var('tl_sn_pa').GetValue|0] pb=[THIS.GetCountry.MakeScope.Var('tl_sn_pb').GetValue|0] pc=[THIS.GetCountry.MakeScope.Var('tl_sn_pc').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_sn_pd').GetValue|0] dv7=[THIS.GetCountry.MakeScope.Var('tl_sn_dv7').GetValue|2] dv8=[THIS.GetCountry.MakeScope.Var('tl_sn_dv8').GetValue|2] dv9=[THIS.GetCountry.MakeScope.Var('tl_sn_dv9').GetValue|2] dv10=[THIS.GetCountry.MakeScope.Var('tl_sn_dv10').GetValue|2] rexp=[THIS.GetCountry.MakeScope.Var('tl_sn_rexp').GetValue|0]"
+		debug_log = "tl SELFNUM [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] part=summary prec=[THIS.GetCountry.MakeScope.Var('tl_sn_p13').GetValue|5] range=[THIS.GetCountry.MakeScope.Var('tl_sn_rexp').GetValue|0] negdiv=[THIS.GetCountry.MakeScope.Var('tl_sn_n72').GetValue|5]"
+		remove_variable = tl_sn_p13
+		remove_variable = tl_sn_p23
+		remove_variable = tl_sn_n23
+		remove_variable = tl_sn_n72
+		remove_variable = tl_sn_n73
+		remove_variable = tl_sn_mh1
+		remove_variable = tl_sn_mh2
+		remove_variable = tl_sn_l3
+		remove_variable = tl_sn_l4
+		remove_variable = tl_sn_l5
+		remove_variable = tl_sn_l6
+		remove_variable = tl_sn_l7
+		remove_variable = tl_sn_l8
+		remove_variable = tl_sn_l9
+		remove_variable = tl_sn_l10
+		remove_variable = tl_sn_l11
+		remove_variable = tl_sn_l12
+		remove_variable = tl_sn_l13
+		remove_variable = tl_sn_l14
+		remove_variable = tl_sn_l15
+		remove_variable = tl_sn_rexp
+		remove_variable = tl_sn_u0
+		remove_variable = tl_sn_u1
+		remove_variable = tl_sn_u2
+		remove_variable = tl_sn_u3
+		remove_variable = tl_sn_u4
+		remove_variable = tl_sn_u5
+		remove_variable = tl_sn_u6
+		remove_variable = tl_sn_u7
+		remove_variable = tl_sn_u8
+		remove_variable = tl_sn_u9
+		remove_variable = tl_sn_u10
+		remove_variable = tl_sn_u11
+		remove_variable = tl_sn_pa
+		remove_variable = tl_sn_pb
+		remove_variable = tl_sn_pc
+		remove_variable = tl_sn_pd
+		remove_variable = tl_sn_dv7
+		remove_variable = tl_sn_dv8
+		remove_variable = tl_sn_dv9
+		remove_variable = tl_sn_dv10
+		set_variable = { name = tl_gvt_r value = -1 }
+		clear_variable_list = tl_gvt_list
+		g:paper = {
+			save_scope_as = tl_gvt_g
+			set_variable = { name = tl_gvt value = 7 }
+		}
+		add_to_variable_list = { name = tl_gvt_list target = g:paper }
+		if = {
+			limit = { scope:tl_gvt_g = { has_variable = tl_gvt } }
+			set_variable = { name = tl_gvt_r value = scope:tl_gvt_g.var:tl_gvt }
+			debug_log = "tl SELFGV [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] script=[THIS.GetCountry.MakeScope.Var('tl_gvt_r').GetValue|0] proof=unproven"
+		}
+		else = {
+			debug_log = "tl SELFGV [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] script=none proof=unproven"
+		}
+		if = {
+			limit = { has_variable = tl_wk }
+			set_variable = { name = tl_st_wk value = var:tl_wk }
+		}
+		set_variable = { name = tl_st_year value = year }
+		debug_log = "tl SELFEND [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tl_st_n').GetValue|0]"
+	}
+}
