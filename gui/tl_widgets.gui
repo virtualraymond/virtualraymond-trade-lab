@@ -28,7 +28,7 @@ flowcontainer = {
 
 	tl_row = {
 		blockoverride "row_text" {
-			raw_text = "Trade Lab S1 1.0 12:54"
+			raw_text = "Trade Lab S1 1.1 13:13"
 		}
 	}
 	tl_row = {

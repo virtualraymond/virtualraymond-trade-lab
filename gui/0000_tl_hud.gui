@@ -1,4 +1,4 @@
-﻿# Trade Lab HUD hook: vanilla tick_of_day_icon (gui/timemanip.gui:77-104, 1.15.3) + boot worker. Scanner arrives in step 2.
+﻿# Trade Lab HUD hook: vanilla tick_of_day_icon (gui/timemanip.gui:77-104, 1.15.3) + boot worker + step-2 scanner workers.
 types tl_hud_types
 {
 	type tick_of_day_icon = widget {
@@ -40,6 +40,93 @@ types tl_hud_types
 						name = tl_boot_a
 						trigger_on_create = yes
 						on_start = "[GetScriptedGui('tl_boot').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+
+		# ---- scanner (step 2): begin + totals + per-watched-good bridge while tl_scan_due is set ----
+		# Global-list GUI accessor: none in game gui (grep GetGlobalList/GlobalVariable = 0 hits), so tl_week mirrors the watchlist
+		# into the player variable list tl_watch_p (probe-proven GetPlayer.MakeScope.GetList pattern).
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(GetPlayer.MakeScope.Var('tl_scan_due').IsSet, '(int32)1', '(int32)0'))]"
+			item = {
+				flowcontainer = {
+					widget = {
+						size = { 1 1 }
+						alpha = 0
+						state = {
+							name = tl_scan_begin_a
+							trigger_on_create = yes
+							on_start = "[GetScriptedGui('tl_scan_begin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						}
+					}
+					widget = {
+						size = { 1 1 }
+						alpha = 0
+						state = {
+							name = tl_scan_tot_a
+							trigger_on_create = yes
+							on_start = "[GetScriptedGui('tl_bridge_totals').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cap', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacity))).AddScope('capu', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacityUsage))).AddScope('gov', MakeScopeValue(GetPlayer.GetGovernmentGoodsExpenses)).AddScope('mil', MakeScopeValue(GetPlayer.GetMilitaryGoodsExpenses)).AddScope('con', MakeScopeValue(GetPlayer.GetConstructionGoodsExpenses)).End)]"
+						}
+					}
+					flowcontainer = {
+						datamodel = "[GetPlayer.MakeScope.GetList('tl_watch_p')]"
+						item = {
+							widget = {
+								size = { 1 1 }
+								alpha = 0
+								datacontext = "[Scope.GetGoods.WithMarketContext(GetPlayer.GetMarket.Self)]"
+								state = {
+									name = tl_bridge_a
+									trigger_on_create = yes
+									on_start = "[GetScriptedGui('tl_bridge_good').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('mp', MakeScopeValue(Goods.GetMarketPrice)).AddScope('bim', MakeScopeValue(Goods.GetMarketImports)).AddScope('bex', MakeScopeValue(Goods.GetMarketExports)).AddScope('tx', MakeScopeValue(Goods.GetMarketTariffsSubventionsBalance)).AddScope('bsh', MakeScopeValue(Goods.GetShortageRatioInMarket)).AddScope('v0', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v1', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v2', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v3', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsNone(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v4', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v5', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v6', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e0', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e1', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e2', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e3', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsNone(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e4', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e5', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e6', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).End)]"
+								}
+								widget = {
+									size = { 1 1 }
+									alpha = 0
+									datacontext = "[Goods.WithStateContext(GetPlayer.GetCapital.Self)]"
+									state = {
+										name = tl_srates_a
+										trigger_on_create = yes
+										on_start = "[GetScriptedGui('tl_bridge_srates').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('sit', MakeScopeValue(Goods.GetStateImportTariffRate)).AddScope('sis', MakeScopeValue(Goods.GetStateImportSubventionRate)).AddScope('set', MakeScopeValue(Goods.GetStateExportTariffRate)).AddScope('ses', MakeScopeValue(Goods.GetStateExportSubventionRate)).End)]"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# ---- scan close: 0.1 s after the scan workers appear (SCSAB zwfit_scan_close pattern, probe-proven with 3 s) ----
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(GetPlayer.MakeScope.Var('tl_scan_due').IsSet, '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_scan_close
+						trigger_on_create = yes
+						duration = 0.1
+						on_finish = "[GetScriptedGui('tl_scan_end').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+
+		# ---- rearm: a pulse arrived mid-scan (stale close) -> re-request the scan ----
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(And(Not(GetPlayer.MakeScope.Var('tl_scan_due').IsSet), GetPlayer.MakeScope.Var('tl_scan_rearm').IsSet), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_scan_rearm_a
+						trigger_on_create = yes
+						on_start = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
 			}

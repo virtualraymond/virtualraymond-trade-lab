@@ -1,13 +1,32 @@
 #!/usr/bin/env python3
 """Trade Lab analyzer (pure stdlib), adapted from tl_probe_analyze.py.
 Usage: python tl_analyze.py [logs_dir]
-Reads debug*.log and error*.log, extracts ` tl ` lines (WEEK LVL ROW ERR BOOT SCAN REC), de-duplicates identical lines and prints:
+Reads debug*.log and error*.log, extracts ` tl ` lines (WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC), de-duplicates identical lines and prints:
 weeks seen (dates + build), boot lines, LVL changes, per-good ROW table of the last week, ERR counts, and EVERY error*.log line that
 mentions tl_, trade_lab or one of our file names. Exit code 1 if any error.log line matched (except the benign "set but is never used" variable warnings, which are only counted)."""
 import glob, os, re, sys, collections
 
 DEFAULT_LOGS = r"C:\Users\virtu.RAYMONDPC\OneDrive\Documents\Paradox Interactive\Victoria 3\logs"
-TAGS = "WEEK LVL ROW ERR BOOT SCAN REC PIN UNPIN MKT-OWNER-CHANGED".split()
+TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC PIN UNPIN MKT-OWNER-CHANGED".split()
+GAME_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
+BENIGN_RE = re.compile(r"is set but is never used|is used but is never set|used but never set|set but never used|is never set|is never used")
+
+def base_prices():
+    """goods key -> base cost parsed from common/goods/00_goods.txt (top-level `key = {` blocks, `cost = N`)."""
+    out, cur = {}, None
+    try:
+        with open(os.path.join(GAME_DIR, "common", "goods", "00_goods.txt"), encoding="utf-8-sig") as fh:
+            for l in fh:
+                m = re.match(r"^([a-z_]+) = \{", l)
+                if m:
+                    cur = m.group(1)
+                    continue
+                m = re.match(r"^\s*cost = ([0-9.]+)", l)
+                if m and cur and cur not in out:
+                    out[cur] = float(m.group(1))
+    except OSError:
+        pass
+    return out
 TAG_RE = re.compile(r"\btl (%s)\b" % "|".join(re.escape(t) for t in TAGS))
 ERR_RE = re.compile(r"\btl_|trade_lab|0000_tl|000_tl|tl_widgets|tl_journal|tl_effects|tl_sguis|tl_triggers|tl_values|tl_l_english|je_tl")
 MONTHS = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
@@ -54,6 +73,120 @@ def read_lines(files, rx=None):
 
 def kv(s):
     return {m.group(1): m.group(2) for m in re.finditer(r"([a-z0-9_]+)=(-?[0-9.]+)", s)}
+
+def kvf(s):
+    return {k: float(v) for k, v in kv(s).items()}
+
+def scan_report(by, rows):
+    print("\n== Scanner (step 2) ==")
+    begins = by["SCANBEGIN"]
+    ends = by["SCAN"]
+    stale = by["SCANSTALE"]
+    rearm = by["SCANREARM"]
+    print("  SCANBEGIN %d  SCAN(close) %d  SCANSTALE %d  SCANREARM %d  SCANROW %d  SCANTOT %d" % (
+        len(begins), len(ends), len(stale), len(rearm), len(by["SCANROW"]), len(by["SCANTOT"])))
+    gens = collections.OrderedDict()
+    for l in begins:
+        d = kvf(l)
+        g = gens.setdefault(int(d.get("gen", -1)), {"starts": 0, "items": None, "closed": False, "date": l.split()[2]})
+        g["starts"] = max(g["starts"], int(d.get("starts", 0)))
+    for l in ends:
+        d = kvf(l)
+        g = gens.setdefault(int(d.get("gen", -1)), {"starts": 0, "items": None, "closed": False, "date": l.split()[2]})
+        g["closed"] = True
+        g["items"] = int(d.get("items", 0))
+        g["starts"] = max(g["starts"], int(d.get("starts", 0)))
+    stale_runs = {int(kvf(l).get("run", -1)) for l in stale}
+    print("  %-6s %-11s %6s %6s %s" % ("gen", "date", "starts", "items", "result"))
+    for gen, g in list(gens.items())[-20:]:
+        print("  %-6d %-11s %6d %6s %s" % (gen, g["date"], g["starts"], g["items"] if g["items"] is not None else "-",
+              "closed" if g["closed"] else ("STALE" if gen in stale_runs else "open")))
+    for l in stale[-5:] + rearm[-5:]:
+        print("   ", l[:160])
+    tots = by["SCANTOT"]
+    if tots:
+        print("  last SCANTOT:", tots[-1][:200])
+
+    srows = by["SCANROW"]
+    if not srows:
+        print("  (no SCANROW lines yet)")
+        return
+    last = {}
+    for i, l in enumerate(srows):
+        p = l.split()
+        last[p[3]] = (dkey(p[2]), i, l)
+    cols = "mp bim bex tx bsh bir ber vi ve".split()
+    print("\n  last SCANROW per good (%d goods)" % len(last))
+    print("  %-12s %-11s" % ("good", "date") + "".join("%10s" % c for c in cols))
+    for g in sorted(last):
+        d = kvf(last[g][2])
+        print("  %-12s %-11s" % (g, last[g][2].split()[2]) + "".join("%10s" % d.get(c, "-") for c in cols))
+
+    base = base_prices()
+    # ROW lines per good: (date, kv) for price check
+    rowby = collections.defaultdict(list)
+    for l in rows:
+        p = l.split()
+        rowby[p[3]].append((dkey(p[2]), kvf(l)))
+    print("\n  balance check: |tx - rate*base*volume| <= 1 (volume = bim if import rate != 0 else bex)")
+    npass = nfail = 0
+    for g in sorted(last):
+        d = kvf(last[g][2])
+        tx = d.get("tx", 0.0)
+        if abs(tx) < 1e-9 or g not in base:
+            continue
+        bir, ber = d.get("bir", 0.0), d.get("ber", 0.0)
+        if abs(bir) > 1e-9:
+            rate, vol, side = bir, d.get("bim", 0.0), "imp"
+        else:
+            rate, vol, side = ber, d.get("bex", 0.0), "exp"
+        exp_ = rate * base[g] * vol
+        both = (bir * d.get("bim", 0.0) + ber * d.get("bex", 0.0)) * base[g]
+        diff = tx - exp_
+        ok = abs(diff) <= 1.0
+        npass += ok
+        nfail += (not ok)
+        note = ""
+        if not ok and abs(tx - both) <= 1.0:
+            note = "  (matches imp+exp combined)"
+        elif not ok and abs(abs(tx) - abs(exp_)) <= 1.0:
+            note = "  (sign differs)"
+        print("   %-5s %-12s tx=%12.3f rate=%8.4f(%s) base=%6.1f vol=%10.1f expected=%12.3f diff=%9.3f%s" % (
+            "PASS" if ok else "FAIL", g, tx, rate, side, base[g], vol, exp_, diff, note))
+    print("  balance check: %d PASS, %d FAIL" % (npass, nfail))
+
+    print("\n  price check: base*(1+pd) vs bridged mp, within 0.5%% (pd from latest ROW on/before the scan date)")
+    pp = pf = 0
+    for g in sorted(last):
+        d = kvf(last[g][2])
+        if g not in base or "mp" not in d:
+            continue
+        cands = [r for r in rowby.get(g, []) if r[0] <= last[g][0] and "pd" in r[1]]
+        if not cands:
+            continue
+        pd = max(cands, key=lambda r: r[0])[1]["pd"]
+        exp_ = base[g] * (1 + pd)
+        err = abs(d["mp"] - exp_) / max(exp_, 1e-9)
+        ok = err <= 0.005
+        pp += ok
+        pf += (not ok)
+        print("   %-5s %-12s mp=%9.3f base*(1+pd)=%9.3f err=%.3f%%" % ("PASS" if ok else "FAIL", g, d["mp"], exp_, err * 100))
+    print("  price check: %d PASS, %d FAIL" % (pp, pf))
+
+    if rows:
+        lastd = max(dkey(l.split()[2]) for l in rows)
+        mism = []
+        n = 0
+        for l in rows:
+            p = l.split()
+            if dkey(p[2]) != lastd:
+                continue
+            d = kvf(l)
+            if d.get("rchk", -1) >= 0:
+                n += 1
+                if d["rchk"] == 1:
+                    mism.append("%s(ir=%s bir=%s er=%s ber=%s)" % (p[3], d.get("ir"), d.get("bir"), d.get("er"), d.get("ber")))
+        print("\n  rchk (script rate vs bridged rate), last ROW week: %d rows checked, %d mismatches %s" % (n, len(mism), "; ".join(mism)))
 
 def main(logs):
     lfiles = files_by_mtime(logs, ["debug*.log"])
@@ -103,6 +236,8 @@ def main(logs):
     else:
         print("  (none)")
 
+    scan_report(by, rows)
+
     print("\n== ERR counts ==")
     cnt = collections.Counter(re.sub(r"^tl ERR \S+ ", "", l)[:60] for l in by["ERR"])
     for k, v in cnt.most_common(20):
@@ -114,11 +249,11 @@ def main(logs):
     print("\n== error*.log lines mentioning tl_/trade_lab/our files (%d files): %d ==" % (len(efiles), len(hits)))
     # "Variable 'x' is set but is never used" is the engine's static warning for variables only read in loc/GUI/logs.
     # It is expected for observability variables, so it is counted and summarised, not listed line by line (use --all to list).
-    benign = [h for h in hits if "is set but is never used" in h]
-    real = [h for h in hits if "is set but is never used" not in h]
+    benign = [h for h in hits if BENIGN_RE.search(h)]
+    real = [h for h in hits if not BENIGN_RE.search(h)]
     for h in real:
         print("   ", h[:400])
-    print("  (+ %d 'set but never used' warnings, expected for logged/GUI-only variables%s)" % (
+    print("  (+ %d variable-usage warnings (set-never-used / used-never-set), expected for logged/GUI-only variables%s)" % (
         len(benign), "" if "--all" in sys.argv else "; --all lists them"))
     if "--all" in sys.argv:
         for h in benign:
