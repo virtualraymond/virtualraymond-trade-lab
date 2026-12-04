@@ -77,14 +77,14 @@ flowcontainer = {
 	divider_clean = {}
 
 	tl_row = {
-		blockoverride "row_text" { raw_text = "Trade Lab S1 1.5 13:47" }
+		blockoverride "row_text" { raw_text = "Trade Lab S1 1.6 14:08" }
 	}
 	tl_row = {
 		blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }
 	}
 	tl_row = {
 		blockoverride "row_visible" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_not_owner').IsSet]" }
-		blockoverride "row_text" { raw_text = "Not market owner — policy set by market owner" }
+		blockoverride "row_text" { raw_text = "Not market owner — levels and rates are the market owner's ([Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue, '(CFixedPoint)0'), 'mercantilism', Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue, '(CFixedPoint)1'), 'protectionism', Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue, '(CFixedPoint)2'), 'free trade', Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue, '(CFixedPoint)3'), 'isolationism', Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue, '(CFixedPoint)4'), 'canton system', Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue, '(CFixedPoint)5'), 'sakoku', 'law index ?'))))))])" }
 	}
 	tl_row = {
 		blockoverride "row_visible" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_scan_done_wk').IsSet]" }

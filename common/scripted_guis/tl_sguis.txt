@@ -706,6 +706,13 @@ tl_scan_begin = {
 				set_variable = { name = tl_rec1 value = 0 }
 				set_variable = { name = tl_rec2 value = 0 }
 				set_variable = { name = tl_rec3 value = 0 }
+				set_variable = { name = tl_rec3_rail value = 0 }
+				set_variable = { name = tl_rec3_port value = 0 }
+				set_variable = { name = tl_rec3_power value = 0 }
+				set_variable = { name = tl_rec3_sky value = 0 }
+				set_variable = { name = tl_rec3_canal value = 0 }
+				set_variable = { name = tl_rec3_trade value = 0 }
+				set_variable = { name = tl_rec3_other value = 0 }
 				if = {
 					limit = { has_variable = tl_ammunition_ga }
 					remove_variable = tl_ammunition_ga
@@ -5324,6 +5331,118 @@ tl_g_add = {
 						change_variable = { name = tl_rec3 add = { value = scope:v multiply = var:tl_px } }
 					}
 				}
+				if = {
+					limit = { var:tl_cls = 3 }
+					set_variable = { name = tl_amt value = 0 }
+					change_variable = { name = tl_amt add = { value = scope:v multiply = var:tl_px } }
+					if = {
+						limit = {
+							scope:b = {
+								OR = {
+									is_building_type = building_railway
+								}
+							}
+						}
+						if = {
+							limit = { has_variable = tl_rec3_rail }
+							change_variable = { name = tl_rec3_rail add = var:tl_amt }
+						}
+						else = {
+							set_variable = { name = tl_rec3_rail value = var:tl_amt }
+						}
+					}
+					else_if = {
+						limit = {
+							scope:b = {
+								OR = {
+									is_building_type = building_port
+								}
+							}
+						}
+						if = {
+							limit = { has_variable = tl_rec3_port }
+							change_variable = { name = tl_rec3_port add = var:tl_amt }
+						}
+						else = {
+							set_variable = { name = tl_rec3_port value = var:tl_amt }
+						}
+					}
+					else_if = {
+						limit = {
+							scope:b = {
+								OR = {
+									is_building_type = building_power_plant
+								}
+							}
+						}
+						if = {
+							limit = { has_variable = tl_rec3_power }
+							change_variable = { name = tl_rec3_power add = var:tl_amt }
+						}
+						else = {
+							set_variable = { name = tl_rec3_power value = var:tl_amt }
+						}
+					}
+					else_if = {
+						limit = {
+							scope:b = {
+								OR = {
+									is_building_type = building_skyscraper
+								}
+							}
+						}
+						if = {
+							limit = { has_variable = tl_rec3_sky }
+							change_variable = { name = tl_rec3_sky add = var:tl_amt }
+						}
+						else = {
+							set_variable = { name = tl_rec3_sky value = var:tl_amt }
+						}
+					}
+					else_if = {
+						limit = {
+							scope:b = {
+								OR = {
+									is_building_type = building_suez_canal
+									is_building_type = building_panama_canal
+									is_building_type = building_kiel_canal
+								}
+							}
+						}
+						if = {
+							limit = { has_variable = tl_rec3_canal }
+							change_variable = { name = tl_rec3_canal add = var:tl_amt }
+						}
+						else = {
+							set_variable = { name = tl_rec3_canal value = var:tl_amt }
+						}
+					}
+					else_if = {
+						limit = {
+							scope:b = {
+								OR = {
+									is_building_type = building_trade_center
+								}
+							}
+						}
+						if = {
+							limit = { has_variable = tl_rec3_trade }
+							change_variable = { name = tl_rec3_trade add = var:tl_amt }
+						}
+						else = {
+							set_variable = { name = tl_rec3_trade value = var:tl_amt }
+						}
+					}
+					else = {
+						if = {
+							limit = { has_variable = tl_rec3_other }
+							change_variable = { name = tl_rec3_other add = var:tl_amt }
+						}
+						else = {
+							set_variable = { name = tl_rec3_other value = var:tl_amt }
+						}
+					}
+				}
 				change_variable = { name = tl_scan_items add = 1 }
 			}
 		}
@@ -5385,6 +5504,42 @@ tl_scan_end = {
 					change_variable = { name = tl_r13 add = { value = var:tl_c13 divide = var:tl_gm } }
 				}
 				debug_log = "tl REC [TimeKeeper.GetCurrentDate.GetString] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] gstarts=[THIS.GetCountry.MakeScope.Var('tl_scan_gstarts').GetValue|0] items=[THIS.GetCountry.MakeScope.Var('tl_scan_items').GetValue|0] c1=[THIS.GetCountry.MakeScope.Var('tl_c1').GetValue|2] gov_mil=[THIS.GetCountry.MakeScope.Var('tl_gm').GetValue|2] r1=[THIS.GetCountry.MakeScope.Var('tl_r1').GetValue|4] c2=[THIS.GetCountry.MakeScope.Var('tl_c2').GetValue|2] con=[THIS.GetCountry.MakeScope.Var('tl_con').GetValue|2] share_raw=[THIS.GetCountry.MakeScope.Var('tl_share_raw').GetValue|4] share=[THIS.GetCountry.MakeScope.Var('tl_share').GetValue|4] c3=[THIS.GetCountry.MakeScope.Var('tl_c3').GetValue|2] r13=[THIS.GetCountry.MakeScope.Var('tl_r13').GetValue|4]"
+				if = {
+					limit = { NOT = { has_variable = tl_rec3_rail } }
+					set_variable = { name = tl_rec3_rail value = 0 }
+				}
+				change_variable = { name = tl_rec3_rail divide = var:tl_scan_gstarts }
+				if = {
+					limit = { NOT = { has_variable = tl_rec3_port } }
+					set_variable = { name = tl_rec3_port value = 0 }
+				}
+				change_variable = { name = tl_rec3_port divide = var:tl_scan_gstarts }
+				if = {
+					limit = { NOT = { has_variable = tl_rec3_power } }
+					set_variable = { name = tl_rec3_power value = 0 }
+				}
+				change_variable = { name = tl_rec3_power divide = var:tl_scan_gstarts }
+				if = {
+					limit = { NOT = { has_variable = tl_rec3_sky } }
+					set_variable = { name = tl_rec3_sky value = 0 }
+				}
+				change_variable = { name = tl_rec3_sky divide = var:tl_scan_gstarts }
+				if = {
+					limit = { NOT = { has_variable = tl_rec3_canal } }
+					set_variable = { name = tl_rec3_canal value = 0 }
+				}
+				change_variable = { name = tl_rec3_canal divide = var:tl_scan_gstarts }
+				if = {
+					limit = { NOT = { has_variable = tl_rec3_trade } }
+					set_variable = { name = tl_rec3_trade value = 0 }
+				}
+				change_variable = { name = tl_rec3_trade divide = var:tl_scan_gstarts }
+				if = {
+					limit = { NOT = { has_variable = tl_rec3_other } }
+					set_variable = { name = tl_rec3_other value = 0 }
+				}
+				change_variable = { name = tl_rec3_other divide = var:tl_scan_gstarts }
+				debug_log = "tl REC3 [TimeKeeper.GetCurrentDate.GetString] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] rail=[THIS.GetCountry.MakeScope.Var('tl_rec3_rail').GetValue|2] port=[THIS.GetCountry.MakeScope.Var('tl_rec3_port').GetValue|2] power=[THIS.GetCountry.MakeScope.Var('tl_rec3_power').GetValue|2] sky=[THIS.GetCountry.MakeScope.Var('tl_rec3_sky').GetValue|2] canal=[THIS.GetCountry.MakeScope.Var('tl_rec3_canal').GetValue|2] trade=[THIS.GetCountry.MakeScope.Var('tl_rec3_trade').GetValue|2] other=[THIS.GetCountry.MakeScope.Var('tl_rec3_other').GetValue|2] gov_mil=[THIS.GetCountry.MakeScope.Var('tl_gm').GetValue|2] c1=[THIS.GetCountry.MakeScope.Var('tl_c1').GetValue|2]"
 				if = {
 					limit = {
 						OR = {
