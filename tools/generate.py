@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Trade Lab generator (Stage 1). The only hand-written source for mod files.
 Writes every generated file in place, only when its content changed.
 
@@ -10,7 +10,7 @@ Usage: python tools\\generate.py [--target DIR] [--prod] [--game GAMEDIR] [--onl
 """
 import os, re, sys, json
 
-BUILD = "S1 1.3 13:32"
+BUILD = "S1 1.4 13:38"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -127,7 +127,11 @@ VALS = [("imports", "market_goods_imports"), ("exports", "market_goods_exports")
         ("production", "market_goods_production"), ("shortage_ratio", "market_goods_shortage_ratio")]
 files["common/script_values/tl_values.txt"] = (
     "# Readers over the saved market-goods scope scope:tl_mg (probe-proven pattern). cheaper = -pricier (settled), no reader.\n" +
-    "".join("tl_v_%s = {\n\tvalue = 0\n\tscope:tl_mg = { add = %s }\n}\n" % (k, t) for k, t in VALS))
+    "".join("tl_v_%s = {\n\tvalue = 0\n\tscope:tl_mg = { add = %s }\n}\n" % (k, t) for k, t in VALS) +
+    "\n# Step 5: 1 if the current GOODS scope (called from GUI as Goods.MakeScope.ScriptValue('tl_sv_watched')) is on the watchlist.\n"
+    "# Form: value = 0 then if = { limit = {...} value = 1 } (workshop Smart Treaties common/script_values/smart_trade_values.txt:55-57);\n"
+    "# list test as tl_is_watched / the scanner limits (global list of goods scopes, compared with this = goods scope).\n"
+    "tl_sv_watched = {\n\tvalue = 0\n\tif = {\n\t\tlimit = {\n\t\t\tis_target_in_global_variable_list = { name = tl_watch target = this }\n\t\t}\n\t\tvalue = 1\n\t}\n}\n")
 
 # ---------------- scripted triggers ----------------
 files["common/scripted_triggers/tl_triggers.txt"] = """# Evidence: is_consumed_by_government_buildings / is_consumed_by_military_buildings are used in
@@ -898,7 +902,16 @@ for _n, _f in (("tl_scan_begin", _begin), ("tl_bridge_good", _bridge_good), ("tl
                ("tl_scan_end", _end), ("tl_scan_rearm", _rearm)):
     s += "\n" + sgui(_n, _f)
 s = s.replace("\n# ---- step 2 scanner ----\n", "\n# ---- step 2/3 scanner ----\n" + class_comment(), 1)
-SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm"]
+# ---- step 5: click-intent hook (second onclick on the 14 vanilla tariff/subvention setters, probe P5-proven) ----
+# Sets only three global scratch variables on root (no per-good variables); the weekly poll stays authoritative.
+def _intent(w):
+    w.l(sv("tl_int_dir", "scope:dir"))
+    w.l(sv("tl_int_lvl", "scope:lvl"))
+    w.l(sv("tl_int_wk", "var:tl_wk"))
+    w.l('debug_log = "tl INTENT %s [SCOPE.sGoods(\'g\').GetName] dir=%s lvl=%s wk=%s"' % (
+        D, V("tl_int_dir", "|0"), V("tl_int_lvl", "|0"), V("tl_wk", "|0")))
+s += "\n" + sgui("tl_intent", _intent)
+SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm", "tl_intent"]
 files["common/scripted_guis/tl_sguis.txt"] = s
 
 # ---------------- HUD gui ----------------
@@ -1105,19 +1118,55 @@ span = bp[SPAN_FIRST - 1:SPAN_LAST]
 assert "SET LEVEL BAR (export" in span[0] and span[-1] == "\t}", (span[0], span[-1])
 assert any(l.startswith("\ttype set_level_bar_export_tariffs") for l in span)
 assert any(l.startswith("\ttype set_level_bar_import_tariffs") for l in span)
-out = list(span)
-out[-1:] = ["",
-            "\t\t### TL build stamp (proves this override loaded)",
-            "\t\ttextbox = {",
-            "\t\t\traw_text = \"TL %s\"" % BUILD,
-            "\t\t\tsize = { 44 12 }",
-            "\t\t\talwaystransparent = yes",
-            "\t\t\tusing = fontsize_xsmall",
-            "\t\t}",
-            "\t}"]
+# Step 5. (a) intent hook: a SECOND onclick after each of the 14 vanilla setter onclicks (probe P5 PASS: vanilla click still applies;
+# vanilla precedent gui/add_wargoal_panel.gui:465-466). (b) trailing tracked-marker icon in both bar types.
+# GUI ScriptValue on a scope: gui/journal_entry_widgets/ep2_japan_widgets.gui:159 (Character.GetHomeState.MakeScope.ScriptValue('..')
+# inside LessThan_CFixedPoint) and workshop 3814823352 gui/00_smart_trade.gui:45 (Article.MakeScope.ScriptValue('..') in GreaterThan_CFixedPoint).
+# Texture checkmark.dds: gui/add_wargoal_panel.gui:139 (icon in a type). raw_tooltip: gui/console.gui:189.
+out = []
+counts = {"Export": 0, "Import": 0}
+cur = None
+_vanilla_setters = []
+for l in span:
+    if l.startswith("\ttype set_level_bar_export_tariffs"): cur = "Export"
+    if l.startswith("\ttype set_level_bar_import_tariffs"): cur = "Import"
+    m = re.match(r"^(\t+)onclick = \"\[Execute\( (GetPlayer\.Set%sTariffs\w+|GetPlayer\.Set%sSubventions\w+)\(Goods\.Self\) \)\]\"$" % (cur, cur), l) if cur else None
+    out.append(l)
+    if m:
+        lvl = counts[cur]; counts[cur] += 1
+        assert m.group(2) == "GetPlayer." + _setters(cur)[lvl], (m.group(2), cur, lvl)
+        _vanilla_setters.append(l)
+        out.append(("%sonclick = \"[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope)"
+                    ".AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)%d'))"
+                    ".AddScope('dir', MakeScopeValue('(CFixedPoint)%d')).End)]\"") % (m.group(1), lvl, 1 if cur == "Import" else 2))
+assert counts == {"Export": 7, "Import": 7}, counts
+assert len(_vanilla_setters) == 14
+TL_ICON = [
+    "\t\t\ticon = {",
+    "\t\t\t\tsize = { 14 14 }",
+    "\t\t\t\ttexture = \"gfx/interface/icons/generic_icons/checkmark.dds\"",
+    "\t\t\t\tvisible = \"[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]\"",
+    "\t\t\t\traw_tooltip = \"Trade Lab is tracking this good (weekly levels, trade, price; G scan)\"",
+    "\t\t\t}",
+]
+_stamp = [
+    "\t\t\ttextbox = {",
+    "\t\t\t\traw_text = \"TL %s\"" % BUILD.split()[-1],
+    "\t\t\t\tsize = { 36 14 }",
+    "\t\t\t\talwaystransparent = yes",
+    "\t\t\t\tusing = fontsize_xsmall",
+    "\t\t\t}",
+]
+# trailing item of each bar type: small horizontal container (import also carries the build stamp: proves the override loaded)
+_tail_imp = ["", "\t\t### TL tracked marker + build stamp", "\t\tflowcontainer = {"] + _stamp + TL_ICON + ["\t\t}", "\t}"]
+_tail_exp = ["", "\t\t### TL tracked marker", "\t\tflowcontainer = {"] + TL_ICON + ["\t\t}", "\t}"]
+_closes = [i for i, l in enumerate(out) if l == "\t}"]
+assert len(_closes) == 2, _closes   # export type close, import type close
+out[_closes[1]:_closes[1] + 1] = _tail_imp
+out[_closes[0]:_closes[0] + 1] = _tail_exp
 files["gui/000_tl_level_bar.gui"] = (
     "# Trade Lab: verbatim copy of vanilla set_level_bar_export/import_tariffs (gui/budget_panel.gui lines 1739-2029, 1.15.3)\n"
-    "# plus a build stamp (fontsize_xsmall: gui/shared/defaults.gui:45). First-loaded wins, this file sorts early.\n"
+    "# plus a second onclick per setter (tl_intent), a tracked marker icon and a build stamp. First-loaded wins, this file sorts early.\n"
     "types tl_level_bar_types\n{\n" + "\n".join(out) + "\n}\n")
 
 # ---------------- journal widget (step 4: scorecard) ----------------

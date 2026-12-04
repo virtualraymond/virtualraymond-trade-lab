@@ -1,5 +1,5 @@
 ﻿# Trade Lab: verbatim copy of vanilla set_level_bar_export/import_tariffs (gui/budget_panel.gui lines 1739-2029, 1.15.3)
-# plus a build stamp (fontsize_xsmall: gui/shared/defaults.gui:45). First-loaded wins, this file sorts early.
+# plus a second onclick per setter (tl_intent), a tracked marker icon and a build stamp. First-loaded wins, this file sorts early.
 types tl_level_bar_types
 {
 	### SET LEVEL BAR (export tariffs)
@@ -16,6 +16,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetExportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsMax(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)0')).AddScope('dir', MakeScopeValue('(CFixedPoint)2')).End)]"
 				using = decrease_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -36,6 +37,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetExportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsHigh(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)1')).AddScope('dir', MakeScopeValue('(CFixedPoint)2')).End)]"
 				using = decrease_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -56,6 +58,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetExportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsLow(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)2')).AddScope('dir', MakeScopeValue('(CFixedPoint)2')).End)]"
 				using = decrease_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -76,6 +79,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetExportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetExportTariffsNone(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)3')).AddScope('dir', MakeScopeValue('(CFixedPoint)2')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -96,6 +100,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetExportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetExportSubventionsLow(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)4')).AddScope('dir', MakeScopeValue('(CFixedPoint)2')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -116,6 +121,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetExportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetExportSubventionsHigh(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)5')).AddScope('dir', MakeScopeValue('(CFixedPoint)2')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -137,6 +143,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetExportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetExportSubventionsMax(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)6')).AddScope('dir', MakeScopeValue('(CFixedPoint)2')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -144,6 +151,16 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportSubventionsMax(Goods.Self)))]"
+			}
+		}
+
+		### TL tracked marker
+		flowcontainer = {
+			icon = {
+				size = { 14 14 }
+				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
+				visible = "[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]"
+				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan)"
 			}
 		}
 	}
@@ -162,6 +179,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetImportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsMax(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)0')).AddScope('dir', MakeScopeValue('(CFixedPoint)1')).End)]"
 				using = decrease_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -182,6 +200,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetImportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsHigh(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)1')).AddScope('dir', MakeScopeValue('(CFixedPoint)1')).End)]"
 				using = decrease_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -202,6 +221,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetImportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsLow(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)2')).AddScope('dir', MakeScopeValue('(CFixedPoint)1')).End)]"
 				using = decrease_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -222,6 +242,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetImportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetImportTariffsNone(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)3')).AddScope('dir', MakeScopeValue('(CFixedPoint)1')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -242,6 +263,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetImportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetImportSubventionsLow(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)4')).AddScope('dir', MakeScopeValue('(CFixedPoint)1')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -262,6 +284,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetImportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetImportSubventionsHigh(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)5')).AddScope('dir', MakeScopeValue('(CFixedPoint)1')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -283,6 +306,7 @@ types tl_level_bar_types
 			blockoverride "click" {
 				enabled = "[And(IsValid( GetPlayer.SetImportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))]"
 				onclick = "[Execute( GetPlayer.SetImportSubventionsMax(Goods.Self) )]"
+				onclick = "[GetScriptedGui('tl_intent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('lvl', MakeScopeValue('(CFixedPoint)6')).AddScope('dir', MakeScopeValue('(CFixedPoint)1')).End)]"
 				using = increase_button_sound
 			}
 			blockoverride "is_selected_visibility" {
@@ -293,12 +317,20 @@ types tl_level_bar_types
 			}
 		}
 
-		### TL build stamp (proves this override loaded)
-		textbox = {
-			raw_text = "TL S1 1.3 13:32"
-			size = { 44 12 }
-			alwaystransparent = yes
-			using = fontsize_xsmall
+		### TL tracked marker + build stamp
+		flowcontainer = {
+			textbox = {
+				raw_text = "TL 13:38"
+				size = { 36 14 }
+				alwaystransparent = yes
+				using = fontsize_xsmall
+			}
+			icon = {
+				size = { 14 14 }
+				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
+				visible = "[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]"
+				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan)"
+			}
 		}
 	}
 }
