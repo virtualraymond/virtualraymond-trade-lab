@@ -99,9 +99,51 @@ types tl_hud_types
 			}
 		}
 
-		# ---- scan close: 0.1 s after the scan workers appear (SCSAB zwfit_scan_close pattern, probe-proven with 3 s) ----
+		# ---- G scanner (step 3): exists only after tl_scan_begin set tl_scan_go, so begin's reset always precedes every add ----
+		# Nested route proven in MODS/trade_lab_probe (AccessPlayer.AccessStates -> State.GetBuildingsWithGovernmentExpenses ->
+		# Building.AccessConsumedGoods). gstart counts per-instance G containers (pause toggle mid-scan -> 2 -> divided out at publish).
 		flowcontainer = {
-			datamodel = "[DataModelRepeatedItem(Select_int32(GetPlayer.MakeScope.Var('tl_scan_due').IsSet, '(int32)1', '(int32)0'))]"
+			datamodel = "[DataModelRepeatedItem(Select_int32(And(GetPlayer.MakeScope.Var('tl_scan_due').IsSet, GetPlayer.MakeScope.Var('tl_scan_go').IsSet), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_scan_gstart_a
+						trigger_on_create = yes
+						on_start = "[GetScriptedGui('tl_scan_gstart').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					flowcontainer = {
+						datamodel = "[AccessPlayer.AccessStates]"
+						item = {
+							flowcontainer = {
+								datamodel = "[State.GetBuildingsWithGovernmentExpenses]"
+								item = {
+									flowcontainer = {
+										datamodel = "[Building.AccessConsumedGoods]"
+										item = {
+											widget = {
+												size = { 1 1 }
+												alpha = 0
+												state = {
+													name = tl_gadd_a
+													trigger_on_create = yes
+													on_start = "[GetScriptedGui('tl_g_add').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self))).AddScope('b', Building.MakeScope).End)]"
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# ---- scan close: 0.1 s after tl_scan_go appears, gated like the G scanner (SCSAB zwfit_scan_close pattern) ----
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(And(GetPlayer.MakeScope.Var('tl_scan_due').IsSet, GetPlayer.MakeScope.Var('tl_scan_go').IsSet), '(int32)1', '(int32)0'))]"
 			item = {
 				widget = {
 					size = { 1 1 }
