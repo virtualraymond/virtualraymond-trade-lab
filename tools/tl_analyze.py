@@ -7,7 +7,7 @@ mentions tl_, trade_lab or one of our file names. Exit code 1 if any error.log l
 import glob, os, re, sys, collections
 
 DEFAULT_LOGS = r"C:\Users\virtu.RAYMONDPC\OneDrive\Documents\Paradox Interactive\Victoria 3\logs"
-TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC GROW GSTART PIN UNPIN MKT-OWNER-CHANGED".split()
+TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC GROW GSTART PIN UNPIN MKT-OWNER-CHANGED SELFBEGIN SELFEND SELFNUM SELFGV SELF".split()
 GAME_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 BENIGN_RE = re.compile(r"is set but is never used|is used but is never set|used but never set|set but never used|is never set|is never used")
 
