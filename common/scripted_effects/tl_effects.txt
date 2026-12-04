@@ -127,7 +127,6 @@ tl_week = {
 				has_variable = tl_ammunition_il
 				var:tl_ammunition_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] ammunition imp [THIS.GetCountry.MakeScope.Var('tl_ammunition_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_ammunition_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ammunition_il value = var:tl_lv }
@@ -174,7 +173,6 @@ tl_week = {
 				has_variable = tl_ammunition_el
 				var:tl_ammunition_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] ammunition exp [THIS.GetCountry.MakeScope.Var('tl_ammunition_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_ammunition_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ammunition_el value = var:tl_lv }
@@ -221,7 +219,6 @@ tl_week = {
 				has_variable = tl_small_arms_il
 				var:tl_small_arms_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] small_arms imp [THIS.GetCountry.MakeScope.Var('tl_small_arms_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_small_arms_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_small_arms_il value = var:tl_lv }
@@ -268,7 +265,6 @@ tl_week = {
 				has_variable = tl_small_arms_el
 				var:tl_small_arms_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] small_arms exp [THIS.GetCountry.MakeScope.Var('tl_small_arms_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_small_arms_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_small_arms_el value = var:tl_lv }
@@ -315,7 +311,6 @@ tl_week = {
 				has_variable = tl_artillery_il
 				var:tl_artillery_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] artillery imp [THIS.GetCountry.MakeScope.Var('tl_artillery_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_artillery_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_artillery_il value = var:tl_lv }
@@ -362,7 +357,6 @@ tl_week = {
 				has_variable = tl_artillery_el
 				var:tl_artillery_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] artillery exp [THIS.GetCountry.MakeScope.Var('tl_artillery_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_artillery_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_artillery_el value = var:tl_lv }
@@ -409,7 +403,6 @@ tl_week = {
 				has_variable = tl_tanks_il
 				var:tl_tanks_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tanks imp [THIS.GetCountry.MakeScope.Var('tl_tanks_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tanks_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tanks_il value = var:tl_lv }
@@ -456,7 +449,6 @@ tl_week = {
 				has_variable = tl_tanks_el
 				var:tl_tanks_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tanks exp [THIS.GetCountry.MakeScope.Var('tl_tanks_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tanks_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tanks_el value = var:tl_lv }
@@ -503,7 +495,6 @@ tl_week = {
 				has_variable = tl_aeroplanes_il
 				var:tl_aeroplanes_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] aeroplanes imp [THIS.GetCountry.MakeScope.Var('tl_aeroplanes_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_aeroplanes_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_aeroplanes_il value = var:tl_lv }
@@ -550,7 +541,6 @@ tl_week = {
 				has_variable = tl_aeroplanes_el
 				var:tl_aeroplanes_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] aeroplanes exp [THIS.GetCountry.MakeScope.Var('tl_aeroplanes_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_aeroplanes_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_aeroplanes_el value = var:tl_lv }
@@ -597,7 +587,6 @@ tl_week = {
 				has_variable = tl_manowars_il
 				var:tl_manowars_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] manowars imp [THIS.GetCountry.MakeScope.Var('tl_manowars_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_manowars_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_manowars_il value = var:tl_lv }
@@ -644,7 +633,6 @@ tl_week = {
 				has_variable = tl_manowars_el
 				var:tl_manowars_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] manowars exp [THIS.GetCountry.MakeScope.Var('tl_manowars_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_manowars_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_manowars_el value = var:tl_lv }
@@ -691,7 +679,6 @@ tl_week = {
 				has_variable = tl_ironclads_il
 				var:tl_ironclads_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] ironclads imp [THIS.GetCountry.MakeScope.Var('tl_ironclads_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_ironclads_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ironclads_il value = var:tl_lv }
@@ -738,7 +725,6 @@ tl_week = {
 				has_variable = tl_ironclads_el
 				var:tl_ironclads_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] ironclads exp [THIS.GetCountry.MakeScope.Var('tl_ironclads_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_ironclads_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ironclads_el value = var:tl_lv }
@@ -785,7 +771,6 @@ tl_week = {
 				has_variable = tl_grain_il
 				var:tl_grain_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] grain imp [THIS.GetCountry.MakeScope.Var('tl_grain_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_grain_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_grain_il value = var:tl_lv }
@@ -832,7 +817,6 @@ tl_week = {
 				has_variable = tl_grain_el
 				var:tl_grain_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] grain exp [THIS.GetCountry.MakeScope.Var('tl_grain_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_grain_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_grain_el value = var:tl_lv }
@@ -879,7 +863,6 @@ tl_week = {
 				has_variable = tl_fish_il
 				var:tl_fish_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fish imp [THIS.GetCountry.MakeScope.Var('tl_fish_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fish_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fish_il value = var:tl_lv }
@@ -926,7 +909,6 @@ tl_week = {
 				has_variable = tl_fish_el
 				var:tl_fish_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fish exp [THIS.GetCountry.MakeScope.Var('tl_fish_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fish_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fish_el value = var:tl_lv }
@@ -973,7 +955,6 @@ tl_week = {
 				has_variable = tl_fabric_il
 				var:tl_fabric_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fabric imp [THIS.GetCountry.MakeScope.Var('tl_fabric_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fabric_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fabric_il value = var:tl_lv }
@@ -1020,7 +1001,6 @@ tl_week = {
 				has_variable = tl_fabric_el
 				var:tl_fabric_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fabric exp [THIS.GetCountry.MakeScope.Var('tl_fabric_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fabric_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fabric_el value = var:tl_lv }
@@ -1067,7 +1047,6 @@ tl_week = {
 				has_variable = tl_wood_il
 				var:tl_wood_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] wood imp [THIS.GetCountry.MakeScope.Var('tl_wood_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_wood_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wood_il value = var:tl_lv }
@@ -1114,7 +1093,6 @@ tl_week = {
 				has_variable = tl_wood_el
 				var:tl_wood_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] wood exp [THIS.GetCountry.MakeScope.Var('tl_wood_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_wood_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wood_el value = var:tl_lv }
@@ -1161,7 +1139,6 @@ tl_week = {
 				has_variable = tl_groceries_il
 				var:tl_groceries_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] groceries imp [THIS.GetCountry.MakeScope.Var('tl_groceries_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_groceries_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_groceries_il value = var:tl_lv }
@@ -1208,7 +1185,6 @@ tl_week = {
 				has_variable = tl_groceries_el
 				var:tl_groceries_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] groceries exp [THIS.GetCountry.MakeScope.Var('tl_groceries_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_groceries_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_groceries_el value = var:tl_lv }
@@ -1255,7 +1231,6 @@ tl_week = {
 				has_variable = tl_clothes_il
 				var:tl_clothes_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] clothes imp [THIS.GetCountry.MakeScope.Var('tl_clothes_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_clothes_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clothes_il value = var:tl_lv }
@@ -1302,7 +1277,6 @@ tl_week = {
 				has_variable = tl_clothes_el
 				var:tl_clothes_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] clothes exp [THIS.GetCountry.MakeScope.Var('tl_clothes_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_clothes_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clothes_el value = var:tl_lv }
@@ -1349,7 +1323,6 @@ tl_week = {
 				has_variable = tl_furniture_il
 				var:tl_furniture_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] furniture imp [THIS.GetCountry.MakeScope.Var('tl_furniture_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_furniture_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_furniture_il value = var:tl_lv }
@@ -1396,7 +1369,6 @@ tl_week = {
 				has_variable = tl_furniture_el
 				var:tl_furniture_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] furniture exp [THIS.GetCountry.MakeScope.Var('tl_furniture_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_furniture_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_furniture_el value = var:tl_lv }
@@ -1443,7 +1415,6 @@ tl_week = {
 				has_variable = tl_paper_il
 				var:tl_paper_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] paper imp [THIS.GetCountry.MakeScope.Var('tl_paper_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_paper_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_paper_il value = var:tl_lv }
@@ -1490,7 +1461,6 @@ tl_week = {
 				has_variable = tl_paper_el
 				var:tl_paper_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] paper exp [THIS.GetCountry.MakeScope.Var('tl_paper_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_paper_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_paper_el value = var:tl_lv }
@@ -1537,7 +1507,6 @@ tl_week = {
 				has_variable = tl_services_il
 				var:tl_services_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] services imp [THIS.GetCountry.MakeScope.Var('tl_services_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_services_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_services_il value = var:tl_lv }
@@ -1584,7 +1553,6 @@ tl_week = {
 				has_variable = tl_services_el
 				var:tl_services_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] services exp [THIS.GetCountry.MakeScope.Var('tl_services_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_services_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_services_el value = var:tl_lv }
@@ -1631,7 +1599,6 @@ tl_week = {
 				has_variable = tl_transportation_il
 				var:tl_transportation_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] transportation imp [THIS.GetCountry.MakeScope.Var('tl_transportation_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_transportation_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_transportation_il value = var:tl_lv }
@@ -1678,7 +1645,6 @@ tl_week = {
 				has_variable = tl_transportation_el
 				var:tl_transportation_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] transportation exp [THIS.GetCountry.MakeScope.Var('tl_transportation_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_transportation_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_transportation_el value = var:tl_lv }
@@ -1725,7 +1691,6 @@ tl_week = {
 				has_variable = tl_electricity_il
 				var:tl_electricity_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] electricity imp [THIS.GetCountry.MakeScope.Var('tl_electricity_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_electricity_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_electricity_il value = var:tl_lv }
@@ -1772,7 +1737,6 @@ tl_week = {
 				has_variable = tl_electricity_el
 				var:tl_electricity_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] electricity exp [THIS.GetCountry.MakeScope.Var('tl_electricity_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_electricity_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_electricity_el value = var:tl_lv }
@@ -1819,7 +1783,6 @@ tl_week = {
 				has_variable = tl_merchant_marine_il
 				var:tl_merchant_marine_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] merchant_marine imp [THIS.GetCountry.MakeScope.Var('tl_merchant_marine_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_merchant_marine_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_merchant_marine_il value = var:tl_lv }
@@ -1866,7 +1829,6 @@ tl_week = {
 				has_variable = tl_merchant_marine_el
 				var:tl_merchant_marine_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] merchant_marine exp [THIS.GetCountry.MakeScope.Var('tl_merchant_marine_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_merchant_marine_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_merchant_marine_el value = var:tl_lv }
@@ -1913,7 +1875,6 @@ tl_week = {
 				has_variable = tl_clippers_il
 				var:tl_clippers_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] clippers imp [THIS.GetCountry.MakeScope.Var('tl_clippers_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_clippers_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clippers_il value = var:tl_lv }
@@ -1960,7 +1921,6 @@ tl_week = {
 				has_variable = tl_clippers_el
 				var:tl_clippers_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] clippers exp [THIS.GetCountry.MakeScope.Var('tl_clippers_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_clippers_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clippers_el value = var:tl_lv }
@@ -2007,7 +1967,6 @@ tl_week = {
 				has_variable = tl_steamers_il
 				var:tl_steamers_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] steamers imp [THIS.GetCountry.MakeScope.Var('tl_steamers_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_steamers_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steamers_il value = var:tl_lv }
@@ -2054,7 +2013,6 @@ tl_week = {
 				has_variable = tl_steamers_el
 				var:tl_steamers_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] steamers exp [THIS.GetCountry.MakeScope.Var('tl_steamers_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_steamers_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steamers_el value = var:tl_lv }
@@ -2101,7 +2059,6 @@ tl_week = {
 				has_variable = tl_silk_il
 				var:tl_silk_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] silk imp [THIS.GetCountry.MakeScope.Var('tl_silk_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_silk_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_silk_il value = var:tl_lv }
@@ -2148,7 +2105,6 @@ tl_week = {
 				has_variable = tl_silk_el
 				var:tl_silk_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] silk exp [THIS.GetCountry.MakeScope.Var('tl_silk_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_silk_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_silk_el value = var:tl_lv }
@@ -2195,7 +2151,6 @@ tl_week = {
 				has_variable = tl_dye_il
 				var:tl_dye_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] dye imp [THIS.GetCountry.MakeScope.Var('tl_dye_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_dye_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_dye_il value = var:tl_lv }
@@ -2242,7 +2197,6 @@ tl_week = {
 				has_variable = tl_dye_el
 				var:tl_dye_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] dye exp [THIS.GetCountry.MakeScope.Var('tl_dye_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_dye_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_dye_el value = var:tl_lv }
@@ -2289,7 +2243,6 @@ tl_week = {
 				has_variable = tl_sulfur_il
 				var:tl_sulfur_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] sulfur imp [THIS.GetCountry.MakeScope.Var('tl_sulfur_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_sulfur_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sulfur_il value = var:tl_lv }
@@ -2336,7 +2289,6 @@ tl_week = {
 				has_variable = tl_sulfur_el
 				var:tl_sulfur_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] sulfur exp [THIS.GetCountry.MakeScope.Var('tl_sulfur_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_sulfur_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sulfur_el value = var:tl_lv }
@@ -2383,7 +2335,6 @@ tl_week = {
 				has_variable = tl_coal_il
 				var:tl_coal_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] coal imp [THIS.GetCountry.MakeScope.Var('tl_coal_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_coal_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coal_il value = var:tl_lv }
@@ -2430,7 +2381,6 @@ tl_week = {
 				has_variable = tl_coal_el
 				var:tl_coal_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] coal exp [THIS.GetCountry.MakeScope.Var('tl_coal_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_coal_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coal_el value = var:tl_lv }
@@ -2477,7 +2427,6 @@ tl_week = {
 				has_variable = tl_iron_il
 				var:tl_iron_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] iron imp [THIS.GetCountry.MakeScope.Var('tl_iron_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_iron_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_iron_il value = var:tl_lv }
@@ -2524,7 +2473,6 @@ tl_week = {
 				has_variable = tl_iron_el
 				var:tl_iron_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] iron exp [THIS.GetCountry.MakeScope.Var('tl_iron_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_iron_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_iron_el value = var:tl_lv }
@@ -2571,7 +2519,6 @@ tl_week = {
 				has_variable = tl_lead_il
 				var:tl_lead_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] lead imp [THIS.GetCountry.MakeScope.Var('tl_lead_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_lead_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_lead_il value = var:tl_lv }
@@ -2618,7 +2565,6 @@ tl_week = {
 				has_variable = tl_lead_el
 				var:tl_lead_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] lead exp [THIS.GetCountry.MakeScope.Var('tl_lead_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_lead_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_lead_el value = var:tl_lv }
@@ -2665,7 +2611,6 @@ tl_week = {
 				has_variable = tl_copper_il
 				var:tl_copper_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] copper imp [THIS.GetCountry.MakeScope.Var('tl_copper_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_copper_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_copper_il value = var:tl_lv }
@@ -2712,7 +2657,6 @@ tl_week = {
 				has_variable = tl_copper_el
 				var:tl_copper_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] copper exp [THIS.GetCountry.MakeScope.Var('tl_copper_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_copper_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_copper_el value = var:tl_lv }
@@ -2759,7 +2703,6 @@ tl_week = {
 				has_variable = tl_hardwood_il
 				var:tl_hardwood_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] hardwood imp [THIS.GetCountry.MakeScope.Var('tl_hardwood_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_hardwood_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_hardwood_il value = var:tl_lv }
@@ -2806,7 +2749,6 @@ tl_week = {
 				has_variable = tl_hardwood_el
 				var:tl_hardwood_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] hardwood exp [THIS.GetCountry.MakeScope.Var('tl_hardwood_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_hardwood_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_hardwood_el value = var:tl_lv }
@@ -2853,7 +2795,6 @@ tl_week = {
 				has_variable = tl_rubber_il
 				var:tl_rubber_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] rubber imp [THIS.GetCountry.MakeScope.Var('tl_rubber_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_rubber_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_rubber_il value = var:tl_lv }
@@ -2900,7 +2841,6 @@ tl_week = {
 				has_variable = tl_rubber_el
 				var:tl_rubber_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] rubber exp [THIS.GetCountry.MakeScope.Var('tl_rubber_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_rubber_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_rubber_el value = var:tl_lv }
@@ -2947,7 +2887,6 @@ tl_week = {
 				has_variable = tl_oil_il
 				var:tl_oil_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] oil imp [THIS.GetCountry.MakeScope.Var('tl_oil_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_oil_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_oil_il value = var:tl_lv }
@@ -2994,7 +2933,6 @@ tl_week = {
 				has_variable = tl_oil_el
 				var:tl_oil_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] oil exp [THIS.GetCountry.MakeScope.Var('tl_oil_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_oil_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_oil_el value = var:tl_lv }
@@ -3041,7 +2979,6 @@ tl_week = {
 				has_variable = tl_engines_il
 				var:tl_engines_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] engines imp [THIS.GetCountry.MakeScope.Var('tl_engines_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_engines_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_engines_il value = var:tl_lv }
@@ -3088,7 +3025,6 @@ tl_week = {
 				has_variable = tl_engines_el
 				var:tl_engines_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] engines exp [THIS.GetCountry.MakeScope.Var('tl_engines_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_engines_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_engines_el value = var:tl_lv }
@@ -3135,7 +3071,6 @@ tl_week = {
 				has_variable = tl_steel_il
 				var:tl_steel_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] steel imp [THIS.GetCountry.MakeScope.Var('tl_steel_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_steel_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steel_il value = var:tl_lv }
@@ -3182,7 +3117,6 @@ tl_week = {
 				has_variable = tl_steel_el
 				var:tl_steel_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] steel exp [THIS.GetCountry.MakeScope.Var('tl_steel_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_steel_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steel_el value = var:tl_lv }
@@ -3229,7 +3163,6 @@ tl_week = {
 				has_variable = tl_glass_il
 				var:tl_glass_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] glass imp [THIS.GetCountry.MakeScope.Var('tl_glass_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_glass_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_glass_il value = var:tl_lv }
@@ -3276,7 +3209,6 @@ tl_week = {
 				has_variable = tl_glass_el
 				var:tl_glass_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] glass exp [THIS.GetCountry.MakeScope.Var('tl_glass_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_glass_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_glass_el value = var:tl_lv }
@@ -3323,7 +3255,6 @@ tl_week = {
 				has_variable = tl_fertilizer_il
 				var:tl_fertilizer_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fertilizer imp [THIS.GetCountry.MakeScope.Var('tl_fertilizer_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fertilizer_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fertilizer_il value = var:tl_lv }
@@ -3370,7 +3301,6 @@ tl_week = {
 				has_variable = tl_fertilizer_el
 				var:tl_fertilizer_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fertilizer exp [THIS.GetCountry.MakeScope.Var('tl_fertilizer_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fertilizer_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fertilizer_el value = var:tl_lv }
@@ -3417,7 +3347,6 @@ tl_week = {
 				has_variable = tl_tools_il
 				var:tl_tools_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tools imp [THIS.GetCountry.MakeScope.Var('tl_tools_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tools_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tools_il value = var:tl_lv }
@@ -3464,7 +3393,6 @@ tl_week = {
 				has_variable = tl_tools_el
 				var:tl_tools_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tools exp [THIS.GetCountry.MakeScope.Var('tl_tools_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tools_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tools_el value = var:tl_lv }
@@ -3511,7 +3439,6 @@ tl_week = {
 				has_variable = tl_explosives_il
 				var:tl_explosives_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] explosives imp [THIS.GetCountry.MakeScope.Var('tl_explosives_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_explosives_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_explosives_il value = var:tl_lv }
@@ -3558,7 +3485,6 @@ tl_week = {
 				has_variable = tl_explosives_el
 				var:tl_explosives_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] explosives exp [THIS.GetCountry.MakeScope.Var('tl_explosives_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_explosives_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_explosives_el value = var:tl_lv }
@@ -3605,7 +3531,6 @@ tl_week = {
 				has_variable = tl_porcelain_il
 				var:tl_porcelain_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] porcelain imp [THIS.GetCountry.MakeScope.Var('tl_porcelain_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_porcelain_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_porcelain_il value = var:tl_lv }
@@ -3652,7 +3577,6 @@ tl_week = {
 				has_variable = tl_porcelain_el
 				var:tl_porcelain_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] porcelain exp [THIS.GetCountry.MakeScope.Var('tl_porcelain_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_porcelain_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_porcelain_el value = var:tl_lv }
@@ -3699,7 +3623,6 @@ tl_week = {
 				has_variable = tl_meat_il
 				var:tl_meat_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] meat imp [THIS.GetCountry.MakeScope.Var('tl_meat_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_meat_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_meat_il value = var:tl_lv }
@@ -3746,7 +3669,6 @@ tl_week = {
 				has_variable = tl_meat_el
 				var:tl_meat_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] meat exp [THIS.GetCountry.MakeScope.Var('tl_meat_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_meat_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_meat_el value = var:tl_lv }
@@ -3793,7 +3715,6 @@ tl_week = {
 				has_variable = tl_fruit_il
 				var:tl_fruit_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fruit imp [THIS.GetCountry.MakeScope.Var('tl_fruit_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fruit_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fruit_il value = var:tl_lv }
@@ -3840,7 +3761,6 @@ tl_week = {
 				has_variable = tl_fruit_el
 				var:tl_fruit_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fruit exp [THIS.GetCountry.MakeScope.Var('tl_fruit_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fruit_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fruit_el value = var:tl_lv }
@@ -3887,7 +3807,6 @@ tl_week = {
 				has_variable = tl_liquor_il
 				var:tl_liquor_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] liquor imp [THIS.GetCountry.MakeScope.Var('tl_liquor_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_liquor_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_liquor_il value = var:tl_lv }
@@ -3934,7 +3853,6 @@ tl_week = {
 				has_variable = tl_liquor_el
 				var:tl_liquor_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] liquor exp [THIS.GetCountry.MakeScope.Var('tl_liquor_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_liquor_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_liquor_el value = var:tl_lv }
@@ -3981,7 +3899,6 @@ tl_week = {
 				has_variable = tl_wine_il
 				var:tl_wine_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] wine imp [THIS.GetCountry.MakeScope.Var('tl_wine_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_wine_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wine_il value = var:tl_lv }
@@ -4028,7 +3945,6 @@ tl_week = {
 				has_variable = tl_wine_el
 				var:tl_wine_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] wine exp [THIS.GetCountry.MakeScope.Var('tl_wine_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_wine_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wine_el value = var:tl_lv }
@@ -4075,7 +3991,6 @@ tl_week = {
 				has_variable = tl_tea_il
 				var:tl_tea_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tea imp [THIS.GetCountry.MakeScope.Var('tl_tea_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tea_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tea_il value = var:tl_lv }
@@ -4122,7 +4037,6 @@ tl_week = {
 				has_variable = tl_tea_el
 				var:tl_tea_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tea exp [THIS.GetCountry.MakeScope.Var('tl_tea_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tea_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tea_el value = var:tl_lv }
@@ -4169,7 +4083,6 @@ tl_week = {
 				has_variable = tl_coffee_il
 				var:tl_coffee_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] coffee imp [THIS.GetCountry.MakeScope.Var('tl_coffee_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_coffee_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coffee_il value = var:tl_lv }
@@ -4216,7 +4129,6 @@ tl_week = {
 				has_variable = tl_coffee_el
 				var:tl_coffee_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] coffee exp [THIS.GetCountry.MakeScope.Var('tl_coffee_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_coffee_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coffee_el value = var:tl_lv }
@@ -4263,7 +4175,6 @@ tl_week = {
 				has_variable = tl_sugar_il
 				var:tl_sugar_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] sugar imp [THIS.GetCountry.MakeScope.Var('tl_sugar_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_sugar_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sugar_il value = var:tl_lv }
@@ -4310,7 +4221,6 @@ tl_week = {
 				has_variable = tl_sugar_el
 				var:tl_sugar_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] sugar exp [THIS.GetCountry.MakeScope.Var('tl_sugar_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_sugar_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sugar_el value = var:tl_lv }
@@ -4357,7 +4267,6 @@ tl_week = {
 				has_variable = tl_tobacco_il
 				var:tl_tobacco_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tobacco imp [THIS.GetCountry.MakeScope.Var('tl_tobacco_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tobacco_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tobacco_il value = var:tl_lv }
@@ -4404,7 +4313,6 @@ tl_week = {
 				has_variable = tl_tobacco_el
 				var:tl_tobacco_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] tobacco exp [THIS.GetCountry.MakeScope.Var('tl_tobacco_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_tobacco_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tobacco_el value = var:tl_lv }
@@ -4451,7 +4359,6 @@ tl_week = {
 				has_variable = tl_opium_il
 				var:tl_opium_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] opium imp [THIS.GetCountry.MakeScope.Var('tl_opium_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_opium_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_opium_il value = var:tl_lv }
@@ -4498,7 +4405,6 @@ tl_week = {
 				has_variable = tl_opium_el
 				var:tl_opium_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] opium exp [THIS.GetCountry.MakeScope.Var('tl_opium_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_opium_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_opium_el value = var:tl_lv }
@@ -4545,7 +4451,6 @@ tl_week = {
 				has_variable = tl_automobiles_il
 				var:tl_automobiles_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] automobiles imp [THIS.GetCountry.MakeScope.Var('tl_automobiles_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_automobiles_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_automobiles_il value = var:tl_lv }
@@ -4592,7 +4497,6 @@ tl_week = {
 				has_variable = tl_automobiles_el
 				var:tl_automobiles_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] automobiles exp [THIS.GetCountry.MakeScope.Var('tl_automobiles_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_automobiles_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_automobiles_el value = var:tl_lv }
@@ -4639,7 +4543,6 @@ tl_week = {
 				has_variable = tl_telephones_il
 				var:tl_telephones_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] telephones imp [THIS.GetCountry.MakeScope.Var('tl_telephones_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_telephones_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_telephones_il value = var:tl_lv }
@@ -4686,7 +4589,6 @@ tl_week = {
 				has_variable = tl_telephones_el
 				var:tl_telephones_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] telephones exp [THIS.GetCountry.MakeScope.Var('tl_telephones_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_telephones_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_telephones_el value = var:tl_lv }
@@ -4733,7 +4635,6 @@ tl_week = {
 				has_variable = tl_radios_il
 				var:tl_radios_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] radios imp [THIS.GetCountry.MakeScope.Var('tl_radios_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_radios_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_radios_il value = var:tl_lv }
@@ -4780,7 +4681,6 @@ tl_week = {
 				has_variable = tl_radios_el
 				var:tl_radios_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] radios exp [THIS.GetCountry.MakeScope.Var('tl_radios_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_radios_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_radios_el value = var:tl_lv }
@@ -4827,7 +4727,6 @@ tl_week = {
 				has_variable = tl_luxury_clothes_il
 				var:tl_luxury_clothes_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] luxury_clothes imp [THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_luxury_clothes_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_clothes_il value = var:tl_lv }
@@ -4874,7 +4773,6 @@ tl_week = {
 				has_variable = tl_luxury_clothes_el
 				var:tl_luxury_clothes_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] luxury_clothes exp [THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_luxury_clothes_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_clothes_el value = var:tl_lv }
@@ -4921,7 +4819,6 @@ tl_week = {
 				has_variable = tl_luxury_furniture_il
 				var:tl_luxury_furniture_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] luxury_furniture imp [THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_luxury_furniture_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_furniture_il value = var:tl_lv }
@@ -4968,7 +4865,6 @@ tl_week = {
 				has_variable = tl_luxury_furniture_el
 				var:tl_luxury_furniture_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] luxury_furniture exp [THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_luxury_furniture_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_furniture_el value = var:tl_lv }
@@ -5015,7 +4911,6 @@ tl_week = {
 				has_variable = tl_gold_il
 				var:tl_gold_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] gold imp [THIS.GetCountry.MakeScope.Var('tl_gold_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_gold_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_gold_il value = var:tl_lv }
@@ -5062,7 +4957,6 @@ tl_week = {
 				has_variable = tl_gold_el
 				var:tl_gold_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] gold exp [THIS.GetCountry.MakeScope.Var('tl_gold_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_gold_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_gold_el value = var:tl_lv }
@@ -5109,7 +5003,6 @@ tl_week = {
 				has_variable = tl_fine_art_il
 				var:tl_fine_art_il != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fine_art imp [THIS.GetCountry.MakeScope.Var('tl_fine_art_il').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fine_art_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fine_art_il value = var:tl_lv }
@@ -5156,13 +5049,11 @@ tl_week = {
 				has_variable = tl_fine_art_el
 				var:tl_fine_art_el != var:tl_lv
 			}
-			debug_log = "tl LVL [TimeKeeper.GetCurrentDate.GetString] fine_art exp [THIS.GetCountry.MakeScope.Var('tl_fine_art_el').GetValue|0] -> [THIS.GetCountry.MakeScope.Var('tl_lv').GetValue|0]"
 			set_variable = { name = tl_fine_art_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fine_art_el value = var:tl_lv }
 		if = {
 			limit = { var:tl_e_lvl > 0 }
-			debug_log = "tl ERR [TimeKeeper.GetCurrentDate.GetString] level-unreadable count=[THIS.GetCountry.MakeScope.Var('tl_e_lvl').GetValue|0]"
 		}
 		if = {
 			limit = { has_law_or_variant = law_type:law_mercantilism }
@@ -5221,7 +5112,6 @@ tl_week = {
 		else = {
 			set_variable = { name = tl_law value = 6 }
 			set_variable = { name = tl_rate_ok value = 0 }
-			debug_log = "tl ERR [TimeKeeper.GetCurrentDate.GetString] rate-unknown other"
 		}
 		if = {
 			limit = { exists = market }
@@ -5304,7 +5194,6 @@ tl_week = {
 					set_variable = { name = tl_luxury_furniture_rn value = 0 }
 					set_variable = { name = tl_gold_rn value = 0 }
 					set_variable = { name = tl_fine_art_rn value = 0 }
-					debug_log = "tl MKT-OWNER-CHANGED [TimeKeeper.GetCurrentDate.GetString] rings reset"
 				}
 			}
 			set_variable = { name = tl_mkt_owner value = scope:tl_own }
@@ -5432,7 +5321,6 @@ tl_week = {
 							remove_variable = tl_ammunition_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] ammunition il=[THIS.GetCountry.MakeScope.Var('tl_ammunition_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_ammunition_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_ammunition_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_ammunition_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_ammunition_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_ammunition_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_ammunition_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_ammunition_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_ammunition_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_ammunition_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_ammunition_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_ammunition_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_ammunition_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_ammunition_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -5567,7 +5455,6 @@ tl_week = {
 							remove_variable = tl_small_arms_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] small_arms il=[THIS.GetCountry.MakeScope.Var('tl_small_arms_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_small_arms_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_small_arms_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_small_arms_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_small_arms_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_small_arms_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_small_arms_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_small_arms_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_small_arms_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_small_arms_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_small_arms_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_small_arms_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_small_arms_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_small_arms_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -5702,7 +5589,6 @@ tl_week = {
 							remove_variable = tl_artillery_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] artillery il=[THIS.GetCountry.MakeScope.Var('tl_artillery_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_artillery_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_artillery_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_artillery_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_artillery_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_artillery_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_artillery_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_artillery_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_artillery_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_artillery_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_artillery_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_artillery_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_artillery_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_artillery_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_artillery_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_artillery_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -5837,7 +5723,6 @@ tl_week = {
 							remove_variable = tl_tanks_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] tanks il=[THIS.GetCountry.MakeScope.Var('tl_tanks_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_tanks_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_tanks_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_tanks_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_tanks_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_tanks_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_tanks_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_tanks_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_tanks_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_tanks_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_tanks_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_tanks_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_tanks_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_tanks_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_tanks_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_tanks_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -5972,7 +5857,6 @@ tl_week = {
 							remove_variable = tl_aeroplanes_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] aeroplanes il=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -6107,7 +5991,6 @@ tl_week = {
 							remove_variable = tl_manowars_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] manowars il=[THIS.GetCountry.MakeScope.Var('tl_manowars_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_manowars_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_manowars_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_manowars_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_manowars_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_manowars_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_manowars_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_manowars_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_manowars_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_manowars_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_manowars_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_manowars_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_manowars_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_manowars_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_manowars_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_manowars_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -6242,7 +6125,6 @@ tl_week = {
 							remove_variable = tl_ironclads_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] ironclads il=[THIS.GetCountry.MakeScope.Var('tl_ironclads_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_ironclads_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_ironclads_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_ironclads_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_ironclads_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_ironclads_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_ironclads_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_ironclads_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_ironclads_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_ironclads_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_ironclads_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_ironclads_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_ironclads_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_ironclads_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -6377,7 +6259,6 @@ tl_week = {
 							remove_variable = tl_grain_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] grain il=[THIS.GetCountry.MakeScope.Var('tl_grain_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_grain_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_grain_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_grain_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_grain_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_grain_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_grain_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_grain_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_grain_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_grain_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_grain_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_grain_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_grain_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_grain_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_grain_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_grain_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -6512,7 +6393,6 @@ tl_week = {
 							remove_variable = tl_fish_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] fish il=[THIS.GetCountry.MakeScope.Var('tl_fish_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_fish_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_fish_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_fish_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_fish_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_fish_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_fish_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_fish_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_fish_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_fish_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_fish_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_fish_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_fish_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_fish_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_fish_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_fish_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -6647,7 +6527,6 @@ tl_week = {
 							remove_variable = tl_fabric_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] fabric il=[THIS.GetCountry.MakeScope.Var('tl_fabric_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_fabric_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_fabric_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_fabric_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_fabric_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_fabric_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_fabric_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_fabric_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_fabric_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_fabric_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_fabric_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_fabric_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_fabric_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_fabric_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_fabric_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_fabric_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -6782,7 +6661,6 @@ tl_week = {
 							remove_variable = tl_wood_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] wood il=[THIS.GetCountry.MakeScope.Var('tl_wood_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_wood_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_wood_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_wood_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_wood_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_wood_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_wood_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_wood_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_wood_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_wood_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_wood_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_wood_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_wood_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_wood_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_wood_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_wood_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -6917,7 +6795,6 @@ tl_week = {
 							remove_variable = tl_groceries_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] groceries il=[THIS.GetCountry.MakeScope.Var('tl_groceries_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_groceries_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_groceries_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_groceries_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_groceries_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_groceries_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_groceries_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_groceries_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_groceries_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_groceries_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_groceries_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_groceries_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_groceries_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_groceries_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_groceries_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_groceries_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7052,7 +6929,6 @@ tl_week = {
 							remove_variable = tl_clothes_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] clothes il=[THIS.GetCountry.MakeScope.Var('tl_clothes_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_clothes_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_clothes_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_clothes_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_clothes_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_clothes_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_clothes_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_clothes_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_clothes_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_clothes_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_clothes_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_clothes_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_clothes_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_clothes_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_clothes_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_clothes_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7187,7 +7063,6 @@ tl_week = {
 							remove_variable = tl_furniture_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] furniture il=[THIS.GetCountry.MakeScope.Var('tl_furniture_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_furniture_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_furniture_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_furniture_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_furniture_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_furniture_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_furniture_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_furniture_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_furniture_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_furniture_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_furniture_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_furniture_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_furniture_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_furniture_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_furniture_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_furniture_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7322,7 +7197,6 @@ tl_week = {
 							remove_variable = tl_paper_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] paper il=[THIS.GetCountry.MakeScope.Var('tl_paper_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_paper_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_paper_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_paper_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_paper_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_paper_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_paper_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_paper_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_paper_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_paper_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_paper_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_paper_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_paper_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_paper_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_paper_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_paper_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7457,7 +7331,6 @@ tl_week = {
 							remove_variable = tl_services_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] services il=[THIS.GetCountry.MakeScope.Var('tl_services_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_services_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_services_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_services_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_services_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_services_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_services_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_services_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_services_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_services_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_services_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_services_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_services_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_services_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_services_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_services_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7592,7 +7465,6 @@ tl_week = {
 							remove_variable = tl_transportation_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] transportation il=[THIS.GetCountry.MakeScope.Var('tl_transportation_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_transportation_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_transportation_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_transportation_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_transportation_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_transportation_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_transportation_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_transportation_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_transportation_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_transportation_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_transportation_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_transportation_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_transportation_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_transportation_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_transportation_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_transportation_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7727,7 +7599,6 @@ tl_week = {
 							remove_variable = tl_electricity_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] electricity il=[THIS.GetCountry.MakeScope.Var('tl_electricity_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_electricity_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_electricity_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_electricity_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_electricity_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_electricity_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_electricity_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_electricity_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_electricity_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_electricity_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_electricity_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_electricity_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_electricity_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_electricity_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_electricity_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_electricity_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7862,7 +7733,6 @@ tl_week = {
 							remove_variable = tl_merchant_marine_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] merchant_marine il=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -7997,7 +7867,6 @@ tl_week = {
 							remove_variable = tl_clippers_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] clippers il=[THIS.GetCountry.MakeScope.Var('tl_clippers_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_clippers_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_clippers_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_clippers_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_clippers_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_clippers_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_clippers_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_clippers_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_clippers_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_clippers_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_clippers_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_clippers_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_clippers_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_clippers_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_clippers_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_clippers_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -8132,7 +8001,6 @@ tl_week = {
 							remove_variable = tl_steamers_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] steamers il=[THIS.GetCountry.MakeScope.Var('tl_steamers_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_steamers_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_steamers_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_steamers_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_steamers_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_steamers_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_steamers_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_steamers_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_steamers_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_steamers_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_steamers_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_steamers_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_steamers_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_steamers_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_steamers_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_steamers_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -8267,7 +8135,6 @@ tl_week = {
 							remove_variable = tl_silk_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] silk il=[THIS.GetCountry.MakeScope.Var('tl_silk_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_silk_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_silk_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_silk_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_silk_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_silk_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_silk_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_silk_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_silk_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_silk_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_silk_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_silk_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_silk_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_silk_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_silk_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_silk_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -8402,7 +8269,6 @@ tl_week = {
 							remove_variable = tl_dye_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] dye il=[THIS.GetCountry.MakeScope.Var('tl_dye_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_dye_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_dye_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_dye_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_dye_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_dye_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_dye_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_dye_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_dye_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_dye_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_dye_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_dye_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_dye_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_dye_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_dye_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_dye_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -8537,7 +8403,6 @@ tl_week = {
 							remove_variable = tl_sulfur_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] sulfur il=[THIS.GetCountry.MakeScope.Var('tl_sulfur_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_sulfur_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_sulfur_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_sulfur_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_sulfur_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_sulfur_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_sulfur_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_sulfur_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_sulfur_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_sulfur_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_sulfur_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_sulfur_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_sulfur_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_sulfur_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -8672,7 +8537,6 @@ tl_week = {
 							remove_variable = tl_coal_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] coal il=[THIS.GetCountry.MakeScope.Var('tl_coal_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_coal_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_coal_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_coal_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_coal_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_coal_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_coal_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_coal_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_coal_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_coal_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_coal_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_coal_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_coal_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_coal_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_coal_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_coal_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -8807,7 +8671,6 @@ tl_week = {
 							remove_variable = tl_iron_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] iron il=[THIS.GetCountry.MakeScope.Var('tl_iron_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_iron_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_iron_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_iron_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_iron_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_iron_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_iron_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_iron_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_iron_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_iron_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_iron_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_iron_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_iron_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_iron_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_iron_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_iron_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -8942,7 +8805,6 @@ tl_week = {
 							remove_variable = tl_lead_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] lead il=[THIS.GetCountry.MakeScope.Var('tl_lead_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_lead_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_lead_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_lead_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_lead_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_lead_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_lead_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_lead_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_lead_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_lead_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_lead_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_lead_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_lead_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_lead_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_lead_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_lead_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -9077,7 +8939,6 @@ tl_week = {
 							remove_variable = tl_copper_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] copper il=[THIS.GetCountry.MakeScope.Var('tl_copper_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_copper_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_copper_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_copper_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_copper_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_copper_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_copper_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_copper_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_copper_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_copper_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_copper_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_copper_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_copper_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_copper_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_copper_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_copper_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -9212,7 +9073,6 @@ tl_week = {
 							remove_variable = tl_hardwood_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] hardwood il=[THIS.GetCountry.MakeScope.Var('tl_hardwood_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_hardwood_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_hardwood_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_hardwood_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_hardwood_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_hardwood_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_hardwood_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_hardwood_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_hardwood_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_hardwood_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_hardwood_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_hardwood_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_hardwood_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_hardwood_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -9347,7 +9207,6 @@ tl_week = {
 							remove_variable = tl_rubber_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] rubber il=[THIS.GetCountry.MakeScope.Var('tl_rubber_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_rubber_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_rubber_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_rubber_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_rubber_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_rubber_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_rubber_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_rubber_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_rubber_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_rubber_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_rubber_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_rubber_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_rubber_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_rubber_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_rubber_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_rubber_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -9482,7 +9341,6 @@ tl_week = {
 							remove_variable = tl_oil_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] oil il=[THIS.GetCountry.MakeScope.Var('tl_oil_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_oil_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_oil_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_oil_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_oil_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_oil_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_oil_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_oil_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_oil_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_oil_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_oil_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_oil_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_oil_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_oil_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_oil_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_oil_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -9617,7 +9475,6 @@ tl_week = {
 							remove_variable = tl_engines_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] engines il=[THIS.GetCountry.MakeScope.Var('tl_engines_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_engines_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_engines_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_engines_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_engines_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_engines_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_engines_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_engines_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_engines_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_engines_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_engines_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_engines_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_engines_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_engines_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_engines_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_engines_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -9752,7 +9609,6 @@ tl_week = {
 							remove_variable = tl_steel_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] steel il=[THIS.GetCountry.MakeScope.Var('tl_steel_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_steel_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_steel_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_steel_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_steel_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_steel_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_steel_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_steel_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_steel_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_steel_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_steel_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_steel_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_steel_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_steel_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_steel_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_steel_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -9887,7 +9743,6 @@ tl_week = {
 							remove_variable = tl_glass_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] glass il=[THIS.GetCountry.MakeScope.Var('tl_glass_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_glass_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_glass_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_glass_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_glass_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_glass_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_glass_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_glass_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_glass_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_glass_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_glass_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_glass_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_glass_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_glass_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_glass_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_glass_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10022,7 +9877,6 @@ tl_week = {
 							remove_variable = tl_fertilizer_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] fertilizer il=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10157,7 +10011,6 @@ tl_week = {
 							remove_variable = tl_tools_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] tools il=[THIS.GetCountry.MakeScope.Var('tl_tools_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_tools_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_tools_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_tools_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_tools_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_tools_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_tools_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_tools_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_tools_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_tools_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_tools_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_tools_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_tools_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_tools_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_tools_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_tools_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10292,7 +10145,6 @@ tl_week = {
 							remove_variable = tl_explosives_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] explosives il=[THIS.GetCountry.MakeScope.Var('tl_explosives_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_explosives_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_explosives_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_explosives_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_explosives_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_explosives_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_explosives_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_explosives_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_explosives_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_explosives_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_explosives_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_explosives_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_explosives_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_explosives_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_explosives_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_explosives_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10427,7 +10279,6 @@ tl_week = {
 							remove_variable = tl_porcelain_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] porcelain il=[THIS.GetCountry.MakeScope.Var('tl_porcelain_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_porcelain_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_porcelain_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_porcelain_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_porcelain_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_porcelain_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_porcelain_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_porcelain_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_porcelain_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_porcelain_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_porcelain_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_porcelain_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_porcelain_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_porcelain_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10562,7 +10413,6 @@ tl_week = {
 							remove_variable = tl_meat_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] meat il=[THIS.GetCountry.MakeScope.Var('tl_meat_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_meat_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_meat_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_meat_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_meat_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_meat_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_meat_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_meat_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_meat_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_meat_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_meat_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_meat_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_meat_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_meat_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_meat_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_meat_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10697,7 +10547,6 @@ tl_week = {
 							remove_variable = tl_fruit_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] fruit il=[THIS.GetCountry.MakeScope.Var('tl_fruit_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_fruit_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_fruit_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_fruit_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_fruit_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_fruit_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_fruit_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_fruit_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_fruit_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_fruit_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_fruit_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_fruit_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_fruit_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_fruit_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_fruit_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_fruit_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10832,7 +10681,6 @@ tl_week = {
 							remove_variable = tl_liquor_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] liquor il=[THIS.GetCountry.MakeScope.Var('tl_liquor_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_liquor_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_liquor_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_liquor_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_liquor_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_liquor_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_liquor_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_liquor_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_liquor_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_liquor_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_liquor_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_liquor_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_liquor_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_liquor_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_liquor_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_liquor_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -10967,7 +10815,6 @@ tl_week = {
 							remove_variable = tl_wine_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] wine il=[THIS.GetCountry.MakeScope.Var('tl_wine_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_wine_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_wine_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_wine_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_wine_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_wine_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_wine_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_wine_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_wine_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_wine_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_wine_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_wine_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_wine_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_wine_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_wine_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_wine_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -11102,7 +10949,6 @@ tl_week = {
 							remove_variable = tl_tea_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] tea il=[THIS.GetCountry.MakeScope.Var('tl_tea_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_tea_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_tea_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_tea_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_tea_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_tea_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_tea_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_tea_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_tea_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_tea_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_tea_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_tea_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_tea_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_tea_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_tea_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_tea_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -11237,7 +11083,6 @@ tl_week = {
 							remove_variable = tl_coffee_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] coffee il=[THIS.GetCountry.MakeScope.Var('tl_coffee_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_coffee_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_coffee_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_coffee_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_coffee_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_coffee_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_coffee_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_coffee_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_coffee_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_coffee_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_coffee_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_coffee_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_coffee_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_coffee_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_coffee_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_coffee_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -11372,7 +11217,6 @@ tl_week = {
 							remove_variable = tl_sugar_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] sugar il=[THIS.GetCountry.MakeScope.Var('tl_sugar_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_sugar_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_sugar_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_sugar_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_sugar_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_sugar_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_sugar_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_sugar_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_sugar_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_sugar_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_sugar_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_sugar_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_sugar_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_sugar_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_sugar_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_sugar_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -11507,7 +11351,6 @@ tl_week = {
 							remove_variable = tl_tobacco_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] tobacco il=[THIS.GetCountry.MakeScope.Var('tl_tobacco_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_tobacco_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_tobacco_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_tobacco_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_tobacco_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_tobacco_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_tobacco_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_tobacco_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_tobacco_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_tobacco_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_tobacco_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_tobacco_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_tobacco_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_tobacco_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -11642,7 +11485,6 @@ tl_week = {
 							remove_variable = tl_opium_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] opium il=[THIS.GetCountry.MakeScope.Var('tl_opium_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_opium_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_opium_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_opium_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_opium_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_opium_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_opium_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_opium_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_opium_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_opium_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_opium_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_opium_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_opium_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_opium_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_opium_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_opium_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -11777,7 +11619,6 @@ tl_week = {
 							remove_variable = tl_automobiles_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] automobiles il=[THIS.GetCountry.MakeScope.Var('tl_automobiles_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_automobiles_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_automobiles_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_automobiles_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_automobiles_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_automobiles_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_automobiles_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_automobiles_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_automobiles_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_automobiles_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_automobiles_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_automobiles_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_automobiles_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_automobiles_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -11912,7 +11753,6 @@ tl_week = {
 							remove_variable = tl_telephones_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] telephones il=[THIS.GetCountry.MakeScope.Var('tl_telephones_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_telephones_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_telephones_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_telephones_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_telephones_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_telephones_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_telephones_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_telephones_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_telephones_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_telephones_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_telephones_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_telephones_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_telephones_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_telephones_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_telephones_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_telephones_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -12047,7 +11887,6 @@ tl_week = {
 							remove_variable = tl_radios_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] radios il=[THIS.GetCountry.MakeScope.Var('tl_radios_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_radios_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_radios_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_radios_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_radios_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_radios_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_radios_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_radios_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_radios_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_radios_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_radios_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_radios_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_radios_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_radios_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_radios_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_radios_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -12182,7 +12021,6 @@ tl_week = {
 							remove_variable = tl_luxury_clothes_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] luxury_clothes il=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -12317,7 +12155,6 @@ tl_week = {
 							remove_variable = tl_luxury_furniture_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] luxury_furniture il=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -12452,7 +12289,6 @@ tl_week = {
 							remove_variable = tl_gold_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] gold il=[THIS.GetCountry.MakeScope.Var('tl_gold_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_gold_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_gold_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_gold_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_gold_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_gold_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_gold_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_gold_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_gold_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_gold_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_gold_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_gold_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_gold_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_gold_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_gold_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_gold_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -12587,7 +12423,6 @@ tl_week = {
 							remove_variable = tl_fine_art_er
 						}
 					}
-					debug_log = "tl ROW [TimeKeeper.GetCurrentDate.GetString] fine_art il=[THIS.GetCountry.MakeScope.Var('tl_fine_art_il').GetValue|0] el=[THIS.GetCountry.MakeScope.Var('tl_fine_art_el').GetValue|0] ir=[THIS.GetCountry.MakeScope.Var('tl_fine_art_ir').GetValue|3] er=[THIS.GetCountry.MakeScope.Var('tl_fine_art_er').GetValue|3] imp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_imp').GetValue|0] imp_m=[THIS.GetCountry.MakeScope.Var('tl_fine_art_imp_m').GetValue|0] exp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_exp').GetValue|0] exp_m=[THIS.GetCountry.MakeScope.Var('tl_fine_art_exp_m').GetValue|0] pd=[THIS.GetCountry.MakeScope.Var('tl_fine_art_pd').GetValue|3] pd_m=[THIS.GetCountry.MakeScope.Var('tl_fine_art_pd_m').GetValue|3] bo=[THIS.GetCountry.MakeScope.Var('tl_fine_art_bo').GetValue|0] so=[THIS.GetCountry.MakeScope.Var('tl_fine_art_so').GetValue|0] cons=[THIS.GetCountry.MakeScope.Var('tl_fine_art_cons').GetValue|0] prod=[THIS.GetCountry.MakeScope.Var('tl_fine_art_prod').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tl_fine_art_sh').GetValue|3] rn=[THIS.GetCountry.MakeScope.Var('tl_fine_art_rn').GetValue|0]"
 				}
 				else = {
 					if = {
@@ -12601,21 +12436,17 @@ tl_week = {
 			}
 			if = {
 				limit = { var:tl_e_nomg > 0 }
-				debug_log = "tl ERR [TimeKeeper.GetCurrentDate.GetString] nomg [THIS.GetCountry.MakeScope.Var('tl_e_nomg').GetValue|0]"
 			}
 		}
 		else = {
 			set_variable = { name = tl_not_owner value = 1 }
-			debug_log = "tl ERR [TimeKeeper.GetCurrentDate.GetString] no-market"
 		}
 		change_variable = { name = tl_scan_gen add = 1 }
 		set_variable = { name = tl_scan_due value = var:tl_scan_gen }
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S1 1.0 12:54 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S1 1.0 12:54 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0]"
 		}
 	}
 }
@@ -14322,7 +14153,6 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S1 1.0 12:54 cleaned=[THIS.GetCountry.MakeScope.Var('tl_cl').GetValue|0]"
 	remove_variable = tl_cl
 	tl_week = yes
 }

@@ -13,7 +13,6 @@ tl_pin = {
 			limit = { NOT = { is_target_in_global_variable_list = { name = tl_pinned target = scope:g } } }
 			add_to_global_variable_list = { name = tl_pinned target = scope:g }
 		}
-		debug_log = "tl PIN [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetName]"
 	}
 }
 
@@ -669,6 +668,5 @@ tl_unpin = {
 			add_to_global_variable_list = { name = tl_pinned target = g:fine_art }
 			remove_variable = tl_pk_fine_art
 		}
-		debug_log = "tl UNPIN [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetName]"
 	}
 }
