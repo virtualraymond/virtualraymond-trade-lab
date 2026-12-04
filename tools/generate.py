@@ -10,7 +10,7 @@ Usage: python tools\\generate.py [--target DIR] [--prod] [--game GAMEDIR] [--onl
 """
 import os, re, sys, json
 
-BUILD = "S1 1.6 14:08"
+BUILD = "S1 1.7 14:20"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -721,28 +721,55 @@ def building_groups_map():
                 out[m.group(1)] = (g.group(1), os.path.basename(f))
     return out
 
+def group_funding():
+    """Resolve `is_government_funded` per building group from common/building_groups/*.txt, inheriting through
+    parent_group (documented flag; e.g. 00_building_groups.txt: bg_government :467 yes, bg_public_infrastructure :628 yes,
+    bg_construction :640 yes, bg_private_infrastructure :652 NO (railway, port), bg_canals :664 yes, bg_military :686 yes)."""
+    import glob
+    par, own = {}, {}
+    for f in sorted(glob.glob(os.path.join(GAME, "common", "building_groups", "*.txt"))):
+        t = open(f, encoding="utf-8-sig").read()
+        ms = list(re.finditer(r"^(bg_\w+) = \{", t, re.M))
+        for i, m in enumerate(ms):
+            seg = t[m.end():(ms[i + 1].start() if i + 1 < len(ms) else len(t))]
+            p = re.search(r"^\s*parent_group = (\w+)", seg, re.M)
+            v = re.search(r"^\s*is_government_funded = (yes|no)", seg, re.M)
+            if p: par[m.group(1)] = p.group(1)
+            if v: own[m.group(1)] = (v.group(1) == "yes")
+    def funded(g, depth=0):
+        if g in own: return own[g]
+        if g in par and depth < 20: return funded(par[g], depth + 1)
+        return False
+    return funded
+
 BGMAP = building_groups_map()
-CLASS1 = sorted(b for b, (g, f) in BGMAP.items() if g in CLASS1_GROUPS)
+GROUP_FUNDED = group_funding()
+# S1 1.7: class 1 = every building whose group is government-funded per the game's own flag (not a hand-picked list),
+# except construction (class 2). The old CLASS1_GROUPS hand list (kept above for history) left canals, skyscrapers and
+# monuments (bg_government children) in class 3.
+CLASS1 = sorted(b for b, (g, f) in BGMAP.items() if GROUP_FUNDED(g) and b not in CLASS2_TYPES)
 for _b in ("building_government_administration", "building_university", "building_army_logistics_center",
-           "building_naval_fortification", "building_naval_logistics_center"):
+           "building_naval_fortification", "building_naval_logistics_center", "building_suez_canal", "building_skyscraper"):
     assert _b in CLASS1, _b
-assert "building_skyscraper" not in CLASS1 and "building_construction_sector" in BGMAP
+for _b in ("building_railway", "building_port", "building_power_plant", "building_trade_center"):
+    assert _b not in CLASS1, _b
+assert "building_construction_sector" in BGMAP and GROUP_FUNDED(BGMAP["building_construction_sector"][0])
 
 def class_comment():
     c = ["# Building classes (generated from GAME common/buildings/*.txt building_group; mapping):",
-         "#   class 1 (treasury: government/military) groups: " + ", ".join(CLASS1_GROUPS)]
+         "#   class 1 (treasury): every building whose building_group resolves to is_government_funded = yes (inherited via parent_group), minus construction"]
     for b in CLASS1:
         c.append("#     %-40s %s (%s)" % (b, BGMAP[b][0], BGMAP[b][1]))
     c.append("#   class 2 (construction): " + ", ".join(CLASS2_TYPES) + " (%s)" % BGMAP["building_construction_sector"][0])
-    c.append("#   class 3: everything else (railway, port, power plant, canal, skyscraper, trade center, monuments, ...)")
+    c.append("#   class 3: everything not government-funded (railway, port, power plant, trade center, ...)")
     return "\n".join(c) + "\n"
 
 
 # REC3: class-3 sub-buckets by building key (cites: common/buildings/11_private_infrastructure.txt:3 building_port, :51 building_railway,
 # :338 building_trade_center; 06_urban_center.txt:96 building_power_plant; 07_government.txt:163 building_skyscraper;
 # 10_canals.txt:1/:50/:99 building_suez_canal/building_panama_canal/building_kiel_canal).
+# S1 1.7: skyscraper and canals are class 1 now (their groups are is_government_funded), so no REC3 buckets for them.
 REC3_TYPES = [("rail", ["building_railway"]), ("port", ["building_port"]), ("power", ["building_power_plant"]),
-              ("sky", ["building_skyscraper"]), ("canal", ["building_suez_canal", "building_panama_canal", "building_kiel_canal"]),
               ("trade", ["building_trade_center"])]
 REC3_NAMES = [n for n, _ in REC3_TYPES] + ["other"]
 for _n, _ts in REC3_TYPES:

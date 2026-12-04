@@ -160,7 +160,7 @@ types tl_level_bar_types
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
 				visible = "[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]"
-				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build S1 1.6 14:08"
+				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build S1 1.7 14:20"
 			}
 		}
 	}
@@ -323,7 +323,7 @@ types tl_level_bar_types
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
 				visible = "[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]"
-				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build S1 1.6 14:08"
+				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build S1 1.7 14:20"
 			}
 		}
 	}
