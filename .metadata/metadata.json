@@ -1,0 +1,33 @@
+{
+  "name": "Trade Lab",
+  "id": "raymond.trade_lab",
+  "version": "1.0.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Tariff/subvention observatory (read-only)",
+  "tags": [
+    "Utilities"
+  ],
+  "relationships": [
+    {
+      "rel_type": "load_after",
+      "id": "3357811223",
+      "display_name": "Supply Chain Semi-Auto Builder",
+      "resource_type": "mod"
+    },
+    {
+      "rel_type": "load_after",
+      "id": "3724865565",
+      "display_name": "GORA UI+",
+      "resource_type": "mod"
+    },
+    {
+      "rel_type": "load_after",
+      "id": "3814823352",
+      "display_name": "Smart Treaties",
+      "resource_type": "mod"
+    }
+  ],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

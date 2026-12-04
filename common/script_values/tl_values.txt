@@ -1,0 +1,33 @@
+﻿# Readers over the saved market-goods scope scope:tl_mg (probe-proven pattern). cheaper = -pricier (settled), no reader.
+tl_v_imports = {
+	value = 0
+	scope:tl_mg = { add = market_goods_imports }
+}
+tl_v_exports = {
+	value = 0
+	scope:tl_mg = { add = market_goods_exports }
+}
+tl_v_buy_orders = {
+	value = 0
+	scope:tl_mg = { add = market_goods_buy_orders }
+}
+tl_v_sell_orders = {
+	value = 0
+	scope:tl_mg = { add = market_goods_sell_orders }
+}
+tl_v_pricier = {
+	value = 0
+	scope:tl_mg = { add = market_goods_pricier }
+}
+tl_v_consumption = {
+	value = 0
+	scope:tl_mg = { add = market_goods_consumption }
+}
+tl_v_production = {
+	value = 0
+	scope:tl_mg = { add = market_goods_production }
+}
+tl_v_shortage_ratio = {
+	value = 0
+	scope:tl_mg = { add = market_goods_shortage_ratio }
+}

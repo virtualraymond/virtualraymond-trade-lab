@@ -1,0 +1,47 @@
+﻿# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273)
+@tl_widget_width = 504
+
+types tl_widget_types
+{
+	type tl_row = widget {
+		size = { @tl_widget_width 20 }
+		block "row_visible" {}
+
+		textbox = {
+			size = { 100% 100% }
+			align = nobaseline
+			fontsize = 14
+			block "row_text" {}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "tl_scorecard"
+	direction = vertical
+	parentanchor = hcenter
+	visible = "[JournalEntry.GetCountry.IsValid]"
+	spacing = 2
+	margin = { 0 5 }
+
+	divider_clean = {}
+
+	tl_row = {
+		blockoverride "row_text" {
+			raw_text = "Trade Lab S1 1.0 12:54"
+		}
+	}
+	tl_row = {
+		blockoverride "row_text" {
+			raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]"
+		}
+	}
+	tl_row = {
+		blockoverride "row_visible" {
+			visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_not_owner').IsSet]"
+		}
+		blockoverride "row_text" {
+			raw_text = "Not market owner"
+		}
+	}
+}

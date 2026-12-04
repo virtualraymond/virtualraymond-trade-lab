@@ -1,0 +1,674 @@
+﻿tl_boot = {
+	scope = country
+	is_shown = { NOT = { has_variable = tl_s1_booted } }
+	effect = {
+		tl_boot = yes
+	}
+}
+
+tl_pin = {
+	scope = country
+	effect = {
+		if = {
+			limit = { NOT = { is_target_in_global_variable_list = { name = tl_pinned target = scope:g } } }
+			add_to_global_variable_list = { name = tl_pinned target = scope:g }
+		}
+		debug_log = "tl PIN [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetName]"
+	}
+}
+
+tl_unpin = {
+	scope = country
+	effect = {
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:ammunition }
+				NOT = { scope:g = g:ammunition }
+			}
+			set_variable = { name = tl_pk_ammunition value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:small_arms }
+				NOT = { scope:g = g:small_arms }
+			}
+			set_variable = { name = tl_pk_small_arms value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:artillery }
+				NOT = { scope:g = g:artillery }
+			}
+			set_variable = { name = tl_pk_artillery value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:tanks }
+				NOT = { scope:g = g:tanks }
+			}
+			set_variable = { name = tl_pk_tanks value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:aeroplanes }
+				NOT = { scope:g = g:aeroplanes }
+			}
+			set_variable = { name = tl_pk_aeroplanes value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:manowars }
+				NOT = { scope:g = g:manowars }
+			}
+			set_variable = { name = tl_pk_manowars value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:ironclads }
+				NOT = { scope:g = g:ironclads }
+			}
+			set_variable = { name = tl_pk_ironclads value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:grain }
+				NOT = { scope:g = g:grain }
+			}
+			set_variable = { name = tl_pk_grain value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:fish }
+				NOT = { scope:g = g:fish }
+			}
+			set_variable = { name = tl_pk_fish value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:fabric }
+				NOT = { scope:g = g:fabric }
+			}
+			set_variable = { name = tl_pk_fabric value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:wood }
+				NOT = { scope:g = g:wood }
+			}
+			set_variable = { name = tl_pk_wood value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:groceries }
+				NOT = { scope:g = g:groceries }
+			}
+			set_variable = { name = tl_pk_groceries value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:clothes }
+				NOT = { scope:g = g:clothes }
+			}
+			set_variable = { name = tl_pk_clothes value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:furniture }
+				NOT = { scope:g = g:furniture }
+			}
+			set_variable = { name = tl_pk_furniture value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:paper }
+				NOT = { scope:g = g:paper }
+			}
+			set_variable = { name = tl_pk_paper value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:services }
+				NOT = { scope:g = g:services }
+			}
+			set_variable = { name = tl_pk_services value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:transportation }
+				NOT = { scope:g = g:transportation }
+			}
+			set_variable = { name = tl_pk_transportation value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:electricity }
+				NOT = { scope:g = g:electricity }
+			}
+			set_variable = { name = tl_pk_electricity value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:merchant_marine }
+				NOT = { scope:g = g:merchant_marine }
+			}
+			set_variable = { name = tl_pk_merchant_marine value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:clippers }
+				NOT = { scope:g = g:clippers }
+			}
+			set_variable = { name = tl_pk_clippers value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:steamers }
+				NOT = { scope:g = g:steamers }
+			}
+			set_variable = { name = tl_pk_steamers value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:silk }
+				NOT = { scope:g = g:silk }
+			}
+			set_variable = { name = tl_pk_silk value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:dye }
+				NOT = { scope:g = g:dye }
+			}
+			set_variable = { name = tl_pk_dye value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:sulfur }
+				NOT = { scope:g = g:sulfur }
+			}
+			set_variable = { name = tl_pk_sulfur value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:coal }
+				NOT = { scope:g = g:coal }
+			}
+			set_variable = { name = tl_pk_coal value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:iron }
+				NOT = { scope:g = g:iron }
+			}
+			set_variable = { name = tl_pk_iron value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:lead }
+				NOT = { scope:g = g:lead }
+			}
+			set_variable = { name = tl_pk_lead value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:copper }
+				NOT = { scope:g = g:copper }
+			}
+			set_variable = { name = tl_pk_copper value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:hardwood }
+				NOT = { scope:g = g:hardwood }
+			}
+			set_variable = { name = tl_pk_hardwood value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:rubber }
+				NOT = { scope:g = g:rubber }
+			}
+			set_variable = { name = tl_pk_rubber value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:oil }
+				NOT = { scope:g = g:oil }
+			}
+			set_variable = { name = tl_pk_oil value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:engines }
+				NOT = { scope:g = g:engines }
+			}
+			set_variable = { name = tl_pk_engines value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:steel }
+				NOT = { scope:g = g:steel }
+			}
+			set_variable = { name = tl_pk_steel value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:glass }
+				NOT = { scope:g = g:glass }
+			}
+			set_variable = { name = tl_pk_glass value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:fertilizer }
+				NOT = { scope:g = g:fertilizer }
+			}
+			set_variable = { name = tl_pk_fertilizer value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:tools }
+				NOT = { scope:g = g:tools }
+			}
+			set_variable = { name = tl_pk_tools value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:explosives }
+				NOT = { scope:g = g:explosives }
+			}
+			set_variable = { name = tl_pk_explosives value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:porcelain }
+				NOT = { scope:g = g:porcelain }
+			}
+			set_variable = { name = tl_pk_porcelain value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:meat }
+				NOT = { scope:g = g:meat }
+			}
+			set_variable = { name = tl_pk_meat value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:fruit }
+				NOT = { scope:g = g:fruit }
+			}
+			set_variable = { name = tl_pk_fruit value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:liquor }
+				NOT = { scope:g = g:liquor }
+			}
+			set_variable = { name = tl_pk_liquor value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:wine }
+				NOT = { scope:g = g:wine }
+			}
+			set_variable = { name = tl_pk_wine value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:tea }
+				NOT = { scope:g = g:tea }
+			}
+			set_variable = { name = tl_pk_tea value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:coffee }
+				NOT = { scope:g = g:coffee }
+			}
+			set_variable = { name = tl_pk_coffee value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:sugar }
+				NOT = { scope:g = g:sugar }
+			}
+			set_variable = { name = tl_pk_sugar value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:tobacco }
+				NOT = { scope:g = g:tobacco }
+			}
+			set_variable = { name = tl_pk_tobacco value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:opium }
+				NOT = { scope:g = g:opium }
+			}
+			set_variable = { name = tl_pk_opium value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:automobiles }
+				NOT = { scope:g = g:automobiles }
+			}
+			set_variable = { name = tl_pk_automobiles value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:telephones }
+				NOT = { scope:g = g:telephones }
+			}
+			set_variable = { name = tl_pk_telephones value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:radios }
+				NOT = { scope:g = g:radios }
+			}
+			set_variable = { name = tl_pk_radios value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_clothes }
+				NOT = { scope:g = g:luxury_clothes }
+			}
+			set_variable = { name = tl_pk_luxury_clothes value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_furniture }
+				NOT = { scope:g = g:luxury_furniture }
+			}
+			set_variable = { name = tl_pk_luxury_furniture value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:gold }
+				NOT = { scope:g = g:gold }
+			}
+			set_variable = { name = tl_pk_gold value = 1 }
+		}
+		if = {
+			limit = {
+				is_target_in_global_variable_list = { name = tl_pinned target = g:fine_art }
+				NOT = { scope:g = g:fine_art }
+			}
+			set_variable = { name = tl_pk_fine_art value = 1 }
+		}
+		clear_global_variable_list = tl_pinned
+		if = {
+			limit = { has_variable = tl_pk_ammunition }
+			add_to_global_variable_list = { name = tl_pinned target = g:ammunition }
+			remove_variable = tl_pk_ammunition
+		}
+		if = {
+			limit = { has_variable = tl_pk_small_arms }
+			add_to_global_variable_list = { name = tl_pinned target = g:small_arms }
+			remove_variable = tl_pk_small_arms
+		}
+		if = {
+			limit = { has_variable = tl_pk_artillery }
+			add_to_global_variable_list = { name = tl_pinned target = g:artillery }
+			remove_variable = tl_pk_artillery
+		}
+		if = {
+			limit = { has_variable = tl_pk_tanks }
+			add_to_global_variable_list = { name = tl_pinned target = g:tanks }
+			remove_variable = tl_pk_tanks
+		}
+		if = {
+			limit = { has_variable = tl_pk_aeroplanes }
+			add_to_global_variable_list = { name = tl_pinned target = g:aeroplanes }
+			remove_variable = tl_pk_aeroplanes
+		}
+		if = {
+			limit = { has_variable = tl_pk_manowars }
+			add_to_global_variable_list = { name = tl_pinned target = g:manowars }
+			remove_variable = tl_pk_manowars
+		}
+		if = {
+			limit = { has_variable = tl_pk_ironclads }
+			add_to_global_variable_list = { name = tl_pinned target = g:ironclads }
+			remove_variable = tl_pk_ironclads
+		}
+		if = {
+			limit = { has_variable = tl_pk_grain }
+			add_to_global_variable_list = { name = tl_pinned target = g:grain }
+			remove_variable = tl_pk_grain
+		}
+		if = {
+			limit = { has_variable = tl_pk_fish }
+			add_to_global_variable_list = { name = tl_pinned target = g:fish }
+			remove_variable = tl_pk_fish
+		}
+		if = {
+			limit = { has_variable = tl_pk_fabric }
+			add_to_global_variable_list = { name = tl_pinned target = g:fabric }
+			remove_variable = tl_pk_fabric
+		}
+		if = {
+			limit = { has_variable = tl_pk_wood }
+			add_to_global_variable_list = { name = tl_pinned target = g:wood }
+			remove_variable = tl_pk_wood
+		}
+		if = {
+			limit = { has_variable = tl_pk_groceries }
+			add_to_global_variable_list = { name = tl_pinned target = g:groceries }
+			remove_variable = tl_pk_groceries
+		}
+		if = {
+			limit = { has_variable = tl_pk_clothes }
+			add_to_global_variable_list = { name = tl_pinned target = g:clothes }
+			remove_variable = tl_pk_clothes
+		}
+		if = {
+			limit = { has_variable = tl_pk_furniture }
+			add_to_global_variable_list = { name = tl_pinned target = g:furniture }
+			remove_variable = tl_pk_furniture
+		}
+		if = {
+			limit = { has_variable = tl_pk_paper }
+			add_to_global_variable_list = { name = tl_pinned target = g:paper }
+			remove_variable = tl_pk_paper
+		}
+		if = {
+			limit = { has_variable = tl_pk_services }
+			add_to_global_variable_list = { name = tl_pinned target = g:services }
+			remove_variable = tl_pk_services
+		}
+		if = {
+			limit = { has_variable = tl_pk_transportation }
+			add_to_global_variable_list = { name = tl_pinned target = g:transportation }
+			remove_variable = tl_pk_transportation
+		}
+		if = {
+			limit = { has_variable = tl_pk_electricity }
+			add_to_global_variable_list = { name = tl_pinned target = g:electricity }
+			remove_variable = tl_pk_electricity
+		}
+		if = {
+			limit = { has_variable = tl_pk_merchant_marine }
+			add_to_global_variable_list = { name = tl_pinned target = g:merchant_marine }
+			remove_variable = tl_pk_merchant_marine
+		}
+		if = {
+			limit = { has_variable = tl_pk_clippers }
+			add_to_global_variable_list = { name = tl_pinned target = g:clippers }
+			remove_variable = tl_pk_clippers
+		}
+		if = {
+			limit = { has_variable = tl_pk_steamers }
+			add_to_global_variable_list = { name = tl_pinned target = g:steamers }
+			remove_variable = tl_pk_steamers
+		}
+		if = {
+			limit = { has_variable = tl_pk_silk }
+			add_to_global_variable_list = { name = tl_pinned target = g:silk }
+			remove_variable = tl_pk_silk
+		}
+		if = {
+			limit = { has_variable = tl_pk_dye }
+			add_to_global_variable_list = { name = tl_pinned target = g:dye }
+			remove_variable = tl_pk_dye
+		}
+		if = {
+			limit = { has_variable = tl_pk_sulfur }
+			add_to_global_variable_list = { name = tl_pinned target = g:sulfur }
+			remove_variable = tl_pk_sulfur
+		}
+		if = {
+			limit = { has_variable = tl_pk_coal }
+			add_to_global_variable_list = { name = tl_pinned target = g:coal }
+			remove_variable = tl_pk_coal
+		}
+		if = {
+			limit = { has_variable = tl_pk_iron }
+			add_to_global_variable_list = { name = tl_pinned target = g:iron }
+			remove_variable = tl_pk_iron
+		}
+		if = {
+			limit = { has_variable = tl_pk_lead }
+			add_to_global_variable_list = { name = tl_pinned target = g:lead }
+			remove_variable = tl_pk_lead
+		}
+		if = {
+			limit = { has_variable = tl_pk_copper }
+			add_to_global_variable_list = { name = tl_pinned target = g:copper }
+			remove_variable = tl_pk_copper
+		}
+		if = {
+			limit = { has_variable = tl_pk_hardwood }
+			add_to_global_variable_list = { name = tl_pinned target = g:hardwood }
+			remove_variable = tl_pk_hardwood
+		}
+		if = {
+			limit = { has_variable = tl_pk_rubber }
+			add_to_global_variable_list = { name = tl_pinned target = g:rubber }
+			remove_variable = tl_pk_rubber
+		}
+		if = {
+			limit = { has_variable = tl_pk_oil }
+			add_to_global_variable_list = { name = tl_pinned target = g:oil }
+			remove_variable = tl_pk_oil
+		}
+		if = {
+			limit = { has_variable = tl_pk_engines }
+			add_to_global_variable_list = { name = tl_pinned target = g:engines }
+			remove_variable = tl_pk_engines
+		}
+		if = {
+			limit = { has_variable = tl_pk_steel }
+			add_to_global_variable_list = { name = tl_pinned target = g:steel }
+			remove_variable = tl_pk_steel
+		}
+		if = {
+			limit = { has_variable = tl_pk_glass }
+			add_to_global_variable_list = { name = tl_pinned target = g:glass }
+			remove_variable = tl_pk_glass
+		}
+		if = {
+			limit = { has_variable = tl_pk_fertilizer }
+			add_to_global_variable_list = { name = tl_pinned target = g:fertilizer }
+			remove_variable = tl_pk_fertilizer
+		}
+		if = {
+			limit = { has_variable = tl_pk_tools }
+			add_to_global_variable_list = { name = tl_pinned target = g:tools }
+			remove_variable = tl_pk_tools
+		}
+		if = {
+			limit = { has_variable = tl_pk_explosives }
+			add_to_global_variable_list = { name = tl_pinned target = g:explosives }
+			remove_variable = tl_pk_explosives
+		}
+		if = {
+			limit = { has_variable = tl_pk_porcelain }
+			add_to_global_variable_list = { name = tl_pinned target = g:porcelain }
+			remove_variable = tl_pk_porcelain
+		}
+		if = {
+			limit = { has_variable = tl_pk_meat }
+			add_to_global_variable_list = { name = tl_pinned target = g:meat }
+			remove_variable = tl_pk_meat
+		}
+		if = {
+			limit = { has_variable = tl_pk_fruit }
+			add_to_global_variable_list = { name = tl_pinned target = g:fruit }
+			remove_variable = tl_pk_fruit
+		}
+		if = {
+			limit = { has_variable = tl_pk_liquor }
+			add_to_global_variable_list = { name = tl_pinned target = g:liquor }
+			remove_variable = tl_pk_liquor
+		}
+		if = {
+			limit = { has_variable = tl_pk_wine }
+			add_to_global_variable_list = { name = tl_pinned target = g:wine }
+			remove_variable = tl_pk_wine
+		}
+		if = {
+			limit = { has_variable = tl_pk_tea }
+			add_to_global_variable_list = { name = tl_pinned target = g:tea }
+			remove_variable = tl_pk_tea
+		}
+		if = {
+			limit = { has_variable = tl_pk_coffee }
+			add_to_global_variable_list = { name = tl_pinned target = g:coffee }
+			remove_variable = tl_pk_coffee
+		}
+		if = {
+			limit = { has_variable = tl_pk_sugar }
+			add_to_global_variable_list = { name = tl_pinned target = g:sugar }
+			remove_variable = tl_pk_sugar
+		}
+		if = {
+			limit = { has_variable = tl_pk_tobacco }
+			add_to_global_variable_list = { name = tl_pinned target = g:tobacco }
+			remove_variable = tl_pk_tobacco
+		}
+		if = {
+			limit = { has_variable = tl_pk_opium }
+			add_to_global_variable_list = { name = tl_pinned target = g:opium }
+			remove_variable = tl_pk_opium
+		}
+		if = {
+			limit = { has_variable = tl_pk_automobiles }
+			add_to_global_variable_list = { name = tl_pinned target = g:automobiles }
+			remove_variable = tl_pk_automobiles
+		}
+		if = {
+			limit = { has_variable = tl_pk_telephones }
+			add_to_global_variable_list = { name = tl_pinned target = g:telephones }
+			remove_variable = tl_pk_telephones
+		}
+		if = {
+			limit = { has_variable = tl_pk_radios }
+			add_to_global_variable_list = { name = tl_pinned target = g:radios }
+			remove_variable = tl_pk_radios
+		}
+		if = {
+			limit = { has_variable = tl_pk_luxury_clothes }
+			add_to_global_variable_list = { name = tl_pinned target = g:luxury_clothes }
+			remove_variable = tl_pk_luxury_clothes
+		}
+		if = {
+			limit = { has_variable = tl_pk_luxury_furniture }
+			add_to_global_variable_list = { name = tl_pinned target = g:luxury_furniture }
+			remove_variable = tl_pk_luxury_furniture
+		}
+		if = {
+			limit = { has_variable = tl_pk_gold }
+			add_to_global_variable_list = { name = tl_pinned target = g:gold }
+			remove_variable = tl_pk_gold
+		}
+		if = {
+			limit = { has_variable = tl_pk_fine_art }
+			add_to_global_variable_list = { name = tl_pinned target = g:fine_art }
+			remove_variable = tl_pk_fine_art
+		}
+		debug_log = "tl UNPIN [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetName]"
+	}
+}

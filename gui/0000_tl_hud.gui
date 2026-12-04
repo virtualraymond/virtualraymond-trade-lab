@@ -1,0 +1,48 @@
+﻿# Trade Lab HUD hook: vanilla tick_of_day_icon (gui/timemanip.gui:77-104, 1.15.3) + boot worker. Scanner arrives in step 2.
+types tl_hud_types
+{
+	type tick_of_day_icon = widget {
+		size = { 13 13 }
+		parentanchor = vcenter|right
+		icon = {
+			size = { 13 13 }
+			visible = "[EqualTo_int32(TimeKeeper.GetTickOfDay,'(int32)0')]"
+			tooltip = "HOUR_NIGHT"
+			texture = "gfx/interface/icons/generic_icons/timekeeper_night.dds"
+		}
+		icon = {
+			size = { 13 13 } 
+			visible = "[EqualTo_int32(TimeKeeper.GetTickOfDay,'(int32)1')]"
+			tooltip = "HOUR_MORNING"
+			texture = "gfx/interface/icons/generic_icons/timekeeper_morning.dds"
+		}
+		icon = {
+			size = { 13 13 }
+			visible = "[EqualTo_int32(TimeKeeper.GetTickOfDay,'(int32)2')]"
+			tooltip = "HOUR_AFTERNOON"
+			texture = "gfx/interface/icons/generic_icons/timekeeper_afternoon.dds" 
+		}
+		icon = {
+			size = { 13 13 }
+			visible = "[EqualTo_int32(TimeKeeper.GetTickOfDay,'(int32)3')]"
+			tooltip = "HOUR_EVENING"
+			texture = "gfx/interface/icons/generic_icons/timekeeper_evening.dds"
+		}
+
+		# ---- tl boot worker (invisible, one shot while tl_s1_booted is unset) ----
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(Not(GetPlayer.MakeScope.Var('tl_s1_booted').IsSet), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_boot_a
+						trigger_on_create = yes
+						on_start = "[GetScriptedGui('tl_boot').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+	}
+}

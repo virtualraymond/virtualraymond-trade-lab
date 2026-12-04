@@ -1,0 +1,24 @@
+﻿je_tl_lab = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	group = je_group_internal_affairs
+	transferable = no
+	can_revolution_inherit = no
+	activation_description = {
+		always = yes
+	}
+	possible = {
+		always = yes
+	}
+	weight = 100
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	on_weekly_pulse = {
+		effect = {
+			tl_week = yes
+		}
+	}
+	widget = {
+		gui = "gui/tl_widgets.gui"
+		name = "tl_scorecard"
+		container = "custom_widget_container_4"
+	}
+}

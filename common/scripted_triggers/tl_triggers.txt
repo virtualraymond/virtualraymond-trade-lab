@@ -1,0 +1,17 @@
+﻿# Evidence: is_consumed_by_government_buildings / is_consumed_by_military_buildings are used in
+# common/alert_types/00_alert_types.txt:1004 and :1020 with script_context = player_market_goods,
+# i.e. in MARKET-GOODS scope. tl_week therefore evaluates tl_is_gov_good inside scope:tl_mg.
+tl_is_gov_good = {
+	OR = {
+		is_consumed_by_government_buildings = yes
+		is_consumed_by_military_buildings = yes
+	}
+}
+
+# goods scope: is this good on the current watchlist (global list rebuilt by tl_week)
+tl_is_watched = {
+	is_target_in_global_variable_list = {
+		name = tl_watch
+		target = this
+	}
+}
