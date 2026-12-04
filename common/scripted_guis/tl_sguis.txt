@@ -5349,6 +5349,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_ammunition_G value = var:tl_pg }
 					set_variable = { name = tl_ammunition_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_ammunition_ca
+							var:tl_ammunition_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_ammunition_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:ammunition }
@@ -5356,19 +5369,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_ammunition_ga
-								NOT = { has_variable = tl_ammunition_ca }
-								NOT = { has_variable = tl_ammunition_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_ammunition_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5380,6 +5380,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_ammunition_gso }
 						set_variable = { name = tl_ammunition_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_gq }
+						set_variable = { name = tl_ammunition_gq value = 0 }
 					}
 				}
 				if = {
@@ -5406,6 +5410,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_small_arms_G value = var:tl_pg }
 					set_variable = { name = tl_small_arms_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_small_arms_ca
+							var:tl_small_arms_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_small_arms_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:small_arms }
@@ -5413,19 +5430,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_small_arms_ga
-								NOT = { has_variable = tl_small_arms_ca }
-								NOT = { has_variable = tl_small_arms_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_small_arms_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5437,6 +5441,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_small_arms_gso }
 						set_variable = { name = tl_small_arms_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_gq }
+						set_variable = { name = tl_small_arms_gq value = 0 }
 					}
 				}
 				if = {
@@ -5463,6 +5471,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_artillery_G value = var:tl_pg }
 					set_variable = { name = tl_artillery_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_artillery_ca
+							var:tl_artillery_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_artillery_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:artillery }
@@ -5470,19 +5491,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_artillery_ga
-								NOT = { has_variable = tl_artillery_ca }
-								NOT = { has_variable = tl_artillery_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_artillery_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5494,6 +5502,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_artillery_gso }
 						set_variable = { name = tl_artillery_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_artillery_gq }
+						set_variable = { name = tl_artillery_gq value = 0 }
 					}
 				}
 				if = {
@@ -5520,6 +5532,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_tanks_G value = var:tl_pg }
 					set_variable = { name = tl_tanks_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_tanks_ca
+							var:tl_tanks_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_tanks_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:tanks }
@@ -5527,19 +5552,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_tanks_ga
-								NOT = { has_variable = tl_tanks_ca }
-								NOT = { has_variable = tl_tanks_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_tanks_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5551,6 +5563,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_tanks_gso }
 						set_variable = { name = tl_tanks_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_tanks_gq }
+						set_variable = { name = tl_tanks_gq value = 0 }
 					}
 				}
 				if = {
@@ -5577,6 +5593,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_aeroplanes_G value = var:tl_pg }
 					set_variable = { name = tl_aeroplanes_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_aeroplanes_ca
+							var:tl_aeroplanes_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_aeroplanes_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:aeroplanes }
@@ -5584,19 +5613,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_aeroplanes_ga
-								NOT = { has_variable = tl_aeroplanes_ca }
-								NOT = { has_variable = tl_aeroplanes_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_aeroplanes_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5608,6 +5624,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_aeroplanes_gso }
 						set_variable = { name = tl_aeroplanes_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_gq }
+						set_variable = { name = tl_aeroplanes_gq value = 0 }
 					}
 				}
 				if = {
@@ -5634,6 +5654,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_manowars_G value = var:tl_pg }
 					set_variable = { name = tl_manowars_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_manowars_ca
+							var:tl_manowars_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_manowars_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:manowars }
@@ -5641,19 +5674,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_manowars_ga
-								NOT = { has_variable = tl_manowars_ca }
-								NOT = { has_variable = tl_manowars_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_manowars_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5665,6 +5685,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_manowars_gso }
 						set_variable = { name = tl_manowars_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_manowars_gq }
+						set_variable = { name = tl_manowars_gq value = 0 }
 					}
 				}
 				if = {
@@ -5691,6 +5715,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_ironclads_G value = var:tl_pg }
 					set_variable = { name = tl_ironclads_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_ironclads_ca
+							var:tl_ironclads_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_ironclads_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:ironclads }
@@ -5698,19 +5735,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_ironclads_ga
-								NOT = { has_variable = tl_ironclads_ca }
-								NOT = { has_variable = tl_ironclads_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_ironclads_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5722,6 +5746,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_ironclads_gso }
 						set_variable = { name = tl_ironclads_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_gq }
+						set_variable = { name = tl_ironclads_gq value = 0 }
 					}
 				}
 				if = {
@@ -5748,6 +5776,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_grain_G value = var:tl_pg }
 					set_variable = { name = tl_grain_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_grain_ca
+							var:tl_grain_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_grain_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:grain }
@@ -5755,19 +5796,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_grain_ga
-								NOT = { has_variable = tl_grain_ca }
-								NOT = { has_variable = tl_grain_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_grain_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5779,6 +5807,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_grain_gso }
 						set_variable = { name = tl_grain_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_grain_gq }
+						set_variable = { name = tl_grain_gq value = 0 }
 					}
 				}
 				if = {
@@ -5805,6 +5837,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_fish_G value = var:tl_pg }
 					set_variable = { name = tl_fish_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_fish_ca
+							var:tl_fish_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_fish_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:fish }
@@ -5812,19 +5857,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_fish_ga
-								NOT = { has_variable = tl_fish_ca }
-								NOT = { has_variable = tl_fish_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_fish_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5836,6 +5868,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_fish_gso }
 						set_variable = { name = tl_fish_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_fish_gq }
+						set_variable = { name = tl_fish_gq value = 0 }
 					}
 				}
 				if = {
@@ -5862,6 +5898,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_fabric_G value = var:tl_pg }
 					set_variable = { name = tl_fabric_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_fabric_ca
+							var:tl_fabric_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_fabric_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:fabric }
@@ -5869,19 +5918,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_fabric_ga
-								NOT = { has_variable = tl_fabric_ca }
-								NOT = { has_variable = tl_fabric_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_fabric_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5893,6 +5929,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_fabric_gso }
 						set_variable = { name = tl_fabric_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_fabric_gq }
+						set_variable = { name = tl_fabric_gq value = 0 }
 					}
 				}
 				if = {
@@ -5919,6 +5959,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_wood_G value = var:tl_pg }
 					set_variable = { name = tl_wood_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_wood_ca
+							var:tl_wood_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_wood_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:wood }
@@ -5926,19 +5979,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_wood_ga
-								NOT = { has_variable = tl_wood_ca }
-								NOT = { has_variable = tl_wood_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_wood_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -5950,6 +5990,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_wood_gso }
 						set_variable = { name = tl_wood_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_wood_gq }
+						set_variable = { name = tl_wood_gq value = 0 }
 					}
 				}
 				if = {
@@ -5976,6 +6020,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_groceries_G value = var:tl_pg }
 					set_variable = { name = tl_groceries_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_groceries_ca
+							var:tl_groceries_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_groceries_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:groceries }
@@ -5983,19 +6040,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_groceries_ga
-								NOT = { has_variable = tl_groceries_ca }
-								NOT = { has_variable = tl_groceries_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_groceries_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6007,6 +6051,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_groceries_gso }
 						set_variable = { name = tl_groceries_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_groceries_gq }
+						set_variable = { name = tl_groceries_gq value = 0 }
 					}
 				}
 				if = {
@@ -6033,6 +6081,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_clothes_G value = var:tl_pg }
 					set_variable = { name = tl_clothes_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_clothes_ca
+							var:tl_clothes_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_clothes_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:clothes }
@@ -6040,19 +6101,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_clothes_ga
-								NOT = { has_variable = tl_clothes_ca }
-								NOT = { has_variable = tl_clothes_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_clothes_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6064,6 +6112,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_clothes_gso }
 						set_variable = { name = tl_clothes_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_clothes_gq }
+						set_variable = { name = tl_clothes_gq value = 0 }
 					}
 				}
 				if = {
@@ -6090,6 +6142,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_furniture_G value = var:tl_pg }
 					set_variable = { name = tl_furniture_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_furniture_ca
+							var:tl_furniture_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_furniture_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:furniture }
@@ -6097,19 +6162,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_furniture_ga
-								NOT = { has_variable = tl_furniture_ca }
-								NOT = { has_variable = tl_furniture_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_furniture_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6121,6 +6173,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_furniture_gso }
 						set_variable = { name = tl_furniture_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_furniture_gq }
+						set_variable = { name = tl_furniture_gq value = 0 }
 					}
 				}
 				if = {
@@ -6147,6 +6203,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_paper_G value = var:tl_pg }
 					set_variable = { name = tl_paper_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_paper_ca
+							var:tl_paper_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_paper_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:paper }
@@ -6154,19 +6223,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_paper_ga
-								NOT = { has_variable = tl_paper_ca }
-								NOT = { has_variable = tl_paper_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_paper_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6178,6 +6234,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_paper_gso }
 						set_variable = { name = tl_paper_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_paper_gq }
+						set_variable = { name = tl_paper_gq value = 0 }
 					}
 				}
 				if = {
@@ -6204,6 +6264,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_services_G value = var:tl_pg }
 					set_variable = { name = tl_services_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_services_ca
+							var:tl_services_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_services_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:services }
@@ -6211,19 +6284,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_services_ga
-								NOT = { has_variable = tl_services_ca }
-								NOT = { has_variable = tl_services_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_services_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6235,6 +6295,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_services_gso }
 						set_variable = { name = tl_services_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_services_gq }
+						set_variable = { name = tl_services_gq value = 0 }
 					}
 				}
 				if = {
@@ -6261,6 +6325,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_transportation_G value = var:tl_pg }
 					set_variable = { name = tl_transportation_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_transportation_ca
+							var:tl_transportation_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_transportation_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:transportation }
@@ -6268,19 +6345,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_transportation_ga
-								NOT = { has_variable = tl_transportation_ca }
-								NOT = { has_variable = tl_transportation_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_transportation_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6292,6 +6356,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_transportation_gso }
 						set_variable = { name = tl_transportation_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_transportation_gq }
+						set_variable = { name = tl_transportation_gq value = 0 }
 					}
 				}
 				if = {
@@ -6318,6 +6386,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_electricity_G value = var:tl_pg }
 					set_variable = { name = tl_electricity_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_electricity_ca
+							var:tl_electricity_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_electricity_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:electricity }
@@ -6325,19 +6406,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_electricity_ga
-								NOT = { has_variable = tl_electricity_ca }
-								NOT = { has_variable = tl_electricity_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_electricity_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6349,6 +6417,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_electricity_gso }
 						set_variable = { name = tl_electricity_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_electricity_gq }
+						set_variable = { name = tl_electricity_gq value = 0 }
 					}
 				}
 				if = {
@@ -6375,6 +6447,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_merchant_marine_G value = var:tl_pg }
 					set_variable = { name = tl_merchant_marine_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_merchant_marine_ca
+							var:tl_merchant_marine_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_merchant_marine_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:merchant_marine }
@@ -6382,19 +6467,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_merchant_marine_ga
-								NOT = { has_variable = tl_merchant_marine_ca }
-								NOT = { has_variable = tl_merchant_marine_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_merchant_marine_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6406,6 +6478,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_merchant_marine_gso }
 						set_variable = { name = tl_merchant_marine_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_gq }
+						set_variable = { name = tl_merchant_marine_gq value = 0 }
 					}
 				}
 				if = {
@@ -6432,6 +6508,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_clippers_G value = var:tl_pg }
 					set_variable = { name = tl_clippers_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_clippers_ca
+							var:tl_clippers_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_clippers_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:clippers }
@@ -6439,19 +6528,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_clippers_ga
-								NOT = { has_variable = tl_clippers_ca }
-								NOT = { has_variable = tl_clippers_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_clippers_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6463,6 +6539,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_clippers_gso }
 						set_variable = { name = tl_clippers_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_clippers_gq }
+						set_variable = { name = tl_clippers_gq value = 0 }
 					}
 				}
 				if = {
@@ -6489,6 +6569,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_steamers_G value = var:tl_pg }
 					set_variable = { name = tl_steamers_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_steamers_ca
+							var:tl_steamers_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_steamers_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:steamers }
@@ -6496,19 +6589,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_steamers_ga
-								NOT = { has_variable = tl_steamers_ca }
-								NOT = { has_variable = tl_steamers_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_steamers_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6520,6 +6600,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_steamers_gso }
 						set_variable = { name = tl_steamers_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_steamers_gq }
+						set_variable = { name = tl_steamers_gq value = 0 }
 					}
 				}
 				if = {
@@ -6546,6 +6630,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_silk_G value = var:tl_pg }
 					set_variable = { name = tl_silk_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_silk_ca
+							var:tl_silk_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_silk_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:silk }
@@ -6553,19 +6650,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_silk_ga
-								NOT = { has_variable = tl_silk_ca }
-								NOT = { has_variable = tl_silk_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_silk_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6577,6 +6661,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_silk_gso }
 						set_variable = { name = tl_silk_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_silk_gq }
+						set_variable = { name = tl_silk_gq value = 0 }
 					}
 				}
 				if = {
@@ -6603,6 +6691,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_dye_G value = var:tl_pg }
 					set_variable = { name = tl_dye_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_dye_ca
+							var:tl_dye_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_dye_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:dye }
@@ -6610,19 +6711,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_dye_ga
-								NOT = { has_variable = tl_dye_ca }
-								NOT = { has_variable = tl_dye_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_dye_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6634,6 +6722,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_dye_gso }
 						set_variable = { name = tl_dye_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_dye_gq }
+						set_variable = { name = tl_dye_gq value = 0 }
 					}
 				}
 				if = {
@@ -6660,6 +6752,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_sulfur_G value = var:tl_pg }
 					set_variable = { name = tl_sulfur_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_sulfur_ca
+							var:tl_sulfur_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_sulfur_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:sulfur }
@@ -6667,19 +6772,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_sulfur_ga
-								NOT = { has_variable = tl_sulfur_ca }
-								NOT = { has_variable = tl_sulfur_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_sulfur_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6691,6 +6783,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_sulfur_gso }
 						set_variable = { name = tl_sulfur_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_gq }
+						set_variable = { name = tl_sulfur_gq value = 0 }
 					}
 				}
 				if = {
@@ -6717,6 +6813,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_coal_G value = var:tl_pg }
 					set_variable = { name = tl_coal_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_coal_ca
+							var:tl_coal_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_coal_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:coal }
@@ -6724,19 +6833,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_coal_ga
-								NOT = { has_variable = tl_coal_ca }
-								NOT = { has_variable = tl_coal_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_coal_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6748,6 +6844,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_coal_gso }
 						set_variable = { name = tl_coal_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_coal_gq }
+						set_variable = { name = tl_coal_gq value = 0 }
 					}
 				}
 				if = {
@@ -6774,6 +6874,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_iron_G value = var:tl_pg }
 					set_variable = { name = tl_iron_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_iron_ca
+							var:tl_iron_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_iron_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:iron }
@@ -6781,19 +6894,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_iron_ga
-								NOT = { has_variable = tl_iron_ca }
-								NOT = { has_variable = tl_iron_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_iron_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6805,6 +6905,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_iron_gso }
 						set_variable = { name = tl_iron_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_iron_gq }
+						set_variable = { name = tl_iron_gq value = 0 }
 					}
 				}
 				if = {
@@ -6831,6 +6935,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_lead_G value = var:tl_pg }
 					set_variable = { name = tl_lead_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_lead_ca
+							var:tl_lead_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_lead_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:lead }
@@ -6838,19 +6955,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_lead_ga
-								NOT = { has_variable = tl_lead_ca }
-								NOT = { has_variable = tl_lead_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_lead_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6862,6 +6966,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_lead_gso }
 						set_variable = { name = tl_lead_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_lead_gq }
+						set_variable = { name = tl_lead_gq value = 0 }
 					}
 				}
 				if = {
@@ -6888,6 +6996,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_copper_G value = var:tl_pg }
 					set_variable = { name = tl_copper_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_copper_ca
+							var:tl_copper_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_copper_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:copper }
@@ -6895,19 +7016,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_copper_ga
-								NOT = { has_variable = tl_copper_ca }
-								NOT = { has_variable = tl_copper_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_copper_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6919,6 +7027,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_copper_gso }
 						set_variable = { name = tl_copper_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_copper_gq }
+						set_variable = { name = tl_copper_gq value = 0 }
 					}
 				}
 				if = {
@@ -6945,6 +7057,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_hardwood_G value = var:tl_pg }
 					set_variable = { name = tl_hardwood_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_hardwood_ca
+							var:tl_hardwood_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_hardwood_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:hardwood }
@@ -6952,19 +7077,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_hardwood_ga
-								NOT = { has_variable = tl_hardwood_ca }
-								NOT = { has_variable = tl_hardwood_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_hardwood_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -6976,6 +7088,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_hardwood_gso }
 						set_variable = { name = tl_hardwood_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_gq }
+						set_variable = { name = tl_hardwood_gq value = 0 }
 					}
 				}
 				if = {
@@ -7002,6 +7118,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_rubber_G value = var:tl_pg }
 					set_variable = { name = tl_rubber_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_rubber_ca
+							var:tl_rubber_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_rubber_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:rubber }
@@ -7009,19 +7138,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_rubber_ga
-								NOT = { has_variable = tl_rubber_ca }
-								NOT = { has_variable = tl_rubber_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_rubber_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7033,6 +7149,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_rubber_gso }
 						set_variable = { name = tl_rubber_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_rubber_gq }
+						set_variable = { name = tl_rubber_gq value = 0 }
 					}
 				}
 				if = {
@@ -7059,6 +7179,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_oil_G value = var:tl_pg }
 					set_variable = { name = tl_oil_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_oil_ca
+							var:tl_oil_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_oil_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:oil }
@@ -7066,19 +7199,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_oil_ga
-								NOT = { has_variable = tl_oil_ca }
-								NOT = { has_variable = tl_oil_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_oil_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7090,6 +7210,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_oil_gso }
 						set_variable = { name = tl_oil_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_oil_gq }
+						set_variable = { name = tl_oil_gq value = 0 }
 					}
 				}
 				if = {
@@ -7116,6 +7240,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_engines_G value = var:tl_pg }
 					set_variable = { name = tl_engines_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_engines_ca
+							var:tl_engines_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_engines_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:engines }
@@ -7123,19 +7260,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_engines_ga
-								NOT = { has_variable = tl_engines_ca }
-								NOT = { has_variable = tl_engines_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_engines_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7147,6 +7271,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_engines_gso }
 						set_variable = { name = tl_engines_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_engines_gq }
+						set_variable = { name = tl_engines_gq value = 0 }
 					}
 				}
 				if = {
@@ -7173,6 +7301,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_steel_G value = var:tl_pg }
 					set_variable = { name = tl_steel_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_steel_ca
+							var:tl_steel_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_steel_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:steel }
@@ -7180,19 +7321,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_steel_ga
-								NOT = { has_variable = tl_steel_ca }
-								NOT = { has_variable = tl_steel_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_steel_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7204,6 +7332,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_steel_gso }
 						set_variable = { name = tl_steel_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_steel_gq }
+						set_variable = { name = tl_steel_gq value = 0 }
 					}
 				}
 				if = {
@@ -7230,6 +7362,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_glass_G value = var:tl_pg }
 					set_variable = { name = tl_glass_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_glass_ca
+							var:tl_glass_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_glass_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:glass }
@@ -7237,19 +7382,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_glass_ga
-								NOT = { has_variable = tl_glass_ca }
-								NOT = { has_variable = tl_glass_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_glass_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7261,6 +7393,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_glass_gso }
 						set_variable = { name = tl_glass_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_glass_gq }
+						set_variable = { name = tl_glass_gq value = 0 }
 					}
 				}
 				if = {
@@ -7287,6 +7423,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_fertilizer_G value = var:tl_pg }
 					set_variable = { name = tl_fertilizer_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_fertilizer_ca
+							var:tl_fertilizer_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_fertilizer_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:fertilizer }
@@ -7294,19 +7443,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_fertilizer_ga
-								NOT = { has_variable = tl_fertilizer_ca }
-								NOT = { has_variable = tl_fertilizer_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_fertilizer_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7318,6 +7454,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_fertilizer_gso }
 						set_variable = { name = tl_fertilizer_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_gq }
+						set_variable = { name = tl_fertilizer_gq value = 0 }
 					}
 				}
 				if = {
@@ -7344,6 +7484,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_tools_G value = var:tl_pg }
 					set_variable = { name = tl_tools_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_tools_ca
+							var:tl_tools_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_tools_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:tools }
@@ -7351,19 +7504,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_tools_ga
-								NOT = { has_variable = tl_tools_ca }
-								NOT = { has_variable = tl_tools_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_tools_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7375,6 +7515,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_tools_gso }
 						set_variable = { name = tl_tools_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_tools_gq }
+						set_variable = { name = tl_tools_gq value = 0 }
 					}
 				}
 				if = {
@@ -7401,6 +7545,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_explosives_G value = var:tl_pg }
 					set_variable = { name = tl_explosives_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_explosives_ca
+							var:tl_explosives_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_explosives_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:explosives }
@@ -7408,19 +7565,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_explosives_ga
-								NOT = { has_variable = tl_explosives_ca }
-								NOT = { has_variable = tl_explosives_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_explosives_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7432,6 +7576,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_explosives_gso }
 						set_variable = { name = tl_explosives_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_explosives_gq }
+						set_variable = { name = tl_explosives_gq value = 0 }
 					}
 				}
 				if = {
@@ -7458,6 +7606,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_porcelain_G value = var:tl_pg }
 					set_variable = { name = tl_porcelain_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_porcelain_ca
+							var:tl_porcelain_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_porcelain_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:porcelain }
@@ -7465,19 +7626,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_porcelain_ga
-								NOT = { has_variable = tl_porcelain_ca }
-								NOT = { has_variable = tl_porcelain_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_porcelain_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7489,6 +7637,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_porcelain_gso }
 						set_variable = { name = tl_porcelain_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_gq }
+						set_variable = { name = tl_porcelain_gq value = 0 }
 					}
 				}
 				if = {
@@ -7515,6 +7667,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_meat_G value = var:tl_pg }
 					set_variable = { name = tl_meat_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_meat_ca
+							var:tl_meat_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_meat_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:meat }
@@ -7522,19 +7687,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_meat_ga
-								NOT = { has_variable = tl_meat_ca }
-								NOT = { has_variable = tl_meat_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_meat_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7546,6 +7698,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_meat_gso }
 						set_variable = { name = tl_meat_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_meat_gq }
+						set_variable = { name = tl_meat_gq value = 0 }
 					}
 				}
 				if = {
@@ -7572,6 +7728,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_fruit_G value = var:tl_pg }
 					set_variable = { name = tl_fruit_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_fruit_ca
+							var:tl_fruit_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_fruit_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:fruit }
@@ -7579,19 +7748,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_fruit_ga
-								NOT = { has_variable = tl_fruit_ca }
-								NOT = { has_variable = tl_fruit_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_fruit_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7603,6 +7759,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_fruit_gso }
 						set_variable = { name = tl_fruit_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_fruit_gq }
+						set_variable = { name = tl_fruit_gq value = 0 }
 					}
 				}
 				if = {
@@ -7629,6 +7789,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_liquor_G value = var:tl_pg }
 					set_variable = { name = tl_liquor_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_liquor_ca
+							var:tl_liquor_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_liquor_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:liquor }
@@ -7636,19 +7809,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_liquor_ga
-								NOT = { has_variable = tl_liquor_ca }
-								NOT = { has_variable = tl_liquor_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_liquor_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7660,6 +7820,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_liquor_gso }
 						set_variable = { name = tl_liquor_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_liquor_gq }
+						set_variable = { name = tl_liquor_gq value = 0 }
 					}
 				}
 				if = {
@@ -7686,6 +7850,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_wine_G value = var:tl_pg }
 					set_variable = { name = tl_wine_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_wine_ca
+							var:tl_wine_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_wine_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:wine }
@@ -7693,19 +7870,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_wine_ga
-								NOT = { has_variable = tl_wine_ca }
-								NOT = { has_variable = tl_wine_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_wine_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7717,6 +7881,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_wine_gso }
 						set_variable = { name = tl_wine_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_wine_gq }
+						set_variable = { name = tl_wine_gq value = 0 }
 					}
 				}
 				if = {
@@ -7743,6 +7911,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_tea_G value = var:tl_pg }
 					set_variable = { name = tl_tea_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_tea_ca
+							var:tl_tea_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_tea_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:tea }
@@ -7750,19 +7931,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_tea_ga
-								NOT = { has_variable = tl_tea_ca }
-								NOT = { has_variable = tl_tea_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_tea_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7774,6 +7942,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_tea_gso }
 						set_variable = { name = tl_tea_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_tea_gq }
+						set_variable = { name = tl_tea_gq value = 0 }
 					}
 				}
 				if = {
@@ -7800,6 +7972,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_coffee_G value = var:tl_pg }
 					set_variable = { name = tl_coffee_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_coffee_ca
+							var:tl_coffee_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_coffee_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:coffee }
@@ -7807,19 +7992,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_coffee_ga
-								NOT = { has_variable = tl_coffee_ca }
-								NOT = { has_variable = tl_coffee_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_coffee_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7831,6 +8003,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_coffee_gso }
 						set_variable = { name = tl_coffee_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_coffee_gq }
+						set_variable = { name = tl_coffee_gq value = 0 }
 					}
 				}
 				if = {
@@ -7857,6 +8033,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_sugar_G value = var:tl_pg }
 					set_variable = { name = tl_sugar_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_sugar_ca
+							var:tl_sugar_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_sugar_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:sugar }
@@ -7864,19 +8053,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_sugar_ga
-								NOT = { has_variable = tl_sugar_ca }
-								NOT = { has_variable = tl_sugar_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_sugar_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7888,6 +8064,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_sugar_gso }
 						set_variable = { name = tl_sugar_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_sugar_gq }
+						set_variable = { name = tl_sugar_gq value = 0 }
 					}
 				}
 				if = {
@@ -7914,6 +8094,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_tobacco_G value = var:tl_pg }
 					set_variable = { name = tl_tobacco_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_tobacco_ca
+							var:tl_tobacco_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_tobacco_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:tobacco }
@@ -7921,19 +8114,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_tobacco_ga
-								NOT = { has_variable = tl_tobacco_ca }
-								NOT = { has_variable = tl_tobacco_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_tobacco_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -7945,6 +8125,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_tobacco_gso }
 						set_variable = { name = tl_tobacco_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_gq }
+						set_variable = { name = tl_tobacco_gq value = 0 }
 					}
 				}
 				if = {
@@ -7971,6 +8155,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_opium_G value = var:tl_pg }
 					set_variable = { name = tl_opium_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_opium_ca
+							var:tl_opium_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_opium_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:opium }
@@ -7978,19 +8175,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_opium_ga
-								NOT = { has_variable = tl_opium_ca }
-								NOT = { has_variable = tl_opium_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_opium_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8002,6 +8186,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_opium_gso }
 						set_variable = { name = tl_opium_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_opium_gq }
+						set_variable = { name = tl_opium_gq value = 0 }
 					}
 				}
 				if = {
@@ -8028,6 +8216,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_automobiles_G value = var:tl_pg }
 					set_variable = { name = tl_automobiles_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_automobiles_ca
+							var:tl_automobiles_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_automobiles_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:automobiles }
@@ -8035,19 +8236,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_automobiles_ga
-								NOT = { has_variable = tl_automobiles_ca }
-								NOT = { has_variable = tl_automobiles_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_automobiles_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8059,6 +8247,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_automobiles_gso }
 						set_variable = { name = tl_automobiles_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_gq }
+						set_variable = { name = tl_automobiles_gq value = 0 }
 					}
 				}
 				if = {
@@ -8085,6 +8277,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_telephones_G value = var:tl_pg }
 					set_variable = { name = tl_telephones_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_telephones_ca
+							var:tl_telephones_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_telephones_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:telephones }
@@ -8092,19 +8297,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_telephones_ga
-								NOT = { has_variable = tl_telephones_ca }
-								NOT = { has_variable = tl_telephones_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_telephones_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8116,6 +8308,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_telephones_gso }
 						set_variable = { name = tl_telephones_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_telephones_gq }
+						set_variable = { name = tl_telephones_gq value = 0 }
 					}
 				}
 				if = {
@@ -8142,6 +8338,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_radios_G value = var:tl_pg }
 					set_variable = { name = tl_radios_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_radios_ca
+							var:tl_radios_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_radios_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:radios }
@@ -8149,19 +8358,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_radios_ga
-								NOT = { has_variable = tl_radios_ca }
-								NOT = { has_variable = tl_radios_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_radios_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8173,6 +8369,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_radios_gso }
 						set_variable = { name = tl_radios_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_radios_gq }
+						set_variable = { name = tl_radios_gq value = 0 }
 					}
 				}
 				if = {
@@ -8199,6 +8399,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_luxury_clothes_G value = var:tl_pg }
 					set_variable = { name = tl_luxury_clothes_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_luxury_clothes_ca
+							var:tl_luxury_clothes_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_luxury_clothes_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:luxury_clothes }
@@ -8206,19 +8419,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_luxury_clothes_ga
-								NOT = { has_variable = tl_luxury_clothes_ca }
-								NOT = { has_variable = tl_luxury_clothes_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_luxury_clothes_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8230,6 +8430,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_luxury_clothes_gso }
 						set_variable = { name = tl_luxury_clothes_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_gq }
+						set_variable = { name = tl_luxury_clothes_gq value = 0 }
 					}
 				}
 				if = {
@@ -8256,6 +8460,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_luxury_furniture_G value = var:tl_pg }
 					set_variable = { name = tl_luxury_furniture_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_luxury_furniture_ca
+							var:tl_luxury_furniture_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_luxury_furniture_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:luxury_furniture }
@@ -8263,19 +8480,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_luxury_furniture_ga
-								NOT = { has_variable = tl_luxury_furniture_ca }
-								NOT = { has_variable = tl_luxury_furniture_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_luxury_furniture_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8287,6 +8491,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_luxury_furniture_gso }
 						set_variable = { name = tl_luxury_furniture_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_gq }
+						set_variable = { name = tl_luxury_furniture_gq value = 0 }
 					}
 				}
 				if = {
@@ -8313,6 +8521,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_gold_G value = var:tl_pg }
 					set_variable = { name = tl_gold_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_gold_ca
+							var:tl_gold_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_gold_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:gold }
@@ -8320,19 +8541,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_gold_ga
-								NOT = { has_variable = tl_gold_ca }
-								NOT = { has_variable = tl_gold_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_gold_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8344,6 +8552,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_gold_gso }
 						set_variable = { name = tl_gold_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_gold_gq }
+						set_variable = { name = tl_gold_gq value = 0 }
 					}
 				}
 				if = {
@@ -8370,6 +8582,19 @@ tl_scan_end = {
 					}
 					set_variable = { name = tl_fine_art_G value = var:tl_pg }
 					set_variable = { name = tl_fine_art_gso value = var:tl_ps }
+					set_variable = { name = tl_q value = 2 }
+					if = {
+						limit = {
+							has_variable = tl_fine_art_ca
+							var:tl_fine_art_ca > 0
+							OR = {
+								var:tl_share_raw <= 0
+								var:tl_share_raw > 1
+							}
+						}
+						set_variable = { name = tl_q value = 1 }
+					}
+					set_variable = { name = tl_fine_art_gq value = var:tl_q }
 					if = {
 						limit = {
 							is_target_in_global_variable_list = { name = tl_watch target = g:fine_art }
@@ -8377,19 +8602,6 @@ tl_scan_end = {
 								var:tl_pg > 0
 								var:tl_ps > 0
 							}
-						}
-						set_variable = { name = tl_q value = 1 }
-						if = {
-							limit = {
-								has_variable = tl_fine_art_ga
-								NOT = { has_variable = tl_fine_art_ca }
-								NOT = { has_variable = tl_fine_art_sa }
-							}
-							set_variable = { name = tl_q value = 2 }
-						}
-						else_if = {
-							limit = { has_variable = tl_fine_art_ca var:tl_share_raw > 0 var:tl_share_raw <= 1 }
-							set_variable = { name = tl_q value = 2 }
 						}
 					}
 				}
@@ -8401,6 +8613,10 @@ tl_scan_end = {
 					if = {
 						limit = { has_variable = tl_fine_art_gso }
 						set_variable = { name = tl_fine_art_gso value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_gq }
+						set_variable = { name = tl_fine_art_gq value = 0 }
 					}
 				}
 			}
