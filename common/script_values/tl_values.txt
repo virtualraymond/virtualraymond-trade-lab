@@ -31,3 +31,16 @@ tl_v_shortage_ratio = {
 	value = 0
 	scope:tl_mg = { add = market_goods_shortage_ratio }
 }
+
+# Step 5: 1 if the current GOODS scope (called from GUI as Goods.MakeScope.ScriptValue('tl_sv_watched')) is on the watchlist.
+# Form: value = 0 then if = { limit = {...} value = 1 } (workshop Smart Treaties common/script_values/smart_trade_values.txt:55-57);
+# list test as tl_is_watched / the scanner limits (global list of goods scopes, compared with this = goods scope).
+tl_sv_watched = {
+	value = 0
+	if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = this }
+		}
+		value = 1
+	}
+}

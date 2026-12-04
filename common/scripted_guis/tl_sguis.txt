@@ -8558,3 +8558,13 @@ tl_scan_rearm = {
 		}
 	}
 }
+
+tl_intent = {
+	scope = country
+	effect = {
+		set_variable = { name = tl_int_dir value = scope:dir }
+		set_variable = { name = tl_int_lvl value = scope:lvl }
+		set_variable = { name = tl_int_wk value = var:tl_wk }
+		debug_log = "tl INTENT [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetName] dir=[THIS.GetCountry.MakeScope.Var('tl_int_dir').GetValue|0] lvl=[THIS.GetCountry.MakeScope.Var('tl_int_lvl').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0]"
+	}
+}
