@@ -675,17 +675,46 @@ tl_unpin = {
 
 # ---- step 2/3 scanner ----
 # Building classes (generated from GAME common/buildings/*.txt building_group; mapping):
-#   class 1 (treasury: government/military) groups: bg_government, bg_technology, bg_bureaucracy, bg_military, bg_army, bg_conscription, bg_navy, bg_naval_administration, bg_naval_fortification, bg_naval_logistics_center, bg_army_logistics_center
+#   class 1 (treasury): every building whose building_group resolves to is_government_funded = yes (inherited via parent_group), minus construction
+#     building_angkor_wat                      bg_monuments (08_monuments.txt)
 #     building_army_logistics_center           bg_army_logistics_center (05_military.txt)
 #     building_barrack                         bg_army (05_military.txt)
+#     building_big_ben                         bg_monuments (08_monuments.txt)
 #     building_conscription_center             bg_conscription (05_military.txt)
+#     building_cristo_redentor                 bg_monuments (08_monuments.txt)
+#     building_eiffel_tower                    bg_monuments (08_monuments.txt)
+#     building_estacion_de_madrid_atocha       bg_monuments (08_monuments.txt)
+#     building_forbidden_city                  bg_monuments (08_monuments.txt)
 #     building_government_administration       bg_bureaucracy (07_government.txt)
+#     building_gran_teatro_de_la_habana        bg_monuments (08_monuments.txt)
+#     building_hagia_sophia                    bg_monuments (08_monuments.txt)
+#     building_kaiserforum_1                   bg_monuments (08_monuments.txt)
+#     building_kaiserforum_2                   bg_monuments (08_monuments.txt)
+#     building_kaiserforum_3                   bg_monuments (08_monuments.txt)
+#     building_kaiserforum_4                   bg_monuments (08_monuments.txt)
+#     building_kiel_canal                      bg_canals (10_canals.txt)
+#     building_manila_cathedral_monument       bg_monuments (08_monuments.txt)
+#     building_mosque_of_djenne                bg_monuments (08_monuments.txt)
 #     building_naval_administration            bg_naval_administration (05_military.txt)
 #     building_naval_fortification             bg_naval_fortification (05_military.txt)
 #     building_naval_logistics_center          bg_naval_logistics_center (05_military.txt)
+#     building_panama_canal                    bg_canals (10_canals.txt)
+#     building_pena_palace                     bg_monuments (08_monuments.txt)
+#     building_power_bloc_statue               bg_monuments (08_monuments.txt)
+#     building_sagrada_familia_cathedral_1     bg_monuments (08_monuments.txt)
+#     building_sagrada_familia_cathedral_2     bg_monuments (08_monuments.txt)
+#     building_sagrada_familia_cathedral_3     bg_monuments (08_monuments.txt)
+#     building_saint_basils_cathedral          bg_monuments (08_monuments.txt)
+#     building_skyscraper                      bg_skyscraper (07_government.txt)
+#     building_statue_of_liberty               bg_monuments (08_monuments.txt)
+#     building_suez_canal                      bg_canals (10_canals.txt)
+#     building_taj_mahal                       bg_monuments (08_monuments.txt)
 #     building_university                      bg_technology (07_government.txt)
+#     building_vatican_city                    bg_monuments (08_monuments.txt)
+#     building_victoria_terminus               bg_monuments (08_monuments.txt)
+#     building_white_house                     bg_monuments (08_monuments.txt)
 #   class 2 (construction): building_construction_sector (bg_construction)
-#   class 3: everything else (railway, port, power plant, canal, skyscraper, trade center, monuments, ...)
+#   class 3: everything not government-funded (railway, port, power plant, trade center, ...)
 
 tl_scan_begin = {
 	scope = country
@@ -709,8 +738,6 @@ tl_scan_begin = {
 				set_variable = { name = tl_rec3_rail value = 0 }
 				set_variable = { name = tl_rec3_port value = 0 }
 				set_variable = { name = tl_rec3_power value = 0 }
-				set_variable = { name = tl_rec3_sky value = 0 }
-				set_variable = { name = tl_rec3_canal value = 0 }
 				set_variable = { name = tl_rec3_trade value = 0 }
 				set_variable = { name = tl_rec3_other value = 0 }
 				if = {
@@ -2935,14 +2962,43 @@ tl_g_add = {
 					limit = {
 						scope:b = {
 							OR = {
+								is_building_type = building_angkor_wat
 								is_building_type = building_army_logistics_center
 								is_building_type = building_barrack
+								is_building_type = building_big_ben
 								is_building_type = building_conscription_center
+								is_building_type = building_cristo_redentor
+								is_building_type = building_eiffel_tower
+								is_building_type = building_estacion_de_madrid_atocha
+								is_building_type = building_forbidden_city
 								is_building_type = building_government_administration
+								is_building_type = building_gran_teatro_de_la_habana
+								is_building_type = building_hagia_sophia
+								is_building_type = building_kaiserforum_1
+								is_building_type = building_kaiserforum_2
+								is_building_type = building_kaiserforum_3
+								is_building_type = building_kaiserforum_4
+								is_building_type = building_kiel_canal
+								is_building_type = building_manila_cathedral_monument
+								is_building_type = building_mosque_of_djenne
 								is_building_type = building_naval_administration
 								is_building_type = building_naval_fortification
 								is_building_type = building_naval_logistics_center
+								is_building_type = building_panama_canal
+								is_building_type = building_pena_palace
+								is_building_type = building_power_bloc_statue
+								is_building_type = building_sagrada_familia_cathedral_1
+								is_building_type = building_sagrada_familia_cathedral_2
+								is_building_type = building_sagrada_familia_cathedral_3
+								is_building_type = building_saint_basils_cathedral
+								is_building_type = building_skyscraper
+								is_building_type = building_statue_of_liberty
+								is_building_type = building_suez_canal
+								is_building_type = building_taj_mahal
 								is_building_type = building_university
+								is_building_type = building_vatican_city
+								is_building_type = building_victoria_terminus
+								is_building_type = building_white_house
 							}
 						}
 					}
@@ -5387,40 +5443,6 @@ tl_g_add = {
 						limit = {
 							scope:b = {
 								OR = {
-									is_building_type = building_skyscraper
-								}
-							}
-						}
-						if = {
-							limit = { has_variable = tl_rec3_sky }
-							change_variable = { name = tl_rec3_sky add = var:tl_amt }
-						}
-						else = {
-							set_variable = { name = tl_rec3_sky value = var:tl_amt }
-						}
-					}
-					else_if = {
-						limit = {
-							scope:b = {
-								OR = {
-									is_building_type = building_suez_canal
-									is_building_type = building_panama_canal
-									is_building_type = building_kiel_canal
-								}
-							}
-						}
-						if = {
-							limit = { has_variable = tl_rec3_canal }
-							change_variable = { name = tl_rec3_canal add = var:tl_amt }
-						}
-						else = {
-							set_variable = { name = tl_rec3_canal value = var:tl_amt }
-						}
-					}
-					else_if = {
-						limit = {
-							scope:b = {
-								OR = {
 									is_building_type = building_trade_center
 								}
 							}
@@ -5520,16 +5542,6 @@ tl_scan_end = {
 				}
 				change_variable = { name = tl_rec3_power divide = var:tl_scan_gstarts }
 				if = {
-					limit = { NOT = { has_variable = tl_rec3_sky } }
-					set_variable = { name = tl_rec3_sky value = 0 }
-				}
-				change_variable = { name = tl_rec3_sky divide = var:tl_scan_gstarts }
-				if = {
-					limit = { NOT = { has_variable = tl_rec3_canal } }
-					set_variable = { name = tl_rec3_canal value = 0 }
-				}
-				change_variable = { name = tl_rec3_canal divide = var:tl_scan_gstarts }
-				if = {
 					limit = { NOT = { has_variable = tl_rec3_trade } }
 					set_variable = { name = tl_rec3_trade value = 0 }
 				}
@@ -5539,7 +5551,7 @@ tl_scan_end = {
 					set_variable = { name = tl_rec3_other value = 0 }
 				}
 				change_variable = { name = tl_rec3_other divide = var:tl_scan_gstarts }
-				debug_log = "tl REC3 [TimeKeeper.GetCurrentDate.GetString] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] rail=[THIS.GetCountry.MakeScope.Var('tl_rec3_rail').GetValue|2] port=[THIS.GetCountry.MakeScope.Var('tl_rec3_port').GetValue|2] power=[THIS.GetCountry.MakeScope.Var('tl_rec3_power').GetValue|2] sky=[THIS.GetCountry.MakeScope.Var('tl_rec3_sky').GetValue|2] canal=[THIS.GetCountry.MakeScope.Var('tl_rec3_canal').GetValue|2] trade=[THIS.GetCountry.MakeScope.Var('tl_rec3_trade').GetValue|2] other=[THIS.GetCountry.MakeScope.Var('tl_rec3_other').GetValue|2] gov_mil=[THIS.GetCountry.MakeScope.Var('tl_gm').GetValue|2] c1=[THIS.GetCountry.MakeScope.Var('tl_c1').GetValue|2]"
+				debug_log = "tl REC3 [TimeKeeper.GetCurrentDate.GetString] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] rail=[THIS.GetCountry.MakeScope.Var('tl_rec3_rail').GetValue|2] port=[THIS.GetCountry.MakeScope.Var('tl_rec3_port').GetValue|2] power=[THIS.GetCountry.MakeScope.Var('tl_rec3_power').GetValue|2] trade=[THIS.GetCountry.MakeScope.Var('tl_rec3_trade').GetValue|2] other=[THIS.GetCountry.MakeScope.Var('tl_rec3_other').GetValue|2] gov_mil=[THIS.GetCountry.MakeScope.Var('tl_gm').GetValue|2] c1=[THIS.GetCountry.MakeScope.Var('tl_c1').GetValue|2]"
 				if = {
 					limit = {
 						OR = {
