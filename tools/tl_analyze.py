@@ -239,7 +239,7 @@ def g_report(by, rows):
         print("   FLAG", f)
 
 def main(logs):
-    lfiles = files_by_mtime(logs, ["debug*.log"])
+    lfiles = files_by_mtime(logs, ["tl_capture.log", "debug*.log"])  # capture survives log rotation; identical lines de-duplicated
     efiles = files_by_mtime(logs, ["error*.log"])
     lines = read_lines(lfiles)
     print("%d unique tl lines from %d debug logs (%s)" % (len(lines), len(lfiles), logs))
