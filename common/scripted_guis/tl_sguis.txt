@@ -670,3 +670,1598 @@ tl_unpin = {
 		}
 	}
 }
+
+# ---- step 2 scanner ----
+
+tl_scan_begin = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = tl_scan_due }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = tl_scan_run }
+						var:tl_scan_run != var:tl_scan_due
+					}
+				}
+				set_variable = { name = tl_scan_run value = var:tl_scan_due }
+				set_variable = { name = tl_scan_starts value = 0 }
+				set_variable = { name = tl_scan_items value = 0 }
+			}
+			change_variable = { name = tl_scan_starts add = 1 }
+		}
+	}
+}
+
+tl_bridge_good = {
+	scope = country
+	effect = {
+		if = {
+			limit = { scope:g = g:ammunition }
+			set_variable = { name = tl_ammunition_mp value = scope:mp }
+			set_variable = { name = tl_ammunition_tx value = scope:tx }
+			set_variable = { name = tl_ammunition_bsh value = scope:bsh }
+			set_variable = { name = tl_ammunition_vi value = scope:v0 }
+			change_variable = { name = tl_ammunition_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_ammunition_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_ammunition_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_ammunition_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_ammunition_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_ammunition_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_ammunition_ve value = scope:e0 }
+			change_variable = { name = tl_ammunition_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_ammunition_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_ammunition_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_ammunition_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_ammunition_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_ammunition_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:small_arms }
+			set_variable = { name = tl_small_arms_mp value = scope:mp }
+			set_variable = { name = tl_small_arms_tx value = scope:tx }
+			set_variable = { name = tl_small_arms_bsh value = scope:bsh }
+			set_variable = { name = tl_small_arms_vi value = scope:v0 }
+			change_variable = { name = tl_small_arms_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_small_arms_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_small_arms_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_small_arms_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_small_arms_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_small_arms_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_small_arms_ve value = scope:e0 }
+			change_variable = { name = tl_small_arms_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_small_arms_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_small_arms_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_small_arms_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_small_arms_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_small_arms_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:artillery }
+			set_variable = { name = tl_artillery_mp value = scope:mp }
+			set_variable = { name = tl_artillery_tx value = scope:tx }
+			set_variable = { name = tl_artillery_bsh value = scope:bsh }
+			set_variable = { name = tl_artillery_vi value = scope:v0 }
+			change_variable = { name = tl_artillery_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_artillery_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_artillery_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_artillery_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_artillery_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_artillery_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_artillery_ve value = scope:e0 }
+			change_variable = { name = tl_artillery_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_artillery_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_artillery_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_artillery_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_artillery_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_artillery_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:tanks }
+			set_variable = { name = tl_tanks_mp value = scope:mp }
+			set_variable = { name = tl_tanks_tx value = scope:tx }
+			set_variable = { name = tl_tanks_bsh value = scope:bsh }
+			set_variable = { name = tl_tanks_vi value = scope:v0 }
+			change_variable = { name = tl_tanks_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_tanks_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_tanks_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_tanks_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_tanks_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_tanks_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_tanks_ve value = scope:e0 }
+			change_variable = { name = tl_tanks_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_tanks_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_tanks_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_tanks_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_tanks_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_tanks_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:aeroplanes }
+			set_variable = { name = tl_aeroplanes_mp value = scope:mp }
+			set_variable = { name = tl_aeroplanes_tx value = scope:tx }
+			set_variable = { name = tl_aeroplanes_bsh value = scope:bsh }
+			set_variable = { name = tl_aeroplanes_vi value = scope:v0 }
+			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_aeroplanes_ve value = scope:e0 }
+			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:manowars }
+			set_variable = { name = tl_manowars_mp value = scope:mp }
+			set_variable = { name = tl_manowars_tx value = scope:tx }
+			set_variable = { name = tl_manowars_bsh value = scope:bsh }
+			set_variable = { name = tl_manowars_vi value = scope:v0 }
+			change_variable = { name = tl_manowars_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_manowars_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_manowars_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_manowars_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_manowars_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_manowars_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_manowars_ve value = scope:e0 }
+			change_variable = { name = tl_manowars_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_manowars_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_manowars_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_manowars_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_manowars_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_manowars_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:ironclads }
+			set_variable = { name = tl_ironclads_mp value = scope:mp }
+			set_variable = { name = tl_ironclads_tx value = scope:tx }
+			set_variable = { name = tl_ironclads_bsh value = scope:bsh }
+			set_variable = { name = tl_ironclads_vi value = scope:v0 }
+			change_variable = { name = tl_ironclads_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_ironclads_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_ironclads_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_ironclads_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_ironclads_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_ironclads_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_ironclads_ve value = scope:e0 }
+			change_variable = { name = tl_ironclads_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_ironclads_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_ironclads_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_ironclads_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_ironclads_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_ironclads_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:grain }
+			set_variable = { name = tl_grain_mp value = scope:mp }
+			set_variable = { name = tl_grain_tx value = scope:tx }
+			set_variable = { name = tl_grain_bsh value = scope:bsh }
+			set_variable = { name = tl_grain_vi value = scope:v0 }
+			change_variable = { name = tl_grain_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_grain_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_grain_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_grain_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_grain_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_grain_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_grain_ve value = scope:e0 }
+			change_variable = { name = tl_grain_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_grain_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_grain_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_grain_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_grain_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_grain_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:fish }
+			set_variable = { name = tl_fish_mp value = scope:mp }
+			set_variable = { name = tl_fish_tx value = scope:tx }
+			set_variable = { name = tl_fish_bsh value = scope:bsh }
+			set_variable = { name = tl_fish_vi value = scope:v0 }
+			change_variable = { name = tl_fish_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_fish_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_fish_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_fish_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_fish_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_fish_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_fish_ve value = scope:e0 }
+			change_variable = { name = tl_fish_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_fish_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_fish_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_fish_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_fish_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_fish_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:fabric }
+			set_variable = { name = tl_fabric_mp value = scope:mp }
+			set_variable = { name = tl_fabric_tx value = scope:tx }
+			set_variable = { name = tl_fabric_bsh value = scope:bsh }
+			set_variable = { name = tl_fabric_vi value = scope:v0 }
+			change_variable = { name = tl_fabric_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_fabric_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_fabric_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_fabric_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_fabric_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_fabric_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_fabric_ve value = scope:e0 }
+			change_variable = { name = tl_fabric_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_fabric_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_fabric_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_fabric_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_fabric_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_fabric_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:wood }
+			set_variable = { name = tl_wood_mp value = scope:mp }
+			set_variable = { name = tl_wood_tx value = scope:tx }
+			set_variable = { name = tl_wood_bsh value = scope:bsh }
+			set_variable = { name = tl_wood_vi value = scope:v0 }
+			change_variable = { name = tl_wood_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_wood_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_wood_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_wood_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_wood_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_wood_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_wood_ve value = scope:e0 }
+			change_variable = { name = tl_wood_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_wood_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_wood_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_wood_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_wood_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_wood_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:groceries }
+			set_variable = { name = tl_groceries_mp value = scope:mp }
+			set_variable = { name = tl_groceries_tx value = scope:tx }
+			set_variable = { name = tl_groceries_bsh value = scope:bsh }
+			set_variable = { name = tl_groceries_vi value = scope:v0 }
+			change_variable = { name = tl_groceries_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_groceries_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_groceries_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_groceries_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_groceries_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_groceries_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_groceries_ve value = scope:e0 }
+			change_variable = { name = tl_groceries_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_groceries_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_groceries_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_groceries_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_groceries_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_groceries_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:clothes }
+			set_variable = { name = tl_clothes_mp value = scope:mp }
+			set_variable = { name = tl_clothes_tx value = scope:tx }
+			set_variable = { name = tl_clothes_bsh value = scope:bsh }
+			set_variable = { name = tl_clothes_vi value = scope:v0 }
+			change_variable = { name = tl_clothes_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_clothes_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_clothes_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_clothes_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_clothes_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_clothes_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_clothes_ve value = scope:e0 }
+			change_variable = { name = tl_clothes_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_clothes_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_clothes_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_clothes_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_clothes_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_clothes_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:furniture }
+			set_variable = { name = tl_furniture_mp value = scope:mp }
+			set_variable = { name = tl_furniture_tx value = scope:tx }
+			set_variable = { name = tl_furniture_bsh value = scope:bsh }
+			set_variable = { name = tl_furniture_vi value = scope:v0 }
+			change_variable = { name = tl_furniture_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_furniture_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_furniture_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_furniture_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_furniture_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_furniture_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_furniture_ve value = scope:e0 }
+			change_variable = { name = tl_furniture_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_furniture_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_furniture_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_furniture_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_furniture_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_furniture_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:paper }
+			set_variable = { name = tl_paper_mp value = scope:mp }
+			set_variable = { name = tl_paper_tx value = scope:tx }
+			set_variable = { name = tl_paper_bsh value = scope:bsh }
+			set_variable = { name = tl_paper_vi value = scope:v0 }
+			change_variable = { name = tl_paper_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_paper_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_paper_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_paper_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_paper_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_paper_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_paper_ve value = scope:e0 }
+			change_variable = { name = tl_paper_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_paper_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_paper_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_paper_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_paper_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_paper_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:services }
+			set_variable = { name = tl_services_mp value = scope:mp }
+			set_variable = { name = tl_services_tx value = scope:tx }
+			set_variable = { name = tl_services_bsh value = scope:bsh }
+			set_variable = { name = tl_services_vi value = scope:v0 }
+			change_variable = { name = tl_services_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_services_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_services_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_services_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_services_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_services_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_services_ve value = scope:e0 }
+			change_variable = { name = tl_services_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_services_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_services_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_services_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_services_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_services_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:transportation }
+			set_variable = { name = tl_transportation_mp value = scope:mp }
+			set_variable = { name = tl_transportation_tx value = scope:tx }
+			set_variable = { name = tl_transportation_bsh value = scope:bsh }
+			set_variable = { name = tl_transportation_vi value = scope:v0 }
+			change_variable = { name = tl_transportation_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_transportation_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_transportation_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_transportation_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_transportation_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_transportation_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_transportation_ve value = scope:e0 }
+			change_variable = { name = tl_transportation_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_transportation_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_transportation_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_transportation_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_transportation_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_transportation_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:electricity }
+			set_variable = { name = tl_electricity_mp value = scope:mp }
+			set_variable = { name = tl_electricity_tx value = scope:tx }
+			set_variable = { name = tl_electricity_bsh value = scope:bsh }
+			set_variable = { name = tl_electricity_vi value = scope:v0 }
+			change_variable = { name = tl_electricity_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_electricity_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_electricity_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_electricity_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_electricity_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_electricity_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_electricity_ve value = scope:e0 }
+			change_variable = { name = tl_electricity_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_electricity_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_electricity_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_electricity_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_electricity_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_electricity_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:merchant_marine }
+			set_variable = { name = tl_merchant_marine_mp value = scope:mp }
+			set_variable = { name = tl_merchant_marine_tx value = scope:tx }
+			set_variable = { name = tl_merchant_marine_bsh value = scope:bsh }
+			set_variable = { name = tl_merchant_marine_vi value = scope:v0 }
+			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_merchant_marine_ve value = scope:e0 }
+			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:clippers }
+			set_variable = { name = tl_clippers_mp value = scope:mp }
+			set_variable = { name = tl_clippers_tx value = scope:tx }
+			set_variable = { name = tl_clippers_bsh value = scope:bsh }
+			set_variable = { name = tl_clippers_vi value = scope:v0 }
+			change_variable = { name = tl_clippers_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_clippers_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_clippers_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_clippers_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_clippers_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_clippers_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_clippers_ve value = scope:e0 }
+			change_variable = { name = tl_clippers_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_clippers_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_clippers_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_clippers_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_clippers_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_clippers_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:steamers }
+			set_variable = { name = tl_steamers_mp value = scope:mp }
+			set_variable = { name = tl_steamers_tx value = scope:tx }
+			set_variable = { name = tl_steamers_bsh value = scope:bsh }
+			set_variable = { name = tl_steamers_vi value = scope:v0 }
+			change_variable = { name = tl_steamers_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_steamers_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_steamers_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_steamers_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_steamers_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_steamers_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_steamers_ve value = scope:e0 }
+			change_variable = { name = tl_steamers_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_steamers_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_steamers_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_steamers_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_steamers_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_steamers_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:silk }
+			set_variable = { name = tl_silk_mp value = scope:mp }
+			set_variable = { name = tl_silk_tx value = scope:tx }
+			set_variable = { name = tl_silk_bsh value = scope:bsh }
+			set_variable = { name = tl_silk_vi value = scope:v0 }
+			change_variable = { name = tl_silk_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_silk_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_silk_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_silk_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_silk_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_silk_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_silk_ve value = scope:e0 }
+			change_variable = { name = tl_silk_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_silk_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_silk_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_silk_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_silk_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_silk_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:dye }
+			set_variable = { name = tl_dye_mp value = scope:mp }
+			set_variable = { name = tl_dye_tx value = scope:tx }
+			set_variable = { name = tl_dye_bsh value = scope:bsh }
+			set_variable = { name = tl_dye_vi value = scope:v0 }
+			change_variable = { name = tl_dye_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_dye_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_dye_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_dye_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_dye_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_dye_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_dye_ve value = scope:e0 }
+			change_variable = { name = tl_dye_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_dye_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_dye_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_dye_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_dye_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_dye_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:sulfur }
+			set_variable = { name = tl_sulfur_mp value = scope:mp }
+			set_variable = { name = tl_sulfur_tx value = scope:tx }
+			set_variable = { name = tl_sulfur_bsh value = scope:bsh }
+			set_variable = { name = tl_sulfur_vi value = scope:v0 }
+			change_variable = { name = tl_sulfur_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_sulfur_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_sulfur_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_sulfur_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_sulfur_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_sulfur_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_sulfur_ve value = scope:e0 }
+			change_variable = { name = tl_sulfur_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_sulfur_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_sulfur_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_sulfur_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_sulfur_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_sulfur_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:coal }
+			set_variable = { name = tl_coal_mp value = scope:mp }
+			set_variable = { name = tl_coal_tx value = scope:tx }
+			set_variable = { name = tl_coal_bsh value = scope:bsh }
+			set_variable = { name = tl_coal_vi value = scope:v0 }
+			change_variable = { name = tl_coal_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_coal_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_coal_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_coal_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_coal_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_coal_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_coal_ve value = scope:e0 }
+			change_variable = { name = tl_coal_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_coal_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_coal_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_coal_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_coal_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_coal_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:iron }
+			set_variable = { name = tl_iron_mp value = scope:mp }
+			set_variable = { name = tl_iron_tx value = scope:tx }
+			set_variable = { name = tl_iron_bsh value = scope:bsh }
+			set_variable = { name = tl_iron_vi value = scope:v0 }
+			change_variable = { name = tl_iron_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_iron_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_iron_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_iron_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_iron_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_iron_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_iron_ve value = scope:e0 }
+			change_variable = { name = tl_iron_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_iron_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_iron_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_iron_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_iron_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_iron_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:lead }
+			set_variable = { name = tl_lead_mp value = scope:mp }
+			set_variable = { name = tl_lead_tx value = scope:tx }
+			set_variable = { name = tl_lead_bsh value = scope:bsh }
+			set_variable = { name = tl_lead_vi value = scope:v0 }
+			change_variable = { name = tl_lead_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_lead_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_lead_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_lead_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_lead_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_lead_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_lead_ve value = scope:e0 }
+			change_variable = { name = tl_lead_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_lead_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_lead_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_lead_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_lead_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_lead_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:copper }
+			set_variable = { name = tl_copper_mp value = scope:mp }
+			set_variable = { name = tl_copper_tx value = scope:tx }
+			set_variable = { name = tl_copper_bsh value = scope:bsh }
+			set_variable = { name = tl_copper_vi value = scope:v0 }
+			change_variable = { name = tl_copper_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_copper_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_copper_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_copper_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_copper_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_copper_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_copper_ve value = scope:e0 }
+			change_variable = { name = tl_copper_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_copper_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_copper_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_copper_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_copper_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_copper_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:hardwood }
+			set_variable = { name = tl_hardwood_mp value = scope:mp }
+			set_variable = { name = tl_hardwood_tx value = scope:tx }
+			set_variable = { name = tl_hardwood_bsh value = scope:bsh }
+			set_variable = { name = tl_hardwood_vi value = scope:v0 }
+			change_variable = { name = tl_hardwood_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_hardwood_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_hardwood_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_hardwood_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_hardwood_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_hardwood_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_hardwood_ve value = scope:e0 }
+			change_variable = { name = tl_hardwood_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_hardwood_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_hardwood_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_hardwood_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_hardwood_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_hardwood_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:rubber }
+			set_variable = { name = tl_rubber_mp value = scope:mp }
+			set_variable = { name = tl_rubber_tx value = scope:tx }
+			set_variable = { name = tl_rubber_bsh value = scope:bsh }
+			set_variable = { name = tl_rubber_vi value = scope:v0 }
+			change_variable = { name = tl_rubber_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_rubber_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_rubber_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_rubber_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_rubber_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_rubber_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_rubber_ve value = scope:e0 }
+			change_variable = { name = tl_rubber_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_rubber_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_rubber_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_rubber_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_rubber_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_rubber_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:oil }
+			set_variable = { name = tl_oil_mp value = scope:mp }
+			set_variable = { name = tl_oil_tx value = scope:tx }
+			set_variable = { name = tl_oil_bsh value = scope:bsh }
+			set_variable = { name = tl_oil_vi value = scope:v0 }
+			change_variable = { name = tl_oil_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_oil_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_oil_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_oil_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_oil_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_oil_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_oil_ve value = scope:e0 }
+			change_variable = { name = tl_oil_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_oil_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_oil_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_oil_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_oil_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_oil_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:engines }
+			set_variable = { name = tl_engines_mp value = scope:mp }
+			set_variable = { name = tl_engines_tx value = scope:tx }
+			set_variable = { name = tl_engines_bsh value = scope:bsh }
+			set_variable = { name = tl_engines_vi value = scope:v0 }
+			change_variable = { name = tl_engines_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_engines_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_engines_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_engines_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_engines_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_engines_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_engines_ve value = scope:e0 }
+			change_variable = { name = tl_engines_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_engines_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_engines_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_engines_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_engines_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_engines_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:steel }
+			set_variable = { name = tl_steel_mp value = scope:mp }
+			set_variable = { name = tl_steel_tx value = scope:tx }
+			set_variable = { name = tl_steel_bsh value = scope:bsh }
+			set_variable = { name = tl_steel_vi value = scope:v0 }
+			change_variable = { name = tl_steel_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_steel_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_steel_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_steel_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_steel_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_steel_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_steel_ve value = scope:e0 }
+			change_variable = { name = tl_steel_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_steel_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_steel_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_steel_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_steel_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_steel_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:glass }
+			set_variable = { name = tl_glass_mp value = scope:mp }
+			set_variable = { name = tl_glass_tx value = scope:tx }
+			set_variable = { name = tl_glass_bsh value = scope:bsh }
+			set_variable = { name = tl_glass_vi value = scope:v0 }
+			change_variable = { name = tl_glass_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_glass_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_glass_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_glass_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_glass_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_glass_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_glass_ve value = scope:e0 }
+			change_variable = { name = tl_glass_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_glass_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_glass_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_glass_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_glass_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_glass_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:fertilizer }
+			set_variable = { name = tl_fertilizer_mp value = scope:mp }
+			set_variable = { name = tl_fertilizer_tx value = scope:tx }
+			set_variable = { name = tl_fertilizer_bsh value = scope:bsh }
+			set_variable = { name = tl_fertilizer_vi value = scope:v0 }
+			change_variable = { name = tl_fertilizer_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_fertilizer_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_fertilizer_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_fertilizer_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_fertilizer_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_fertilizer_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_fertilizer_ve value = scope:e0 }
+			change_variable = { name = tl_fertilizer_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_fertilizer_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_fertilizer_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_fertilizer_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_fertilizer_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_fertilizer_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:tools }
+			set_variable = { name = tl_tools_mp value = scope:mp }
+			set_variable = { name = tl_tools_tx value = scope:tx }
+			set_variable = { name = tl_tools_bsh value = scope:bsh }
+			set_variable = { name = tl_tools_vi value = scope:v0 }
+			change_variable = { name = tl_tools_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_tools_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_tools_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_tools_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_tools_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_tools_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_tools_ve value = scope:e0 }
+			change_variable = { name = tl_tools_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_tools_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_tools_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_tools_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_tools_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_tools_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:explosives }
+			set_variable = { name = tl_explosives_mp value = scope:mp }
+			set_variable = { name = tl_explosives_tx value = scope:tx }
+			set_variable = { name = tl_explosives_bsh value = scope:bsh }
+			set_variable = { name = tl_explosives_vi value = scope:v0 }
+			change_variable = { name = tl_explosives_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_explosives_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_explosives_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_explosives_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_explosives_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_explosives_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_explosives_ve value = scope:e0 }
+			change_variable = { name = tl_explosives_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_explosives_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_explosives_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_explosives_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_explosives_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_explosives_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:porcelain }
+			set_variable = { name = tl_porcelain_mp value = scope:mp }
+			set_variable = { name = tl_porcelain_tx value = scope:tx }
+			set_variable = { name = tl_porcelain_bsh value = scope:bsh }
+			set_variable = { name = tl_porcelain_vi value = scope:v0 }
+			change_variable = { name = tl_porcelain_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_porcelain_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_porcelain_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_porcelain_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_porcelain_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_porcelain_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_porcelain_ve value = scope:e0 }
+			change_variable = { name = tl_porcelain_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_porcelain_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_porcelain_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_porcelain_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_porcelain_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_porcelain_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:meat }
+			set_variable = { name = tl_meat_mp value = scope:mp }
+			set_variable = { name = tl_meat_tx value = scope:tx }
+			set_variable = { name = tl_meat_bsh value = scope:bsh }
+			set_variable = { name = tl_meat_vi value = scope:v0 }
+			change_variable = { name = tl_meat_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_meat_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_meat_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_meat_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_meat_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_meat_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_meat_ve value = scope:e0 }
+			change_variable = { name = tl_meat_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_meat_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_meat_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_meat_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_meat_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_meat_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:fruit }
+			set_variable = { name = tl_fruit_mp value = scope:mp }
+			set_variable = { name = tl_fruit_tx value = scope:tx }
+			set_variable = { name = tl_fruit_bsh value = scope:bsh }
+			set_variable = { name = tl_fruit_vi value = scope:v0 }
+			change_variable = { name = tl_fruit_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_fruit_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_fruit_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_fruit_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_fruit_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_fruit_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_fruit_ve value = scope:e0 }
+			change_variable = { name = tl_fruit_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_fruit_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_fruit_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_fruit_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_fruit_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_fruit_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:liquor }
+			set_variable = { name = tl_liquor_mp value = scope:mp }
+			set_variable = { name = tl_liquor_tx value = scope:tx }
+			set_variable = { name = tl_liquor_bsh value = scope:bsh }
+			set_variable = { name = tl_liquor_vi value = scope:v0 }
+			change_variable = { name = tl_liquor_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_liquor_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_liquor_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_liquor_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_liquor_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_liquor_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_liquor_ve value = scope:e0 }
+			change_variable = { name = tl_liquor_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_liquor_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_liquor_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_liquor_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_liquor_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_liquor_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:wine }
+			set_variable = { name = tl_wine_mp value = scope:mp }
+			set_variable = { name = tl_wine_tx value = scope:tx }
+			set_variable = { name = tl_wine_bsh value = scope:bsh }
+			set_variable = { name = tl_wine_vi value = scope:v0 }
+			change_variable = { name = tl_wine_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_wine_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_wine_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_wine_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_wine_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_wine_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_wine_ve value = scope:e0 }
+			change_variable = { name = tl_wine_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_wine_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_wine_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_wine_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_wine_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_wine_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:tea }
+			set_variable = { name = tl_tea_mp value = scope:mp }
+			set_variable = { name = tl_tea_tx value = scope:tx }
+			set_variable = { name = tl_tea_bsh value = scope:bsh }
+			set_variable = { name = tl_tea_vi value = scope:v0 }
+			change_variable = { name = tl_tea_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_tea_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_tea_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_tea_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_tea_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_tea_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_tea_ve value = scope:e0 }
+			change_variable = { name = tl_tea_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_tea_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_tea_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_tea_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_tea_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_tea_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:coffee }
+			set_variable = { name = tl_coffee_mp value = scope:mp }
+			set_variable = { name = tl_coffee_tx value = scope:tx }
+			set_variable = { name = tl_coffee_bsh value = scope:bsh }
+			set_variable = { name = tl_coffee_vi value = scope:v0 }
+			change_variable = { name = tl_coffee_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_coffee_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_coffee_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_coffee_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_coffee_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_coffee_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_coffee_ve value = scope:e0 }
+			change_variable = { name = tl_coffee_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_coffee_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_coffee_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_coffee_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_coffee_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_coffee_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:sugar }
+			set_variable = { name = tl_sugar_mp value = scope:mp }
+			set_variable = { name = tl_sugar_tx value = scope:tx }
+			set_variable = { name = tl_sugar_bsh value = scope:bsh }
+			set_variable = { name = tl_sugar_vi value = scope:v0 }
+			change_variable = { name = tl_sugar_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_sugar_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_sugar_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_sugar_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_sugar_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_sugar_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_sugar_ve value = scope:e0 }
+			change_variable = { name = tl_sugar_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_sugar_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_sugar_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_sugar_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_sugar_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_sugar_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:tobacco }
+			set_variable = { name = tl_tobacco_mp value = scope:mp }
+			set_variable = { name = tl_tobacco_tx value = scope:tx }
+			set_variable = { name = tl_tobacco_bsh value = scope:bsh }
+			set_variable = { name = tl_tobacco_vi value = scope:v0 }
+			change_variable = { name = tl_tobacco_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_tobacco_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_tobacco_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_tobacco_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_tobacco_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_tobacco_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_tobacco_ve value = scope:e0 }
+			change_variable = { name = tl_tobacco_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_tobacco_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_tobacco_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_tobacco_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_tobacco_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_tobacco_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:opium }
+			set_variable = { name = tl_opium_mp value = scope:mp }
+			set_variable = { name = tl_opium_tx value = scope:tx }
+			set_variable = { name = tl_opium_bsh value = scope:bsh }
+			set_variable = { name = tl_opium_vi value = scope:v0 }
+			change_variable = { name = tl_opium_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_opium_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_opium_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_opium_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_opium_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_opium_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_opium_ve value = scope:e0 }
+			change_variable = { name = tl_opium_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_opium_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_opium_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_opium_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_opium_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_opium_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:automobiles }
+			set_variable = { name = tl_automobiles_mp value = scope:mp }
+			set_variable = { name = tl_automobiles_tx value = scope:tx }
+			set_variable = { name = tl_automobiles_bsh value = scope:bsh }
+			set_variable = { name = tl_automobiles_vi value = scope:v0 }
+			change_variable = { name = tl_automobiles_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_automobiles_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_automobiles_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_automobiles_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_automobiles_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_automobiles_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_automobiles_ve value = scope:e0 }
+			change_variable = { name = tl_automobiles_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_automobiles_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_automobiles_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_automobiles_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_automobiles_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_automobiles_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:telephones }
+			set_variable = { name = tl_telephones_mp value = scope:mp }
+			set_variable = { name = tl_telephones_tx value = scope:tx }
+			set_variable = { name = tl_telephones_bsh value = scope:bsh }
+			set_variable = { name = tl_telephones_vi value = scope:v0 }
+			change_variable = { name = tl_telephones_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_telephones_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_telephones_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_telephones_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_telephones_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_telephones_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_telephones_ve value = scope:e0 }
+			change_variable = { name = tl_telephones_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_telephones_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_telephones_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_telephones_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_telephones_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_telephones_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:radios }
+			set_variable = { name = tl_radios_mp value = scope:mp }
+			set_variable = { name = tl_radios_tx value = scope:tx }
+			set_variable = { name = tl_radios_bsh value = scope:bsh }
+			set_variable = { name = tl_radios_vi value = scope:v0 }
+			change_variable = { name = tl_radios_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_radios_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_radios_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_radios_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_radios_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_radios_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_radios_ve value = scope:e0 }
+			change_variable = { name = tl_radios_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_radios_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_radios_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_radios_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_radios_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_radios_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:luxury_clothes }
+			set_variable = { name = tl_luxury_clothes_mp value = scope:mp }
+			set_variable = { name = tl_luxury_clothes_tx value = scope:tx }
+			set_variable = { name = tl_luxury_clothes_bsh value = scope:bsh }
+			set_variable = { name = tl_luxury_clothes_vi value = scope:v0 }
+			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_luxury_clothes_ve value = scope:e0 }
+			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:luxury_furniture }
+			set_variable = { name = tl_luxury_furniture_mp value = scope:mp }
+			set_variable = { name = tl_luxury_furniture_tx value = scope:tx }
+			set_variable = { name = tl_luxury_furniture_bsh value = scope:bsh }
+			set_variable = { name = tl_luxury_furniture_vi value = scope:v0 }
+			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_luxury_furniture_ve value = scope:e0 }
+			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:gold }
+			set_variable = { name = tl_gold_mp value = scope:mp }
+			set_variable = { name = tl_gold_tx value = scope:tx }
+			set_variable = { name = tl_gold_bsh value = scope:bsh }
+			set_variable = { name = tl_gold_vi value = scope:v0 }
+			change_variable = { name = tl_gold_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_gold_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_gold_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_gold_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_gold_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_gold_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_gold_ve value = scope:e0 }
+			change_variable = { name = tl_gold_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_gold_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_gold_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_gold_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_gold_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_gold_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+		if = {
+			limit = { scope:g = g:fine_art }
+			set_variable = { name = tl_fine_art_mp value = scope:mp }
+			set_variable = { name = tl_fine_art_tx value = scope:tx }
+			set_variable = { name = tl_fine_art_bsh value = scope:bsh }
+			set_variable = { name = tl_fine_art_vi value = scope:v0 }
+			change_variable = { name = tl_fine_art_vi add = { value = scope:v1 multiply = 2 } }
+			change_variable = { name = tl_fine_art_vi add = { value = scope:v2 multiply = 4 } }
+			change_variable = { name = tl_fine_art_vi add = { value = scope:v3 multiply = 8 } }
+			change_variable = { name = tl_fine_art_vi add = { value = scope:v4 multiply = 16 } }
+			change_variable = { name = tl_fine_art_vi add = { value = scope:v5 multiply = 32 } }
+			change_variable = { name = tl_fine_art_vi add = { value = scope:v6 multiply = 64 } }
+			set_variable = { name = tl_fine_art_ve value = scope:e0 }
+			change_variable = { name = tl_fine_art_ve add = { value = scope:e1 multiply = 2 } }
+			change_variable = { name = tl_fine_art_ve add = { value = scope:e2 multiply = 4 } }
+			change_variable = { name = tl_fine_art_ve add = { value = scope:e3 multiply = 8 } }
+			change_variable = { name = tl_fine_art_ve add = { value = scope:e4 multiply = 16 } }
+			change_variable = { name = tl_fine_art_ve add = { value = scope:e5 multiply = 32 } }
+			change_variable = { name = tl_fine_art_ve add = { value = scope:e6 multiply = 64 } }
+			change_variable = { name = tl_scan_items add = 1 }
+		}
+	}
+}
+
+tl_bridge_srates = {
+	scope = country
+	effect = {
+		if = {
+			limit = { scope:g = g:ammunition }
+			set_variable = { name = tl_ammunition_bir value = scope:sit }
+			change_variable = { name = tl_ammunition_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_ammunition_ber value = scope:set }
+			change_variable = { name = tl_ammunition_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:small_arms }
+			set_variable = { name = tl_small_arms_bir value = scope:sit }
+			change_variable = { name = tl_small_arms_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_small_arms_ber value = scope:set }
+			change_variable = { name = tl_small_arms_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:artillery }
+			set_variable = { name = tl_artillery_bir value = scope:sit }
+			change_variable = { name = tl_artillery_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_artillery_ber value = scope:set }
+			change_variable = { name = tl_artillery_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:tanks }
+			set_variable = { name = tl_tanks_bir value = scope:sit }
+			change_variable = { name = tl_tanks_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_tanks_ber value = scope:set }
+			change_variable = { name = tl_tanks_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:aeroplanes }
+			set_variable = { name = tl_aeroplanes_bir value = scope:sit }
+			change_variable = { name = tl_aeroplanes_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_aeroplanes_ber value = scope:set }
+			change_variable = { name = tl_aeroplanes_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:manowars }
+			set_variable = { name = tl_manowars_bir value = scope:sit }
+			change_variable = { name = tl_manowars_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_manowars_ber value = scope:set }
+			change_variable = { name = tl_manowars_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:ironclads }
+			set_variable = { name = tl_ironclads_bir value = scope:sit }
+			change_variable = { name = tl_ironclads_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_ironclads_ber value = scope:set }
+			change_variable = { name = tl_ironclads_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:grain }
+			set_variable = { name = tl_grain_bir value = scope:sit }
+			change_variable = { name = tl_grain_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_grain_ber value = scope:set }
+			change_variable = { name = tl_grain_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:fish }
+			set_variable = { name = tl_fish_bir value = scope:sit }
+			change_variable = { name = tl_fish_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_fish_ber value = scope:set }
+			change_variable = { name = tl_fish_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:fabric }
+			set_variable = { name = tl_fabric_bir value = scope:sit }
+			change_variable = { name = tl_fabric_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_fabric_ber value = scope:set }
+			change_variable = { name = tl_fabric_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:wood }
+			set_variable = { name = tl_wood_bir value = scope:sit }
+			change_variable = { name = tl_wood_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_wood_ber value = scope:set }
+			change_variable = { name = tl_wood_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:groceries }
+			set_variable = { name = tl_groceries_bir value = scope:sit }
+			change_variable = { name = tl_groceries_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_groceries_ber value = scope:set }
+			change_variable = { name = tl_groceries_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:clothes }
+			set_variable = { name = tl_clothes_bir value = scope:sit }
+			change_variable = { name = tl_clothes_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_clothes_ber value = scope:set }
+			change_variable = { name = tl_clothes_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:furniture }
+			set_variable = { name = tl_furniture_bir value = scope:sit }
+			change_variable = { name = tl_furniture_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_furniture_ber value = scope:set }
+			change_variable = { name = tl_furniture_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:paper }
+			set_variable = { name = tl_paper_bir value = scope:sit }
+			change_variable = { name = tl_paper_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_paper_ber value = scope:set }
+			change_variable = { name = tl_paper_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:services }
+			set_variable = { name = tl_services_bir value = scope:sit }
+			change_variable = { name = tl_services_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_services_ber value = scope:set }
+			change_variable = { name = tl_services_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:transportation }
+			set_variable = { name = tl_transportation_bir value = scope:sit }
+			change_variable = { name = tl_transportation_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_transportation_ber value = scope:set }
+			change_variable = { name = tl_transportation_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:electricity }
+			set_variable = { name = tl_electricity_bir value = scope:sit }
+			change_variable = { name = tl_electricity_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_electricity_ber value = scope:set }
+			change_variable = { name = tl_electricity_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:merchant_marine }
+			set_variable = { name = tl_merchant_marine_bir value = scope:sit }
+			change_variable = { name = tl_merchant_marine_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_merchant_marine_ber value = scope:set }
+			change_variable = { name = tl_merchant_marine_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:clippers }
+			set_variable = { name = tl_clippers_bir value = scope:sit }
+			change_variable = { name = tl_clippers_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_clippers_ber value = scope:set }
+			change_variable = { name = tl_clippers_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:steamers }
+			set_variable = { name = tl_steamers_bir value = scope:sit }
+			change_variable = { name = tl_steamers_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_steamers_ber value = scope:set }
+			change_variable = { name = tl_steamers_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:silk }
+			set_variable = { name = tl_silk_bir value = scope:sit }
+			change_variable = { name = tl_silk_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_silk_ber value = scope:set }
+			change_variable = { name = tl_silk_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:dye }
+			set_variable = { name = tl_dye_bir value = scope:sit }
+			change_variable = { name = tl_dye_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_dye_ber value = scope:set }
+			change_variable = { name = tl_dye_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:sulfur }
+			set_variable = { name = tl_sulfur_bir value = scope:sit }
+			change_variable = { name = tl_sulfur_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_sulfur_ber value = scope:set }
+			change_variable = { name = tl_sulfur_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:coal }
+			set_variable = { name = tl_coal_bir value = scope:sit }
+			change_variable = { name = tl_coal_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_coal_ber value = scope:set }
+			change_variable = { name = tl_coal_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:iron }
+			set_variable = { name = tl_iron_bir value = scope:sit }
+			change_variable = { name = tl_iron_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_iron_ber value = scope:set }
+			change_variable = { name = tl_iron_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:lead }
+			set_variable = { name = tl_lead_bir value = scope:sit }
+			change_variable = { name = tl_lead_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_lead_ber value = scope:set }
+			change_variable = { name = tl_lead_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:copper }
+			set_variable = { name = tl_copper_bir value = scope:sit }
+			change_variable = { name = tl_copper_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_copper_ber value = scope:set }
+			change_variable = { name = tl_copper_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:hardwood }
+			set_variable = { name = tl_hardwood_bir value = scope:sit }
+			change_variable = { name = tl_hardwood_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_hardwood_ber value = scope:set }
+			change_variable = { name = tl_hardwood_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:rubber }
+			set_variable = { name = tl_rubber_bir value = scope:sit }
+			change_variable = { name = tl_rubber_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_rubber_ber value = scope:set }
+			change_variable = { name = tl_rubber_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:oil }
+			set_variable = { name = tl_oil_bir value = scope:sit }
+			change_variable = { name = tl_oil_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_oil_ber value = scope:set }
+			change_variable = { name = tl_oil_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:engines }
+			set_variable = { name = tl_engines_bir value = scope:sit }
+			change_variable = { name = tl_engines_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_engines_ber value = scope:set }
+			change_variable = { name = tl_engines_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:steel }
+			set_variable = { name = tl_steel_bir value = scope:sit }
+			change_variable = { name = tl_steel_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_steel_ber value = scope:set }
+			change_variable = { name = tl_steel_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:glass }
+			set_variable = { name = tl_glass_bir value = scope:sit }
+			change_variable = { name = tl_glass_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_glass_ber value = scope:set }
+			change_variable = { name = tl_glass_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:fertilizer }
+			set_variable = { name = tl_fertilizer_bir value = scope:sit }
+			change_variable = { name = tl_fertilizer_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_fertilizer_ber value = scope:set }
+			change_variable = { name = tl_fertilizer_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:tools }
+			set_variable = { name = tl_tools_bir value = scope:sit }
+			change_variable = { name = tl_tools_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_tools_ber value = scope:set }
+			change_variable = { name = tl_tools_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:explosives }
+			set_variable = { name = tl_explosives_bir value = scope:sit }
+			change_variable = { name = tl_explosives_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_explosives_ber value = scope:set }
+			change_variable = { name = tl_explosives_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:porcelain }
+			set_variable = { name = tl_porcelain_bir value = scope:sit }
+			change_variable = { name = tl_porcelain_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_porcelain_ber value = scope:set }
+			change_variable = { name = tl_porcelain_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:meat }
+			set_variable = { name = tl_meat_bir value = scope:sit }
+			change_variable = { name = tl_meat_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_meat_ber value = scope:set }
+			change_variable = { name = tl_meat_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:fruit }
+			set_variable = { name = tl_fruit_bir value = scope:sit }
+			change_variable = { name = tl_fruit_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_fruit_ber value = scope:set }
+			change_variable = { name = tl_fruit_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:liquor }
+			set_variable = { name = tl_liquor_bir value = scope:sit }
+			change_variable = { name = tl_liquor_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_liquor_ber value = scope:set }
+			change_variable = { name = tl_liquor_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:wine }
+			set_variable = { name = tl_wine_bir value = scope:sit }
+			change_variable = { name = tl_wine_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_wine_ber value = scope:set }
+			change_variable = { name = tl_wine_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:tea }
+			set_variable = { name = tl_tea_bir value = scope:sit }
+			change_variable = { name = tl_tea_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_tea_ber value = scope:set }
+			change_variable = { name = tl_tea_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:coffee }
+			set_variable = { name = tl_coffee_bir value = scope:sit }
+			change_variable = { name = tl_coffee_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_coffee_ber value = scope:set }
+			change_variable = { name = tl_coffee_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:sugar }
+			set_variable = { name = tl_sugar_bir value = scope:sit }
+			change_variable = { name = tl_sugar_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_sugar_ber value = scope:set }
+			change_variable = { name = tl_sugar_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:tobacco }
+			set_variable = { name = tl_tobacco_bir value = scope:sit }
+			change_variable = { name = tl_tobacco_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_tobacco_ber value = scope:set }
+			change_variable = { name = tl_tobacco_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:opium }
+			set_variable = { name = tl_opium_bir value = scope:sit }
+			change_variable = { name = tl_opium_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_opium_ber value = scope:set }
+			change_variable = { name = tl_opium_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:automobiles }
+			set_variable = { name = tl_automobiles_bir value = scope:sit }
+			change_variable = { name = tl_automobiles_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_automobiles_ber value = scope:set }
+			change_variable = { name = tl_automobiles_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:telephones }
+			set_variable = { name = tl_telephones_bir value = scope:sit }
+			change_variable = { name = tl_telephones_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_telephones_ber value = scope:set }
+			change_variable = { name = tl_telephones_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:radios }
+			set_variable = { name = tl_radios_bir value = scope:sit }
+			change_variable = { name = tl_radios_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_radios_ber value = scope:set }
+			change_variable = { name = tl_radios_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:luxury_clothes }
+			set_variable = { name = tl_luxury_clothes_bir value = scope:sit }
+			change_variable = { name = tl_luxury_clothes_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_luxury_clothes_ber value = scope:set }
+			change_variable = { name = tl_luxury_clothes_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:luxury_furniture }
+			set_variable = { name = tl_luxury_furniture_bir value = scope:sit }
+			change_variable = { name = tl_luxury_furniture_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_luxury_furniture_ber value = scope:set }
+			change_variable = { name = tl_luxury_furniture_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:gold }
+			set_variable = { name = tl_gold_bir value = scope:sit }
+			change_variable = { name = tl_gold_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_gold_ber value = scope:set }
+			change_variable = { name = tl_gold_ber add = { value = scope:ses multiply = -1 } }
+		}
+		if = {
+			limit = { scope:g = g:fine_art }
+			set_variable = { name = tl_fine_art_bir value = scope:sit }
+			change_variable = { name = tl_fine_art_bir add = { value = scope:sis multiply = -1 } }
+			set_variable = { name = tl_fine_art_ber value = scope:set }
+			change_variable = { name = tl_fine_art_ber add = { value = scope:ses multiply = -1 } }
+		}
+	}
+}
+
+tl_bridge_totals = {
+	scope = country
+	effect = {
+		set_variable = { name = tl_cap value = scope:cap }
+		set_variable = { name = tl_capu value = scope:capu }
+		set_variable = { name = tl_bt_gov value = scope:gov }
+		set_variable = { name = tl_bt_mil value = scope:mil }
+		set_variable = { name = tl_bt_con value = scope:con }
+		# tl_bt_gcon omitted: GetGovernmentConstructionGoodsExpenses has no hit in game gui/localization (only GetConstructionGoodsExpenses)
+	}
+}
+
+tl_scan_end = {
+	scope = country
+	effect = {
+		if = {
+			limit = {
+				has_variable = tl_scan_due
+				has_variable = tl_scan_run
+				var:tl_scan_run = var:tl_scan_due
+			}
+			set_variable = { name = tl_scan_done value = var:tl_scan_run }
+			set_variable = { name = tl_scan_done_wk value = var:tl_wk }
+			remove_variable = tl_scan_due
+		}
+		else_if = {
+			limit = { has_variable = tl_scan_due }
+			if = {
+				limit = { NOT = { has_variable = tl_scan_run } }
+				set_variable = { name = tl_scan_run value = 0 }
+			}
+			remove_variable = tl_scan_due
+			set_variable = { name = tl_scan_rearm value = 1 }
+		}
+	}
+}
+
+tl_scan_rearm = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = tl_scan_rearm }
+			remove_variable = tl_scan_rearm
+			set_variable = { name = tl_scan_due value = var:tl_scan_gen }
+		}
+	}
+}

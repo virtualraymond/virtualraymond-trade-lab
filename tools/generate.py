@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Trade Lab generator (Stage 1). The only hand-written source for mod files.
 Writes every generated file in place, only when its content changed.
 
@@ -10,7 +10,7 @@ Usage: python tools\\generate.py [--target DIR] [--prod] [--game GAMEDIR] [--onl
 """
 import os, re, sys, json
 
-BUILD = "S1 1.0 12:54"
+BUILD = "S1 1.1 13:13"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -304,6 +304,7 @@ def gen_week():
     w.c()
     w.l(sv("tl_mkt_owner", "scope:tl_own"))
     w.l("clear_global_variable_list = tl_watch")
+    w.l("clear_variable_list = tl_watch_p")
     common_names, watched_names = [], []
     for g in ALL:
         cm, wt = good_block(w, g)
@@ -321,13 +322,19 @@ def gen_week():
     # ---- scan request (consumed in step 2) ----
     w.l(cv("tl_scan_gen", 1))
     w.l(sv("tl_scan_due", "var:tl_scan_gen"))
-    # ---- WEEK line ----
+    # ---- WEEK line (age = weeks since the last completed scan, -1 = none yet) ----
+    w.l(sv("tl_age", -1))
+    w.o("if")
+    w.l("limit = { has_variable = tl_scan_done_wk }")
+    w.l(sv("tl_age", "var:tl_wk"))
+    w.l("change_variable = { name = tl_age subtract = var:tl_scan_done_wk }")
+    w.c()
     w.o("if")
     w.l("limit = { has_variable = tl_not_owner }")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s owner=no watched=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_wn", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s owner=no watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
     w.c()
     w.o("else")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s owner=yes watched=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_wn", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s owner=yes watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
     w.c()
     w.c()  # if is_player
     w.c()  # tl_week
@@ -359,6 +366,7 @@ def good_block(w, g):
     w.c()
     w.c()
     w.l("add_to_global_variable_list = { name = tl_watch target = g:%s }" % g)
+    w.l("add_to_variable_list = { name = tl_watch_p target = g:%s }" % g)
     w.l(cv("tl_wn", 1))
     for nm, val in (("bo", "tl_v_buy_orders"), ("so", "tl_v_sell_orders"), ("cons", "tl_v_consumption"),
                     ("prod", "tl_v_production"), ("sh", "tl_v_shortage_ratio")):
@@ -406,11 +414,44 @@ def good_block(w, g):
         w.l("remove_variable = %s%s" % (P, rt))
         w.c()
         w.c()
-    row = ("tl ROW %s %s il=%s el=%s ir=%s er=%s imp=%s imp_m=%s exp=%s exp_m=%s pd=%s pd_m=%s bo=%s so=%s cons=%s prod=%s sh=%s rn=%s" % (
+    # step 2: published bridged values (sentinel -999 = never published) and rate cross-check
+    for sc, nm in (("tl_r_mp", "mp"), ("tl_r_tx", "tx"), ("tl_r_bir", "bir"), ("tl_r_ber", "ber")):
+        w.o("if")
+        w.l("limit = { has_variable = %s%s }" % (P, nm))
+        w.l(sv(sc, "var:%s%s" % (P, nm)))
+        w.c()
+        w.o("else")
+        w.l(sv(sc, -999))
+        w.c()
+    w.l(sv("tl_rchk", -1))
+    for rt, brt in (("ir", "bir"), ("er", "ber")):
+        w.o("if")
+        w.o("limit")
+        w.l("has_variable = %s%s" % (P, rt))
+        w.l("has_variable = %s%s" % (P, brt))
+        w.c()
+        w.l(sv("tl_r_d", "var:%s%s" % (P, rt)))
+        w.l("change_variable = { name = tl_r_d subtract = var:%s%s }" % (P, brt))
+        w.o("if")
+        w.l("limit = { var:tl_rchk < 0 }")
+        w.l(sv("tl_rchk", 0))
+        w.c()
+        w.o("if")
+        w.o("limit")
+        w.o("OR")
+        w.l("var:tl_r_d > 0.005")
+        w.l("var:tl_r_d < -0.005")
+        w.c()
+        w.c()
+        w.l(sv("tl_rchk", 1))
+        w.c()
+        w.c()
+    row = ("tl ROW %s %s il=%s el=%s ir=%s er=%s imp=%s imp_m=%s exp=%s exp_m=%s pd=%s pd_m=%s bo=%s so=%s cons=%s prod=%s sh=%s rn=%s mp=%s tx=%s bir=%s ber=%s rchk=%s" % (
         D, g, V(P + "il", "|0"), V(P + "el", "|0"), V(P + "ir", "|3"), V(P + "er", "|3"),
         V(P + "imp", "|0"), V(P + "imp_m", "|0"), V(P + "exp", "|0"), V(P + "exp_m", "|0"),
         V(P + "pd", "|3"), V(P + "pd_m", "|3"), V(P + "bo", "|0"), V(P + "so", "|0"),
-        V(P + "cons", "|0"), V(P + "prod", "|0"), V(P + "sh", "|3"), V(P + "rn", "|0")))
+        V(P + "cons", "|0"), V(P + "prod", "|0"), V(P + "sh", "|3"), V(P + "rn", "|0"),
+        V("tl_r_mp", "|3"), V("tl_r_tx", "|3"), V("tl_r_bir", "|4"), V("tl_r_ber", "|4"), V("tl_rchk", "|0")))
     w.l('debug_log = "%s"' % row)
     w.c()  # if watched
     w.o("else")
@@ -444,36 +485,9 @@ def rate_effect(kind, tariff_base, subv_base):
     w.c()
     return w.text()
 
-# ---- Stage-0 probe variable names (regenerated from the probe generator) ----
-PROBE_WATCHED = "paper iron tools steel wood coal glass small_arms ammunition artillery grain fabric clothes oil engines".split()
-def probe_vars():
-    v = []
-    for g in ALL:
-        v += ["tl_%s_ilvl" % g, "tl_%s_elvl" % g]
-    for g in PROBE_WATCHED:
-        v += ["tl_%s_%s" % (g, k) for k in ("imp", "exp", "bo", "so", "pr", "ch", "cons", "prod", "short")]  # 9 MKT keys
-    for g in ALL:
-        v += ["tl_%s_%s" % (g, k) for k in ("mp", "bp", "gbo", "gso", "gim", "gex", "tx", "gsh", "pd", "cap", "capu")]  # 11 bridge keys
-        for i in range(7):
-            v += ["tl_%s_v%d" % (g, i), "tl_%s_e%d" % (g, i)]
-    for g in PROBE_WATCHED:
-        v += ["tl_%s_g" % g, "tl_%s_gn" % g]
-    v += ["tl_lv", "tl_tmp", "tl_tmp2", "tl_booted", "tl_booted2", "tl_scan_due", "tl_scan_n", "tl_scan_starts"]
-    seen, out = set(), []
-    for x in v:
-        if x not in seen:
-            seen.add(x)
-            out.append(x)
-    return out
-PROBE_VARS = probe_vars()
-
 def boot_effect():
     w = Out()
     w.o("tl_boot")
-    w.l(sv("tl_cl", 0))
-    w.l("# Stage-0 probe variables (this save ran the probe): remove each if present, count the removals")
-    for x in PROBE_VARS:
-        w.l("if = { limit = { has_variable = %s } remove_variable = %s %s }" % (x, x, cv("tl_cl", 1)))
     w.l("clear_variable_list = tl_goods")
     w.l(sv("tl_s1_booted", 1))
     for v in ("tl_wk", "tl_scan_gen"):
@@ -487,8 +501,7 @@ def boot_effect():
     w.l("limit = { NOT = { has_journal_entry = je_tl_lab } }")
     w.l("add_journal_entry = { type = je_tl_lab }")
     w.c()
-    w.l('debug_log = "tl BOOT %s %s cleaned=%s"' % (D, BUILD, V("tl_cl", "|0")))
-    w.l("remove_variable = tl_cl")
+    w.l('debug_log = "tl BOOT %s %s"' % (D, BUILD))
     w.l("tl_week = yes")
     w.c()
     return w.text()
@@ -515,6 +528,110 @@ s += "\t\tclear_global_variable_list = tl_pinned\n"
 for g in ALL:
     s += "\t\tif = {\n\t\t\tlimit = { has_variable = tl_pk_%s }\n\t\t\tadd_to_global_variable_list = { name = tl_pinned target = g:%s }\n\t\t\tremove_variable = tl_pk_%s\n\t\t}\n" % (g, g, g)
 s += "\t\tdebug_log = \"tl UNPIN %s [SCOPE.sGoods('g').GetName]\"\n\t}\n}\n" % D
+# ---- step 2: generation-tagged scanner scripted GUIs ----
+# Evidence: patterns proven in MODS/trade_lab_probe (tl_probe_bridge / _valid / _srates / _scan_start / _scan_done).
+def sgui(name, body_fn, extra=""):
+    w = Out()
+    w.o(name)
+    w.l("scope = country")
+    w.o("effect")
+    body_fn(w)
+    w.c()
+    w.c()
+    return w.text()
+
+def _begin(w):
+    w.o("if")
+    w.l("limit = { has_variable = tl_scan_due }")
+    w.o("if")
+    w.o("limit")
+    w.o("OR")
+    w.l("NOT = { has_variable = tl_scan_run }")
+    w.l("var:tl_scan_run != var:tl_scan_due")
+    w.c()
+    w.c()
+    w.l(sv("tl_scan_run", "var:tl_scan_due"))
+    w.l(sv("tl_scan_starts", 0))
+    w.l(sv("tl_scan_items", 0))
+    w.c()
+    w.l(cv("tl_scan_starts", 1))
+    w.l('debug_log = "tl SCANBEGIN %s gen=%s starts=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_starts", "|0")))
+    w.c()
+
+def _bridge_good(w):
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.o("if")
+        w.l("limit = { scope:g = g:%s }" % g)
+        w.l(sv(P + "mp", "scope:mp"))
+        w.l(sv(P + "tx", "scope:tx"))
+        w.l(sv(P + "bsh", "scope:bsh"))
+        for nm, pre in (("vi", "v"), ("ve", "e")):
+            w.l(sv(P + nm, "scope:%s0" % pre))
+            for i in range(1, 7):
+                w.l("change_variable = { name = %s%s add = { value = scope:%s%d multiply = %d } }" % (P, nm, pre, i, 2 ** i))
+        w.l(cv("tl_scan_items", 1))
+        w.l('debug_log = "tl SCANROW %s %s mp=%s bim=[SCOPE.GetValue(\'bim\')|3] bex=[SCOPE.GetValue(\'bex\')|3] tx=%s bsh=%s bir=%s ber=%s vi=%s ve=%s"' % (
+            D, g, V(P + "mp", "|3"), V(P + "tx", "|3"), V(P + "bsh", "|3"), V(P + "bir", "|4"), V(P + "ber", "|4"),
+            V(P + "vi", "|0"), V(P + "ve", "|0")))
+        w.c()
+
+def _srates(w):
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.o("if")
+        w.l("limit = { scope:g = g:%s }" % g)
+        for nm, t, sub in (("bir", "sit", "sis"), ("ber", "set", "ses")):
+            w.l(sv(P + nm, "scope:%s" % t))
+            w.l("change_variable = { name = %s%s add = { value = scope:%s multiply = -1 } }" % (P, nm, sub))
+        w.c()
+
+def _totals(w):
+    w.l(sv("tl_cap", "scope:cap"))
+    w.l(sv("tl_capu", "scope:capu"))
+    w.l(sv("tl_bt_gov", "scope:gov"))
+    w.l(sv("tl_bt_mil", "scope:mil"))
+    w.l(sv("tl_bt_con", "scope:con"))
+    w.l("# tl_bt_gcon omitted: GetGovernmentConstructionGoodsExpenses has no hit in game gui/localization (only GetConstructionGoodsExpenses)")
+    w.l('debug_log = "tl SCANTOT %s cap=%s capu=%s gov=%s mil=%s gcon=na con=%s"' % (
+        D, V("tl_cap", "|0"), V("tl_capu", "|0"), V("tl_bt_gov", "|2"), V("tl_bt_mil", "|2"), V("tl_bt_con", "|2")))
+
+def _end(w):
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = tl_scan_due")
+    w.l("has_variable = tl_scan_run")
+    w.l("var:tl_scan_run = var:tl_scan_due")
+    w.c()
+    w.l(sv("tl_scan_done", "var:tl_scan_run"))
+    w.l(sv("tl_scan_done_wk", "var:tl_wk"))
+    w.l('debug_log = "tl SCAN %s gen=%s starts=%s items=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_starts", "|0"), V("tl_scan_items", "|0")))
+    w.l("remove_variable = tl_scan_due")
+    w.c()
+    w.o("else_if")
+    w.l("limit = { has_variable = tl_scan_due }")
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tl_scan_run } }")
+    w.l(sv("tl_scan_run", 0))
+    w.c()
+    w.l('debug_log = "tl SCANSTALE %s run=%s due=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_due", "|0")))
+    w.l("remove_variable = tl_scan_due")
+    w.l(sv("tl_scan_rearm", 1))
+    w.c()
+
+def _rearm(w):
+    w.o("if")
+    w.l("limit = { has_variable = tl_scan_rearm }")
+    w.l("remove_variable = tl_scan_rearm")
+    w.l(sv("tl_scan_due", "var:tl_scan_gen"))
+    w.l('debug_log = "tl SCANREARM %s gen=%s"' % (D, V("tl_scan_gen", "|0")))
+    w.c()
+
+s += "\n# ---- step 2 scanner ----\n"
+for _n, _f in (("tl_scan_begin", _begin), ("tl_bridge_good", _bridge_good), ("tl_bridge_srates", _srates),
+               ("tl_bridge_totals", _totals), ("tl_scan_end", _end), ("tl_scan_rearm", _rearm)):
+    s += "\n" + sgui(_n, _f)
+SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_end", "tl_scan_rearm"]
 files["common/scripted_guis/tl_sguis.txt"] = s
 
 # ---------------- HUD gui ----------------
@@ -541,8 +658,130 @@ workers = """
 			}
 		}
 """ % (boot_sel, boot_call)
+def _sel(cond):
+    return "[DataModelRepeatedItem(Select_int32(%s, '(int32)1', '(int32)0'))]" % cond
+def _ex(name, scope_expr):
+    return "[GetScriptedGui('%s').Execute(%s)]" % (name, scope_expr)
+_ROOT = "GuiScope.SetRoot(GetPlayer.MakeScope)"
+def _setters(kind):
+    return ["Set%s%s" % (kind, x) for x in ["TariffsMax", "TariffsHigh", "TariffsLow", "TariffsNone", "SubventionsLow", "SubventionsHigh", "SubventionsMax"]]
+def _valid_scopes(prefix, kind):
+    # probe-proven (tl_probe_valid): 0/1 per setter, level order Max,High,Low,None,SubvLow,SubvHigh,SubvMax = 0..6
+    return "".join(".AddScope('%s%d', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.%s(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0')))" % (prefix, i, n)
+                   for i, n in enumerate(_setters(kind)))
+SCAN = "GetPlayer.MakeScope.Var('tl_scan_due').IsSet"
+begin_call = _ex("tl_scan_begin", _ROOT + ".End")
+end_call = _ex("tl_scan_end", _ROOT + ".End")
+rearm_call = _ex("tl_scan_rearm", _ROOT + ".End")
+bridge_call = _ex("tl_bridge_good", _ROOT + ".AddScope('g', Goods.MakeScope)"
+    ".AddScope('mp', MakeScopeValue(Goods.GetMarketPrice))"
+    ".AddScope('bim', MakeScopeValue(Goods.GetMarketImports))"
+    ".AddScope('bex', MakeScopeValue(Goods.GetMarketExports))"
+    ".AddScope('tx', MakeScopeValue(Goods.GetMarketTariffsSubventionsBalance))"
+    ".AddScope('bsh', MakeScopeValue(Goods.GetShortageRatioInMarket))"
+    + _valid_scopes("v", "Import") + _valid_scopes("e", "Export") + ".End")
+srates_call = _ex("tl_bridge_srates", _ROOT + ".AddScope('g', Goods.MakeScope)"
+    ".AddScope('sit', MakeScopeValue(Goods.GetStateImportTariffRate))"
+    ".AddScope('sis', MakeScopeValue(Goods.GetStateImportSubventionRate))"
+    ".AddScope('set', MakeScopeValue(Goods.GetStateExportTariffRate))"
+    ".AddScope('ses', MakeScopeValue(Goods.GetStateExportSubventionRate)).End")
+totals_call = _ex("tl_bridge_totals", _ROOT +
+    ".AddScope('cap', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacity)))"
+    ".AddScope('capu', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacityUsage)))"
+    ".AddScope('gov', MakeScopeValue(GetPlayer.GetGovernmentGoodsExpenses))"
+    ".AddScope('mil', MakeScopeValue(GetPlayer.GetMilitaryGoodsExpenses))"
+    ".AddScope('con', MakeScopeValue(GetPlayer.GetConstructionGoodsExpenses)).End")
+HUD_CALLS = [begin_call, end_call, rearm_call, bridge_call, srates_call, totals_call]
+workers += f"""
+		# ---- scanner (step 2): begin + totals + per-watched-good bridge while tl_scan_due is set ----
+		# Global-list GUI accessor: none in game gui (grep GetGlobalList/GlobalVariable = 0 hits), so tl_week mirrors the watchlist
+		# into the player variable list tl_watch_p (probe-proven GetPlayer.MakeScope.GetList pattern).
+		flowcontainer = {{
+			datamodel = "{_sel(SCAN)}"
+			item = {{
+				flowcontainer = {{
+					widget = {{
+						size = {{ 1 1 }}
+						alpha = 0
+						state = {{
+							name = tl_scan_begin_a
+							trigger_on_create = yes
+							on_start = "{begin_call}"
+						}}
+					}}
+					widget = {{
+						size = {{ 1 1 }}
+						alpha = 0
+						state = {{
+							name = tl_scan_tot_a
+							trigger_on_create = yes
+							on_start = "{totals_call}"
+						}}
+					}}
+					flowcontainer = {{
+						datamodel = "[GetPlayer.MakeScope.GetList('tl_watch_p')]"
+						item = {{
+							widget = {{
+								size = {{ 1 1 }}
+								alpha = 0
+								datacontext = "[Scope.GetGoods.WithMarketContext(GetPlayer.GetMarket.Self)]"
+								state = {{
+									name = tl_bridge_a
+									trigger_on_create = yes
+									on_start = "{bridge_call}"
+								}}
+								widget = {{
+									size = {{ 1 1 }}
+									alpha = 0
+									datacontext = "[Goods.WithStateContext(GetPlayer.GetCapital.Self)]"
+									state = {{
+										name = tl_srates_a
+										trigger_on_create = yes
+										on_start = "{srates_call}"
+									}}
+								}}
+							}}
+						}}
+					}}
+				}}
+			}}
+		}}
+
+		# ---- scan close: 0.1 s after the scan workers appear (SCSAB zwfit_scan_close pattern, probe-proven with 3 s) ----
+		flowcontainer = {{
+			datamodel = "{_sel(SCAN)}"
+			item = {{
+				widget = {{
+					size = {{ 1 1 }}
+					alpha = 0
+					state = {{
+						name = tl_scan_close
+						trigger_on_create = yes
+						duration = 0.1
+						on_finish = "{end_call}"
+					}}
+				}}
+			}}
+		}}
+
+		# ---- rearm: a pulse arrived mid-scan (stale close) -> re-request the scan ----
+		flowcontainer = {{
+			datamodel = "{_sel("And(Not(" + SCAN + "), GetPlayer.MakeScope.Var('tl_scan_rearm').IsSet)")}"
+			item = {{
+				widget = {{
+					size = {{ 1 1 }}
+					alpha = 0
+					state = {{
+						name = tl_scan_rearm_a
+						trigger_on_create = yes
+						on_start = "{rearm_call}"
+					}}
+				}}
+			}}
+		}}
+"""
 files["gui/0000_tl_hud.gui"] = (
-    "# Trade Lab HUD hook: vanilla tick_of_day_icon (gui/timemanip.gui:77-104, 1.15.3) + boot worker. Scanner arrives in step 2.\n"
+    "# Trade Lab HUD hook: vanilla tick_of_day_icon (gui/timemanip.gui:77-104, 1.15.3) + boot worker + step-2 scanner workers.\n"
     "types tl_hud_types\n{\n" + "\n".join(tick_body) + "\n" + workers + "\t}\n}\n")
 
 # ---------------- level bar gui ----------------
@@ -674,9 +913,20 @@ for rel in sorted(files):
         f.write(data)
     print("written  ", rel)
 
-# variable-count estimate (informational)
-_n_common = sum(len(x) for x in _common_names)
-_n_watched = sum(len(x) for x in _watched_names)
-_fixed = len({n for n in re.findall(r"name = (tl_\w+)", week_text.split("tl_week = {")[1].replace("\n", " ")) if not re.match(r"^tl_\w+_(il|el|i_chg|e_chg|rn)$", n)} - {n for x in _common_names + _watched_names for n in x})
-print("variables: levels %d + chg<=%d + sampled %d + watched/good %d (x54=%d, x25=%d) + other %d" % (
-    108, 108, _n_common, _n_watched // 54, _n_watched, 25 * (_n_watched // 54), _fixed))
+# variable-count report (informational): distinct names written by set_variable/change_variable in effects + scripted guis
+_vtxt = files["common/scripted_effects/tl_effects.txt"] + files["common/scripted_guis/tl_sguis.txt"]
+_names = set(re.findall(r"(?:set_variable|change_variable) = \{\s*name = (tl_\w+)", _vtxt))
+_gp = re.compile(r"^tl_(%s)_" % "|".join(sorted(ALL, key=len, reverse=True)))
+_per_good = {}
+for _n in _names:
+    _m = _gp.match(_n)
+    if _m:
+        _per_good.setdefault(_m.group(1), set()).add(_n)
+_other = len(_names) - sum(len(v) for v in _per_good.values())
+_wmax = max(len(v) for v in _per_good.values())
+_always = set()
+for _g, _v in _per_good.items():
+    _always |= {n for n in _v if re.search(r"_(il|el|i_chg|e_chg|imp|exp|pd)$", n)}
+_W = int(os.environ.get("TL_WATCHED", "32"))
+print("variables: non-good %d, per-good max %d; all-54-watched upper bound %d; estimate with %d watched ~ %d" % (
+    _other, _wmax, len(_names), _W, _other + len(_always) + _W * (_wmax - len(_always) // len(ALL))))
