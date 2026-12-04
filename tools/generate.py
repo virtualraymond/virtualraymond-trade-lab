@@ -10,7 +10,7 @@ Usage: python tools\\generate.py [--target DIR] [--prod] [--game GAMEDIR] [--onl
 """
 import os, re, sys, json
 
-BUILD = "S1 1.2 13:23"
+BUILD = "S1 1.3 13:32"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1120,57 +1120,166 @@ files["gui/000_tl_level_bar.gui"] = (
     "# plus a build stamp (fontsize_xsmall: gui/shared/defaults.gui:45). First-loaded wins, this file sorts early.\n"
     "types tl_level_bar_types\n{\n" + "\n".join(out) + "\n}\n")
 
-# ---------------- journal widget ----------------
-def GV(name):
-    return "[JournalEntry.GetCountry.MakeScope.Var('%s').GetValue|0]" % name
-files["gui/tl_widgets.gui"] = """# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273)
-@tl_widget_width = 504
+# ---------------- journal widget (step 4: scorecard) ----------------
+# Evidence for every GUI function used (all grep hits in GAME gui):
+#  Var('x').GetValue / .IsSet via JournalEntry.GetCountry.MakeScope : gui/journal_entry_widgets/ep2_japan_widgets.gui:255,273 (MakeScope.Var) and :506 (MakeScope.GetList)
+#  GreaterThan_CFixedPoint/LessThan_/EqualTo_ : gui/add_wargoal_panel.gui:64, battle.gui:1386, battle.gui:1464; Subtract_/Multiply_CFixedPoint : politics_panel_types.gui:1420
+#  Select_CString : gui/character_panel.gui:367; And/Or/Not : journal_entry_widgets/custom_widgets.gui:30; formats |0 battle.gui:455, |%0 building_details_panel.gui:346,
+#  |+K building_details_panel.gui:1363, |+%1 budget_panel.gui:1152 ; raw_tooltip : gui/console.gui:189 ; block/blockoverride in types : rlit_widgets.gui:13,28
+#  Row visibility: no GUI list-membership function exists in game gui (0 hits), so rows test tl_<g>_rn > 0 (tl_week sets rn >= 1 only while watched, 0 otherwise).
+#  No goods-from-key accessor in game gui (0 hits for GetGoods('..')) -> no per-row pin buttons.
+import glob as _glob
+_LOC = "".join(open(_f, encoding="utf-8-sig", errors="ignore").read() for _f in _glob.glob(os.path.join(GAME, "localization", "english", "*.yml")))
+for _g in ALL:
+    assert re.search(r"^ %s:\d* " % re.escape(_g), _LOC, re.M), _g
 
-types tl_widget_types
-{
-	type tl_row = widget {
-		size = { @tl_widget_width 20 }
-		block "row_visible" {}
+def JV(n): return "JournalEntry.GetCountry.MakeScope.Var('%s')" % n
+def isset(n): return JV(n) + ".IsSet"
+def val(n): return JV(n) + ".GetValue"
+def _cf(x): return "'(CFixedPoint)%s'" % x
+def gt(a, x): return "GreaterThan_CFixedPoint(%s, %s)" % (a, _cf(x))
+def lt(a, x): return "LessThan_CFixedPoint(%s, %s)" % (a, _cf(x))
+def eq(a, x): return "EqualTo_CFixedPoint(%s, %s)" % (a, _cf(x))
+def sub(a, b): return "Subtract_CFixedPoint(%s, %s)" % (a, b)
+def AND(a, b): return "And(%s, %s)" % (a, b)
+def OR(a, b): return "Or(%s, %s)" % (a, b)
+def NOT(a): return "Not(%s)" % a
+def SEL(c, a, b): return "Select_CString(%s, %s, %s)" % (c, a, b)
+def Q(t): return "'%s'" % t
+def fmt(n, f): return "[%s|%s]" % (val(n), f)
+def GV(name): return fmt(name, "0")
 
-		textbox = {
-			size = { 100%% 100%% }
-			align = nobaseline
-			fontsize = 14
-			block "row_text" {}
-		}
-	}
+LVL_NAMES = ["Max", "High", "Low", "None", "S-Low", "S-High", "S-Max"]
+def lvl_expr(var):
+    e = Q("?")
+    for i in range(6, -1, -1):
+        e = SEL(eq(val(var), i), Q(LVL_NAMES[i]), e)
+    return e
+def mism(r, b):
+    d = sub(val(r), val(b))
+    return SEL(isset(b), SEL(OR(gt(d, "0.005"), lt(d, "-0.005")), Q("!"), Q("")), Q(""))
+
+DASH = "—"
+def cell(w, tip, cond=None, ta="", tb=DASH, static=None):
+    o = ["\t\ttl_cell = {",
+         "\t\t\tblockoverride \"cell_size\" { size = { %d 16 } }" % w,
+         "\t\t\tblockoverride \"cell_tip\" { raw_tooltip = \"%s\" }" % tip]
+    if static is not None:
+        o.append("\t\t\tblockoverride \"cell_text_a\" { %s }" % static)
+        o.append("\t\t\tblockoverride \"cell_vis_b\" { visible = no }")
+    else:
+        o.append("\t\t\tblockoverride \"cell_vis_a\" { visible = \"[%s]\" }" % cond)
+        o.append("\t\t\tblockoverride \"cell_text_a\" { raw_text = \"%s\" }" % ta)
+        o.append("\t\t\tblockoverride \"cell_vis_b\" { visible = \"[%s]\" }" % NOT(cond))
+        o.append("\t\t\tblockoverride \"cell_text_b\" { raw_text = \"%s\" }" % tb)
+    o.append("\t\t}")
+    return o
+
+# column widths (sum 496 <= 504)
+W = dict(name=60, imp=64, exp=64, imw=62, exw=32, pd=34, tx=38, g=36, gso=26, sh=26, blk=34, age=20)
+assert sum(W.values()) <= 504
+
+TIP = {
+ "name": "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned).",
+ "imp": "Import tariff or subvention level and effective rate. Level: observed by script (tariff level triggers). Rate: estimated (law base rate x level fraction). ! = differs from the game UI rate by more than 0.5 points (bridged from GetStateImportTariffRate and GetStateImportSubventionRate).",
+ "exp": "Export tariff or subvention level and effective rate. Level: observed by script (tariff level triggers). Rate: estimated (law base rate x level fraction). ! = differs from the game UI rate by more than 0.5 points (bridged from GetStateExportTariffRate and GetStateExportSubventionRate).",
+ "imw": "Imports per week, then the 4-week mean. Observed by script (market data).",
+ "exw": "Exports per week. Observed by script (market data).",
+ "pd": "Price versus base price. Observed by script (market data).",
+ "tx": "Native currency per week from tariffs and subventions on this good, signed as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance).",
+ "g": "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (treasury buildings only, or share known), q1 = rough.",
+ "gso": "Estimated: units per week used by other buildings with government expenses (railways, ports, power plants and similar). Read from the game UI.",
+ "sh": "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket).",
+ "blk": "Bridged from the game UI (IsValid of the level setters). locked = no level change is currently possible for imports or for exports. A dash = changes are possible.",
+ "age": "Weeks since the last completed scan (same value for every row, see the header).",
 }
+HDR = dict(name="Good", imp="Imp lvl", exp="Exp lvl", imw="Imp/wk", exw="Exp/wk", pd="Px", tx="Nat/wk", g="G", gso="Gso", sh="Shrt", blk="Blk", age="Age")
+HDRTIP = dict(
+    name="Goods name", imp="Import level and rate. " + TIP["imp"], exp="Export level and rate. " + TIP["exp"],
+    imw="Imports per week and 4-week mean", exw="Exports per week", pd="Price versus base price", tx="Native currency per week from tariffs and subventions",
+    g="G: government-paid consumption (units per week) with q2/q1 reliability", gso="Other state-paid building use (units per week)",
+    sh="Shortage ratio", blk="Blocked: locked when no level change is possible", age="Weeks since the last scan")
 
-flowcontainer = {
-	name = "tl_scorecard"
-	direction = vertical
-	parentanchor = hcenter
-	visible = "[JournalEntry.GetCountry.IsValid]"
-	spacing = 2
-	margin = { 0 5 }
+def header_cells():
+    o = []
+    for k in ("name", "imp", "exp", "imw", "exw", "pd", "tx", "g", "gso", "sh", "blk", "age"):
+        o += cell(W[k], HDRTIP[k], static="raw_text = \"%s\"" % HDR[k])
+    return o
 
-	divider_clean = {}
+def good_row(g):
+    P = "tl_%s_" % g
+    o = ["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % gt(val(P + "rn"), 0), "\t\tspacing = 0"]
+    o += cell(W["name"], TIP["name"], static="text = \"%s\"" % g)
+    for k, lv, rt, br in (("imp", "il", "ir", "bir"), ("exp", "el", "er", "ber")):
+        o += ["\t\ttl_lvcell = {",
+              "\t\t\tblockoverride \"cell_tip\" { raw_tooltip = \"%s\" }" % TIP[k],
+              "\t\t\tblockoverride \"lv_text\" { raw_text = \"[%s]\" }" % lvl_expr(P + lv),
+              "\t\t\tblockoverride \"rate_vis_a\" { visible = \"[%s]\" }" % isset(P + rt),
+              "\t\t\tblockoverride \"rate_text_a\" { raw_text = \"[%s|%%0][%s]\" }" % (val(P + rt), mism(P + rt, P + br)),
+              "\t\t\tblockoverride \"rate_vis_b\" { visible = \"[%s]\" }" % NOT(isset(P + rt)),
+              "\t\t}"]
+    o += cell(W["imw"], TIP["imw"], isset(P + "imp"), "%s/%s" % (fmt(P + "imp", "0"), fmt(P + "imp_m", "0")))
+    o += cell(W["exw"], TIP["exw"], isset(P + "exp"), fmt(P + "exp", "0"))
+    o += cell(W["pd"], TIP["pd"], isset(P + "pd"), fmt(P + "pd", "+%0"))
+    o += cell(W["tx"], TIP["tx"], isset(P + "tx"), fmt(P + "tx", "+K"))
+    sr = val("tl_share_raw")
+    q2 = OR(AND(AND(isset(P + "ga"), NOT(isset(P + "ca"))), NOT(isset(P + "sa"))),
+            AND(AND(isset(P + "ca"), gt(sr, 0)), NOT(gt(sr, 1))))
+    o += cell(W["g"], TIP["g"], isset(P + "G"), "%s [%s]" % (fmt(P + "G", "0"), SEL(q2, Q("q2"), Q("q1"))))
+    o += cell(W["gso"], TIP["gso"], isset(P + "gso"), fmt(P + "gso", "0"))
+    o += cell(W["sh"], TIP["sh"], isset(P + "bsh"), fmt(P + "bsh", "%0"))
+    o += cell(W["blk"], TIP["blk"], AND(isset(P + "vi"), isset(P + "ve")),
+              "[%s]" % SEL(OR(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("locked"), Q(DASH)))
+    o += cell(W["age"], TIP["age"], isset("tl_scan_done_wk"), "[%s|0]" % sub(val("tl_wk"), val("tl_scan_done_wk")))
+    o.append("\t}")
+    return o
 
-	tl_row = {
-		blockoverride "row_text" {
-			raw_text = "Trade Lab %(build)s"
-		}
-	}
-	tl_row = {
-		blockoverride "row_text" {
-			raw_text = "Law index: %(law)s    Watched goods: %(wn)s    Week: %(wk)s"
-		}
-	}
-	tl_row = {
-		blockoverride "row_visible" {
-			visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_not_owner').IsSet]"
-		}
-		blockoverride "row_text" {
-			raw_text = "Not market owner"
-		}
-	}
-}
-""" % {"build": BUILD, "law": GV("tl_law"), "wn": GV("tl_wn"), "wk": GV("tl_wk")}
+def hrow(cond, text, tip=""):
+    o = ["\ttl_row = {"]
+    if cond:
+        o.append("\t\tblockoverride \"row_visible\" { visible = \"[%s]\" }" % cond)
+    if tip:
+        o.append("\t\tblockoverride \"row_tip\" { raw_tooltip = \"%s\" }" % tip)
+    o.append("\t\tblockoverride \"row_text\" { raw_text = \"%s\" }" % text)
+    o.append("\t}")
+    return o
+
+def pair(cond, text, fallback, tip):
+    return hrow(cond, text, tip) + hrow(NOT(cond), fallback, tip)
+
+_age = sub(val("tl_wk"), val("tl_scan_done_wk"))
+_lines = []
+_lines += hrow(None, "Trade Lab " + BUILD)
+_lines += hrow(None, "Law index: %s    Watched goods: %s    Week: %s" % (GV("tl_law"), GV("tl_wn"), GV("tl_wk")))
+_lines += hrow(isset("tl_not_owner"), "Not market owner " + DASH + " policy set by market owner")
+_lines += pair(isset("tl_scan_done_wk"), "Last scan: [%s|0] weeks ago[%s]" % (_age, SEL(gt(_age, 2), Q("  " + DASH + "  scanner stale"), Q(""))),
+               "Last scan: none yet", "Observed by script: weeks since the scanner last completed (weekly pulse counter minus the week of the last scan). Scanner stale = more than 2 weeks.")
+_lines += pair(isset("tl_cap"), "Trade capacity used / total: [%s|0] / [%s|0]" % (val("tl_capu"), val("tl_cap")),
+               "Trade capacity used / total: " + DASH, "Bridged from the game UI (GetTradeCapacityUsage and GetTradeCapacity of the player market).")
+_lines += pair(isset("tl_scan_share"), "Construction share: [%s|%%0]" % val("tl_scan_share"),
+               "Construction share: " + DASH, "Estimated: share of construction-sector consumption attributed to government construction, from the budget total (GetConstructionGoodsExpenses) over the sampled consumption.")
+_lines += pair(AND(isset("tl_r1"), NOT(lt(val("tl_r1"), 0))), "Reconciliation r1: [%s|%%0]" % val("tl_r1"),
+               "Reconciliation r1: " + DASH, "Estimated: sampled treasury-building consumption value divided by the budget total (government plus military goods expenses). Near 100% means the sample matches the budget.")
+_hdr = "\n".join(_lines)
+_cols = "\n".join(["\tflowcontainer = {", "\t\tspacing = 0"] + header_cells() + ["\t}"])
+_rows = "\n".join("\n".join(good_row(g)) for g in ALL)
+
+files["gui/tl_widgets.gui"] = (
+"# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273; generated)\n"
+"@tl_widget_width = 504\n\n"
+"types tl_widget_types\n{\n"
+"\ttype tl_row = widget {\n\t\tsize = { @tl_widget_width 18 }\n\t\tblock \"row_visible\" {}\n\t\tblock \"row_tip\" {}\n\n"
+"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 13\n\t\t\tblock \"row_text\" {}\n\t\t}\n\t}\n\n"
+"\ttype tl_lvcell = widget {\n\t\tsize = { 64 16 }\n\t\tblock \"cell_tip\" {}\n\n"
+"\t\ttextbox = {\n\t\t\tsize = { 30 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"lv_text\" {}\n\t\t}\n"
+"\t\ttextbox = {\n\t\t\tposition = { 30 0 }\n\t\t\tsize = { 34 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"rate_vis_a\" {}\n\t\t\tblock \"rate_text_a\" {}\n\t\t}\n"
+"\t\ttextbox = {\n\t\t\tposition = { 30 0 }\n\t\t\tsize = { 34 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"rate_vis_b\" {}\n\t\t\traw_text = \"—\"\n\t\t}\n\t}\n\n"
+"\ttype tl_cell = widget {\n\t\tblock \"cell_size\" { size = { 30 16 } }\n\t\tblock \"cell_tip\" {}\n\n"
+"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"cell_vis_a\" {}\n\t\t\tblock \"cell_text_a\" {}\n\t\t}\n"
+"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"cell_vis_b\" {}\n\t\t\tblock \"cell_text_b\" {}\n\t\t}\n\t}\n}\n\n"
+"flowcontainer = {\n\tname = \"tl_scorecard\"\n\tdirection = vertical\n\tparentanchor = hcenter\n\tignoreinvisible = yes\n"
+"\tvisible = \"[JournalEntry.GetCountry.IsValid]\"\n\tspacing = 1\n\tmargin = { 0 5 }\n\n\tdivider_clean = {}\n\n"
++ _hdr + "\n\n" + _cols + "\n\n" + _rows + "\n}\n")
 
 # ---------------- localization ----------------
 files["localization/english/tl_l_english.yml"] = (
