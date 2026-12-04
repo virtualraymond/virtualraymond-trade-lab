@@ -11,6 +11,7 @@ OUT = os.path.join(LOGS, "tl_capture.log")
 LOCK = os.path.join(LOGS, "tl_capture.lock")
 TL = re.compile(r": tl [A-Z]")
 ERR_OURS = re.compile(r"tl_|trade_lab")
+TS = re.compile(r"^\[(\d\d:\d\d:\d\d)\]")
 WARN = re.compile(r"is (used|set) but is never (set|used)")
 
 def pid_alive(pid):
@@ -61,17 +62,34 @@ def main():
                 is_err = os.path.basename(p).startswith("error")
                 try:
                     with open(p, encoding="utf-8", errors="replace") as f:
-                        for l in f:
-                            l = l.rstrip("\n")
-                            if is_err:
-                                if not ERR_OURS.search(l) or WARN.search(l):
-                                    continue
-                                l = "ERRLOG " + l
-                            elif not TL.search(l):
+                        flines = [x.rstrip("\r\n") for x in f]
+                    for i, l in enumerate(flines):
+                        if is_err:
+                            if not ERR_OURS.search(l) or WARN.search(l):
                                 continue
-                            if l not in seen:
-                                seen.add(l)
-                                new.append(l)
+                            if TS.match(l):
+                                l = "ERRLOG " + l
+                            else:
+                                # continuation line (e.g. "Script location: ..."): keep up to 3 previous non-empty lines + nearest timestamp
+                                prev, j = [], i - 1
+                                while j >= 0 and len(prev) < 3:
+                                    if flines[j].strip():
+                                        prev.insert(0, flines[j].strip())
+                                    j -= 1
+                                ts, j = "", i - 1
+                                while j >= 0 and not ts:
+                                    m = TS.match(flines[j])
+                                    if m:
+                                        ts = m.group(1)
+                                    j -= 1
+                                if any(WARN.search(x) for x in prev):
+                                    continue
+                                l = "ERRLOG %s [%s] %s" % (os.path.basename(p), ts or "?", " | ".join(prev + [l.strip()]))
+                        elif not TL.search(l):
+                            continue
+                        if l not in seen:
+                            seen.add(l)
+                            new.append(l)
                 except OSError:
                     continue
             if new:

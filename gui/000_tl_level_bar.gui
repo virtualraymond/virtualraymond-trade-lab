@@ -160,7 +160,7 @@ types tl_level_bar_types
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
 				visible = "[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]"
-				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan)"
+				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build S1 1.5 13:47"
 			}
 		}
 	}
@@ -317,19 +317,13 @@ types tl_level_bar_types
 			}
 		}
 
-		### TL tracked marker + build stamp
+		### TL tracked marker
 		flowcontainer = {
-			textbox = {
-				raw_text = "TL 13:38"
-				size = { 36 14 }
-				alwaystransparent = yes
-				using = fontsize_xsmall
-			}
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
 				visible = "[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]"
-				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan)"
+				raw_tooltip = "Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build S1 1.5 13:47"
 			}
 		}
 	}

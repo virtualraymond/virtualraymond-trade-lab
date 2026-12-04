@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Trade Lab generator (Stage 1). The only hand-written source for mod files.
 Writes every generated file in place, only when its content changed.
 
@@ -10,7 +10,7 @@ Usage: python tools\\generate.py [--target DIR] [--prod] [--game GAMEDIR] [--onl
 """
 import os, re, sys, json
 
-BUILD = "S1 1.4 13:38"
+BUILD = "S1 1.5 13:47"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -816,6 +816,22 @@ def _publish(w):
         w.c()
         w.l(sv(P + "G", "var:tl_pg"))
         w.l(sv(P + "gso", "var:tl_ps"))
+        # q rule (gso is shown separately and never affects G): q2 = G is gstarts-normalised treasury use only (no construction part),
+        # or the construction share is known (0 < share_raw <= 1); q1 = construction part present and share_raw > 1 (clamped) or 0/unknown.
+        # Stored per good as tl_<g>_gq (1 or 2) at publish so the scorecard badge survives the next scan's begin (which removes ga/ca/sa).
+        w.l(sv("tl_q", 2))
+        w.o("if")
+        w.o("limit")
+        w.l("has_variable = %sca" % P)
+        w.l("var:%sca > 0" % P)
+        w.o("OR")
+        w.l("var:tl_share_raw <= 0")
+        w.l("var:tl_share_raw > 1")
+        w.c()
+        w.c()
+        w.l(sv("tl_q", 1))
+        w.c()
+        w.l(sv(P + "gq", "var:tl_q"))
         # GROW line for watched goods with any G contribution; q = 2 when the number is reliable
         w.o("if")
         w.o("limit")
@@ -824,19 +840,6 @@ def _publish(w):
         w.l("var:tl_pg > 0")
         w.l("var:tl_ps > 0")
         w.c()
-        w.c()
-        w.l(sv("tl_q", 1))
-        w.o("if")
-        w.o("limit")
-        w.l("has_variable = %sga" % P)
-        w.l("NOT = { has_variable = %sca }" % P)
-        w.l("NOT = { has_variable = %ssa }" % P)
-        w.c()
-        w.l(sv("tl_q", 2))
-        w.c()
-        w.o("else_if")
-        w.l("limit = { has_variable = %sca var:tl_share_raw > 0 var:tl_share_raw <= 1 }" % P)
-        w.l(sv("tl_q", 2))
         w.c()
         w.l('debug_log = "tl GROW %s %s G=%s so=%s q=%s"' % (D, g, V(P + "G", "|2"), V(P + "gso", "|2"), V("tl_q", "|0")))
         w.c()
@@ -849,6 +852,10 @@ def _publish(w):
         w.o("if")
         w.l("limit = { has_variable = %sgso }" % P)
         w.l(sv(P + "gso", 0))
+        w.c()
+        w.o("if")
+        w.l("limit = { has_variable = %sgq }" % P)
+        w.l(sv(P + "gq", 0))
         w.c()
         w.c()
     w.c()
@@ -1146,7 +1153,7 @@ TL_ICON = [
     "\t\t\t\tsize = { 14 14 }",
     "\t\t\t\ttexture = \"gfx/interface/icons/generic_icons/checkmark.dds\"",
     "\t\t\t\tvisible = \"[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]\"",
-    "\t\t\t\traw_tooltip = \"Trade Lab is tracking this good (weekly levels, trade, price; G scan)\"",
+    "\t\t\t\traw_tooltip = \"Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build %s\"" % BUILD,
     "\t\t\t}",
 ]
 _stamp = [
@@ -1158,7 +1165,7 @@ _stamp = [
     "\t\t\t}",
 ]
 # trailing item of each bar type: small horizontal container (import also carries the build stamp: proves the override loaded)
-_tail_imp = ["", "\t\t### TL tracked marker + build stamp", "\t\tflowcontainer = {"] + _stamp + TL_ICON + ["\t\t}", "\t}"]
+_tail_imp = ["", "\t\t### TL tracked marker", "\t\tflowcontainer = {"] + TL_ICON + ["\t\t}", "\t}"]
 _tail_exp = ["", "\t\t### TL tracked marker", "\t\tflowcontainer = {"] + TL_ICON + ["\t\t}", "\t}"]
 _closes = [i for i, l in enumerate(out) if l == "\t}"]
 assert len(_closes) == 2, _closes   # export type close, import type close
@@ -1224,8 +1231,8 @@ def cell(w, tip, cond=None, ta="", tb=DASH, static=None):
     o.append("\t\t}")
     return o
 
-# column widths (sum 496 <= 504)
-W = dict(name=60, imp=64, exp=64, imw=62, exw=32, pd=34, tx=38, g=36, gso=26, sh=26, blk=34, age=20)
+# column widths (sum 504 <= 504). Cells use fontsize 10; each column = widest header/value text + >= 6 px gap. Age column dropped (the Last scan header row shows it).
+W = dict(name=60, imp=64, exp=64, imw=48, exw=40, pd=34, tx=40, g=52, gso=28, sh=28, blk=46)
 assert sum(W.values()) <= 504
 
 TIP = {
@@ -1235,11 +1242,11 @@ TIP = {
  "imw": "Imports per week, then the 4-week mean. Observed by script (market data).",
  "exw": "Exports per week. Observed by script (market data).",
  "pd": "Price versus base price. Observed by script (market data).",
- "tx": "Native currency per week from tariffs and subventions on this good, signed as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance).",
- "g": "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (treasury buildings only, or share known), q1 = rough.",
+ "tx": "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance).",
+ "g": "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q.",
  "gso": "Estimated: units per week used by other buildings with government expenses (railways, ports, power plants and similar). Read from the game UI.",
  "sh": "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket).",
- "blk": "Bridged from the game UI (IsValid of the level setters). locked = no level change is currently possible for imports or for exports. A dash = changes are possible.",
+ "blk": "Bridged from the game UI (IsValid of the level setters). no trade = neither imports nor exports can change (the good is not tradeable, e.g. electricity). locked = exactly one of the two is locked. A dash = changes are possible for both.",
  "age": "Weeks since the last completed scan (same value for every row, see the header).",
 }
 HDR = dict(name="Good", imp="Imp lvl", exp="Exp lvl", imw="Imp/wk", exw="Exp/wk", pd="Px", tx="Nat/wk", g="G", gso="Gso", sh="Shrt", blk="Blk", age="Age")
@@ -1247,11 +1254,11 @@ HDRTIP = dict(
     name="Goods name", imp="Import level and rate. " + TIP["imp"], exp="Export level and rate. " + TIP["exp"],
     imw="Imports per week and 4-week mean", exw="Exports per week", pd="Price versus base price", tx="Native currency per week from tariffs and subventions",
     g="G: government-paid consumption (units per week) with q2/q1 reliability", gso="Other state-paid building use (units per week)",
-    sh="Shortage ratio", blk="Blocked: locked when no level change is possible", age="Weeks since the last scan")
+    sh="Shortage ratio", blk="Blocked: no trade when neither side can change, locked when one side cannot", age="Weeks since the last scan")
 
 def header_cells():
     o = []
-    for k in ("name", "imp", "exp", "imw", "exw", "pd", "tx", "g", "gso", "sh", "blk", "age"):
+    for k in ("name", "imp", "exp", "imw", "exw", "pd", "tx", "g", "gso", "sh", "blk"):
         o += cell(W[k], HDRTIP[k], static="raw_text = \"%s\"" % HDR[k])
     return o
 
@@ -1270,16 +1277,14 @@ def good_row(g):
     o += cell(W["imw"], TIP["imw"], isset(P + "imp"), "%s/%s" % (fmt(P + "imp", "0"), fmt(P + "imp_m", "0")))
     o += cell(W["exw"], TIP["exw"], isset(P + "exp"), fmt(P + "exp", "0"))
     o += cell(W["pd"], TIP["pd"], isset(P + "pd"), fmt(P + "pd", "+%0"))
-    o += cell(W["tx"], TIP["tx"], isset(P + "tx"), fmt(P + "tx", "+K"))
-    sr = val("tl_share_raw")
-    q2 = OR(AND(AND(isset(P + "ga"), NOT(isset(P + "ca"))), NOT(isset(P + "sa"))),
-            AND(AND(isset(P + "ca"), gt(sr, 0)), NOT(gt(sr, 1))))
-    o += cell(W["g"], TIP["g"], isset(P + "G"), "%s [%s]" % (fmt(P + "G", "0"), SEL(q2, Q("q2"), Q("q1"))))
+    o += cell(W["tx"], TIP["tx"], isset(P + "tx"), fmt(P + "tx", "0+"))
+    badge = SEL(AND(isset(P + "gq"), gt(val(P + "G"), 0)), SEL(eq(val(P + "gq"), 2), Q(" q2"), Q(" q1")), Q(""))
+    o += cell(W["g"], TIP["g"], isset(P + "G"), "%s[%s]" % (fmt(P + "G", "0"), badge))
     o += cell(W["gso"], TIP["gso"], isset(P + "gso"), fmt(P + "gso", "0"))
     o += cell(W["sh"], TIP["sh"], isset(P + "bsh"), fmt(P + "bsh", "%0"))
     o += cell(W["blk"], TIP["blk"], AND(isset(P + "vi"), isset(P + "ve")),
-              "[%s]" % SEL(OR(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("locked"), Q(DASH)))
-    o += cell(W["age"], TIP["age"], isset("tl_scan_done_wk"), "[%s|0]" % sub(val("tl_wk"), val("tl_scan_done_wk")))
+              "[%s]" % SEL(AND(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("no trade"),
+                           SEL(OR(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("locked"), Q(DASH))))
     o.append("\t}")
     return o
 
@@ -1324,8 +1329,8 @@ files["gui/tl_widgets.gui"] = (
 "\t\ttextbox = {\n\t\t\tposition = { 30 0 }\n\t\t\tsize = { 34 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"rate_vis_a\" {}\n\t\t\tblock \"rate_text_a\" {}\n\t\t}\n"
 "\t\ttextbox = {\n\t\t\tposition = { 30 0 }\n\t\t\tsize = { 34 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"rate_vis_b\" {}\n\t\t\traw_text = \"—\"\n\t\t}\n\t}\n\n"
 "\ttype tl_cell = widget {\n\t\tblock \"cell_size\" { size = { 30 16 } }\n\t\tblock \"cell_tip\" {}\n\n"
-"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"cell_vis_a\" {}\n\t\t\tblock \"cell_text_a\" {}\n\t\t}\n"
-"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"cell_vis_b\" {}\n\t\t\tblock \"cell_text_b\" {}\n\t\t}\n\t}\n}\n\n"
+"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_a\" {}\n\t\t\tblock \"cell_text_a\" {}\n\t\t}\n"
+"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_b\" {}\n\t\t\tblock \"cell_text_b\" {}\n\t\t}\n\t}\n}\n\n"
 "flowcontainer = {\n\tname = \"tl_scorecard\"\n\tdirection = vertical\n\tparentanchor = hcenter\n\tignoreinvisible = yes\n"
 "\tvisible = \"[JournalEntry.GetCountry.IsValid]\"\n\tspacing = 1\n\tmargin = { 0 5 }\n\n\tdivider_clean = {}\n\n"
 + _hdr + "\n\n" + _cols + "\n\n" + _rows + "\n}\n")

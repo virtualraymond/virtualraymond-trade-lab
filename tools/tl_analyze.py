@@ -30,7 +30,7 @@ def base_prices():
 TAG_RE = re.compile(r"\btl (%s)\b" % "|".join(re.escape(t) for t in TAGS))
 ERR_RE = re.compile(r"\btl_|trade_lab|0000_tl|000_tl|tl_widgets|tl_journal|tl_effects|tl_sguis|tl_triggers|tl_values|tl_l_english|je_tl")
 MONTHS = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
-DATE_RE = re.compile(r"^(tl [\w-]+ )([A-Z][a-z]+) (\d+), (\d+)")
+DATE_RE = re.compile(r"^(tl [\w-]+ )([A-Z][a-z]+)\s+(\d+),?\s+(\d{4})")
 
 def normdate(s):
     """'tl X February 3, 1934 ...' -> 'tl X 1934-02-03 ...'"""
@@ -40,6 +40,10 @@ def normdate(s):
     return s
 
 def dkey(d):
+    """ISO 'YYYY-MM-DD' or text 'Month D, YYYY' (also 'Month D YYYY') -> (Y, M, D); never compares month names as strings"""
+    m = re.match(r"^\s*([A-Z][a-z]+)\.?\s+(\d+),?\s+(\d{4})", d)
+    if m and m.group(1) in MONTHS:
+        return (int(m.group(3)), MONTHS[m.group(1)], int(m.group(2)))
     return tuple(int(x) for x in re.findall(r"\d+", d))
 
 def files_by_mtime(d, patterns):
@@ -114,7 +118,9 @@ def scan_report(by, rows):
     last = {}
     for i, l in enumerate(srows):
         p = l.split()
-        last[p[3]] = (dkey(p[2]), i, l)
+        k = (dkey(p[2]), i)
+        if p[3] not in last or k >= (last[p[3]][0], last[p[3]][1]):
+            last[p[3]] = (k[0], i, l)   # newest by real date, not by file order
     cols = "mp bim bex tx bsh bir ber vi ve".split()
     print("\n  last SCANROW per good (%d goods)" % len(last))
     print("  %-12s %-11s" % ("good", "date") + "".join("%10s" % c for c in cols))
