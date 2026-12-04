@@ -7,7 +7,7 @@ mentions tl_, trade_lab or one of our file names. Exit code 1 if any error.log l
 import glob, os, re, sys, collections
 
 DEFAULT_LOGS = r"C:\Users\virtu.RAYMONDPC\OneDrive\Documents\Paradox Interactive\Victoria 3\logs"
-TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC PIN UNPIN MKT-OWNER-CHANGED".split()
+TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC GROW GSTART PIN UNPIN MKT-OWNER-CHANGED".split()
 GAME_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 BENIGN_RE = re.compile(r"is set but is never used|is used but is never set|used but never set|set but never used|is never set|is never used")
 
@@ -72,7 +72,7 @@ def read_lines(files, rx=None):
     return out
 
 def kv(s):
-    return {m.group(1): m.group(2) for m in re.finditer(r"([a-z0-9_]+)=(-?[0-9.]+)", s)}
+    return {m.group(1): m.group(2) for m in re.finditer(r"([A-Za-z0-9_]+)=(-?[0-9.]+)", s)}
 
 def kvf(s):
     return {k: float(v) for k, v in kv(s).items()}
@@ -188,6 +188,56 @@ def scan_report(by, rows):
                     mism.append("%s(ir=%s bir=%s er=%s ber=%s)" % (p[3], d.get("ir"), d.get("bir"), d.get("er"), d.get("ber")))
         print("\n  rchk (script rate vs bridged rate), last ROW week: %d rows checked, %d mismatches %s" % (n, len(mism), "; ".join(mism)))
 
+def g_report(by, rows):
+    """step 3: REC reconciliation table, last GROW table, flags (gstarts != 1, items == 0, raw share > 1, G zeros regression)"""
+    print("\n== G reconciliation (REC) ==")
+    recs = sorted(by["REC"], key=lambda l: (dkey(l.split()[2]), kvf(l).get("gen", 0)))
+    if not recs:
+        print("  (no REC lines yet)")
+        return
+    print("  %-11s %5s %7s %7s %12s %12s %8s %12s %12s %9s %9s %12s %8s" % (
+        "date", "gen", "gstarts", "items", "c1", "gov_mil", "r1", "c2", "con", "share_raw", "share", "c3", "r13"))
+    flags = []
+    for l in recs[-30:]:
+        d = kvf(l)
+        print("  %-11s %5d %7d %7d %12.1f %12.1f %8.4f %12.1f %12.1f %9.4f %9.4f %12.1f %8.4f" % (
+            l.split()[2], d.get("gen", -1), d.get("gstarts", -1), d.get("items", -1), d.get("c1", 0), d.get("gov_mil", 0),
+            d.get("r1", -1), d.get("c2", 0), d.get("con", 0), d.get("share_raw", 0), d.get("share", 0), d.get("c3", 0), d.get("r13", -1)))
+        tag = "gen %d (%s)" % (d.get("gen", -1), l.split()[2])
+        if d.get("gstarts", -1) != 1:
+            flags.append("%s: gstarts=%d (expected 1)" % (tag, d.get("gstarts", -1)))
+        if d.get("items", -1) == 0:
+            flags.append("%s: items == 0" % tag)
+        if d.get("share_raw", 0) > 1:
+            flags.append("%s: raw share %.4f > 1 (clamped to 1)" % (tag, d["share_raw"]))
+    grows = by["GROW"]
+    print("\n== GROW, last scan (G / gso = other-class units/week; q=2 reliable) ==")
+    if grows:
+        last = max(dkey(l.split()[2]) for l in grows)
+        for l in sorted(grows, key=lambda l: l.split()[3]):
+            p = l.split()
+            if dkey(p[2]) == last:
+                d = kvf(l)
+                print("  %-12s G=%12.2f so=%12.2f q=%d" % (p[3], d.get("G", 0), d.get("so", 0), d.get("q", 0)))
+        print("  date:", "-".join(str(x) for x in last))
+    else:
+        print("  (no GROW lines)")
+    # zeros regression: published G in consecutive ROW weeks, G>0 -> 0
+    perg = collections.defaultdict(list)
+    for l in rows:
+        p = l.split()
+        d = kvf(l)
+        if "G" in d and d["G"] != -999:
+            perg[p[3]].append((dkey(p[2]), d["G"]))
+    for g, v in sorted(perg.items()):
+        v.sort()
+        for (d0, g0), (d1, g1) in zip(v, v[1:]):
+            if g0 > 0 and g1 == 0:
+                flags.append("zeros regression: %s G %.2f -> 0 (%s -> %s)" % (g, g0, "-".join(map(str, d0)), "-".join(map(str, d1))))
+    print("\n  G flags: %s" % ("none" if not flags else ""))
+    for f in flags:
+        print("   FLAG", f)
+
 def main(logs):
     lfiles = files_by_mtime(logs, ["debug*.log"])
     efiles = files_by_mtime(logs, ["error*.log"])
@@ -224,7 +274,7 @@ def main(logs):
     rows = by["ROW"]
     if rows:
         last = max(dkey(l.split()[2]) for l in rows)
-        cols = "il el ir er imp imp_m exp exp_m pd pd_m bo so cons prod sh rn".split()
+        cols = "il el ir er imp imp_m exp pd pd_m bo so cons prod sh rn G gso".split()
         print("  %-12s" % "good" + "".join("%11s" % c for c in cols))
         for l in sorted(rows, key=lambda l: l.split()[3]):
             p = l.split()
@@ -237,6 +287,7 @@ def main(logs):
         print("  (none)")
 
     scan_report(by, rows)
+    g_report(by, rows)
 
     print("\n== ERR counts ==")
     cnt = collections.Counter(re.sub(r"^tl ERR \S+ ", "", l)[:60] for l in by["ERR"])

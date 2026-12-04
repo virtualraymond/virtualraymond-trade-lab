@@ -10,7 +10,7 @@ Usage: python tools\\generate.py [--target DIR] [--prod] [--game GAMEDIR] [--onl
 """
 import os, re, sys, json
 
-BUILD = "S1 1.1 13:13"
+BUILD = "S1 1.2 13:23"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -246,6 +246,17 @@ def gen_week():
     w.l(cv("tl_wk", 1))
     for v in ("tl_e_lvl", "tl_e_nomg", "tl_wn"):
         w.l(sv(v, 0))
+    # ---- one-shot (step 3 / v1.2): shed the export rings + export mean so existing saves free their variables ----
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tl_s1_v12 } }")
+    w.l(sv("tl_s1_v12", 1))
+    for g in ALL:
+        for nm in ring_names(g, "exp") + ["tl_%s_exp_m" % g]:
+            w.o("if")
+            w.l("limit = { has_variable = %s }" % nm)
+            w.l("remove_variable = %s" % nm)
+            w.c()
+    w.c()
     # ---- levels (all goods x import/export) ----
     for g in ALL:
         level_block(w, g, "import", "i")
@@ -347,8 +358,8 @@ def good_block(w, g):
     """per-good sampling; returns (names set for every sampled good, names set only if watched)"""
     P = "tl_%s_" % g
     common = [P + "imp", P + "exp", P + "pd"]
-    watched = [P + x for x in ("bo", "so", "cons", "prod", "sh", "rn", "ir", "er", "imp_m", "exp_m", "pd_m")]
-    for k in ("imp", "exp", "pd"):
+    watched = [P + x for x in ("bo", "so", "cons", "prod", "sh", "rn", "ir", "er", "imp_m", "pd_m")]
+    for k in ("imp", "pd"):  # export rings/mean dropped in step 3 (variable budget)
         watched += ring_names(g, k)
     w.l("# ---- %s" % g)
     w.o("if")
@@ -378,16 +389,16 @@ def good_block(w, g):
     for hold, src in ((3, 2), (2, 1), (1, 0)):
         w.o("if")
         w.l("limit = { var:%srn >= %d }" % (P, hold))
-        for k in ("imp", "exp", "pd"):
+        for k in ("imp", "pd"):
             w.l(sv("%s%s_r%d" % (P, k, src + 1), "var:%s%s_r%d" % (P, k, src)))
         w.c()
-    for k in ("imp", "exp", "pd"):
+    for k in ("imp", "pd"):
         w.l(sv("%s%s_r0" % (P, k), "var:%s%s" % (P, k)))
     w.o("if")
     w.l("limit = { var:%srn < 4 }" % P)
     w.l(cv(P + "rn", 1))
     w.c()
-    for k in ("imp", "exp", "pd"):
+    for k in ("imp", "pd"):
         m = "%s%s_m" % (P, k)
         w.l(sv(m, 0))
         for i in range(4):
@@ -415,7 +426,8 @@ def good_block(w, g):
         w.c()
         w.c()
     # step 2: published bridged values (sentinel -999 = never published) and rate cross-check
-    for sc, nm in (("tl_r_mp", "mp"), ("tl_r_tx", "tx"), ("tl_r_bir", "bir"), ("tl_r_ber", "ber")):
+    for sc, nm in (("tl_r_mp", "mp"), ("tl_r_tx", "tx"), ("tl_r_bir", "bir"), ("tl_r_ber", "ber"),
+                   ("tl_r_g", "G"), ("tl_r_gso", "gso")):
         w.o("if")
         w.l("limit = { has_variable = %s%s }" % (P, nm))
         w.l(sv(sc, "var:%s%s" % (P, nm)))
@@ -446,12 +458,12 @@ def good_block(w, g):
         w.l(sv("tl_rchk", 1))
         w.c()
         w.c()
-    row = ("tl ROW %s %s il=%s el=%s ir=%s er=%s imp=%s imp_m=%s exp=%s exp_m=%s pd=%s pd_m=%s bo=%s so=%s cons=%s prod=%s sh=%s rn=%s mp=%s tx=%s bir=%s ber=%s rchk=%s" % (
+    row = ("tl ROW %s %s il=%s el=%s ir=%s er=%s imp=%s imp_m=%s exp=%s pd=%s pd_m=%s bo=%s so=%s cons=%s prod=%s sh=%s rn=%s mp=%s tx=%s bir=%s ber=%s rchk=%s G=%s gso=%s" % (
         D, g, V(P + "il", "|0"), V(P + "el", "|0"), V(P + "ir", "|3"), V(P + "er", "|3"),
-        V(P + "imp", "|0"), V(P + "imp_m", "|0"), V(P + "exp", "|0"), V(P + "exp_m", "|0"),
+        V(P + "imp", "|0"), V(P + "imp_m", "|0"), V(P + "exp", "|0"),
         V(P + "pd", "|3"), V(P + "pd_m", "|3"), V(P + "bo", "|0"), V(P + "so", "|0"),
         V(P + "cons", "|0"), V(P + "prod", "|0"), V(P + "sh", "|3"), V(P + "rn", "|0"),
-        V("tl_r_mp", "|3"), V("tl_r_tx", "|3"), V("tl_r_bir", "|4"), V("tl_r_ber", "|4"), V("tl_rchk", "|0")))
+        V("tl_r_mp", "|3"), V("tl_r_tx", "|3"), V("tl_r_bir", "|4"), V("tl_r_ber", "|4"), V("tl_rchk", "|0"), V("tl_r_g", "|2"), V("tl_r_gso", "|2")))
     w.l('debug_log = "%s"' % row)
     w.c()  # if watched
     w.o("else")
@@ -553,7 +565,18 @@ def _begin(w):
     w.l(sv("tl_scan_run", "var:tl_scan_due"))
     w.l(sv("tl_scan_starts", 0))
     w.l(sv("tl_scan_items", 0))
+    w.l(sv("tl_scan_gstarts", 0))
+    for v in ("tl_rec1", "tl_rec2", "tl_rec3"):
+        w.l(sv(v, 0))
+    for g in ALL:  # G accumulators: removed (not zeroed) to save variable slots
+        for a in ("ga", "ca", "sa"):
+            w.o("if")
+            w.l("limit = { has_variable = tl_%s_%s }" % (g, a))
+            w.l("remove_variable = tl_%s_%s" % (g, a))
+            w.c()
     w.c()
+    # G widgets are gated on tl_scan_go, so every tl_g_add runs after this reset (race-free by construction)
+    w.l(sv("tl_scan_go", "var:tl_scan_run"))
     w.l(cv("tl_scan_starts", 1))
     w.l('debug_log = "tl SCANBEGIN %s gen=%s starts=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_starts", "|0")))
     w.c()
@@ -570,7 +593,6 @@ def _bridge_good(w):
             w.l(sv(P + nm, "scope:%s0" % pre))
             for i in range(1, 7):
                 w.l("change_variable = { name = %s%s add = { value = scope:%s%d multiply = %d } }" % (P, nm, pre, i, 2 ** i))
-        w.l(cv("tl_scan_items", 1))
         w.l('debug_log = "tl SCANROW %s %s mp=%s bim=[SCOPE.GetValue(\'bim\')|3] bex=[SCOPE.GetValue(\'bex\')|3] tx=%s bsh=%s bir=%s ber=%s vi=%s ve=%s"' % (
             D, g, V(P + "mp", "|3"), V(P + "tx", "|3"), V(P + "bsh", "|3"), V(P + "bir", "|4"), V(P + "ber", "|4"),
             V(P + "vi", "|0"), V(P + "ve", "|0")))
@@ -596,12 +618,251 @@ def _totals(w):
     w.l('debug_log = "tl SCANTOT %s cap=%s capu=%s gov=%s mil=%s gcon=na con=%s"' % (
         D, V("tl_cap", "|0"), V("tl_capu", "|0"), V("tl_bt_gov", "|2"), V("tl_bt_mil", "|2"), V("tl_bt_con", "|2")))
 
+# ---- step 3: building classes (G classification) ----
+# is_building_type exists in vanilla building-scope script: common/buildings/07_government.txt:102
+# (inside any_scope_building = { is_building_type = building_university }); also 01_industry.txt:742, 06_urban_center.txt:122.
+# Class 1 = treasury-paid government/military buildings, by common/building_groups/00_building_groups.txt group key.
+# bg_government (:462) children: bg_technology (:481), bg_bureaucracy (:485), bg_monuments (:670), bg_skyscraper (:756);
+# bg_military (:681) children: bg_army (:699), bg_conscription (:703), bg_navy (:710), bg_naval_administration (:489),
+# bg_naval_fortification (:497), bg_naval_logistics_center (:714), bg_army_logistics_center (:735).
+# Monuments and skyscraper are children of bg_government but are NOT treasury-run: class 3 (probe saw skyscraper consuming 70 paper).
+CLASS1_GROUPS = ["bg_government", "bg_technology", "bg_bureaucracy", "bg_military", "bg_army", "bg_conscription", "bg_navy",
+                 "bg_naval_administration", "bg_naval_fortification", "bg_naval_logistics_center", "bg_army_logistics_center"]
+CLASS2_TYPES = ["building_construction_sector"]
+
+def building_groups_map():
+    out = {}
+    import glob
+    for f in sorted(glob.glob(os.path.join(GAME, "common", "buildings", "*.txt"))):
+        t = open(f, encoding="utf-8-sig").read()
+        ms = list(re.finditer(r"^(building_\w+) = \{", t, re.M))
+        for i, m in enumerate(ms):
+            seg = t[m.end():(ms[i + 1].start() if i + 1 < len(ms) else len(t))]
+            g = re.search(r"^\tbuilding_group = (\w+)", seg, re.M)
+            if g:
+                out[m.group(1)] = (g.group(1), os.path.basename(f))
+    return out
+
+BGMAP = building_groups_map()
+CLASS1 = sorted(b for b, (g, f) in BGMAP.items() if g in CLASS1_GROUPS)
+for _b in ("building_government_administration", "building_university", "building_army_logistics_center",
+           "building_naval_fortification", "building_naval_logistics_center"):
+    assert _b in CLASS1, _b
+assert "building_skyscraper" not in CLASS1 and "building_construction_sector" in BGMAP
+
+def class_comment():
+    c = ["# Building classes (generated from GAME common/buildings/*.txt building_group; mapping):",
+         "#   class 1 (treasury: government/military) groups: " + ", ".join(CLASS1_GROUPS)]
+    for b in CLASS1:
+        c.append("#     %-40s %s (%s)" % (b, BGMAP[b][0], BGMAP[b][1]))
+    c.append("#   class 2 (construction): " + ", ".join(CLASS2_TYPES) + " (%s)" % BGMAP["building_construction_sector"][0])
+    c.append("#   class 3: everything else (railway, port, power plant, canal, skyscraper, trade center, monuments, ...)")
+    return "\n".join(c) + "\n"
+
+PRICE = {}
+_cur = None
+for _l in gread("common/goods/00_goods.txt").splitlines():
+    _m = re.match(r"^([a-z_]+) = \{", _l)
+    if _m:
+        _cur = _m.group(1)
+    _m = re.match(r"^\s*cost = ([0-9.]+)", _l)
+    if _m and _cur and _cur not in PRICE:
+        PRICE[_cur] = _m.group(1)
+assert all(g in PRICE for g in ALL)
+
+def _gstart(w):
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = tl_scan_go")
+    w.l("has_variable = tl_scan_due")
+    w.l("var:tl_scan_go = var:tl_scan_due")
+    w.c()
+    w.l(cv("tl_scan_gstarts", 1))
+    w.l('debug_log = "tl GSTART %s gen=%s gstarts=%s"' % (D, V("tl_scan_go", "|0"), V("tl_scan_gstarts", "|0")))
+    w.c()
+
+def _g_add(w):
+    # in: scope:g (goods), scope:v (units/week), scope:b (building)
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = tl_scan_go")
+    w.l("has_variable = tl_scan_due")
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_scan_go = var:tl_scan_due }")
+    w.o("if")
+    w.o("limit")
+    w.o("scope:b")
+    w.o("OR")
+    for b in CLASS1:
+        w.l("is_building_type = %s" % b)
+    w.c()
+    w.c()
+    w.c()
+    w.l(sv("tl_cls", 1))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { scope:b = { is_building_type = building_construction_sector } }")
+    w.l(sv("tl_cls", 2))
+    w.c()
+    w.o("else")
+    w.l(sv("tl_cls", 3))
+    w.c()
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.o("if")
+        w.l("limit = { scope:g = g:%s }" % g)
+        w.l(sv("tl_px", PRICE[g]))
+        w.o("if")
+        w.l("limit = { has_variable = %spd }" % P)
+        w.l("change_variable = { name = tl_px add = { value = %s multiply = var:%spd } }" % (PRICE[g], P))
+        w.c()
+        w.o("if")
+        w.l("limit = { has_variable = %smp }" % P)
+        w.l(sv("tl_px", "var:%smp" % P))
+        w.c()
+        for k, (acc, rec) in enumerate((("ga", "tl_rec1"), ("ca", "tl_rec2"), ("sa", "tl_rec3")), 1):
+            w.o("if" if k == 1 else ("else_if" if k == 2 else "else"))
+            if k < 3:
+                w.l("limit = { var:tl_cls = %d }" % k)
+            # change_variable on an unset variable errors ("Variable not of the 'value' scope type. Type: empty") -> set on first add
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, acc))
+            w.l("change_variable = { name = %s%s add = scope:v }" % (P, acc))
+            w.c()
+            w.o("else")
+            w.l(sv("%s%s" % (P, acc), "scope:v"))
+            w.c()
+            w.l("change_variable = { name = %s add = { value = scope:v multiply = var:tl_px } }" % rec)
+            w.c()
+        w.c()
+    w.l(cv("tl_scan_items", 1))
+    w.c()
+    w.c()
+
+def _publish(w):
+    """gstarts-normalised G publish + reconciliation; runs inside the generation-matched branch of tl_scan_end"""
+    w.o("if")
+    w.l("limit = { var:tl_scan_gstarts > 0 }")
+    w.l(sv("tl_c1", 0))
+    w.l(sv("tl_c2", 0))
+    w.l(sv("tl_c3", 0))
+    for i, c in ((1, "tl_c1"), (2, "tl_c2"), (3, "tl_c3")):
+        w.l("change_variable = { name = %s add = { value = var:tl_rec%d divide = var:tl_scan_gstarts } }" % (c, i))
+    w.l(sv("tl_gm", 0))
+    for bt in ("tl_bt_gov", "tl_bt_mil"):
+        w.o("if")
+        w.l("limit = { has_variable = %s }" % bt)
+        w.l(cv("tl_gm", "var:%s" % bt))
+        w.c()
+    w.l(sv("tl_con", 0))
+    w.o("if")
+    w.l("limit = { has_variable = tl_bt_con }")
+    w.l(sv("tl_con", "var:tl_bt_con"))
+    w.c()
+    w.l(sv("tl_share_raw", 0))
+    w.l(sv("tl_share", 0))
+    w.o("if")
+    w.l("limit = { var:tl_c2 > 0 var:tl_con > 0 }")
+    w.l("change_variable = { name = tl_share_raw add = { value = var:tl_con divide = var:tl_c2 } }")
+    w.l(sv("tl_share", "var:tl_share_raw"))
+    w.o("if")
+    w.l("limit = { var:tl_share > 1 }")
+    w.l(sv("tl_share", 1))
+    w.c()
+    w.c()
+    w.l(sv("tl_scan_share", "var:tl_share"))
+    # reconciliation ratios (-1 when the budget total is unavailable)
+    w.l(sv("tl_r1", -1))
+    w.l(sv("tl_r13", -1))
+    w.l(sv("tl_c13", "var:tl_c1"))
+    w.l(cv("tl_c13", "var:tl_c3"))
+    w.o("if")
+    w.l("limit = { var:tl_gm > 0 }")
+    w.l(sv("tl_r1", 0))
+    w.l(sv("tl_r13", 0))
+    w.l("change_variable = { name = tl_r1 add = { value = var:tl_c1 divide = var:tl_gm } }")
+    w.l("change_variable = { name = tl_r13 add = { value = var:tl_c13 divide = var:tl_gm } }")
+    w.c()
+    w.l('debug_log = "tl REC %s gen=%s gstarts=%s items=%s c1=%s gov_mil=%s r1=%s c2=%s con=%s share_raw=%s share=%s c3=%s r13=%s"' % (
+        D, V("tl_scan_run", "|0"), V("tl_scan_gstarts", "|0"), V("tl_scan_items", "|0"), V("tl_c1", "|2"), V("tl_gm", "|2"),
+        V("tl_r1", "|4"), V("tl_c2", "|2"), V("tl_con", "|2"), V("tl_share_raw", "|4"), V("tl_share", "|4"), V("tl_c3", "|2"), V("tl_r13", "|4")))
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.o("if")
+        w.o("limit")
+        w.o("OR")
+        for a in ("ga", "ca", "sa"):
+            w.l("has_variable = %s%s" % (P, a))
+        w.c()
+        w.c()
+        w.l(sv("tl_pg", 0))
+        w.l(sv("tl_ps", 0))
+        w.o("if")
+        w.l("limit = { has_variable = %sga }" % P)
+        w.l("change_variable = { name = tl_pg add = { value = var:%sga divide = var:tl_scan_gstarts } }" % P)
+        w.c()
+        w.o("if")
+        w.l("limit = { has_variable = %sca var:tl_share > 0 }" % P)
+        w.l("change_variable = { name = tl_pg add = { value = var:%sca divide = var:tl_scan_gstarts multiply = var:tl_share } }" % P)
+        w.c()
+        w.o("if")
+        w.l("limit = { has_variable = %ssa }" % P)
+        w.l("change_variable = { name = tl_ps add = { value = var:%ssa divide = var:tl_scan_gstarts } }" % P)
+        w.c()
+        w.l(sv(P + "G", "var:tl_pg"))
+        w.l(sv(P + "gso", "var:tl_ps"))
+        # GROW line for watched goods with any G contribution; q = 2 when the number is reliable
+        w.o("if")
+        w.o("limit")
+        w.l("is_target_in_global_variable_list = { name = tl_watch target = g:%s }" % g)
+        w.o("OR")
+        w.l("var:tl_pg > 0")
+        w.l("var:tl_ps > 0")
+        w.c()
+        w.c()
+        w.l(sv("tl_q", 1))
+        w.o("if")
+        w.o("limit")
+        w.l("has_variable = %sga" % P)
+        w.l("NOT = { has_variable = %sca }" % P)
+        w.l("NOT = { has_variable = %ssa }" % P)
+        w.c()
+        w.l(sv("tl_q", 2))
+        w.c()
+        w.o("else_if")
+        w.l("limit = { has_variable = %sca var:tl_share_raw > 0 var:tl_share_raw <= 1 }" % P)
+        w.l(sv("tl_q", 2))
+        w.c()
+        w.l('debug_log = "tl GROW %s %s G=%s so=%s q=%s"' % (D, g, V(P + "G", "|2"), V(P + "gso", "|2"), V("tl_q", "|0")))
+        w.c()
+        w.c()
+        w.o("else")
+        w.o("if")
+        w.l("limit = { has_variable = %sG }" % P)
+        w.l(sv(P + "G", 0))
+        w.c()
+        w.o("if")
+        w.l("limit = { has_variable = %sgso }" % P)
+        w.l(sv(P + "gso", 0))
+        w.c()
+        w.c()
+    w.c()
+    w.o("else")
+    w.l('debug_log = "tl REC %s gen=%s gstarts=0 items=%s (G scan did not run; G not published)"' % (D, V("tl_scan_run", "|0"), V("tl_scan_items", "|0")))
+    w.c()
+
 def _end(w):
     w.o("if")
     w.o("limit")
     w.l("has_variable = tl_scan_due")
     w.l("has_variable = tl_scan_run")
     w.l("var:tl_scan_run = var:tl_scan_due")
+    w.c()
+    _publish(w)
+    w.o("if")
+    w.l("limit = { has_variable = tl_scan_go }")
+    w.l("remove_variable = tl_scan_go")
     w.c()
     w.l(sv("tl_scan_done", "var:tl_scan_run"))
     w.l(sv("tl_scan_done_wk", "var:tl_wk"))
@@ -615,6 +876,10 @@ def _end(w):
     w.l(sv("tl_scan_run", 0))
     w.c()
     w.l('debug_log = "tl SCANSTALE %s run=%s due=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_due", "|0")))
+    w.o("if")
+    w.l("limit = { has_variable = tl_scan_go }")
+    w.l("remove_variable = tl_scan_go")
+    w.c()
     w.l("remove_variable = tl_scan_due")
     w.l(sv("tl_scan_rearm", 1))
     w.c()
@@ -629,9 +894,11 @@ def _rearm(w):
 
 s += "\n# ---- step 2 scanner ----\n"
 for _n, _f in (("tl_scan_begin", _begin), ("tl_bridge_good", _bridge_good), ("tl_bridge_srates", _srates),
-               ("tl_bridge_totals", _totals), ("tl_scan_end", _end), ("tl_scan_rearm", _rearm)):
+               ("tl_bridge_totals", _totals), ("tl_scan_gstart", _gstart), ("tl_g_add", _g_add),
+               ("tl_scan_end", _end), ("tl_scan_rearm", _rearm)):
     s += "\n" + sgui(_n, _f)
-SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_end", "tl_scan_rearm"]
+s = s.replace("\n# ---- step 2 scanner ----\n", "\n# ---- step 2/3 scanner ----\n" + class_comment(), 1)
+SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm"]
 files["common/scripted_guis/tl_sguis.txt"] = s
 
 # ---------------- HUD gui ----------------
@@ -691,7 +958,12 @@ totals_call = _ex("tl_bridge_totals", _ROOT +
     ".AddScope('gov', MakeScopeValue(GetPlayer.GetGovernmentGoodsExpenses))"
     ".AddScope('mil', MakeScopeValue(GetPlayer.GetMilitaryGoodsExpenses))"
     ".AddScope('con', MakeScopeValue(GetPlayer.GetConstructionGoodsExpenses)).End")
-HUD_CALLS = [begin_call, end_call, rearm_call, bridge_call, srates_call, totals_call]
+GO = "GetPlayer.MakeScope.Var('tl_scan_go').IsSet"
+gstart_call = _ex("tl_scan_gstart", _ROOT + ".End")
+gadd_call = _ex("tl_g_add", _ROOT + ".AddScope('g', Goods.MakeScope)"
+    ".AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self)))"
+    ".AddScope('b', Building.MakeScope).End")
+HUD_CALLS = [begin_call, end_call, rearm_call, bridge_call, srates_call, totals_call, gstart_call, gadd_call]
 workers += f"""
 		# ---- scanner (step 2): begin + totals + per-watched-good bridge while tl_scan_due is set ----
 		# Global-list GUI accessor: none in game gui (grep GetGlobalList/GlobalVariable = 0 hits), so tl_week mirrors the watchlist
@@ -747,9 +1019,51 @@ workers += f"""
 			}}
 		}}
 
-		# ---- scan close: 0.1 s after the scan workers appear (SCSAB zwfit_scan_close pattern, probe-proven with 3 s) ----
+		# ---- G scanner (step 3): exists only after tl_scan_begin set tl_scan_go, so begin's reset always precedes every add ----
+		# Nested route proven in MODS/trade_lab_probe (AccessPlayer.AccessStates -> State.GetBuildingsWithGovernmentExpenses ->
+		# Building.AccessConsumedGoods). gstart counts per-instance G containers (pause toggle mid-scan -> 2 -> divided out at publish).
 		flowcontainer = {{
-			datamodel = "{_sel(SCAN)}"
+			datamodel = "{_sel("And(" + SCAN + ", " + GO + ")")}"
+			item = {{
+				widget = {{
+					size = {{ 1 1 }}
+					alpha = 0
+					state = {{
+						name = tl_scan_gstart_a
+						trigger_on_create = yes
+						on_start = "{gstart_call}"
+					}}
+					flowcontainer = {{
+						datamodel = "[AccessPlayer.AccessStates]"
+						item = {{
+							flowcontainer = {{
+								datamodel = "[State.GetBuildingsWithGovernmentExpenses]"
+								item = {{
+									flowcontainer = {{
+										datamodel = "[Building.AccessConsumedGoods]"
+										item = {{
+											widget = {{
+												size = {{ 1 1 }}
+												alpha = 0
+												state = {{
+													name = tl_gadd_a
+													trigger_on_create = yes
+													on_start = "{gadd_call}"
+												}}
+											}}
+										}}
+									}}
+								}}
+							}}
+						}}
+					}}
+				}}
+			}}
+		}}
+
+		# ---- scan close: 0.1 s after tl_scan_go appears, gated like the G scanner (SCSAB zwfit_scan_close pattern) ----
+		flowcontainer = {{
+			datamodel = "{_sel("And(" + SCAN + ", " + GO + ")")}"
 			item = {{
 				widget = {{
 					size = {{ 1 1 }}
@@ -926,7 +1240,7 @@ _other = len(_names) - sum(len(v) for v in _per_good.values())
 _wmax = max(len(v) for v in _per_good.values())
 _always = set()
 for _g, _v in _per_good.items():
-    _always |= {n for n in _v if re.search(r"_(il|el|i_chg|e_chg|imp|exp|pd)$", n)}
+    _always |= {n for n in _v if re.search(r"_(il|el|i_chg|e_chg|imp|exp|pd|ga|ca|sa|G|gso)$", n)}  # G accumulators/publish counted as always-present (upper bound)
 _W = int(os.environ.get("TL_WATCHED", "32"))
 print("variables: non-good %d, per-good max %d; all-54-watched upper bound %d; estimate with %d watched ~ %d" % (
     _other, _wmax, len(_names), _W, _other + len(_always) + _W * (_wmax - len(_always) // len(ALL))))
