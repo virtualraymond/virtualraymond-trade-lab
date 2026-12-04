@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.1 15:35"
+BUILD = "S2 2.1.1 15:43"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1688,6 +1688,29 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 """
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"
+
+# ---------------- Stage 2 reserved names (S2 2.1.1) ----------------
+# Hot reload does not register NEW scripted-effect names (S2 2.1 self-test: all 13 new tl_ae_* effects were no-ops
+# until a restart). Every name a later Stage 2 step may need is declared here once, so steps 2-5 fill bodies in place
+# and hot-reload without another restart. Rename = new name = restart: use these names (keep the list, replace a stub
+# by defining the real body under the same name and removing it from the RESERVED_* list).
+RESERVED_FX = ["tl_adv_run", "tl_adv_pick", "tl_adv_cap", "tl_adv_log", "tl_adv_dir", "tl_adv_good",
+               "tl_hub_scan", "tl_hub_row", "tl_hub_best", "tl_des_log", "tl_gsplit", "tl_mute_apply",
+               "tl_stale_mark", "tl_settings_apply"] + ["tl_fx%02d" % i for i in range(1, 41)]
+RESERVED_SV = ["tl_gvf%02d" % i for i in range(1, 33)] + ["tl_svx%02d" % i for i in range(1, 17)]
+RESERVED_TR = ["tl_trx%02d" % i for i in range(1, 21)]
+_defined_fx = set(re.findall(r"^(tl_\w+) = \{", files["common/scripted_effects/tl_effects.txt"], re.M))
+_defined_sv = set(re.findall(r"^(tl_\w+) = \{", files["common/script_values/tl_values.txt"], re.M))
+_defined_tr = set(re.findall(r"^(tl_\w+) = \{", files["common/scripted_triggers/tl_triggers.txt"], re.M))
+files["common/scripted_effects/tl_effects.txt"] += (
+    "\n# ======== Reserved effect names (stubs; filled by later Stage 2 steps without a restart) ========\n" +
+    "".join("%s = {\n}\n" % n for n in RESERVED_FX if n not in _defined_fx))
+files["common/script_values/tl_values.txt"] += (
+    "\n# ======== Reserved script-value names (stubs; GUI fallback fields per design 3.3 and later steps) ========\n" +
+    "".join("%s = {\n\tvalue = 0\n}\n" % n for n in RESERVED_SV if n not in _defined_sv))
+files["common/scripted_triggers/tl_triggers.txt"] += (
+    "\n# ======== Reserved trigger names (stubs) ========\n" +
+    "".join("%s = {\n\talways = no\n}\n" % n for n in RESERVED_TR if n not in _defined_tr))
 
 # ---------------- write ----------------
 def finish(rel, text):
