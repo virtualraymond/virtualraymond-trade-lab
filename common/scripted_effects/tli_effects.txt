@@ -5079,16 +5079,6 @@ tli_week = {
 					}
 				}
 				else_if = {
-					limit = { has_law_or_variant = law_type:law_isolationism }
-					ROOT = {
-						set_variable = { name = tli_law value = 3 }
-						set_variable = { name = tli_bti value = 0 }
-						set_variable = { name = tli_bsi value = 0 }
-						set_variable = { name = tli_bte value = 0 }
-						set_variable = { name = tli_bse value = 0 }
-					}
-				}
-				else_if = {
 					limit = { has_law_or_variant = law_type:law_canton_system }
 					ROOT = {
 						set_variable = { name = tli_law value = 4 }
@@ -5106,6 +5096,16 @@ tli_week = {
 						set_variable = { name = tli_bsi value = 0.2 }
 						set_variable = { name = tli_bte value = 0.5 }
 						set_variable = { name = tli_bse value = 0.2 }
+					}
+				}
+				else_if = {
+					limit = { has_law_or_variant = law_type:law_isolationism }
+					ROOT = {
+						set_variable = { name = tli_law value = 3 }
+						set_variable = { name = tli_bti value = 0 }
+						set_variable = { name = tli_bsi value = 0 }
+						set_variable = { name = tli_bte value = 0 }
+						set_variable = { name = tli_bse value = 0 }
 					}
 				}
 				else = {
@@ -37037,7 +37037,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 }
 			change_variable = { name = tli_open_n add = 1 }
 		}
-		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.6.2 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
+		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.6.3 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
 		if = {
 			limit = { NOT = { has_variable = tli_scan_gen } }
 			set_variable = { name = tli_scan_gen value = 0 }
@@ -40810,7 +40810,7 @@ tli_open = {
 
 tli_boot = {
 	set_variable = { name = tli_booted value = 1 }
-	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.6.2"
+	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.6.3"
 }
 
 tli_pred = {

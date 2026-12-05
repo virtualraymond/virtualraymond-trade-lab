@@ -14,7 +14,7 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
-BUILD = "I 0.6.2"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.6.3"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -23,6 +23,9 @@ D = "[TimeKeeper.GetCurrentDate.GetString]"
 LEVELS = ["max_tariffs", "high_tariffs", "low_tariffs", "no_tariffs_or_subventions",
           "low_subventions", "high_subventions", "max_subventions"]
 LAWS = "law_mercantilism law_protectionism law_free_trade law_isolationism law_canton_system law_sakoku".split()
+# S3 3.12.1 (Japan bug B1): law_canton_system and law_sakoku have parent = law_isolationism, so has_law_or_variant on
+# isolationism is true for them too: test the variants first, isolationism last (indexes unchanged)
+LAW_TEST = sorted(enumerate(LAWS), key=lambda t: t[1] == "law_isolationism")
 WEEKS = 26          # tracking window (S3 3.7.0: was 13; final verdict at 26, week 13 is a "so far" read)
 CKPTS = (4, 9, 13)  # S3 3.7.0 checkpoints frozen into the slot (week 26 = the history row's end values)
 CKF = ["c%d%s" % (X, f) for X in CKPTS for f in "dtn"]   # c<X>d volume change vs baseline, c<X>t treasury / week, c<X>n net / week
@@ -183,6 +186,8 @@ DIRS = [
 # tag codes: 0 too early, 1 no effect, 2 good (so far), 3 costs money, 4 cannot attribute, 5 no baseline, 6 cannot judge (S3 3.7.0, history only)
 # history end codes: 0 full window (26 weeks; 13 before S3 3.7.0), 1 level changed again, 2 cut short (all slots busy),
 #   S3 3.7.0: 3 cannot judge - the market owner's trade law changed, 4 cannot judge - the market owner changed (tag 6; checkpoints kept)
+#   I 0.6.3 (S3 3.12.1, Japan bug B1): Sakoku / Canton system read as themselves, not as isolationism (a save that logged law 3
+#     under them sees one law change and closes its open slots)
 #   I 0.6.2 (S3 3.12.0 H08): 5 cannot judge - no data for the good (not in the market, or the level unreadable) for 2 weeks in a row;
 #   end 3 also covers a rewritten rate table (the law's base rates differ from last week's without a law change; WEEK lawchg=2)
 # S3 3.7.0 settled: sw = weeks since the traded volume of the slot's good and direction last changed (|change| < 0.01 counts as none).
@@ -203,8 +208,8 @@ def eff_rate(w, lv_var="tli_lv", out="tli_ir", bt="tli_bti", bs="tli_bsi"):
 
 def law_chain(w, scope_owner):
     """base import rates of a trade law (Trade Lab owner_law_chain): market-wide tariffs use the market OWNER's law."""
-    for i, lw in enumerate(LAWS):
-        w.o("if" if i == 0 else "else_if")
+    for k, (i, lw) in enumerate(LAW_TEST):
+        w.o("if" if k == 0 else "else_if")
         w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
         w.o("ROOT")
         w.l(sv("tli_law", i))

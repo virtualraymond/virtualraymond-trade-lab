@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.12.0 18:00"
+BUILD = "S3 3.12.1 18:30"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -41,6 +41,9 @@ LEVELS = ["max_tariffs", "high_tariffs", "low_tariffs", "no_tariffs_or_subventio
           "low_subventions", "high_subventions", "max_subventions"]
 SUFFIX = ["Max", "High", "Low", "None", "SubventionsLow", "SubventionsHigh", "SubventionsMax"]
 LAWS = "law_mercantilism law_protectionism law_free_trade law_isolationism law_canton_system law_sakoku".split()
+# S3 3.12.1 (Japan bug B1): law_canton_system and law_sakoku have parent = law_isolationism, so has_law_or_variant on
+# isolationism is true for them too: test the variants first, isolationism last (indexes unchanged)
+LAW_TEST = sorted(enumerate(LAWS), key=lambda t: t[1] == "law_isolationism")
 
 def gread(rel):
     return open(os.path.join(GAME, rel), encoding="utf-8-sig").read()
@@ -333,8 +336,8 @@ def owner_law_chain(w):
     w.o("if")
     w.l("limit = { exists = scope:tl_own }")
     w.o("scope:tl_own")
-    for i, lw in enumerate(LAWS):
-        w.o("if" if i == 0 else "else_if")
+    for k, (i, lw) in enumerate(LAW_TEST):
+        w.o("if" if k == 0 else "else_if")
         w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
         w.o("ROOT")
         w.l(sv("tl_law", i))
@@ -392,8 +395,8 @@ def gen_week():
     w.l('debug_log = "tl ERR %s level-unreadable count=%s"' % (D, V("tl_e_lvl", "|0")))
     w.c()
     # ---- law + base rates ----
-    for i, lw in enumerate(LAWS):
-        w.o("if" if i == 0 else "else_if")
+    for k, (i, lw) in enumerate(LAW_TEST):
+        w.o("if" if k == 0 else "else_if")
         w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
         w.l(sv("tl_law", i))
         w.l(sv("tl_ownlaw", i))
