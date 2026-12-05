@@ -1407,7 +1407,9 @@ def gen_selftest():
     w.l('debug_log = "tl SELFNUM %s run=%s part=ladder %s"' % (D, R, " ".join("l%d=%s" % (e, V("tl_sn_l%d" % e, "|0")) for e in LAD)))
     # largest k whose ladder value equals 10^k by the script's own comparison (naive: a clamped literal would compare equal to a clamped result; the offline checker re-derives it from the printed ladder)
     setv(pv("rexp"), 0)
-    for e in LAD:
+    # S2 2.6: compare only up to 1e13 - literals >= 1e14 do not parse ("Invalid right side during comparison 'none'" in error.log,
+    # the only non-lint tl_ error of the acceptance run); the ladder line above still prints every rung for the offline checker.
+    for e in [e for e in LAD if e <= 13]:
         w.o("if")
         w.l("limit = { var:tl_sn_l%d = %d }" % (e, 10 ** e))
         w.l(sv("tl_sn_rexp", e))

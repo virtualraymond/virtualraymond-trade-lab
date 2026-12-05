@@ -18499,14 +18499,6 @@ tl_selftest = {
 			limit = { var:tl_sn_l13 = 10000000000000 }
 			set_variable = { name = tl_sn_rexp value = 13 }
 		}
-		if = {
-			limit = { var:tl_sn_l14 = 100000000000000 }
-			set_variable = { name = tl_sn_rexp value = 14 }
-		}
-		if = {
-			limit = { var:tl_sn_l15 = 1000000000000000 }
-			set_variable = { name = tl_sn_rexp value = 15 }
-		}
 		set_variable = { name = tl_sn_u0 value = 21474 }
 		set_variable = { name = tl_sn_u1 value = 21475 }
 		set_variable = { name = tl_sn_u2 value = 100000 }

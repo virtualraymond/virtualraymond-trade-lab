@@ -329,7 +329,12 @@ def main(logs):
     print("%d unique tl lines from %d debug logs (%s)" % (len(lines), len(lfiles), logs))
     by = collections.defaultdict(list)
     for l in lines:
-        by[l.split()[1]].append(l)
+        p = l.split()
+        # dated tags need "tl TAG YYYY-MM-DD ..." (normdate); a line cut by the log capture (partial write) is dropped here
+        if len(p) < 3 or (not p[1].startswith("SELF") and (len(p) < 4 or not re.match(r"^\d{4}-\d{2}-\d{2}$", p[2]))):  # SELF lines are undated
+            by["(truncated)"].append(l)
+            continue
+        by[p[1]].append(l)
     for t, v in sorted(by.items()):
         print("  %-18s %d" % (t, len(v)))
 
