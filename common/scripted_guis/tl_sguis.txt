@@ -13840,5 +13840,6 @@ tl_intent = {
 		set_variable = { name = tl_int_dir value = scope:dir }
 		set_variable = { name = tl_int_lvl value = scope:lvl }
 		set_variable = { name = tl_int_wk value = var:tl_wk }
+		tl_stale_mark = yes
 	}
 }

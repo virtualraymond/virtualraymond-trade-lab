@@ -21866,6 +21866,772 @@ tl_adv_eval = {
 }
 
 
+# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e8) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.
+tl_stale_mark = {
+	if = {
+		limit = { scope:dir = 1 }
+		if = {
+			limit = { scope:g = g:ammunition has_variable = tl_ammunition_api }
+			if = {
+				limit = { var:tl_ammunition_api < 100000000 }
+				change_variable = { name = tl_ammunition_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:small_arms has_variable = tl_small_arms_api }
+			if = {
+				limit = { var:tl_small_arms_api < 100000000 }
+				change_variable = { name = tl_small_arms_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:artillery has_variable = tl_artillery_api }
+			if = {
+				limit = { var:tl_artillery_api < 100000000 }
+				change_variable = { name = tl_artillery_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tanks has_variable = tl_tanks_api }
+			if = {
+				limit = { var:tl_tanks_api < 100000000 }
+				change_variable = { name = tl_tanks_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:aeroplanes has_variable = tl_aeroplanes_api }
+			if = {
+				limit = { var:tl_aeroplanes_api < 100000000 }
+				change_variable = { name = tl_aeroplanes_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:manowars has_variable = tl_manowars_api }
+			if = {
+				limit = { var:tl_manowars_api < 100000000 }
+				change_variable = { name = tl_manowars_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:ironclads has_variable = tl_ironclads_api }
+			if = {
+				limit = { var:tl_ironclads_api < 100000000 }
+				change_variable = { name = tl_ironclads_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:grain has_variable = tl_grain_api }
+			if = {
+				limit = { var:tl_grain_api < 100000000 }
+				change_variable = { name = tl_grain_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fish has_variable = tl_fish_api }
+			if = {
+				limit = { var:tl_fish_api < 100000000 }
+				change_variable = { name = tl_fish_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fabric has_variable = tl_fabric_api }
+			if = {
+				limit = { var:tl_fabric_api < 100000000 }
+				change_variable = { name = tl_fabric_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:wood has_variable = tl_wood_api }
+			if = {
+				limit = { var:tl_wood_api < 100000000 }
+				change_variable = { name = tl_wood_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:groceries has_variable = tl_groceries_api }
+			if = {
+				limit = { var:tl_groceries_api < 100000000 }
+				change_variable = { name = tl_groceries_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:clothes has_variable = tl_clothes_api }
+			if = {
+				limit = { var:tl_clothes_api < 100000000 }
+				change_variable = { name = tl_clothes_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:furniture has_variable = tl_furniture_api }
+			if = {
+				limit = { var:tl_furniture_api < 100000000 }
+				change_variable = { name = tl_furniture_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:paper has_variable = tl_paper_api }
+			if = {
+				limit = { var:tl_paper_api < 100000000 }
+				change_variable = { name = tl_paper_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:services has_variable = tl_services_api }
+			if = {
+				limit = { var:tl_services_api < 100000000 }
+				change_variable = { name = tl_services_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:transportation has_variable = tl_transportation_api }
+			if = {
+				limit = { var:tl_transportation_api < 100000000 }
+				change_variable = { name = tl_transportation_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:electricity has_variable = tl_electricity_api }
+			if = {
+				limit = { var:tl_electricity_api < 100000000 }
+				change_variable = { name = tl_electricity_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:merchant_marine has_variable = tl_merchant_marine_api }
+			if = {
+				limit = { var:tl_merchant_marine_api < 100000000 }
+				change_variable = { name = tl_merchant_marine_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:clippers has_variable = tl_clippers_api }
+			if = {
+				limit = { var:tl_clippers_api < 100000000 }
+				change_variable = { name = tl_clippers_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:steamers has_variable = tl_steamers_api }
+			if = {
+				limit = { var:tl_steamers_api < 100000000 }
+				change_variable = { name = tl_steamers_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:silk has_variable = tl_silk_api }
+			if = {
+				limit = { var:tl_silk_api < 100000000 }
+				change_variable = { name = tl_silk_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:dye has_variable = tl_dye_api }
+			if = {
+				limit = { var:tl_dye_api < 100000000 }
+				change_variable = { name = tl_dye_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:sulfur has_variable = tl_sulfur_api }
+			if = {
+				limit = { var:tl_sulfur_api < 100000000 }
+				change_variable = { name = tl_sulfur_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:coal has_variable = tl_coal_api }
+			if = {
+				limit = { var:tl_coal_api < 100000000 }
+				change_variable = { name = tl_coal_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:iron has_variable = tl_iron_api }
+			if = {
+				limit = { var:tl_iron_api < 100000000 }
+				change_variable = { name = tl_iron_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:lead has_variable = tl_lead_api }
+			if = {
+				limit = { var:tl_lead_api < 100000000 }
+				change_variable = { name = tl_lead_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:copper has_variable = tl_copper_api }
+			if = {
+				limit = { var:tl_copper_api < 100000000 }
+				change_variable = { name = tl_copper_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:hardwood has_variable = tl_hardwood_api }
+			if = {
+				limit = { var:tl_hardwood_api < 100000000 }
+				change_variable = { name = tl_hardwood_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:rubber has_variable = tl_rubber_api }
+			if = {
+				limit = { var:tl_rubber_api < 100000000 }
+				change_variable = { name = tl_rubber_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:oil has_variable = tl_oil_api }
+			if = {
+				limit = { var:tl_oil_api < 100000000 }
+				change_variable = { name = tl_oil_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:engines has_variable = tl_engines_api }
+			if = {
+				limit = { var:tl_engines_api < 100000000 }
+				change_variable = { name = tl_engines_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:steel has_variable = tl_steel_api }
+			if = {
+				limit = { var:tl_steel_api < 100000000 }
+				change_variable = { name = tl_steel_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:glass has_variable = tl_glass_api }
+			if = {
+				limit = { var:tl_glass_api < 100000000 }
+				change_variable = { name = tl_glass_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fertilizer has_variable = tl_fertilizer_api }
+			if = {
+				limit = { var:tl_fertilizer_api < 100000000 }
+				change_variable = { name = tl_fertilizer_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tools has_variable = tl_tools_api }
+			if = {
+				limit = { var:tl_tools_api < 100000000 }
+				change_variable = { name = tl_tools_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:explosives has_variable = tl_explosives_api }
+			if = {
+				limit = { var:tl_explosives_api < 100000000 }
+				change_variable = { name = tl_explosives_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:porcelain has_variable = tl_porcelain_api }
+			if = {
+				limit = { var:tl_porcelain_api < 100000000 }
+				change_variable = { name = tl_porcelain_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:meat has_variable = tl_meat_api }
+			if = {
+				limit = { var:tl_meat_api < 100000000 }
+				change_variable = { name = tl_meat_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fruit has_variable = tl_fruit_api }
+			if = {
+				limit = { var:tl_fruit_api < 100000000 }
+				change_variable = { name = tl_fruit_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:liquor has_variable = tl_liquor_api }
+			if = {
+				limit = { var:tl_liquor_api < 100000000 }
+				change_variable = { name = tl_liquor_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:wine has_variable = tl_wine_api }
+			if = {
+				limit = { var:tl_wine_api < 100000000 }
+				change_variable = { name = tl_wine_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tea has_variable = tl_tea_api }
+			if = {
+				limit = { var:tl_tea_api < 100000000 }
+				change_variable = { name = tl_tea_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:coffee has_variable = tl_coffee_api }
+			if = {
+				limit = { var:tl_coffee_api < 100000000 }
+				change_variable = { name = tl_coffee_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:sugar has_variable = tl_sugar_api }
+			if = {
+				limit = { var:tl_sugar_api < 100000000 }
+				change_variable = { name = tl_sugar_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tobacco has_variable = tl_tobacco_api }
+			if = {
+				limit = { var:tl_tobacco_api < 100000000 }
+				change_variable = { name = tl_tobacco_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:opium has_variable = tl_opium_api }
+			if = {
+				limit = { var:tl_opium_api < 100000000 }
+				change_variable = { name = tl_opium_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:automobiles has_variable = tl_automobiles_api }
+			if = {
+				limit = { var:tl_automobiles_api < 100000000 }
+				change_variable = { name = tl_automobiles_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:telephones has_variable = tl_telephones_api }
+			if = {
+				limit = { var:tl_telephones_api < 100000000 }
+				change_variable = { name = tl_telephones_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:radios has_variable = tl_radios_api }
+			if = {
+				limit = { var:tl_radios_api < 100000000 }
+				change_variable = { name = tl_radios_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:luxury_clothes has_variable = tl_luxury_clothes_api }
+			if = {
+				limit = { var:tl_luxury_clothes_api < 100000000 }
+				change_variable = { name = tl_luxury_clothes_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:luxury_furniture has_variable = tl_luxury_furniture_api }
+			if = {
+				limit = { var:tl_luxury_furniture_api < 100000000 }
+				change_variable = { name = tl_luxury_furniture_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:gold has_variable = tl_gold_api }
+			if = {
+				limit = { var:tl_gold_api < 100000000 }
+				change_variable = { name = tl_gold_api add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fine_art has_variable = tl_fine_art_api }
+			if = {
+				limit = { var:tl_fine_art_api < 100000000 }
+				change_variable = { name = tl_fine_art_api add = 100000000 }
+			}
+		}
+	}
+	if = {
+		limit = { scope:dir = 2 }
+		if = {
+			limit = { scope:g = g:ammunition has_variable = tl_ammunition_ape }
+			if = {
+				limit = { var:tl_ammunition_ape < 100000000 }
+				change_variable = { name = tl_ammunition_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:small_arms has_variable = tl_small_arms_ape }
+			if = {
+				limit = { var:tl_small_arms_ape < 100000000 }
+				change_variable = { name = tl_small_arms_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:artillery has_variable = tl_artillery_ape }
+			if = {
+				limit = { var:tl_artillery_ape < 100000000 }
+				change_variable = { name = tl_artillery_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tanks has_variable = tl_tanks_ape }
+			if = {
+				limit = { var:tl_tanks_ape < 100000000 }
+				change_variable = { name = tl_tanks_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:aeroplanes has_variable = tl_aeroplanes_ape }
+			if = {
+				limit = { var:tl_aeroplanes_ape < 100000000 }
+				change_variable = { name = tl_aeroplanes_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:manowars has_variable = tl_manowars_ape }
+			if = {
+				limit = { var:tl_manowars_ape < 100000000 }
+				change_variable = { name = tl_manowars_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:ironclads has_variable = tl_ironclads_ape }
+			if = {
+				limit = { var:tl_ironclads_ape < 100000000 }
+				change_variable = { name = tl_ironclads_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:grain has_variable = tl_grain_ape }
+			if = {
+				limit = { var:tl_grain_ape < 100000000 }
+				change_variable = { name = tl_grain_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fish has_variable = tl_fish_ape }
+			if = {
+				limit = { var:tl_fish_ape < 100000000 }
+				change_variable = { name = tl_fish_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fabric has_variable = tl_fabric_ape }
+			if = {
+				limit = { var:tl_fabric_ape < 100000000 }
+				change_variable = { name = tl_fabric_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:wood has_variable = tl_wood_ape }
+			if = {
+				limit = { var:tl_wood_ape < 100000000 }
+				change_variable = { name = tl_wood_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:groceries has_variable = tl_groceries_ape }
+			if = {
+				limit = { var:tl_groceries_ape < 100000000 }
+				change_variable = { name = tl_groceries_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:clothes has_variable = tl_clothes_ape }
+			if = {
+				limit = { var:tl_clothes_ape < 100000000 }
+				change_variable = { name = tl_clothes_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:furniture has_variable = tl_furniture_ape }
+			if = {
+				limit = { var:tl_furniture_ape < 100000000 }
+				change_variable = { name = tl_furniture_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:paper has_variable = tl_paper_ape }
+			if = {
+				limit = { var:tl_paper_ape < 100000000 }
+				change_variable = { name = tl_paper_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:services has_variable = tl_services_ape }
+			if = {
+				limit = { var:tl_services_ape < 100000000 }
+				change_variable = { name = tl_services_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:transportation has_variable = tl_transportation_ape }
+			if = {
+				limit = { var:tl_transportation_ape < 100000000 }
+				change_variable = { name = tl_transportation_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:electricity has_variable = tl_electricity_ape }
+			if = {
+				limit = { var:tl_electricity_ape < 100000000 }
+				change_variable = { name = tl_electricity_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:merchant_marine has_variable = tl_merchant_marine_ape }
+			if = {
+				limit = { var:tl_merchant_marine_ape < 100000000 }
+				change_variable = { name = tl_merchant_marine_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:clippers has_variable = tl_clippers_ape }
+			if = {
+				limit = { var:tl_clippers_ape < 100000000 }
+				change_variable = { name = tl_clippers_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:steamers has_variable = tl_steamers_ape }
+			if = {
+				limit = { var:tl_steamers_ape < 100000000 }
+				change_variable = { name = tl_steamers_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:silk has_variable = tl_silk_ape }
+			if = {
+				limit = { var:tl_silk_ape < 100000000 }
+				change_variable = { name = tl_silk_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:dye has_variable = tl_dye_ape }
+			if = {
+				limit = { var:tl_dye_ape < 100000000 }
+				change_variable = { name = tl_dye_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:sulfur has_variable = tl_sulfur_ape }
+			if = {
+				limit = { var:tl_sulfur_ape < 100000000 }
+				change_variable = { name = tl_sulfur_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:coal has_variable = tl_coal_ape }
+			if = {
+				limit = { var:tl_coal_ape < 100000000 }
+				change_variable = { name = tl_coal_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:iron has_variable = tl_iron_ape }
+			if = {
+				limit = { var:tl_iron_ape < 100000000 }
+				change_variable = { name = tl_iron_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:lead has_variable = tl_lead_ape }
+			if = {
+				limit = { var:tl_lead_ape < 100000000 }
+				change_variable = { name = tl_lead_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:copper has_variable = tl_copper_ape }
+			if = {
+				limit = { var:tl_copper_ape < 100000000 }
+				change_variable = { name = tl_copper_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:hardwood has_variable = tl_hardwood_ape }
+			if = {
+				limit = { var:tl_hardwood_ape < 100000000 }
+				change_variable = { name = tl_hardwood_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:rubber has_variable = tl_rubber_ape }
+			if = {
+				limit = { var:tl_rubber_ape < 100000000 }
+				change_variable = { name = tl_rubber_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:oil has_variable = tl_oil_ape }
+			if = {
+				limit = { var:tl_oil_ape < 100000000 }
+				change_variable = { name = tl_oil_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:engines has_variable = tl_engines_ape }
+			if = {
+				limit = { var:tl_engines_ape < 100000000 }
+				change_variable = { name = tl_engines_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:steel has_variable = tl_steel_ape }
+			if = {
+				limit = { var:tl_steel_ape < 100000000 }
+				change_variable = { name = tl_steel_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:glass has_variable = tl_glass_ape }
+			if = {
+				limit = { var:tl_glass_ape < 100000000 }
+				change_variable = { name = tl_glass_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fertilizer has_variable = tl_fertilizer_ape }
+			if = {
+				limit = { var:tl_fertilizer_ape < 100000000 }
+				change_variable = { name = tl_fertilizer_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tools has_variable = tl_tools_ape }
+			if = {
+				limit = { var:tl_tools_ape < 100000000 }
+				change_variable = { name = tl_tools_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:explosives has_variable = tl_explosives_ape }
+			if = {
+				limit = { var:tl_explosives_ape < 100000000 }
+				change_variable = { name = tl_explosives_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:porcelain has_variable = tl_porcelain_ape }
+			if = {
+				limit = { var:tl_porcelain_ape < 100000000 }
+				change_variable = { name = tl_porcelain_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:meat has_variable = tl_meat_ape }
+			if = {
+				limit = { var:tl_meat_ape < 100000000 }
+				change_variable = { name = tl_meat_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fruit has_variable = tl_fruit_ape }
+			if = {
+				limit = { var:tl_fruit_ape < 100000000 }
+				change_variable = { name = tl_fruit_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:liquor has_variable = tl_liquor_ape }
+			if = {
+				limit = { var:tl_liquor_ape < 100000000 }
+				change_variable = { name = tl_liquor_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:wine has_variable = tl_wine_ape }
+			if = {
+				limit = { var:tl_wine_ape < 100000000 }
+				change_variable = { name = tl_wine_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tea has_variable = tl_tea_ape }
+			if = {
+				limit = { var:tl_tea_ape < 100000000 }
+				change_variable = { name = tl_tea_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:coffee has_variable = tl_coffee_ape }
+			if = {
+				limit = { var:tl_coffee_ape < 100000000 }
+				change_variable = { name = tl_coffee_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:sugar has_variable = tl_sugar_ape }
+			if = {
+				limit = { var:tl_sugar_ape < 100000000 }
+				change_variable = { name = tl_sugar_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:tobacco has_variable = tl_tobacco_ape }
+			if = {
+				limit = { var:tl_tobacco_ape < 100000000 }
+				change_variable = { name = tl_tobacco_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:opium has_variable = tl_opium_ape }
+			if = {
+				limit = { var:tl_opium_ape < 100000000 }
+				change_variable = { name = tl_opium_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:automobiles has_variable = tl_automobiles_ape }
+			if = {
+				limit = { var:tl_automobiles_ape < 100000000 }
+				change_variable = { name = tl_automobiles_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:telephones has_variable = tl_telephones_ape }
+			if = {
+				limit = { var:tl_telephones_ape < 100000000 }
+				change_variable = { name = tl_telephones_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:radios has_variable = tl_radios_ape }
+			if = {
+				limit = { var:tl_radios_ape < 100000000 }
+				change_variable = { name = tl_radios_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:luxury_clothes has_variable = tl_luxury_clothes_ape }
+			if = {
+				limit = { var:tl_luxury_clothes_ape < 100000000 }
+				change_variable = { name = tl_luxury_clothes_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:luxury_furniture has_variable = tl_luxury_furniture_ape }
+			if = {
+				limit = { var:tl_luxury_furniture_ape < 100000000 }
+				change_variable = { name = tl_luxury_furniture_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:gold has_variable = tl_gold_ape }
+			if = {
+				limit = { var:tl_gold_ape < 100000000 }
+				change_variable = { name = tl_gold_ape add = 100000000 }
+			}
+		}
+		if = {
+			limit = { scope:g = g:fine_art has_variable = tl_fine_art_ape }
+			if = {
+				limit = { var:tl_fine_art_ape < 100000000 }
+				change_variable = { name = tl_fine_art_ape add = 100000000 }
+			}
+		}
+	}
+}
+
 # ======== Stage 2 step 3: advisor (tl_adv_run; generated by gen_adv in tools/generate.py) ========
 # tl_fx06: reset the total-cap pass (sorted cost array, counters)
 tl_fx06 = {
@@ -32075,8 +32841,6 @@ tl_des_log = {
 tl_gsplit = {
 }
 tl_mute_apply = {
-}
-tl_stale_mark = {
 }
 tl_settings_apply = {
 }

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.3 16:21"
+BUILD = "S2 2.4 16:33"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1280,6 +1280,7 @@ def _intent(w):
     w.l(sv("tl_int_wk", "var:tl_wk"))
     w.l('debug_log = "tl INTENT %s [SCOPE.sGoods(\'g\').GetName] dir=%s lvl=%s wk=%s"' % (
         D, V("tl_int_dir", "|0"), V("tl_int_lvl", "|0"), V("tl_wk", "|0")))
+    w.l("tl_stale_mark = yes")
 s += "\n" + sgui("tl_intent", _intent)
 SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm", "tl_intent", "tl_bridge_tot2", "tl_bridge_hubs", "tl_hubs_done", "tl_bridge_hub"]
 
@@ -1421,11 +1422,6 @@ def gen_selftest():
     # S2 2.3: the old script read-back (`scope:tl_gvt_g = { has_variable }` / `scope:tl_gvt_g.var:`) logged 'Failed to parse wild card ... Link: MISSING'
     # (a goods scope saved with save_scope_as cannot be read back as a scope link): proven impossible, so the line is constant and only the
     # GUI-side read of tl_gvt (set below) is still a test.
-    w.l("clear_variable_list = tl_gvt_list")
-    w.o("g:paper")
-    w.l(sv("tl_gvt", 7))
-    w.c()
-    w.l("add_to_variable_list = { name = tl_gvt_list target = g:paper }")
     w.l('debug_log = "tl SELFGV %s run=%s script=none proof=proven-none"' % (D, R))
     w.o("if")
     w.l("limit = { has_variable = tl_wk }")
@@ -1756,6 +1752,169 @@ files["gui/0000_tl_hud.gui"] = (
     "# Trade Lab HUD hook: vanilla tick_of_day_icon (gui/timemanip.gui:77-104, 1.15.3) + boot worker + step-2 scanner workers.\n"
     "types tl_hud_types\n{\n" + "\n".join(tick_body) + "\n" + workers + "\t}\n}\n")
 
+DESIRE_CAL = 0     # 0 = uncalibrated, 1 = calibrated (a, u used); defined here so the marker tooltip can read it
+# ---------------- Stage 2 step 4: level-bar marker, per-good field readers (tl_gvf*), stale mark ----------------
+# READ PATH (a'): a GUI-called script value on a GOODS scope cannot see player-country variables directly, but a script value may iterate
+# `every_country = { limit = { is_player = yes } add = var:<x> }` (iterator in a script value: common/script_values/00_diplomacy_values.txt:737,
+# ip5_je_values.txt:485; `add = <script value>` inside it) and the goods scope is selected with `if = { limit = { this = g:<key> } }`
+# (`this = g:opium`: common/scripted_triggers/00_victoria_scripted_triggers.txt:458). No variable is moved or added.
+# Arithmetic in script values: divide / modulo / floor / min / max / round: common/script_values/script_values.md (modulo also
+# common/scripted_effects/05_russian_civil_war_scripted_effects.txt:171, floor command_values.txt:211). A script value as trigger left side:
+# common/script_values/01_power_bloc_values.txt:487. Loc: AddTextIf / Localize('KEY') / Select_CString / SelectLocalization with plain strings:
+# localization/english (CHARACTER_INTERACTION_ERRORS, ACCEPTANCE_STATUS_SEGMENT_SIMPLE_TEXT_TOOLTIP, alert_invalid_naval_mission_grace_period_alert_desc).
+_SLOT_POOL = ["tl_gvf%02d" % i for i in range(1, 33)] + ["tl_svx%02d" % i for i in range(3, 17)]
+_SLOT_KEYS = (["pack_i", "pack_e", "n0_i", "n0_e", "x_i", "x_e", "mp", "pw", "imp", "exp", "G1", "Gc", "L_i", "L_e", "pct", "inc", "glo", "ghi"] +
+              ["%s_%s" % (k, d) for d in "ie" for k in ("rec", "shown", "cm", "cp", "verb", "mode", "cmP", "cmL", "cpP", "cpL", "ms", "abs", "y")])
+assert len(_SLOT_KEYS) <= len(_SLOT_POOL), (len(_SLOT_KEYS), len(_SLOT_POOL))
+SLOT = dict(zip(_SLOT_KEYS, _SLOT_POOL))
+def S(d, k): return SLOT["%s_%s" % (k, d)]
+def SV(slot): return "Goods.MakeScope.ScriptValue('%s')" % slot
+def EQ(slot, k): return "EqualTo_CFixedPoint(%s, '(CFixedPoint)%s')" % (SV(slot), k)
+def LT(slot, k): return "LessThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (SV(slot), k)
+def GE(slot, k): return "GreaterThanOrEqualTo_CFixedPoint(%s, '(CFixedPoint)%s')" % (SV(slot), k)
+def AND(a, b): return "And(%s, %s)" % (a, b)
+def OR(a, b): return "Or(%s, %s)" % (a, b)
+def NOT(a): return "Not(%s)" % a
+WATCHED = "GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')"
+
+def _sv_reader(slot, per_good, default=0, comment=""):
+    """per_good(g) -> list of body lines run inside every_country (is_player) for goods g, or None for a goods-independent reader."""
+    o = ["# %s" % comment, "%s = {" % slot, "\tvalue = %s" % default]
+    first = True
+    for g in ALL:
+        o.append("\t%s = {" % ("if" if first else "else_if"))
+        o.append("\t\tlimit = { this = g:%s }" % g)
+        o.append("\t\tevery_country = {")
+        o.append("\t\t\tlimit = { is_player = yes }")
+        o += ["\t\t\t" + l for l in per_good(g)]
+        o += ["\t\t}", "\t}"]
+        first = False
+    o.append("}")
+    return "\n".join(o) + "\n"
+def _add_var(vn, extra=None):
+    def f(g):
+        n = "tl_%s_%s" % (g, vn)
+        return ["if = {", "\tlimit = { has_variable = %s }" % n, "\tadd = var:%s" % n, "}"]
+    return f
+def _pct(g):
+    n = "tl_%s_mp" % g
+    return ["if = {", "\tlimit = { has_variable = %s }" % n, "\tadd = {", "\t\tvalue = var:%s" % n, "\t\tdivide = %s" % PRICE[g], "\t\tsubtract = 1", "\t\tmultiply = 100", "\t}", "}"]
+
+_svt = "\n# ======== Stage 2 step 4: per-good field readers for the level-bar marker (generated; GUI calls them on a goods scope) ========\n"
+for _d in "ie":
+    _svt += _sv_reader(SLOT["pack_" + _d], _add_var("ap" + _d), comment="packed advisor result (0 = none) of the goods scope, direction %s" % _d)
+    _svt += _sv_reader(SLOT["n0_" + _d], _add_var("an" + _d), comment="n0 of the shown candidate, direction %s" % _d)
+    _svt += _sv_reader(SLOT["x_" + _d], _add_var("ax" + _d), comment="pessimistic x (-1 none), direction %s" % _d)
+    _svt += _sv_reader(SLOT["L_" + _d], _add_var("il" if _d == "i" else "el"), comment="current level index, direction %s" % _d)
+for _vn, _k in (("mp", "mp"), ("pw", "pw"), ("imp", "imp"), ("exp", "exp"), ("G1", "G1"), ("Gc", "Gc")):
+    _svt += _sv_reader(SLOT[_k], _add_var(_vn), comment="bridged variable tl_<g>_%s" % _vn)
+_svt += _sv_reader(SLOT["pct"], _pct, comment="bridged price vs base price, percent")
+_svt += "# weekly income (player variable tl_inc)\n%s = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_inc }\n\t\tadd = var:tl_inc\n\t}\n}\n" % SLOT["inc"]
+_svt += "# G interval (design 3.2): G_lo = 0.9 G1, G_hi = 1.1 G1 + Gc\n%s = {\n\tvalue = %s\n\tmultiply = 0.9\n}\n" % (SLOT["glo"], SLOT["G1"])
+_svt += "%s = {\n\tvalue = %s\n\tmultiply = 1.1\n\tadd = %s\n}\n" % (SLOT["ghi"], SLOT["G1"], SLOT["Gc"])
+def _dig(src, div, mod, default, name, cmt):
+    return "# %s\n%s = {\n\tvalue = %s\n\tif = {\n\t\tlimit = { %s > 0 }\n\t\tvalue = %s\n\t\tdivide = %s\n\t\tfloor = yes\n\t\tmodulo = %s\n\t}\n}\n" % (cmt, name, default, src, src, div, mod)
+for _d in "ie":
+    _pk = SLOT["pack_" + _d]
+    _svt += _dig(_pk, 1, 10, 7, S(_d, "rec"), "recommended level index, 7 = Hold / none (dir %s)" % _d)
+    _svt += _dig(_pk, 10, 10, 7, S(_d, "shown"), "level of the shown candidate, 7 = none")
+    _svt += _dig(_pk, 100, 100, 99, S(_d, "cm"), "final code of candidate L-1, 99 = none")
+    _svt += _dig(_pk, 10000, 100, 99, S(_d, "cp"), "final code of candidate L+1, 99 = none")
+    _svt += _dig(_pk, 1000000, 10, 0, S(_d, "verb"), "verb of the shown candidate 1 Cut 2 Try 3 Raise")
+    _svt += _dig(_pk, 10000000, 10, 0, S(_d, "mode"), "mode 0 required rise x*, 1 tolerance x+")
+    for _c in ("cm", "cp"):
+        _svt += "# posture / plausibility of the %s code\n%s = {\n\tvalue = %s\n\tdivide = 10\n\tfloor = yes\n}\n" % (_c, S(_d, _c + "P"), S(_d, _c))
+        _svt += "%s = {\n\tvalue = %s\n\tmodulo = 10\n}\n" % (S(_d, _c + "L"), S(_d, _c))
+    _L = SLOT["L_" + _d]
+    _pkk, _rc = _pk, S(_d, "rec")
+    _svt += "# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e8 of the pack)\n%s = {\n\tvalue = 0\n" % S(_d, "ms")
+    _svt += "\tif = {\n\t\tlimit = { %s >= 100000000 }\n\t\tvalue = 3\n\t}\n" % _pkk
+    for _cmp, _pp, _pv, _val in (("<", S(_d, "cmP"), 2, 1), ("<", S(_d, "cmP"), 3, 2), (">", S(_d, "cpP"), 2, 1), (">", S(_d, "cpP"), 3, 2)):
+        _svt += "\telse_if = {\n\t\tlimit = { %s > 0 %s < 7 %s %s %s %s = %d }\n\t\tvalue = %d\n\t}\n" % (_pkk, _rc, _rc, _cmp, _L, _pp, _pv, _val)
+    _svt += "}\n"
+    _n0 = SLOT["n0_" + _d]
+    _svt += "# |n0| of the shown candidate\n%s = {\n\tvalue = %s\n\tif = {\n\t\tlimit = { %s < 0 }\n\t\tmultiply = -1\n\t}\n}\n" % (S(_d, "abs"), _n0, _n0)
+    _svt += "# |n0| as percent of weekly income\n%s = {\n\tvalue = 0\n\tif = {\n\t\tlimit = { %s > 0 }\n\t\tvalue = %s\n\t\tdivide = %s\n\t\tmultiply = 100\n\t}\n}\n" % (S(_d, "y"), SLOT["inc"], S(_d, "abs"), SLOT["inc"])
+files["common/script_values/tl_values.txt"] += _svt
+
+# stale mark: tl_stale_mark (reserved name, now defined). Called from tl_intent (root = player country, scope:g goods, scope:dir 1 import 2 export).
+_w = Out()
+_w.l("# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e8) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.")
+_w.o("tl_stale_mark")
+for _dv, _dc in ((1, "i"), (2, "e")):
+    _w.o("if")
+    _w.l("limit = { scope:dir = %d }" % _dv)
+    for _g in ALL:
+        _n = "tl_%s_ap%s" % (_g, _dc)
+        _w.o("if")
+        _w.l("limit = { scope:g = g:%s has_variable = %s }" % (_g, _n))
+        _w.o("if")
+        _w.l("limit = { var:%s < 100000000 }" % _n)
+        _w.l("change_variable = { name = %s add = 100000000 }" % _n)
+        _w.l('debug_log = "tl STALE %s %s %s"' % (D, _g, _dc))
+        _w.c()
+        _w.c()
+    _w.c()
+_w.c()
+files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
+
+# ---- marker tooltip loc keys (localization/english/tl_l_english.yml) ----
+_LV = ["Max tariffs", "High tariffs", "Low tariffs", "No tariffs", "Low subventions", "High subventions", "Max subventions"]
+def SELL(slot, mapping, default):
+    e = "'%s'" % default
+    for k in sorted(mapping, reverse=True):
+        e = "SelectLocalization(%s, '%s', %s)" % (EQ(slot, k), mapping[k], e)
+    return e
+def LVL(slot, off):  # level name of (value of slot + off)
+    return SELL(slot, {k: _LV[k + off] for k in range(7) if 0 <= k + off <= 6}, "?")
+_POST = {0: "Unknown", 1: "Blocked", 2: "Go", 3: "Test", 4: "Avoid"}
+_PLA = {1: " · likely", 2: " · possible", 3: " · unlikely"}
+def _plaus(P, Lp):
+    e = SELL(Lp, _PLA, "")
+    return "SelectLocalization(%s, ' · no fiscal effect', %s)" % (AND(EQ(P, 4), EQ(Lp, 0)), e)
+_AGE = "Subtract_CFixedPoint(GetPlayer.MakeScope.Var('tl_wk').GetValue, GetPlayer.MakeScope.Var('tl_scan_done_wk').GetValue)"
+_SCAN = "GetPlayer.MakeScope.Var('tl_scan_done_wk').IsSet"
+_TT = []
+def _k(name, text):
+    assert '"' not in text
+    _TT.append(' %s:0 "%s"\n' % (name, text))
+_cm = lambda x: x
+for _d in "ie":
+    _nm = "imports" if _d == "i" else "exports"
+    _pk = SLOT["pack_" + _d]; _rec = S(_d, "rec"); _sh = S(_d, "shown"); _L = SLOT["L_" + _d]
+    _cmP, _cmL, _cpP, _cpL = S(_d, "cmP"), S(_d, "cmL"), S(_d, "cpP"), S(_d, "cpL")
+    _ms = S(_d, "ms"); _verb = S(_d, "verb"); _mode = S(_d, "mode"); _x = SLOT["x_" + _d]; _n0 = SLOT["n0_" + _d]
+    _vol = SLOT["imp" if _d == "i" else "exp"]
+    _uncal = " · uncal." if DESIRE_CAL == 0 else ""
+    # header + body
+    _k("tl_tt_" + _d, "Trade Lab · [Goods.GetName] %s[AddTextIf(%s, Localize('tl_tt_age'))][AddTextIf(%s, ' · no scan yet')]%s\\n[Select_CString(%s, Localize('tl_tt_nodata'), Localize('tl_tt_body_%s'))]\\nBuild %s" % (
+        _nm, _SCAN, NOT(_SCAN), _uncal, EQ(_pk, 0), _d, BUILD))
+    _k("tl_tt_body_" + _d, "Price [%s|1] ([SelectLocalization(%s, '+', '')][%s|0]%%) · world [%s|1] · %s [%s|0]/wk · G [%s|0]-[%s|0]/wk\\n[Select_CString(%s, Localize('tl_tt_stale'), Localize('tl_tt_live_%s'))]" % (
+        SV(SLOT["mp"]), GE(SLOT["pct"], 0), SV(SLOT["pct"]), SV(SLOT["pw"]), _nm, SV(_vol), SV(SLOT["glo"]), SV(SLOT["ghi"]), EQ(_ms, 3), _d))
+    _blk = AND(AND(OR(EQ(_cmP, 1), EQ(_cmP, 9)), OR(EQ(_cpP, 1), EQ(_cpP, 9))), NOT(AND(EQ(_cmP, 9), EQ(_cpP, 9))))
+    _k("tl_tt_live_" + _d, "[Select_CString(%s, Localize('tl_tt_blocked'), Localize('tl_tt_cands_%s'))]" % (_blk, _d))
+    _k("tl_tt_cands_" + _d, "[AddTextIf(%s, Concatenate(Localize('tl_tt_cm_%s'), '\\n'))][AddTextIf(%s, Concatenate(Localize('tl_tt_cp_%s'), '\\n'))][AddTextIf(%s, Concatenate(Localize('tl_tt_sh_%s'), '\\n'))][Select_CString(%s, Localize('tl_tt_rec_%s'), 'Recommendation: Hold')]" % (
+        LT(_cmP, 9), _d, LT(_cpP, 9), _d, LT(_sh, 7), _d, LT(_rec, 7), _d))
+    # candidate lines: L-1 is a Raise (tariff side, target < 3) or a Cut (target >= 3); L+1 is a Cut (target <= 3) or a Try (target > 3)
+    _vdn = SELL(_L, {k: ("Raise" if k - 1 < 3 else "Cut") for k in range(7)}, "?")
+    _vup = SELL(_L, {k: ("Cut" if k + 1 <= 3 else "Try") for k in range(7)}, "?")
+    _k("tl_tt_cm_" + _d, "< [%s] to [%s]: [%s][%s]" % (_vdn, LVL(_L, -1), SELL(_cmP, _POST, "?"), _plaus(_cmP, _cmL)))
+    _k("tl_tt_cp_" + _d, "> [%s] to [%s]: [%s][%s]" % (_vup, LVL(_L, 1), SELL(_cpP, _POST, "?"), _plaus(_cpP, _cpL)))
+    _vs = SELL(_verb, {1: "Cut", 2: "Try", 3: "Raise"}, "Move")
+    _k("tl_tt_sh_" + _d, "   [%s] to [%s]: [SelectLocalization(%s, '+', '')][%s|0]/wk now; [Select_CString(%s, Select_CString(%s, Localize('tl_tt_m0n'), Localize('tl_tt_m0_%s')), Select_CString(%s, Localize('tl_tt_m1n'), Localize('tl_tt_m1_%s')))]" % (
+        _vs, LVL(_sh, 0), GE(_n0, 0), SV(_n0), EQ(_mode, 0), LT(_x, 0), _d, LT(_x, 0), _d))
+    _k("tl_tt_m0_" + _d, "pays if %s rise at least [%s|0]/wk (pessimistic)" % (_nm, SV(_x)))
+    _k("tl_tt_m1_" + _d, "still pays unless %s fall more than [%s|0]/wk" % (_nm, SV(_x)))
+    _k("tl_tt_rec_" + _d, "Recommendation: [%s] to [%s] · [SelectLocalization(%s, 'Go', 'Test')] · worst [%s|0]/wk ([%s|1]%% of income)" % (
+        _vs, LVL(_rec, 0), EQ(_ms, 1), SV(S(_d, "abs")), SV(S(_d, "y"))))
+_k("tl_tt_age", " · scan [%s|0] wk ago" % _AGE)
+_k("tl_tt_nodata", "No advice yet (first weekly scan pending)")
+_k("tl_tt_stale", "Level changed - re-evaluated at next weekly scan")
+_k("tl_tt_blocked", "Blocked: [Select_CString(GetPlayer.MakeScope.Var('tl_not_owner').IsSet, 'not the market owner', 'no valid candidate (good muted or unavailable)')]")
+_k("tl_tt_m0n", "never pays")
+_k("tl_tt_m1n", "pays even if all volume is lost")
+TT_LOC = "".join(_TT)
+
 # ---------------- level bar gui ----------------
 bp = gread("gui/budget_panel.gui").splitlines()
 SPAN_FIRST, SPAN_LAST = 1739, 2029
@@ -1771,12 +1930,24 @@ assert any(l.startswith("\ttype set_level_bar_import_tariffs") for l in span)
 out = []
 counts = {"Export": 0, "Import": 0}
 cur = None
+_last_enabled = None
 _vanilla_setters = []
 for l in span:
     if l.startswith("\ttype set_level_bar_export_tariffs"): cur = "Export"
     if l.startswith("\ttype set_level_bar_import_tariffs"): cur = "Import"
     m = re.match(r"^(\t+)onclick = \"\[Execute\( (GetPlayer\.Set%sTariffs\w+|GetPlayer\.Set%sSubventions\w+)\(Goods\.Self\) \)\]\"$" % (cur, cur), l) if cur else None
     out.append(l)
+    _me = re.match(r"^\t+enabled = \"\[(.*)\]\"$", l)
+    if _me: _last_enabled = _me.group(1)
+    _ma = re.match(r"^(\t+)alpha = \"\[TransparentIfFalse\(", l)
+    if _ma and cur:
+        _bd = "i" if cur == "Import" else "e"
+        _lv = counts[cur] - 1
+        _vis = "And(And(%s, %s), And(Not(%s), %s))" % (WATCHED, EQ(S(_bd, "rec"), _lv), EQ(S(_bd, "ms"), 3), _last_enabled)
+        _ti = _ma.group(1)
+        out += [_ti + "icon = {", _ti + "\tsize = { 22 2 }", _ti + "\tparentanchor = bottom|hcenter", _ti + "\talwaystransparent = yes",
+                _ti + "\ttexture = \"gfx/interface/backgrounds/white.dds\"", _ti + "\tcolor = { 1 0.85 0.2 1 }",
+                _ti + "\tvisible = \"[%s]\"" % _vis, _ti + "}"]
     if m:
         lvl = counts[cur]; counts[cur] += 1
         assert m.group(2) == "GetPlayer." + _setters(cur)[lvl], (m.group(2), cur, lvl)
@@ -1786,14 +1957,18 @@ for l in span:
                     ".AddScope('dir', MakeScopeValue('(CFixedPoint)%d')).End)]\"") % (m.group(1), lvl, 1 if cur == "Import" else 2))
 assert counts == {"Export": 7, "Import": 7}, counts
 assert len(_vanilla_setters) == 14
-TL_ICON = [
-    "\t\t\ticon = {",
-    "\t\t\t\tsize = { 14 14 }",
-    "\t\t\t\ttexture = \"gfx/interface/icons/generic_icons/checkmark.dds\"",
-    "\t\t\t\tvisible = \"[GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')]\"",
-    "\t\t\t\traw_tooltip = \"Trade Lab is tracking this good (weekly levels, trade, price; G scan). Build %s\"" % BUILD,
-    "\t\t\t}",
-]
+def _tl_icons(d):
+    ms = S(d, "ms")
+    conds = [("clock.dds", EQ(ms, 3)), ("upgrade_arrow.dds", EQ(ms, 1)), ("trend_up.dds", EQ(ms, 2)),
+             ("checkmark.dds", AND(NOT(EQ(ms, 1)), AND(NOT(EQ(ms, 2)), NOT(EQ(ms, 3)))))]
+    o = []
+    for tex, c in conds:
+        o += ["\t\t\ticon = {", "\t\t\t\tsize = { 14 14 }",
+              "\t\t\t\ttexture = \"gfx/interface/icons/generic_icons/%s\"" % tex,
+              "\t\t\t\tvisible = \"[And(%s, %s)]\"" % (WATCHED, c),
+              "\t\t\t\traw_tooltip = \"[Localize('tl_tt_%s')]\"" % d,
+              "\t\t\t}"]
+    return o
 _stamp = [
     "\t\t\ttextbox = {",
     "\t\t\t\traw_text = \"TL %s\"" % BUILD.split()[-1],
@@ -1803,8 +1978,8 @@ _stamp = [
     "\t\t\t}",
 ]
 # trailing item of each bar type: small horizontal container (import also carries the build stamp: proves the override loaded)
-_tail_imp = ["", "\t\t### TL tracked marker", "\t\tflowcontainer = {"] + TL_ICON + ["\t\t}", "\t}"]
-_tail_exp = ["", "\t\t### TL tracked marker", "\t\tflowcontainer = {"] + TL_ICON + ["\t\t}", "\t}"]
+_tail_imp = ["", "\t\t### TL tracked marker", "\t\tflowcontainer = {", "\t\t\tignoreinvisible = yes"] + _tl_icons("i") + ["\t\t}", "\t}"]
+_tail_exp = ["", "\t\t### TL tracked marker", "\t\tflowcontainer = {", "\t\t\tignoreinvisible = yes"] + _tl_icons("e") + ["\t\t}", "\t}"]
 _closes = [i for i, l in enumerate(out) if l == "\t}"]
 assert len(_closes) == 2, _closes   # export type close, import type close
 out[_closes[1]:_closes[1] + 1] = _tail_imp
@@ -1970,28 +2145,12 @@ if not PROD:
         val("tl_st_year"), val("tl_st_wk"), val("tl_st_run"), val("tl_st_n")))
     _o += hrow(AND(isset("tl_st_n"), NOT(isset("tl_st_year"))), "Self-test ran in week [%s|0] (run [%s|0]): [%s|0] cases logged. Judge them with tl_selfcheck.py" % (
         val("tl_st_wk"), val("tl_st_run"), val("tl_st_n")))
-    _o += hrow(NOT(isset("tl_st_run")), "Goods-variable test: run the self-test first.")
-    _o += hrow(isset("tl_gvt_r"), "GV test, script read of paper tl_gvt: [%s|0]  (7 = OK, -1 = script could not read it)" % val("tl_gvt_r"),
-               "Script wrote tl_gvt = 7 on the paper goods scope and read it back in script.")
-    _o += ["\tflowcontainer = {",
-           "\t\tdatamodel = \"[JournalEntry.GetCountry.MakeScope.GetList('tl_gvt_list')]\"",
-           "\t\titem = {",
-           "\t\t\tflowcontainer = {",
-           "\t\t\t\tdirection = vertical",
-           "\t\t\t\tdatacontext = \"[Scope.GetGoods.WithMarketContext(GetPlayer.GetMarket.Self)]\""]
-    _o += ["\t\t\t\t" + l for l in hrow("Goods.MakeScope.Var('tl_gvt').IsSet",
-               "GV test, GUI read Goods.MakeScope.Var: paper tl_gvt = [Goods.MakeScope.Var('tl_gvt').GetValue|0]  (7 = OK)",
-               "Read from the paper goods scope by the GUI.")]
-    _o += ["\t\t\t\t" + l for l in hrow(NOT("Goods.MakeScope.Var('tl_gvt').IsSet"),
-               "GV test, GUI read Goods.MakeScope.Var: paper tl_gvt is NOT SET on the goods scope  (FAIL)",
-               "The GUI found no variable tl_gvt on the paper goods scope.")]
-    _o += ["\t\t\t}", "\t\t}", "\t}"]
     _o += ["\tbutton = {",
            "\t\tsize = { 260 26 }",
            "\t\tparentanchor = hcenter",
            "\t\tonclick = \"[GetScriptedGui('tl_selftest').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]\"",
            "\t\tusing = default_button_action",
-           "\t\traw_tooltip = \"Runs the Trade Lab candidate evaluator on 52 embedded test cases (41 candidate, 5 solver, 6 k) and writes one tl SELF line per case to the game log, plus tl SELFNUM (fixed-point precision and range) and tl SELFGV (goods-scope variable). No gameplay effect. Judge the log with tools tl_selfcheck.py.\"",
+           "\t\traw_tooltip = \"Runs the Trade Lab candidate evaluator on 52 embedded test cases (41 candidate, 5 solver, 6 k) and writes one tl SELF line per case to the game log, plus tl SELFNUM (fixed-point precision and range). No gameplay effect. Judge the log with tools tl_selfcheck.py.\"",
            "",
            "\t\tbackground = {",
            "\t\t\tusing = paper_bg",
@@ -2027,7 +2186,7 @@ files["gui/tl_widgets.gui"] = (
 files["localization/english/tl_l_english.yml"] = (
     "l_english:\n"
     " je_tl_lab:0 \"Trade Lab\"\n"
-    " je_tl_lab_reason:0 \"Read-only tariff and subvention observatory. Logs weekly levels and market samples; no gameplay effect. Build %s.\"\n" % BUILD)
+    " je_tl_lab_reason:0 \"Read-only tariff and subvention observatory. Logs weekly levels and market samples; no gameplay effect. Build %s.\"\n" % BUILD + TT_LOC)
 
 # ---------------- repo docs ----------------
 files["README.md"] = """# Trade Lab
@@ -2196,7 +2355,6 @@ if not PROD:
 # A later fit replaces these three constants (and sets DESIRE_CAL = 1 once separation >= 0.9).
 DESIRE_K = 1.0     # a = DESIRE_K / (0.25 * P0)   (a-priori slope of revenue -> desirability)
 DESIRE_U = 100     # a-priori u (units of the subvention/tariff terms)
-DESIRE_CAL = 0     # 0 = uncalibrated, 1 = calibrated (a, u used)
 ADV_K = SIM.ADV_K  # sorted cost slots of the total-cap pass (see tl_eval_sim.scorecard_script)
 # Packed result per good x direction (player variable tl_<g>_ap<i|e>), decimal digits, all integers (< 1e13):
 #   pack = rec + 10*shown + 100*cm + 10000*cp + 1000000*(verb + 10*mode)

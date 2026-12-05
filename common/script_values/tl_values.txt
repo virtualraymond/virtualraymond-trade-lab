@@ -45,6 +45,8712 @@ tl_sv_watched = {
 	}
 }
 
+# ======== Stage 2 step 4: per-good field readers for the level-bar marker (generated; GUI calls them on a goods scope) ========
+# packed advisor result (0 = none) of the goods scope, direction i
+tl_gvf01 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_api }
+				add = var:tl_ammunition_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_api }
+				add = var:tl_small_arms_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_api }
+				add = var:tl_artillery_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_api }
+				add = var:tl_tanks_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_api }
+				add = var:tl_aeroplanes_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_api }
+				add = var:tl_manowars_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_api }
+				add = var:tl_ironclads_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_api }
+				add = var:tl_grain_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_api }
+				add = var:tl_fish_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_api }
+				add = var:tl_fabric_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_api }
+				add = var:tl_wood_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_api }
+				add = var:tl_groceries_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_api }
+				add = var:tl_clothes_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_api }
+				add = var:tl_furniture_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_api }
+				add = var:tl_paper_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_api }
+				add = var:tl_services_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_api }
+				add = var:tl_transportation_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_api }
+				add = var:tl_electricity_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_api }
+				add = var:tl_merchant_marine_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_api }
+				add = var:tl_clippers_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_api }
+				add = var:tl_steamers_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_api }
+				add = var:tl_silk_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_api }
+				add = var:tl_dye_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_api }
+				add = var:tl_sulfur_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_api }
+				add = var:tl_coal_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_api }
+				add = var:tl_iron_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_api }
+				add = var:tl_lead_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_api }
+				add = var:tl_copper_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_api }
+				add = var:tl_hardwood_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_api }
+				add = var:tl_rubber_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_api }
+				add = var:tl_oil_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_api }
+				add = var:tl_engines_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_api }
+				add = var:tl_steel_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_api }
+				add = var:tl_glass_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_api }
+				add = var:tl_fertilizer_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_api }
+				add = var:tl_tools_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_api }
+				add = var:tl_explosives_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_api }
+				add = var:tl_porcelain_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_api }
+				add = var:tl_meat_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_api }
+				add = var:tl_fruit_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_api }
+				add = var:tl_liquor_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_api }
+				add = var:tl_wine_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_api }
+				add = var:tl_tea_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_api }
+				add = var:tl_coffee_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_api }
+				add = var:tl_sugar_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_api }
+				add = var:tl_tobacco_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_api }
+				add = var:tl_opium_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_api }
+				add = var:tl_automobiles_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_api }
+				add = var:tl_telephones_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_api }
+				add = var:tl_radios_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_api }
+				add = var:tl_luxury_clothes_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_api }
+				add = var:tl_luxury_furniture_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_api }
+				add = var:tl_gold_api
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_api }
+				add = var:tl_fine_art_api
+			}
+		}
+	}
+}
+# n0 of the shown candidate, direction i
+tl_gvf03 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_ani }
+				add = var:tl_ammunition_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_ani }
+				add = var:tl_small_arms_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_ani }
+				add = var:tl_artillery_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_ani }
+				add = var:tl_tanks_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_ani }
+				add = var:tl_aeroplanes_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_ani }
+				add = var:tl_manowars_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_ani }
+				add = var:tl_ironclads_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_ani }
+				add = var:tl_grain_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_ani }
+				add = var:tl_fish_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_ani }
+				add = var:tl_fabric_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_ani }
+				add = var:tl_wood_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_ani }
+				add = var:tl_groceries_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_ani }
+				add = var:tl_clothes_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_ani }
+				add = var:tl_furniture_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_ani }
+				add = var:tl_paper_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_ani }
+				add = var:tl_services_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_ani }
+				add = var:tl_transportation_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_ani }
+				add = var:tl_electricity_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_ani }
+				add = var:tl_merchant_marine_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_ani }
+				add = var:tl_clippers_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_ani }
+				add = var:tl_steamers_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_ani }
+				add = var:tl_silk_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_ani }
+				add = var:tl_dye_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_ani }
+				add = var:tl_sulfur_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_ani }
+				add = var:tl_coal_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_ani }
+				add = var:tl_iron_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_ani }
+				add = var:tl_lead_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_ani }
+				add = var:tl_copper_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_ani }
+				add = var:tl_hardwood_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_ani }
+				add = var:tl_rubber_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_ani }
+				add = var:tl_oil_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_ani }
+				add = var:tl_engines_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_ani }
+				add = var:tl_steel_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_ani }
+				add = var:tl_glass_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_ani }
+				add = var:tl_fertilizer_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_ani }
+				add = var:tl_tools_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_ani }
+				add = var:tl_explosives_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_ani }
+				add = var:tl_porcelain_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_ani }
+				add = var:tl_meat_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_ani }
+				add = var:tl_fruit_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_ani }
+				add = var:tl_liquor_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_ani }
+				add = var:tl_wine_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_ani }
+				add = var:tl_tea_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_ani }
+				add = var:tl_coffee_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_ani }
+				add = var:tl_sugar_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_ani }
+				add = var:tl_tobacco_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_ani }
+				add = var:tl_opium_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_ani }
+				add = var:tl_automobiles_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_ani }
+				add = var:tl_telephones_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_ani }
+				add = var:tl_radios_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_ani }
+				add = var:tl_luxury_clothes_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_ani }
+				add = var:tl_luxury_furniture_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_ani }
+				add = var:tl_gold_ani
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_ani }
+				add = var:tl_fine_art_ani
+			}
+		}
+	}
+}
+# pessimistic x (-1 none), direction i
+tl_gvf05 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_axi }
+				add = var:tl_ammunition_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_axi }
+				add = var:tl_small_arms_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_axi }
+				add = var:tl_artillery_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_axi }
+				add = var:tl_tanks_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_axi }
+				add = var:tl_aeroplanes_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_axi }
+				add = var:tl_manowars_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_axi }
+				add = var:tl_ironclads_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_axi }
+				add = var:tl_grain_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_axi }
+				add = var:tl_fish_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_axi }
+				add = var:tl_fabric_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_axi }
+				add = var:tl_wood_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_axi }
+				add = var:tl_groceries_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_axi }
+				add = var:tl_clothes_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_axi }
+				add = var:tl_furniture_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_axi }
+				add = var:tl_paper_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_axi }
+				add = var:tl_services_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_axi }
+				add = var:tl_transportation_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_axi }
+				add = var:tl_electricity_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_axi }
+				add = var:tl_merchant_marine_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_axi }
+				add = var:tl_clippers_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_axi }
+				add = var:tl_steamers_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_axi }
+				add = var:tl_silk_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_axi }
+				add = var:tl_dye_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_axi }
+				add = var:tl_sulfur_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_axi }
+				add = var:tl_coal_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_axi }
+				add = var:tl_iron_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_axi }
+				add = var:tl_lead_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_axi }
+				add = var:tl_copper_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_axi }
+				add = var:tl_hardwood_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_axi }
+				add = var:tl_rubber_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_axi }
+				add = var:tl_oil_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_axi }
+				add = var:tl_engines_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_axi }
+				add = var:tl_steel_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_axi }
+				add = var:tl_glass_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_axi }
+				add = var:tl_fertilizer_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_axi }
+				add = var:tl_tools_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_axi }
+				add = var:tl_explosives_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_axi }
+				add = var:tl_porcelain_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_axi }
+				add = var:tl_meat_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_axi }
+				add = var:tl_fruit_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_axi }
+				add = var:tl_liquor_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_axi }
+				add = var:tl_wine_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_axi }
+				add = var:tl_tea_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_axi }
+				add = var:tl_coffee_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_axi }
+				add = var:tl_sugar_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_axi }
+				add = var:tl_tobacco_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_axi }
+				add = var:tl_opium_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_axi }
+				add = var:tl_automobiles_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_axi }
+				add = var:tl_telephones_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_axi }
+				add = var:tl_radios_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_axi }
+				add = var:tl_luxury_clothes_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_axi }
+				add = var:tl_luxury_furniture_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_axi }
+				add = var:tl_gold_axi
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_axi }
+				add = var:tl_fine_art_axi
+			}
+		}
+	}
+}
+# current level index, direction i
+tl_gvf13 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_il }
+				add = var:tl_ammunition_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_il }
+				add = var:tl_small_arms_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_il }
+				add = var:tl_artillery_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_il }
+				add = var:tl_tanks_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_il }
+				add = var:tl_aeroplanes_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_il }
+				add = var:tl_manowars_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_il }
+				add = var:tl_ironclads_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_il }
+				add = var:tl_grain_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_il }
+				add = var:tl_fish_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_il }
+				add = var:tl_fabric_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_il }
+				add = var:tl_wood_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_il }
+				add = var:tl_groceries_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_il }
+				add = var:tl_clothes_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_il }
+				add = var:tl_furniture_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_il }
+				add = var:tl_paper_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_il }
+				add = var:tl_services_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_il }
+				add = var:tl_transportation_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_il }
+				add = var:tl_electricity_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_il }
+				add = var:tl_merchant_marine_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_il }
+				add = var:tl_clippers_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_il }
+				add = var:tl_steamers_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_il }
+				add = var:tl_silk_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_il }
+				add = var:tl_dye_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_il }
+				add = var:tl_sulfur_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_il }
+				add = var:tl_coal_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_il }
+				add = var:tl_iron_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_il }
+				add = var:tl_lead_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_il }
+				add = var:tl_copper_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_il }
+				add = var:tl_hardwood_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_il }
+				add = var:tl_rubber_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_il }
+				add = var:tl_oil_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_il }
+				add = var:tl_engines_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_il }
+				add = var:tl_steel_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_il }
+				add = var:tl_glass_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_il }
+				add = var:tl_fertilizer_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_il }
+				add = var:tl_tools_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_il }
+				add = var:tl_explosives_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_il }
+				add = var:tl_porcelain_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_il }
+				add = var:tl_meat_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_il }
+				add = var:tl_fruit_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_il }
+				add = var:tl_liquor_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_il }
+				add = var:tl_wine_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_il }
+				add = var:tl_tea_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_il }
+				add = var:tl_coffee_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_il }
+				add = var:tl_sugar_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_il }
+				add = var:tl_tobacco_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_il }
+				add = var:tl_opium_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_il }
+				add = var:tl_automobiles_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_il }
+				add = var:tl_telephones_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_il }
+				add = var:tl_radios_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_il }
+				add = var:tl_luxury_clothes_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_il }
+				add = var:tl_luxury_furniture_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_il }
+				add = var:tl_gold_il
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_il }
+				add = var:tl_fine_art_il
+			}
+		}
+	}
+}
+# packed advisor result (0 = none) of the goods scope, direction e
+tl_gvf02 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_ape }
+				add = var:tl_ammunition_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_ape }
+				add = var:tl_small_arms_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_ape }
+				add = var:tl_artillery_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_ape }
+				add = var:tl_tanks_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_ape }
+				add = var:tl_aeroplanes_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_ape }
+				add = var:tl_manowars_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_ape }
+				add = var:tl_ironclads_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_ape }
+				add = var:tl_grain_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_ape }
+				add = var:tl_fish_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_ape }
+				add = var:tl_fabric_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_ape }
+				add = var:tl_wood_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_ape }
+				add = var:tl_groceries_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_ape }
+				add = var:tl_clothes_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_ape }
+				add = var:tl_furniture_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_ape }
+				add = var:tl_paper_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_ape }
+				add = var:tl_services_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_ape }
+				add = var:tl_transportation_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_ape }
+				add = var:tl_electricity_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_ape }
+				add = var:tl_merchant_marine_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_ape }
+				add = var:tl_clippers_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_ape }
+				add = var:tl_steamers_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_ape }
+				add = var:tl_silk_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_ape }
+				add = var:tl_dye_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_ape }
+				add = var:tl_sulfur_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_ape }
+				add = var:tl_coal_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_ape }
+				add = var:tl_iron_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_ape }
+				add = var:tl_lead_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_ape }
+				add = var:tl_copper_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_ape }
+				add = var:tl_hardwood_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_ape }
+				add = var:tl_rubber_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_ape }
+				add = var:tl_oil_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_ape }
+				add = var:tl_engines_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_ape }
+				add = var:tl_steel_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_ape }
+				add = var:tl_glass_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_ape }
+				add = var:tl_fertilizer_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_ape }
+				add = var:tl_tools_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_ape }
+				add = var:tl_explosives_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_ape }
+				add = var:tl_porcelain_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_ape }
+				add = var:tl_meat_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_ape }
+				add = var:tl_fruit_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_ape }
+				add = var:tl_liquor_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_ape }
+				add = var:tl_wine_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_ape }
+				add = var:tl_tea_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_ape }
+				add = var:tl_coffee_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_ape }
+				add = var:tl_sugar_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_ape }
+				add = var:tl_tobacco_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_ape }
+				add = var:tl_opium_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_ape }
+				add = var:tl_automobiles_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_ape }
+				add = var:tl_telephones_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_ape }
+				add = var:tl_radios_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_ape }
+				add = var:tl_luxury_clothes_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_ape }
+				add = var:tl_luxury_furniture_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_ape }
+				add = var:tl_gold_ape
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_ape }
+				add = var:tl_fine_art_ape
+			}
+		}
+	}
+}
+# n0 of the shown candidate, direction e
+tl_gvf04 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_ane }
+				add = var:tl_ammunition_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_ane }
+				add = var:tl_small_arms_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_ane }
+				add = var:tl_artillery_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_ane }
+				add = var:tl_tanks_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_ane }
+				add = var:tl_aeroplanes_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_ane }
+				add = var:tl_manowars_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_ane }
+				add = var:tl_ironclads_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_ane }
+				add = var:tl_grain_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_ane }
+				add = var:tl_fish_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_ane }
+				add = var:tl_fabric_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_ane }
+				add = var:tl_wood_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_ane }
+				add = var:tl_groceries_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_ane }
+				add = var:tl_clothes_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_ane }
+				add = var:tl_furniture_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_ane }
+				add = var:tl_paper_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_ane }
+				add = var:tl_services_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_ane }
+				add = var:tl_transportation_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_ane }
+				add = var:tl_electricity_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_ane }
+				add = var:tl_merchant_marine_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_ane }
+				add = var:tl_clippers_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_ane }
+				add = var:tl_steamers_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_ane }
+				add = var:tl_silk_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_ane }
+				add = var:tl_dye_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_ane }
+				add = var:tl_sulfur_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_ane }
+				add = var:tl_coal_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_ane }
+				add = var:tl_iron_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_ane }
+				add = var:tl_lead_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_ane }
+				add = var:tl_copper_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_ane }
+				add = var:tl_hardwood_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_ane }
+				add = var:tl_rubber_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_ane }
+				add = var:tl_oil_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_ane }
+				add = var:tl_engines_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_ane }
+				add = var:tl_steel_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_ane }
+				add = var:tl_glass_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_ane }
+				add = var:tl_fertilizer_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_ane }
+				add = var:tl_tools_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_ane }
+				add = var:tl_explosives_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_ane }
+				add = var:tl_porcelain_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_ane }
+				add = var:tl_meat_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_ane }
+				add = var:tl_fruit_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_ane }
+				add = var:tl_liquor_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_ane }
+				add = var:tl_wine_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_ane }
+				add = var:tl_tea_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_ane }
+				add = var:tl_coffee_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_ane }
+				add = var:tl_sugar_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_ane }
+				add = var:tl_tobacco_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_ane }
+				add = var:tl_opium_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_ane }
+				add = var:tl_automobiles_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_ane }
+				add = var:tl_telephones_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_ane }
+				add = var:tl_radios_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_ane }
+				add = var:tl_luxury_clothes_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_ane }
+				add = var:tl_luxury_furniture_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_ane }
+				add = var:tl_gold_ane
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_ane }
+				add = var:tl_fine_art_ane
+			}
+		}
+	}
+}
+# pessimistic x (-1 none), direction e
+tl_gvf06 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_axe }
+				add = var:tl_ammunition_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_axe }
+				add = var:tl_small_arms_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_axe }
+				add = var:tl_artillery_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_axe }
+				add = var:tl_tanks_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_axe }
+				add = var:tl_aeroplanes_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_axe }
+				add = var:tl_manowars_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_axe }
+				add = var:tl_ironclads_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_axe }
+				add = var:tl_grain_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_axe }
+				add = var:tl_fish_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_axe }
+				add = var:tl_fabric_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_axe }
+				add = var:tl_wood_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_axe }
+				add = var:tl_groceries_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_axe }
+				add = var:tl_clothes_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_axe }
+				add = var:tl_furniture_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_axe }
+				add = var:tl_paper_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_axe }
+				add = var:tl_services_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_axe }
+				add = var:tl_transportation_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_axe }
+				add = var:tl_electricity_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_axe }
+				add = var:tl_merchant_marine_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_axe }
+				add = var:tl_clippers_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_axe }
+				add = var:tl_steamers_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_axe }
+				add = var:tl_silk_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_axe }
+				add = var:tl_dye_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_axe }
+				add = var:tl_sulfur_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_axe }
+				add = var:tl_coal_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_axe }
+				add = var:tl_iron_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_axe }
+				add = var:tl_lead_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_axe }
+				add = var:tl_copper_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_axe }
+				add = var:tl_hardwood_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_axe }
+				add = var:tl_rubber_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_axe }
+				add = var:tl_oil_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_axe }
+				add = var:tl_engines_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_axe }
+				add = var:tl_steel_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_axe }
+				add = var:tl_glass_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_axe }
+				add = var:tl_fertilizer_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_axe }
+				add = var:tl_tools_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_axe }
+				add = var:tl_explosives_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_axe }
+				add = var:tl_porcelain_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_axe }
+				add = var:tl_meat_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_axe }
+				add = var:tl_fruit_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_axe }
+				add = var:tl_liquor_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_axe }
+				add = var:tl_wine_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_axe }
+				add = var:tl_tea_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_axe }
+				add = var:tl_coffee_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_axe }
+				add = var:tl_sugar_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_axe }
+				add = var:tl_tobacco_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_axe }
+				add = var:tl_opium_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_axe }
+				add = var:tl_automobiles_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_axe }
+				add = var:tl_telephones_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_axe }
+				add = var:tl_radios_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_axe }
+				add = var:tl_luxury_clothes_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_axe }
+				add = var:tl_luxury_furniture_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_axe }
+				add = var:tl_gold_axe
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_axe }
+				add = var:tl_fine_art_axe
+			}
+		}
+	}
+}
+# current level index, direction e
+tl_gvf14 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_el }
+				add = var:tl_ammunition_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_el }
+				add = var:tl_small_arms_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_el }
+				add = var:tl_artillery_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_el }
+				add = var:tl_tanks_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_el }
+				add = var:tl_aeroplanes_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_el }
+				add = var:tl_manowars_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_el }
+				add = var:tl_ironclads_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_el }
+				add = var:tl_grain_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_el }
+				add = var:tl_fish_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_el }
+				add = var:tl_fabric_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_el }
+				add = var:tl_wood_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_el }
+				add = var:tl_groceries_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_el }
+				add = var:tl_clothes_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_el }
+				add = var:tl_furniture_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_el }
+				add = var:tl_paper_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_el }
+				add = var:tl_services_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_el }
+				add = var:tl_transportation_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_el }
+				add = var:tl_electricity_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_el }
+				add = var:tl_merchant_marine_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_el }
+				add = var:tl_clippers_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_el }
+				add = var:tl_steamers_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_el }
+				add = var:tl_silk_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_el }
+				add = var:tl_dye_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_el }
+				add = var:tl_sulfur_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_el }
+				add = var:tl_coal_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_el }
+				add = var:tl_iron_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_el }
+				add = var:tl_lead_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_el }
+				add = var:tl_copper_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_el }
+				add = var:tl_hardwood_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_el }
+				add = var:tl_rubber_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_el }
+				add = var:tl_oil_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_el }
+				add = var:tl_engines_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_el }
+				add = var:tl_steel_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_el }
+				add = var:tl_glass_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_el }
+				add = var:tl_fertilizer_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_el }
+				add = var:tl_tools_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_el }
+				add = var:tl_explosives_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_el }
+				add = var:tl_porcelain_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_el }
+				add = var:tl_meat_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_el }
+				add = var:tl_fruit_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_el }
+				add = var:tl_liquor_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_el }
+				add = var:tl_wine_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_el }
+				add = var:tl_tea_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_el }
+				add = var:tl_coffee_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_el }
+				add = var:tl_sugar_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_el }
+				add = var:tl_tobacco_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_el }
+				add = var:tl_opium_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_el }
+				add = var:tl_automobiles_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_el }
+				add = var:tl_telephones_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_el }
+				add = var:tl_radios_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_el }
+				add = var:tl_luxury_clothes_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_el }
+				add = var:tl_luxury_furniture_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_el }
+				add = var:tl_gold_el
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_el }
+				add = var:tl_fine_art_el
+			}
+		}
+	}
+}
+# bridged variable tl_<g>_mp
+tl_gvf07 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_mp }
+				add = var:tl_ammunition_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_mp }
+				add = var:tl_small_arms_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_mp }
+				add = var:tl_artillery_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_mp }
+				add = var:tl_tanks_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_mp }
+				add = var:tl_aeroplanes_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_mp }
+				add = var:tl_manowars_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_mp }
+				add = var:tl_ironclads_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_mp }
+				add = var:tl_grain_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_mp }
+				add = var:tl_fish_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_mp }
+				add = var:tl_fabric_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_mp }
+				add = var:tl_wood_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_mp }
+				add = var:tl_groceries_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_mp }
+				add = var:tl_clothes_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_mp }
+				add = var:tl_furniture_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_mp }
+				add = var:tl_paper_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_mp }
+				add = var:tl_services_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_mp }
+				add = var:tl_transportation_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_mp }
+				add = var:tl_electricity_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_mp }
+				add = var:tl_merchant_marine_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_mp }
+				add = var:tl_clippers_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_mp }
+				add = var:tl_steamers_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_mp }
+				add = var:tl_silk_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_mp }
+				add = var:tl_dye_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_mp }
+				add = var:tl_sulfur_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_mp }
+				add = var:tl_coal_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_mp }
+				add = var:tl_iron_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_mp }
+				add = var:tl_lead_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_mp }
+				add = var:tl_copper_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_mp }
+				add = var:tl_hardwood_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_mp }
+				add = var:tl_rubber_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_mp }
+				add = var:tl_oil_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_mp }
+				add = var:tl_engines_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_mp }
+				add = var:tl_steel_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_mp }
+				add = var:tl_glass_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_mp }
+				add = var:tl_fertilizer_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_mp }
+				add = var:tl_tools_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_mp }
+				add = var:tl_explosives_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_mp }
+				add = var:tl_porcelain_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_mp }
+				add = var:tl_meat_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_mp }
+				add = var:tl_fruit_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_mp }
+				add = var:tl_liquor_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_mp }
+				add = var:tl_wine_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_mp }
+				add = var:tl_tea_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_mp }
+				add = var:tl_coffee_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_mp }
+				add = var:tl_sugar_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_mp }
+				add = var:tl_tobacco_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_mp }
+				add = var:tl_opium_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_mp }
+				add = var:tl_automobiles_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_mp }
+				add = var:tl_telephones_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_mp }
+				add = var:tl_radios_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_mp }
+				add = var:tl_luxury_clothes_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_mp }
+				add = var:tl_luxury_furniture_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_mp }
+				add = var:tl_gold_mp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_mp }
+				add = var:tl_fine_art_mp
+			}
+		}
+	}
+}
+# bridged variable tl_<g>_pw
+tl_gvf08 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_pw }
+				add = var:tl_ammunition_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_pw }
+				add = var:tl_small_arms_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_pw }
+				add = var:tl_artillery_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_pw }
+				add = var:tl_tanks_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_pw }
+				add = var:tl_aeroplanes_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_pw }
+				add = var:tl_manowars_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_pw }
+				add = var:tl_ironclads_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_pw }
+				add = var:tl_grain_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_pw }
+				add = var:tl_fish_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_pw }
+				add = var:tl_fabric_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_pw }
+				add = var:tl_wood_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_pw }
+				add = var:tl_groceries_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_pw }
+				add = var:tl_clothes_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_pw }
+				add = var:tl_furniture_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_pw }
+				add = var:tl_paper_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_pw }
+				add = var:tl_services_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_pw }
+				add = var:tl_transportation_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_pw }
+				add = var:tl_electricity_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_pw }
+				add = var:tl_merchant_marine_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_pw }
+				add = var:tl_clippers_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_pw }
+				add = var:tl_steamers_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_pw }
+				add = var:tl_silk_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_pw }
+				add = var:tl_dye_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_pw }
+				add = var:tl_sulfur_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_pw }
+				add = var:tl_coal_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_pw }
+				add = var:tl_iron_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_pw }
+				add = var:tl_lead_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_pw }
+				add = var:tl_copper_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_pw }
+				add = var:tl_hardwood_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_pw }
+				add = var:tl_rubber_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_pw }
+				add = var:tl_oil_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_pw }
+				add = var:tl_engines_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_pw }
+				add = var:tl_steel_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_pw }
+				add = var:tl_glass_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_pw }
+				add = var:tl_fertilizer_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_pw }
+				add = var:tl_tools_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_pw }
+				add = var:tl_explosives_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_pw }
+				add = var:tl_porcelain_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_pw }
+				add = var:tl_meat_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_pw }
+				add = var:tl_fruit_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_pw }
+				add = var:tl_liquor_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_pw }
+				add = var:tl_wine_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_pw }
+				add = var:tl_tea_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_pw }
+				add = var:tl_coffee_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_pw }
+				add = var:tl_sugar_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_pw }
+				add = var:tl_tobacco_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_pw }
+				add = var:tl_opium_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_pw }
+				add = var:tl_automobiles_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_pw }
+				add = var:tl_telephones_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_pw }
+				add = var:tl_radios_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_pw }
+				add = var:tl_luxury_clothes_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_pw }
+				add = var:tl_luxury_furniture_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_pw }
+				add = var:tl_gold_pw
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_pw }
+				add = var:tl_fine_art_pw
+			}
+		}
+	}
+}
+# bridged variable tl_<g>_imp
+tl_gvf09 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_imp }
+				add = var:tl_ammunition_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_imp }
+				add = var:tl_small_arms_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_imp }
+				add = var:tl_artillery_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_imp }
+				add = var:tl_tanks_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_imp }
+				add = var:tl_aeroplanes_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_imp }
+				add = var:tl_manowars_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_imp }
+				add = var:tl_ironclads_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_imp }
+				add = var:tl_grain_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_imp }
+				add = var:tl_fish_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_imp }
+				add = var:tl_fabric_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_imp }
+				add = var:tl_wood_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_imp }
+				add = var:tl_groceries_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_imp }
+				add = var:tl_clothes_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_imp }
+				add = var:tl_furniture_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_imp }
+				add = var:tl_paper_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_imp }
+				add = var:tl_services_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_imp }
+				add = var:tl_transportation_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_imp }
+				add = var:tl_electricity_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_imp }
+				add = var:tl_merchant_marine_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_imp }
+				add = var:tl_clippers_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_imp }
+				add = var:tl_steamers_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_imp }
+				add = var:tl_silk_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_imp }
+				add = var:tl_dye_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_imp }
+				add = var:tl_sulfur_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_imp }
+				add = var:tl_coal_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_imp }
+				add = var:tl_iron_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_imp }
+				add = var:tl_lead_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_imp }
+				add = var:tl_copper_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_imp }
+				add = var:tl_hardwood_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_imp }
+				add = var:tl_rubber_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_imp }
+				add = var:tl_oil_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_imp }
+				add = var:tl_engines_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_imp }
+				add = var:tl_steel_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_imp }
+				add = var:tl_glass_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_imp }
+				add = var:tl_fertilizer_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_imp }
+				add = var:tl_tools_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_imp }
+				add = var:tl_explosives_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_imp }
+				add = var:tl_porcelain_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_imp }
+				add = var:tl_meat_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_imp }
+				add = var:tl_fruit_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_imp }
+				add = var:tl_liquor_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_imp }
+				add = var:tl_wine_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_imp }
+				add = var:tl_tea_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_imp }
+				add = var:tl_coffee_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_imp }
+				add = var:tl_sugar_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_imp }
+				add = var:tl_tobacco_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_imp }
+				add = var:tl_opium_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_imp }
+				add = var:tl_automobiles_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_imp }
+				add = var:tl_telephones_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_imp }
+				add = var:tl_radios_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_imp }
+				add = var:tl_luxury_clothes_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_imp }
+				add = var:tl_luxury_furniture_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_imp }
+				add = var:tl_gold_imp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_imp }
+				add = var:tl_fine_art_imp
+			}
+		}
+	}
+}
+# bridged variable tl_<g>_exp
+tl_gvf10 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_exp }
+				add = var:tl_ammunition_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_exp }
+				add = var:tl_small_arms_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_exp }
+				add = var:tl_artillery_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_exp }
+				add = var:tl_tanks_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_exp }
+				add = var:tl_aeroplanes_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_exp }
+				add = var:tl_manowars_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_exp }
+				add = var:tl_ironclads_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_exp }
+				add = var:tl_grain_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_exp }
+				add = var:tl_fish_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_exp }
+				add = var:tl_fabric_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_exp }
+				add = var:tl_wood_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_exp }
+				add = var:tl_groceries_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_exp }
+				add = var:tl_clothes_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_exp }
+				add = var:tl_furniture_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_exp }
+				add = var:tl_paper_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_exp }
+				add = var:tl_services_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_exp }
+				add = var:tl_transportation_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_exp }
+				add = var:tl_electricity_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_exp }
+				add = var:tl_merchant_marine_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_exp }
+				add = var:tl_clippers_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_exp }
+				add = var:tl_steamers_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_exp }
+				add = var:tl_silk_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_exp }
+				add = var:tl_dye_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_exp }
+				add = var:tl_sulfur_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_exp }
+				add = var:tl_coal_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_exp }
+				add = var:tl_iron_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_exp }
+				add = var:tl_lead_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_exp }
+				add = var:tl_copper_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_exp }
+				add = var:tl_hardwood_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_exp }
+				add = var:tl_rubber_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_exp }
+				add = var:tl_oil_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_exp }
+				add = var:tl_engines_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_exp }
+				add = var:tl_steel_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_exp }
+				add = var:tl_glass_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_exp }
+				add = var:tl_fertilizer_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_exp }
+				add = var:tl_tools_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_exp }
+				add = var:tl_explosives_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_exp }
+				add = var:tl_porcelain_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_exp }
+				add = var:tl_meat_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_exp }
+				add = var:tl_fruit_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_exp }
+				add = var:tl_liquor_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_exp }
+				add = var:tl_wine_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_exp }
+				add = var:tl_tea_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_exp }
+				add = var:tl_coffee_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_exp }
+				add = var:tl_sugar_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_exp }
+				add = var:tl_tobacco_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_exp }
+				add = var:tl_opium_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_exp }
+				add = var:tl_automobiles_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_exp }
+				add = var:tl_telephones_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_exp }
+				add = var:tl_radios_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_exp }
+				add = var:tl_luxury_clothes_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_exp }
+				add = var:tl_luxury_furniture_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_exp }
+				add = var:tl_gold_exp
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_exp }
+				add = var:tl_fine_art_exp
+			}
+		}
+	}
+}
+# bridged variable tl_<g>_G1
+tl_gvf11 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_G1 }
+				add = var:tl_ammunition_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_G1 }
+				add = var:tl_small_arms_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_G1 }
+				add = var:tl_artillery_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_G1 }
+				add = var:tl_tanks_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_G1 }
+				add = var:tl_aeroplanes_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_G1 }
+				add = var:tl_manowars_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_G1 }
+				add = var:tl_ironclads_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_G1 }
+				add = var:tl_grain_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_G1 }
+				add = var:tl_fish_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_G1 }
+				add = var:tl_fabric_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_G1 }
+				add = var:tl_wood_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_G1 }
+				add = var:tl_groceries_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_G1 }
+				add = var:tl_clothes_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_G1 }
+				add = var:tl_furniture_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_G1 }
+				add = var:tl_paper_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_G1 }
+				add = var:tl_services_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_G1 }
+				add = var:tl_transportation_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_G1 }
+				add = var:tl_electricity_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_G1 }
+				add = var:tl_merchant_marine_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_G1 }
+				add = var:tl_clippers_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_G1 }
+				add = var:tl_steamers_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_G1 }
+				add = var:tl_silk_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_G1 }
+				add = var:tl_dye_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_G1 }
+				add = var:tl_sulfur_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_G1 }
+				add = var:tl_coal_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_G1 }
+				add = var:tl_iron_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_G1 }
+				add = var:tl_lead_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_G1 }
+				add = var:tl_copper_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_G1 }
+				add = var:tl_hardwood_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_G1 }
+				add = var:tl_rubber_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_G1 }
+				add = var:tl_oil_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_G1 }
+				add = var:tl_engines_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_G1 }
+				add = var:tl_steel_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_G1 }
+				add = var:tl_glass_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_G1 }
+				add = var:tl_fertilizer_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_G1 }
+				add = var:tl_tools_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_G1 }
+				add = var:tl_explosives_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_G1 }
+				add = var:tl_porcelain_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_G1 }
+				add = var:tl_meat_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_G1 }
+				add = var:tl_fruit_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_G1 }
+				add = var:tl_liquor_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_G1 }
+				add = var:tl_wine_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_G1 }
+				add = var:tl_tea_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_G1 }
+				add = var:tl_coffee_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_G1 }
+				add = var:tl_sugar_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_G1 }
+				add = var:tl_tobacco_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_G1 }
+				add = var:tl_opium_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_G1 }
+				add = var:tl_automobiles_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_G1 }
+				add = var:tl_telephones_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_G1 }
+				add = var:tl_radios_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_G1 }
+				add = var:tl_luxury_clothes_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_G1 }
+				add = var:tl_luxury_furniture_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_G1 }
+				add = var:tl_gold_G1
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_G1 }
+				add = var:tl_fine_art_G1
+			}
+		}
+	}
+}
+# bridged variable tl_<g>_Gc
+tl_gvf12 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_Gc }
+				add = var:tl_ammunition_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_Gc }
+				add = var:tl_small_arms_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_Gc }
+				add = var:tl_artillery_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_Gc }
+				add = var:tl_tanks_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_Gc }
+				add = var:tl_aeroplanes_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_Gc }
+				add = var:tl_manowars_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_Gc }
+				add = var:tl_ironclads_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_Gc }
+				add = var:tl_grain_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_Gc }
+				add = var:tl_fish_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_Gc }
+				add = var:tl_fabric_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_Gc }
+				add = var:tl_wood_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_Gc }
+				add = var:tl_groceries_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_Gc }
+				add = var:tl_clothes_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_Gc }
+				add = var:tl_furniture_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_Gc }
+				add = var:tl_paper_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_Gc }
+				add = var:tl_services_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_Gc }
+				add = var:tl_transportation_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_Gc }
+				add = var:tl_electricity_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_Gc }
+				add = var:tl_merchant_marine_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_Gc }
+				add = var:tl_clippers_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_Gc }
+				add = var:tl_steamers_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_Gc }
+				add = var:tl_silk_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_Gc }
+				add = var:tl_dye_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_Gc }
+				add = var:tl_sulfur_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_Gc }
+				add = var:tl_coal_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_Gc }
+				add = var:tl_iron_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_Gc }
+				add = var:tl_lead_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_Gc }
+				add = var:tl_copper_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_Gc }
+				add = var:tl_hardwood_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_Gc }
+				add = var:tl_rubber_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_Gc }
+				add = var:tl_oil_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_Gc }
+				add = var:tl_engines_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_Gc }
+				add = var:tl_steel_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_Gc }
+				add = var:tl_glass_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_Gc }
+				add = var:tl_fertilizer_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_Gc }
+				add = var:tl_tools_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_Gc }
+				add = var:tl_explosives_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_Gc }
+				add = var:tl_porcelain_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_Gc }
+				add = var:tl_meat_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_Gc }
+				add = var:tl_fruit_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_Gc }
+				add = var:tl_liquor_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_Gc }
+				add = var:tl_wine_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_Gc }
+				add = var:tl_tea_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_Gc }
+				add = var:tl_coffee_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_Gc }
+				add = var:tl_sugar_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_Gc }
+				add = var:tl_tobacco_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_Gc }
+				add = var:tl_opium_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_Gc }
+				add = var:tl_automobiles_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_Gc }
+				add = var:tl_telephones_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_Gc }
+				add = var:tl_radios_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_Gc }
+				add = var:tl_luxury_clothes_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_Gc }
+				add = var:tl_luxury_furniture_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_Gc }
+				add = var:tl_gold_Gc
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_Gc }
+				add = var:tl_fine_art_Gc
+			}
+		}
+	}
+}
+# bridged price vs base price, percent
+tl_gvf15 = {
+	value = 0
+	if = {
+		limit = { this = g:ammunition }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ammunition_mp }
+				add = {
+					value = var:tl_ammunition_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:small_arms }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_small_arms_mp }
+				add = {
+					value = var:tl_small_arms_mp
+					divide = 60
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:artillery }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_artillery_mp }
+				add = {
+					value = var:tl_artillery_mp
+					divide = 70
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tanks }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tanks_mp }
+				add = {
+					value = var:tl_tanks_mp
+					divide = 80
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:aeroplanes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_mp }
+				add = {
+					value = var:tl_aeroplanes_mp
+					divide = 80
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:manowars }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_manowars_mp }
+				add = {
+					value = var:tl_manowars_mp
+					divide = 70
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:ironclads }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_ironclads_mp }
+				add = {
+					value = var:tl_ironclads_mp
+					divide = 80
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:grain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_grain_mp }
+				add = {
+					value = var:tl_grain_mp
+					divide = 20
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fish }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fish_mp }
+				add = {
+					value = var:tl_fish_mp
+					divide = 20
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fabric }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fabric_mp }
+				add = {
+					value = var:tl_fabric_mp
+					divide = 20
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wood_mp }
+				add = {
+					value = var:tl_wood_mp
+					divide = 20
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:groceries }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_groceries_mp }
+				add = {
+					value = var:tl_groceries_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clothes_mp }
+				add = {
+					value = var:tl_clothes_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_furniture_mp }
+				add = {
+					value = var:tl_furniture_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:paper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_paper_mp }
+				add = {
+					value = var:tl_paper_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:services }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_services_mp }
+				add = {
+					value = var:tl_services_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:transportation }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_transportation_mp }
+				add = {
+					value = var:tl_transportation_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:electricity }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_electricity_mp }
+				add = {
+					value = var:tl_electricity_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:merchant_marine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_merchant_marine_mp }
+				add = {
+					value = var:tl_merchant_marine_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:clippers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_clippers_mp }
+				add = {
+					value = var:tl_clippers_mp
+					divide = 60
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steamers }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steamers_mp }
+				add = {
+					value = var:tl_steamers_mp
+					divide = 70
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:silk }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_silk_mp }
+				add = {
+					value = var:tl_silk_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:dye }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_dye_mp }
+				add = {
+					value = var:tl_dye_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sulfur }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sulfur_mp }
+				add = {
+					value = var:tl_sulfur_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coal }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coal_mp }
+				add = {
+					value = var:tl_coal_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:iron }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_iron_mp }
+				add = {
+					value = var:tl_iron_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:lead }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_lead_mp }
+				add = {
+					value = var:tl_lead_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:copper }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_copper_mp }
+				add = {
+					value = var:tl_copper_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:hardwood }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_hardwood_mp }
+				add = {
+					value = var:tl_hardwood_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:rubber }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_rubber_mp }
+				add = {
+					value = var:tl_rubber_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:oil }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_oil_mp }
+				add = {
+					value = var:tl_oil_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:engines }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_engines_mp }
+				add = {
+					value = var:tl_engines_mp
+					divide = 60
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:steel }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_steel_mp }
+				add = {
+					value = var:tl_steel_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:glass }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_glass_mp }
+				add = {
+					value = var:tl_glass_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fertilizer }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fertilizer_mp }
+				add = {
+					value = var:tl_fertilizer_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tools }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tools_mp }
+				add = {
+					value = var:tl_tools_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:explosives }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_explosives_mp }
+				add = {
+					value = var:tl_explosives_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:porcelain }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_porcelain_mp }
+				add = {
+					value = var:tl_porcelain_mp
+					divide = 70
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:meat }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_meat_mp }
+				add = {
+					value = var:tl_meat_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fruit }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fruit_mp }
+				add = {
+					value = var:tl_fruit_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:liquor }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_liquor_mp }
+				add = {
+					value = var:tl_liquor_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:wine }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_wine_mp }
+				add = {
+					value = var:tl_wine_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tea }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tea_mp }
+				add = {
+					value = var:tl_tea_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:coffee }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_coffee_mp }
+				add = {
+					value = var:tl_coffee_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:sugar }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_sugar_mp }
+				add = {
+					value = var:tl_sugar_mp
+					divide = 30
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:tobacco }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_tobacco_mp }
+				add = {
+					value = var:tl_tobacco_mp
+					divide = 40
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:opium }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_opium_mp }
+				add = {
+					value = var:tl_opium_mp
+					divide = 50
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:automobiles }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_automobiles_mp }
+				add = {
+					value = var:tl_automobiles_mp
+					divide = 100
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:telephones }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_telephones_mp }
+				add = {
+					value = var:tl_telephones_mp
+					divide = 70
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:radios }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_radios_mp }
+				add = {
+					value = var:tl_radios_mp
+					divide = 80
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_clothes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_mp }
+				add = {
+					value = var:tl_luxury_clothes_mp
+					divide = 60
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:luxury_furniture }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_mp }
+				add = {
+					value = var:tl_luxury_furniture_mp
+					divide = 60
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:gold }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_gold_mp }
+				add = {
+					value = var:tl_gold_mp
+					divide = 100
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { this = g:fine_art }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { has_variable = tl_fine_art_mp }
+				add = {
+					value = var:tl_fine_art_mp
+					divide = 200
+					subtract = 1
+					multiply = 100
+				}
+			}
+		}
+	}
+}
+# weekly income (player variable tl_inc)
+tl_gvf16 = {
+	value = 0
+	every_country = {
+		limit = { is_player = yes has_variable = tl_inc }
+		add = var:tl_inc
+	}
+}
+# G interval (design 3.2): G_lo = 0.9 G1, G_hi = 1.1 G1 + Gc
+tl_gvf17 = {
+	value = tl_gvf11
+	multiply = 0.9
+}
+tl_gvf18 = {
+	value = tl_gvf11
+	multiply = 1.1
+	add = tl_gvf12
+}
+# recommended level index, 7 = Hold / none (dir i)
+tl_gvf19 = {
+	value = 7
+	if = {
+		limit = { tl_gvf01 > 0 }
+		value = tl_gvf01
+		divide = 1
+		floor = yes
+		modulo = 10
+	}
+}
+# level of the shown candidate, 7 = none
+tl_gvf20 = {
+	value = 7
+	if = {
+		limit = { tl_gvf01 > 0 }
+		value = tl_gvf01
+		divide = 10
+		floor = yes
+		modulo = 10
+	}
+}
+# final code of candidate L-1, 99 = none
+tl_gvf21 = {
+	value = 99
+	if = {
+		limit = { tl_gvf01 > 0 }
+		value = tl_gvf01
+		divide = 100
+		floor = yes
+		modulo = 100
+	}
+}
+# final code of candidate L+1, 99 = none
+tl_gvf22 = {
+	value = 99
+	if = {
+		limit = { tl_gvf01 > 0 }
+		value = tl_gvf01
+		divide = 10000
+		floor = yes
+		modulo = 100
+	}
+}
+# verb of the shown candidate 1 Cut 2 Try 3 Raise
+tl_gvf23 = {
+	value = 0
+	if = {
+		limit = { tl_gvf01 > 0 }
+		value = tl_gvf01
+		divide = 1000000
+		floor = yes
+		modulo = 10
+	}
+}
+# mode 0 required rise x*, 1 tolerance x+
+tl_gvf24 = {
+	value = 0
+	if = {
+		limit = { tl_gvf01 > 0 }
+		value = tl_gvf01
+		divide = 10000000
+		floor = yes
+		modulo = 10
+	}
+}
+# posture / plausibility of the cm code
+tl_gvf25 = {
+	value = tl_gvf21
+	divide = 10
+	floor = yes
+}
+tl_gvf26 = {
+	value = tl_gvf21
+	modulo = 10
+}
+# posture / plausibility of the cp code
+tl_gvf27 = {
+	value = tl_gvf22
+	divide = 10
+	floor = yes
+}
+tl_gvf28 = {
+	value = tl_gvf22
+	modulo = 10
+}
+# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e8 of the pack)
+tl_gvf29 = {
+	value = 0
+	if = {
+		limit = { tl_gvf01 >= 100000000 }
+		value = 3
+	}
+	else_if = {
+		limit = { tl_gvf01 > 0 tl_gvf19 < 7 tl_gvf19 < tl_gvf13 tl_gvf25 = 2 }
+		value = 1
+	}
+	else_if = {
+		limit = { tl_gvf01 > 0 tl_gvf19 < 7 tl_gvf19 < tl_gvf13 tl_gvf25 = 3 }
+		value = 2
+	}
+	else_if = {
+		limit = { tl_gvf01 > 0 tl_gvf19 < 7 tl_gvf19 > tl_gvf13 tl_gvf27 = 2 }
+		value = 1
+	}
+	else_if = {
+		limit = { tl_gvf01 > 0 tl_gvf19 < 7 tl_gvf19 > tl_gvf13 tl_gvf27 = 3 }
+		value = 2
+	}
+}
+# |n0| of the shown candidate
+tl_gvf30 = {
+	value = tl_gvf03
+	if = {
+		limit = { tl_gvf03 < 0 }
+		multiply = -1
+	}
+}
+# |n0| as percent of weekly income
+tl_gvf31 = {
+	value = 0
+	if = {
+		limit = { tl_gvf16 > 0 }
+		value = tl_gvf30
+		divide = tl_gvf16
+		multiply = 100
+	}
+}
+# recommended level index, 7 = Hold / none (dir e)
+tl_gvf32 = {
+	value = 7
+	if = {
+		limit = { tl_gvf02 > 0 }
+		value = tl_gvf02
+		divide = 1
+		floor = yes
+		modulo = 10
+	}
+}
+# level of the shown candidate, 7 = none
+tl_svx03 = {
+	value = 7
+	if = {
+		limit = { tl_gvf02 > 0 }
+		value = tl_gvf02
+		divide = 10
+		floor = yes
+		modulo = 10
+	}
+}
+# final code of candidate L-1, 99 = none
+tl_svx04 = {
+	value = 99
+	if = {
+		limit = { tl_gvf02 > 0 }
+		value = tl_gvf02
+		divide = 100
+		floor = yes
+		modulo = 100
+	}
+}
+# final code of candidate L+1, 99 = none
+tl_svx05 = {
+	value = 99
+	if = {
+		limit = { tl_gvf02 > 0 }
+		value = tl_gvf02
+		divide = 10000
+		floor = yes
+		modulo = 100
+	}
+}
+# verb of the shown candidate 1 Cut 2 Try 3 Raise
+tl_svx06 = {
+	value = 0
+	if = {
+		limit = { tl_gvf02 > 0 }
+		value = tl_gvf02
+		divide = 1000000
+		floor = yes
+		modulo = 10
+	}
+}
+# mode 0 required rise x*, 1 tolerance x+
+tl_svx07 = {
+	value = 0
+	if = {
+		limit = { tl_gvf02 > 0 }
+		value = tl_gvf02
+		divide = 10000000
+		floor = yes
+		modulo = 10
+	}
+}
+# posture / plausibility of the cm code
+tl_svx08 = {
+	value = tl_svx04
+	divide = 10
+	floor = yes
+}
+tl_svx09 = {
+	value = tl_svx04
+	modulo = 10
+}
+# posture / plausibility of the cp code
+tl_svx10 = {
+	value = tl_svx05
+	divide = 10
+	floor = yes
+}
+tl_svx11 = {
+	value = tl_svx05
+	modulo = 10
+}
+# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e8 of the pack)
+tl_svx12 = {
+	value = 0
+	if = {
+		limit = { tl_gvf02 >= 100000000 }
+		value = 3
+	}
+	else_if = {
+		limit = { tl_gvf02 > 0 tl_gvf32 < 7 tl_gvf32 < tl_gvf14 tl_svx08 = 2 }
+		value = 1
+	}
+	else_if = {
+		limit = { tl_gvf02 > 0 tl_gvf32 < 7 tl_gvf32 < tl_gvf14 tl_svx08 = 3 }
+		value = 2
+	}
+	else_if = {
+		limit = { tl_gvf02 > 0 tl_gvf32 < 7 tl_gvf32 > tl_gvf14 tl_svx10 = 2 }
+		value = 1
+	}
+	else_if = {
+		limit = { tl_gvf02 > 0 tl_gvf32 < 7 tl_gvf32 > tl_gvf14 tl_svx10 = 3 }
+		value = 2
+	}
+}
+# |n0| of the shown candidate
+tl_svx13 = {
+	value = tl_gvf04
+	if = {
+		limit = { tl_gvf04 < 0 }
+		multiply = -1
+	}
+}
+# |n0| as percent of weekly income
+tl_svx14 = {
+	value = 0
+	if = {
+		limit = { tl_gvf16 > 0 }
+		value = tl_svx13
+		divide = tl_gvf16
+		multiply = 100
+	}
+}
+
 # S2 2.2: share of global exports / imports of the saved market-goods scope scope:tl_mg (see generate.py comment).
 tl_svx01 = {
 	value = 0
@@ -56,138 +8762,6 @@ tl_svx02 = {
 }
 
 # ======== Reserved script-value names (stubs; GUI fallback fields per design 3.3 and later steps) ========
-tl_gvf01 = {
-	value = 0
-}
-tl_gvf02 = {
-	value = 0
-}
-tl_gvf03 = {
-	value = 0
-}
-tl_gvf04 = {
-	value = 0
-}
-tl_gvf05 = {
-	value = 0
-}
-tl_gvf06 = {
-	value = 0
-}
-tl_gvf07 = {
-	value = 0
-}
-tl_gvf08 = {
-	value = 0
-}
-tl_gvf09 = {
-	value = 0
-}
-tl_gvf10 = {
-	value = 0
-}
-tl_gvf11 = {
-	value = 0
-}
-tl_gvf12 = {
-	value = 0
-}
-tl_gvf13 = {
-	value = 0
-}
-tl_gvf14 = {
-	value = 0
-}
-tl_gvf15 = {
-	value = 0
-}
-tl_gvf16 = {
-	value = 0
-}
-tl_gvf17 = {
-	value = 0
-}
-tl_gvf18 = {
-	value = 0
-}
-tl_gvf19 = {
-	value = 0
-}
-tl_gvf20 = {
-	value = 0
-}
-tl_gvf21 = {
-	value = 0
-}
-tl_gvf22 = {
-	value = 0
-}
-tl_gvf23 = {
-	value = 0
-}
-tl_gvf24 = {
-	value = 0
-}
-tl_gvf25 = {
-	value = 0
-}
-tl_gvf26 = {
-	value = 0
-}
-tl_gvf27 = {
-	value = 0
-}
-tl_gvf28 = {
-	value = 0
-}
-tl_gvf29 = {
-	value = 0
-}
-tl_gvf30 = {
-	value = 0
-}
-tl_gvf31 = {
-	value = 0
-}
-tl_gvf32 = {
-	value = 0
-}
-tl_svx03 = {
-	value = 0
-}
-tl_svx04 = {
-	value = 0
-}
-tl_svx05 = {
-	value = 0
-}
-tl_svx06 = {
-	value = 0
-}
-tl_svx07 = {
-	value = 0
-}
-tl_svx08 = {
-	value = 0
-}
-tl_svx09 = {
-	value = 0
-}
-tl_svx10 = {
-	value = 0
-}
-tl_svx11 = {
-	value = 0
-}
-tl_svx12 = {
-	value = 0
-}
-tl_svx13 = {
-	value = 0
-}
-tl_svx14 = {
-	value = 0
-}
 tl_svx15 = {
 	value = 0
 }
