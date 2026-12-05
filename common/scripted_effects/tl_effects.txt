@@ -21866,386 +21866,386 @@ tl_adv_eval = {
 }
 
 
-# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e8) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.
+# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e11) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.
 tl_stale_mark = {
 	if = {
 		limit = { scope:dir = 1 }
 		if = {
 			limit = { scope:g = g:ammunition has_variable = tl_ammunition_api }
 			if = {
-				limit = { var:tl_ammunition_api < 100000000 }
-				change_variable = { name = tl_ammunition_api add = 100000000 }
+				limit = { var:tl_ammunition_api < 100000000000 }
+				change_variable = { name = tl_ammunition_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:small_arms has_variable = tl_small_arms_api }
 			if = {
-				limit = { var:tl_small_arms_api < 100000000 }
-				change_variable = { name = tl_small_arms_api add = 100000000 }
+				limit = { var:tl_small_arms_api < 100000000000 }
+				change_variable = { name = tl_small_arms_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:artillery has_variable = tl_artillery_api }
 			if = {
-				limit = { var:tl_artillery_api < 100000000 }
-				change_variable = { name = tl_artillery_api add = 100000000 }
+				limit = { var:tl_artillery_api < 100000000000 }
+				change_variable = { name = tl_artillery_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tanks has_variable = tl_tanks_api }
 			if = {
-				limit = { var:tl_tanks_api < 100000000 }
-				change_variable = { name = tl_tanks_api add = 100000000 }
+				limit = { var:tl_tanks_api < 100000000000 }
+				change_variable = { name = tl_tanks_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:aeroplanes has_variable = tl_aeroplanes_api }
 			if = {
-				limit = { var:tl_aeroplanes_api < 100000000 }
-				change_variable = { name = tl_aeroplanes_api add = 100000000 }
+				limit = { var:tl_aeroplanes_api < 100000000000 }
+				change_variable = { name = tl_aeroplanes_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:manowars has_variable = tl_manowars_api }
 			if = {
-				limit = { var:tl_manowars_api < 100000000 }
-				change_variable = { name = tl_manowars_api add = 100000000 }
+				limit = { var:tl_manowars_api < 100000000000 }
+				change_variable = { name = tl_manowars_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:ironclads has_variable = tl_ironclads_api }
 			if = {
-				limit = { var:tl_ironclads_api < 100000000 }
-				change_variable = { name = tl_ironclads_api add = 100000000 }
+				limit = { var:tl_ironclads_api < 100000000000 }
+				change_variable = { name = tl_ironclads_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:grain has_variable = tl_grain_api }
 			if = {
-				limit = { var:tl_grain_api < 100000000 }
-				change_variable = { name = tl_grain_api add = 100000000 }
+				limit = { var:tl_grain_api < 100000000000 }
+				change_variable = { name = tl_grain_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fish has_variable = tl_fish_api }
 			if = {
-				limit = { var:tl_fish_api < 100000000 }
-				change_variable = { name = tl_fish_api add = 100000000 }
+				limit = { var:tl_fish_api < 100000000000 }
+				change_variable = { name = tl_fish_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fabric has_variable = tl_fabric_api }
 			if = {
-				limit = { var:tl_fabric_api < 100000000 }
-				change_variable = { name = tl_fabric_api add = 100000000 }
+				limit = { var:tl_fabric_api < 100000000000 }
+				change_variable = { name = tl_fabric_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:wood has_variable = tl_wood_api }
 			if = {
-				limit = { var:tl_wood_api < 100000000 }
-				change_variable = { name = tl_wood_api add = 100000000 }
+				limit = { var:tl_wood_api < 100000000000 }
+				change_variable = { name = tl_wood_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:groceries has_variable = tl_groceries_api }
 			if = {
-				limit = { var:tl_groceries_api < 100000000 }
-				change_variable = { name = tl_groceries_api add = 100000000 }
+				limit = { var:tl_groceries_api < 100000000000 }
+				change_variable = { name = tl_groceries_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:clothes has_variable = tl_clothes_api }
 			if = {
-				limit = { var:tl_clothes_api < 100000000 }
-				change_variable = { name = tl_clothes_api add = 100000000 }
+				limit = { var:tl_clothes_api < 100000000000 }
+				change_variable = { name = tl_clothes_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:furniture has_variable = tl_furniture_api }
 			if = {
-				limit = { var:tl_furniture_api < 100000000 }
-				change_variable = { name = tl_furniture_api add = 100000000 }
+				limit = { var:tl_furniture_api < 100000000000 }
+				change_variable = { name = tl_furniture_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:paper has_variable = tl_paper_api }
 			if = {
-				limit = { var:tl_paper_api < 100000000 }
-				change_variable = { name = tl_paper_api add = 100000000 }
+				limit = { var:tl_paper_api < 100000000000 }
+				change_variable = { name = tl_paper_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:services has_variable = tl_services_api }
 			if = {
-				limit = { var:tl_services_api < 100000000 }
-				change_variable = { name = tl_services_api add = 100000000 }
+				limit = { var:tl_services_api < 100000000000 }
+				change_variable = { name = tl_services_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:transportation has_variable = tl_transportation_api }
 			if = {
-				limit = { var:tl_transportation_api < 100000000 }
-				change_variable = { name = tl_transportation_api add = 100000000 }
+				limit = { var:tl_transportation_api < 100000000000 }
+				change_variable = { name = tl_transportation_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:electricity has_variable = tl_electricity_api }
 			if = {
-				limit = { var:tl_electricity_api < 100000000 }
-				change_variable = { name = tl_electricity_api add = 100000000 }
+				limit = { var:tl_electricity_api < 100000000000 }
+				change_variable = { name = tl_electricity_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:merchant_marine has_variable = tl_merchant_marine_api }
 			if = {
-				limit = { var:tl_merchant_marine_api < 100000000 }
-				change_variable = { name = tl_merchant_marine_api add = 100000000 }
+				limit = { var:tl_merchant_marine_api < 100000000000 }
+				change_variable = { name = tl_merchant_marine_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:clippers has_variable = tl_clippers_api }
 			if = {
-				limit = { var:tl_clippers_api < 100000000 }
-				change_variable = { name = tl_clippers_api add = 100000000 }
+				limit = { var:tl_clippers_api < 100000000000 }
+				change_variable = { name = tl_clippers_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:steamers has_variable = tl_steamers_api }
 			if = {
-				limit = { var:tl_steamers_api < 100000000 }
-				change_variable = { name = tl_steamers_api add = 100000000 }
+				limit = { var:tl_steamers_api < 100000000000 }
+				change_variable = { name = tl_steamers_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:silk has_variable = tl_silk_api }
 			if = {
-				limit = { var:tl_silk_api < 100000000 }
-				change_variable = { name = tl_silk_api add = 100000000 }
+				limit = { var:tl_silk_api < 100000000000 }
+				change_variable = { name = tl_silk_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:dye has_variable = tl_dye_api }
 			if = {
-				limit = { var:tl_dye_api < 100000000 }
-				change_variable = { name = tl_dye_api add = 100000000 }
+				limit = { var:tl_dye_api < 100000000000 }
+				change_variable = { name = tl_dye_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:sulfur has_variable = tl_sulfur_api }
 			if = {
-				limit = { var:tl_sulfur_api < 100000000 }
-				change_variable = { name = tl_sulfur_api add = 100000000 }
+				limit = { var:tl_sulfur_api < 100000000000 }
+				change_variable = { name = tl_sulfur_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:coal has_variable = tl_coal_api }
 			if = {
-				limit = { var:tl_coal_api < 100000000 }
-				change_variable = { name = tl_coal_api add = 100000000 }
+				limit = { var:tl_coal_api < 100000000000 }
+				change_variable = { name = tl_coal_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:iron has_variable = tl_iron_api }
 			if = {
-				limit = { var:tl_iron_api < 100000000 }
-				change_variable = { name = tl_iron_api add = 100000000 }
+				limit = { var:tl_iron_api < 100000000000 }
+				change_variable = { name = tl_iron_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:lead has_variable = tl_lead_api }
 			if = {
-				limit = { var:tl_lead_api < 100000000 }
-				change_variable = { name = tl_lead_api add = 100000000 }
+				limit = { var:tl_lead_api < 100000000000 }
+				change_variable = { name = tl_lead_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:copper has_variable = tl_copper_api }
 			if = {
-				limit = { var:tl_copper_api < 100000000 }
-				change_variable = { name = tl_copper_api add = 100000000 }
+				limit = { var:tl_copper_api < 100000000000 }
+				change_variable = { name = tl_copper_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:hardwood has_variable = tl_hardwood_api }
 			if = {
-				limit = { var:tl_hardwood_api < 100000000 }
-				change_variable = { name = tl_hardwood_api add = 100000000 }
+				limit = { var:tl_hardwood_api < 100000000000 }
+				change_variable = { name = tl_hardwood_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:rubber has_variable = tl_rubber_api }
 			if = {
-				limit = { var:tl_rubber_api < 100000000 }
-				change_variable = { name = tl_rubber_api add = 100000000 }
+				limit = { var:tl_rubber_api < 100000000000 }
+				change_variable = { name = tl_rubber_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:oil has_variable = tl_oil_api }
 			if = {
-				limit = { var:tl_oil_api < 100000000 }
-				change_variable = { name = tl_oil_api add = 100000000 }
+				limit = { var:tl_oil_api < 100000000000 }
+				change_variable = { name = tl_oil_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:engines has_variable = tl_engines_api }
 			if = {
-				limit = { var:tl_engines_api < 100000000 }
-				change_variable = { name = tl_engines_api add = 100000000 }
+				limit = { var:tl_engines_api < 100000000000 }
+				change_variable = { name = tl_engines_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:steel has_variable = tl_steel_api }
 			if = {
-				limit = { var:tl_steel_api < 100000000 }
-				change_variable = { name = tl_steel_api add = 100000000 }
+				limit = { var:tl_steel_api < 100000000000 }
+				change_variable = { name = tl_steel_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:glass has_variable = tl_glass_api }
 			if = {
-				limit = { var:tl_glass_api < 100000000 }
-				change_variable = { name = tl_glass_api add = 100000000 }
+				limit = { var:tl_glass_api < 100000000000 }
+				change_variable = { name = tl_glass_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fertilizer has_variable = tl_fertilizer_api }
 			if = {
-				limit = { var:tl_fertilizer_api < 100000000 }
-				change_variable = { name = tl_fertilizer_api add = 100000000 }
+				limit = { var:tl_fertilizer_api < 100000000000 }
+				change_variable = { name = tl_fertilizer_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tools has_variable = tl_tools_api }
 			if = {
-				limit = { var:tl_tools_api < 100000000 }
-				change_variable = { name = tl_tools_api add = 100000000 }
+				limit = { var:tl_tools_api < 100000000000 }
+				change_variable = { name = tl_tools_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:explosives has_variable = tl_explosives_api }
 			if = {
-				limit = { var:tl_explosives_api < 100000000 }
-				change_variable = { name = tl_explosives_api add = 100000000 }
+				limit = { var:tl_explosives_api < 100000000000 }
+				change_variable = { name = tl_explosives_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:porcelain has_variable = tl_porcelain_api }
 			if = {
-				limit = { var:tl_porcelain_api < 100000000 }
-				change_variable = { name = tl_porcelain_api add = 100000000 }
+				limit = { var:tl_porcelain_api < 100000000000 }
+				change_variable = { name = tl_porcelain_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:meat has_variable = tl_meat_api }
 			if = {
-				limit = { var:tl_meat_api < 100000000 }
-				change_variable = { name = tl_meat_api add = 100000000 }
+				limit = { var:tl_meat_api < 100000000000 }
+				change_variable = { name = tl_meat_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fruit has_variable = tl_fruit_api }
 			if = {
-				limit = { var:tl_fruit_api < 100000000 }
-				change_variable = { name = tl_fruit_api add = 100000000 }
+				limit = { var:tl_fruit_api < 100000000000 }
+				change_variable = { name = tl_fruit_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:liquor has_variable = tl_liquor_api }
 			if = {
-				limit = { var:tl_liquor_api < 100000000 }
-				change_variable = { name = tl_liquor_api add = 100000000 }
+				limit = { var:tl_liquor_api < 100000000000 }
+				change_variable = { name = tl_liquor_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:wine has_variable = tl_wine_api }
 			if = {
-				limit = { var:tl_wine_api < 100000000 }
-				change_variable = { name = tl_wine_api add = 100000000 }
+				limit = { var:tl_wine_api < 100000000000 }
+				change_variable = { name = tl_wine_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tea has_variable = tl_tea_api }
 			if = {
-				limit = { var:tl_tea_api < 100000000 }
-				change_variable = { name = tl_tea_api add = 100000000 }
+				limit = { var:tl_tea_api < 100000000000 }
+				change_variable = { name = tl_tea_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:coffee has_variable = tl_coffee_api }
 			if = {
-				limit = { var:tl_coffee_api < 100000000 }
-				change_variable = { name = tl_coffee_api add = 100000000 }
+				limit = { var:tl_coffee_api < 100000000000 }
+				change_variable = { name = tl_coffee_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:sugar has_variable = tl_sugar_api }
 			if = {
-				limit = { var:tl_sugar_api < 100000000 }
-				change_variable = { name = tl_sugar_api add = 100000000 }
+				limit = { var:tl_sugar_api < 100000000000 }
+				change_variable = { name = tl_sugar_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tobacco has_variable = tl_tobacco_api }
 			if = {
-				limit = { var:tl_tobacco_api < 100000000 }
-				change_variable = { name = tl_tobacco_api add = 100000000 }
+				limit = { var:tl_tobacco_api < 100000000000 }
+				change_variable = { name = tl_tobacco_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:opium has_variable = tl_opium_api }
 			if = {
-				limit = { var:tl_opium_api < 100000000 }
-				change_variable = { name = tl_opium_api add = 100000000 }
+				limit = { var:tl_opium_api < 100000000000 }
+				change_variable = { name = tl_opium_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:automobiles has_variable = tl_automobiles_api }
 			if = {
-				limit = { var:tl_automobiles_api < 100000000 }
-				change_variable = { name = tl_automobiles_api add = 100000000 }
+				limit = { var:tl_automobiles_api < 100000000000 }
+				change_variable = { name = tl_automobiles_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:telephones has_variable = tl_telephones_api }
 			if = {
-				limit = { var:tl_telephones_api < 100000000 }
-				change_variable = { name = tl_telephones_api add = 100000000 }
+				limit = { var:tl_telephones_api < 100000000000 }
+				change_variable = { name = tl_telephones_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:radios has_variable = tl_radios_api }
 			if = {
-				limit = { var:tl_radios_api < 100000000 }
-				change_variable = { name = tl_radios_api add = 100000000 }
+				limit = { var:tl_radios_api < 100000000000 }
+				change_variable = { name = tl_radios_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_clothes has_variable = tl_luxury_clothes_api }
 			if = {
-				limit = { var:tl_luxury_clothes_api < 100000000 }
-				change_variable = { name = tl_luxury_clothes_api add = 100000000 }
+				limit = { var:tl_luxury_clothes_api < 100000000000 }
+				change_variable = { name = tl_luxury_clothes_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_furniture has_variable = tl_luxury_furniture_api }
 			if = {
-				limit = { var:tl_luxury_furniture_api < 100000000 }
-				change_variable = { name = tl_luxury_furniture_api add = 100000000 }
+				limit = { var:tl_luxury_furniture_api < 100000000000 }
+				change_variable = { name = tl_luxury_furniture_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:gold has_variable = tl_gold_api }
 			if = {
-				limit = { var:tl_gold_api < 100000000 }
-				change_variable = { name = tl_gold_api add = 100000000 }
+				limit = { var:tl_gold_api < 100000000000 }
+				change_variable = { name = tl_gold_api add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fine_art has_variable = tl_fine_art_api }
 			if = {
-				limit = { var:tl_fine_art_api < 100000000 }
-				change_variable = { name = tl_fine_art_api add = 100000000 }
+				limit = { var:tl_fine_art_api < 100000000000 }
+				change_variable = { name = tl_fine_art_api add = 100000000000 }
 			}
 		}
 	}
@@ -22254,379 +22254,2590 @@ tl_stale_mark = {
 		if = {
 			limit = { scope:g = g:ammunition has_variable = tl_ammunition_ape }
 			if = {
-				limit = { var:tl_ammunition_ape < 100000000 }
-				change_variable = { name = tl_ammunition_ape add = 100000000 }
+				limit = { var:tl_ammunition_ape < 100000000000 }
+				change_variable = { name = tl_ammunition_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:small_arms has_variable = tl_small_arms_ape }
 			if = {
-				limit = { var:tl_small_arms_ape < 100000000 }
-				change_variable = { name = tl_small_arms_ape add = 100000000 }
+				limit = { var:tl_small_arms_ape < 100000000000 }
+				change_variable = { name = tl_small_arms_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:artillery has_variable = tl_artillery_ape }
 			if = {
-				limit = { var:tl_artillery_ape < 100000000 }
-				change_variable = { name = tl_artillery_ape add = 100000000 }
+				limit = { var:tl_artillery_ape < 100000000000 }
+				change_variable = { name = tl_artillery_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tanks has_variable = tl_tanks_ape }
 			if = {
-				limit = { var:tl_tanks_ape < 100000000 }
-				change_variable = { name = tl_tanks_ape add = 100000000 }
+				limit = { var:tl_tanks_ape < 100000000000 }
+				change_variable = { name = tl_tanks_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:aeroplanes has_variable = tl_aeroplanes_ape }
 			if = {
-				limit = { var:tl_aeroplanes_ape < 100000000 }
-				change_variable = { name = tl_aeroplanes_ape add = 100000000 }
+				limit = { var:tl_aeroplanes_ape < 100000000000 }
+				change_variable = { name = tl_aeroplanes_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:manowars has_variable = tl_manowars_ape }
 			if = {
-				limit = { var:tl_manowars_ape < 100000000 }
-				change_variable = { name = tl_manowars_ape add = 100000000 }
+				limit = { var:tl_manowars_ape < 100000000000 }
+				change_variable = { name = tl_manowars_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:ironclads has_variable = tl_ironclads_ape }
 			if = {
-				limit = { var:tl_ironclads_ape < 100000000 }
-				change_variable = { name = tl_ironclads_ape add = 100000000 }
+				limit = { var:tl_ironclads_ape < 100000000000 }
+				change_variable = { name = tl_ironclads_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:grain has_variable = tl_grain_ape }
 			if = {
-				limit = { var:tl_grain_ape < 100000000 }
-				change_variable = { name = tl_grain_ape add = 100000000 }
+				limit = { var:tl_grain_ape < 100000000000 }
+				change_variable = { name = tl_grain_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fish has_variable = tl_fish_ape }
 			if = {
-				limit = { var:tl_fish_ape < 100000000 }
-				change_variable = { name = tl_fish_ape add = 100000000 }
+				limit = { var:tl_fish_ape < 100000000000 }
+				change_variable = { name = tl_fish_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fabric has_variable = tl_fabric_ape }
 			if = {
-				limit = { var:tl_fabric_ape < 100000000 }
-				change_variable = { name = tl_fabric_ape add = 100000000 }
+				limit = { var:tl_fabric_ape < 100000000000 }
+				change_variable = { name = tl_fabric_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:wood has_variable = tl_wood_ape }
 			if = {
-				limit = { var:tl_wood_ape < 100000000 }
-				change_variable = { name = tl_wood_ape add = 100000000 }
+				limit = { var:tl_wood_ape < 100000000000 }
+				change_variable = { name = tl_wood_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:groceries has_variable = tl_groceries_ape }
 			if = {
-				limit = { var:tl_groceries_ape < 100000000 }
-				change_variable = { name = tl_groceries_ape add = 100000000 }
+				limit = { var:tl_groceries_ape < 100000000000 }
+				change_variable = { name = tl_groceries_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:clothes has_variable = tl_clothes_ape }
 			if = {
-				limit = { var:tl_clothes_ape < 100000000 }
-				change_variable = { name = tl_clothes_ape add = 100000000 }
+				limit = { var:tl_clothes_ape < 100000000000 }
+				change_variable = { name = tl_clothes_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:furniture has_variable = tl_furniture_ape }
 			if = {
-				limit = { var:tl_furniture_ape < 100000000 }
-				change_variable = { name = tl_furniture_ape add = 100000000 }
+				limit = { var:tl_furniture_ape < 100000000000 }
+				change_variable = { name = tl_furniture_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:paper has_variable = tl_paper_ape }
 			if = {
-				limit = { var:tl_paper_ape < 100000000 }
-				change_variable = { name = tl_paper_ape add = 100000000 }
+				limit = { var:tl_paper_ape < 100000000000 }
+				change_variable = { name = tl_paper_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:services has_variable = tl_services_ape }
 			if = {
-				limit = { var:tl_services_ape < 100000000 }
-				change_variable = { name = tl_services_ape add = 100000000 }
+				limit = { var:tl_services_ape < 100000000000 }
+				change_variable = { name = tl_services_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:transportation has_variable = tl_transportation_ape }
 			if = {
-				limit = { var:tl_transportation_ape < 100000000 }
-				change_variable = { name = tl_transportation_ape add = 100000000 }
+				limit = { var:tl_transportation_ape < 100000000000 }
+				change_variable = { name = tl_transportation_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:electricity has_variable = tl_electricity_ape }
 			if = {
-				limit = { var:tl_electricity_ape < 100000000 }
-				change_variable = { name = tl_electricity_ape add = 100000000 }
+				limit = { var:tl_electricity_ape < 100000000000 }
+				change_variable = { name = tl_electricity_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:merchant_marine has_variable = tl_merchant_marine_ape }
 			if = {
-				limit = { var:tl_merchant_marine_ape < 100000000 }
-				change_variable = { name = tl_merchant_marine_ape add = 100000000 }
+				limit = { var:tl_merchant_marine_ape < 100000000000 }
+				change_variable = { name = tl_merchant_marine_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:clippers has_variable = tl_clippers_ape }
 			if = {
-				limit = { var:tl_clippers_ape < 100000000 }
-				change_variable = { name = tl_clippers_ape add = 100000000 }
+				limit = { var:tl_clippers_ape < 100000000000 }
+				change_variable = { name = tl_clippers_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:steamers has_variable = tl_steamers_ape }
 			if = {
-				limit = { var:tl_steamers_ape < 100000000 }
-				change_variable = { name = tl_steamers_ape add = 100000000 }
+				limit = { var:tl_steamers_ape < 100000000000 }
+				change_variable = { name = tl_steamers_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:silk has_variable = tl_silk_ape }
 			if = {
-				limit = { var:tl_silk_ape < 100000000 }
-				change_variable = { name = tl_silk_ape add = 100000000 }
+				limit = { var:tl_silk_ape < 100000000000 }
+				change_variable = { name = tl_silk_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:dye has_variable = tl_dye_ape }
 			if = {
-				limit = { var:tl_dye_ape < 100000000 }
-				change_variable = { name = tl_dye_ape add = 100000000 }
+				limit = { var:tl_dye_ape < 100000000000 }
+				change_variable = { name = tl_dye_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:sulfur has_variable = tl_sulfur_ape }
 			if = {
-				limit = { var:tl_sulfur_ape < 100000000 }
-				change_variable = { name = tl_sulfur_ape add = 100000000 }
+				limit = { var:tl_sulfur_ape < 100000000000 }
+				change_variable = { name = tl_sulfur_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:coal has_variable = tl_coal_ape }
 			if = {
-				limit = { var:tl_coal_ape < 100000000 }
-				change_variable = { name = tl_coal_ape add = 100000000 }
+				limit = { var:tl_coal_ape < 100000000000 }
+				change_variable = { name = tl_coal_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:iron has_variable = tl_iron_ape }
 			if = {
-				limit = { var:tl_iron_ape < 100000000 }
-				change_variable = { name = tl_iron_ape add = 100000000 }
+				limit = { var:tl_iron_ape < 100000000000 }
+				change_variable = { name = tl_iron_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:lead has_variable = tl_lead_ape }
 			if = {
-				limit = { var:tl_lead_ape < 100000000 }
-				change_variable = { name = tl_lead_ape add = 100000000 }
+				limit = { var:tl_lead_ape < 100000000000 }
+				change_variable = { name = tl_lead_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:copper has_variable = tl_copper_ape }
 			if = {
-				limit = { var:tl_copper_ape < 100000000 }
-				change_variable = { name = tl_copper_ape add = 100000000 }
+				limit = { var:tl_copper_ape < 100000000000 }
+				change_variable = { name = tl_copper_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:hardwood has_variable = tl_hardwood_ape }
 			if = {
-				limit = { var:tl_hardwood_ape < 100000000 }
-				change_variable = { name = tl_hardwood_ape add = 100000000 }
+				limit = { var:tl_hardwood_ape < 100000000000 }
+				change_variable = { name = tl_hardwood_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:rubber has_variable = tl_rubber_ape }
 			if = {
-				limit = { var:tl_rubber_ape < 100000000 }
-				change_variable = { name = tl_rubber_ape add = 100000000 }
+				limit = { var:tl_rubber_ape < 100000000000 }
+				change_variable = { name = tl_rubber_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:oil has_variable = tl_oil_ape }
 			if = {
-				limit = { var:tl_oil_ape < 100000000 }
-				change_variable = { name = tl_oil_ape add = 100000000 }
+				limit = { var:tl_oil_ape < 100000000000 }
+				change_variable = { name = tl_oil_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:engines has_variable = tl_engines_ape }
 			if = {
-				limit = { var:tl_engines_ape < 100000000 }
-				change_variable = { name = tl_engines_ape add = 100000000 }
+				limit = { var:tl_engines_ape < 100000000000 }
+				change_variable = { name = tl_engines_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:steel has_variable = tl_steel_ape }
 			if = {
-				limit = { var:tl_steel_ape < 100000000 }
-				change_variable = { name = tl_steel_ape add = 100000000 }
+				limit = { var:tl_steel_ape < 100000000000 }
+				change_variable = { name = tl_steel_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:glass has_variable = tl_glass_ape }
 			if = {
-				limit = { var:tl_glass_ape < 100000000 }
-				change_variable = { name = tl_glass_ape add = 100000000 }
+				limit = { var:tl_glass_ape < 100000000000 }
+				change_variable = { name = tl_glass_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fertilizer has_variable = tl_fertilizer_ape }
 			if = {
-				limit = { var:tl_fertilizer_ape < 100000000 }
-				change_variable = { name = tl_fertilizer_ape add = 100000000 }
+				limit = { var:tl_fertilizer_ape < 100000000000 }
+				change_variable = { name = tl_fertilizer_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tools has_variable = tl_tools_ape }
 			if = {
-				limit = { var:tl_tools_ape < 100000000 }
-				change_variable = { name = tl_tools_ape add = 100000000 }
+				limit = { var:tl_tools_ape < 100000000000 }
+				change_variable = { name = tl_tools_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:explosives has_variable = tl_explosives_ape }
 			if = {
-				limit = { var:tl_explosives_ape < 100000000 }
-				change_variable = { name = tl_explosives_ape add = 100000000 }
+				limit = { var:tl_explosives_ape < 100000000000 }
+				change_variable = { name = tl_explosives_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:porcelain has_variable = tl_porcelain_ape }
 			if = {
-				limit = { var:tl_porcelain_ape < 100000000 }
-				change_variable = { name = tl_porcelain_ape add = 100000000 }
+				limit = { var:tl_porcelain_ape < 100000000000 }
+				change_variable = { name = tl_porcelain_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:meat has_variable = tl_meat_ape }
 			if = {
-				limit = { var:tl_meat_ape < 100000000 }
-				change_variable = { name = tl_meat_ape add = 100000000 }
+				limit = { var:tl_meat_ape < 100000000000 }
+				change_variable = { name = tl_meat_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fruit has_variable = tl_fruit_ape }
 			if = {
-				limit = { var:tl_fruit_ape < 100000000 }
-				change_variable = { name = tl_fruit_ape add = 100000000 }
+				limit = { var:tl_fruit_ape < 100000000000 }
+				change_variable = { name = tl_fruit_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:liquor has_variable = tl_liquor_ape }
 			if = {
-				limit = { var:tl_liquor_ape < 100000000 }
-				change_variable = { name = tl_liquor_ape add = 100000000 }
+				limit = { var:tl_liquor_ape < 100000000000 }
+				change_variable = { name = tl_liquor_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:wine has_variable = tl_wine_ape }
 			if = {
-				limit = { var:tl_wine_ape < 100000000 }
-				change_variable = { name = tl_wine_ape add = 100000000 }
+				limit = { var:tl_wine_ape < 100000000000 }
+				change_variable = { name = tl_wine_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tea has_variable = tl_tea_ape }
 			if = {
-				limit = { var:tl_tea_ape < 100000000 }
-				change_variable = { name = tl_tea_ape add = 100000000 }
+				limit = { var:tl_tea_ape < 100000000000 }
+				change_variable = { name = tl_tea_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:coffee has_variable = tl_coffee_ape }
 			if = {
-				limit = { var:tl_coffee_ape < 100000000 }
-				change_variable = { name = tl_coffee_ape add = 100000000 }
+				limit = { var:tl_coffee_ape < 100000000000 }
+				change_variable = { name = tl_coffee_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:sugar has_variable = tl_sugar_ape }
 			if = {
-				limit = { var:tl_sugar_ape < 100000000 }
-				change_variable = { name = tl_sugar_ape add = 100000000 }
+				limit = { var:tl_sugar_ape < 100000000000 }
+				change_variable = { name = tl_sugar_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:tobacco has_variable = tl_tobacco_ape }
 			if = {
-				limit = { var:tl_tobacco_ape < 100000000 }
-				change_variable = { name = tl_tobacco_ape add = 100000000 }
+				limit = { var:tl_tobacco_ape < 100000000000 }
+				change_variable = { name = tl_tobacco_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:opium has_variable = tl_opium_ape }
 			if = {
-				limit = { var:tl_opium_ape < 100000000 }
-				change_variable = { name = tl_opium_ape add = 100000000 }
+				limit = { var:tl_opium_ape < 100000000000 }
+				change_variable = { name = tl_opium_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:automobiles has_variable = tl_automobiles_ape }
 			if = {
-				limit = { var:tl_automobiles_ape < 100000000 }
-				change_variable = { name = tl_automobiles_ape add = 100000000 }
+				limit = { var:tl_automobiles_ape < 100000000000 }
+				change_variable = { name = tl_automobiles_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:telephones has_variable = tl_telephones_ape }
 			if = {
-				limit = { var:tl_telephones_ape < 100000000 }
-				change_variable = { name = tl_telephones_ape add = 100000000 }
+				limit = { var:tl_telephones_ape < 100000000000 }
+				change_variable = { name = tl_telephones_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:radios has_variable = tl_radios_ape }
 			if = {
-				limit = { var:tl_radios_ape < 100000000 }
-				change_variable = { name = tl_radios_ape add = 100000000 }
+				limit = { var:tl_radios_ape < 100000000000 }
+				change_variable = { name = tl_radios_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_clothes has_variable = tl_luxury_clothes_ape }
 			if = {
-				limit = { var:tl_luxury_clothes_ape < 100000000 }
-				change_variable = { name = tl_luxury_clothes_ape add = 100000000 }
+				limit = { var:tl_luxury_clothes_ape < 100000000000 }
+				change_variable = { name = tl_luxury_clothes_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_furniture has_variable = tl_luxury_furniture_ape }
 			if = {
-				limit = { var:tl_luxury_furniture_ape < 100000000 }
-				change_variable = { name = tl_luxury_furniture_ape add = 100000000 }
+				limit = { var:tl_luxury_furniture_ape < 100000000000 }
+				change_variable = { name = tl_luxury_furniture_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:gold has_variable = tl_gold_ape }
 			if = {
-				limit = { var:tl_gold_ape < 100000000 }
-				change_variable = { name = tl_gold_ape add = 100000000 }
+				limit = { var:tl_gold_ape < 100000000000 }
+				change_variable = { name = tl_gold_ape add = 100000000000 }
 			}
 		}
 		if = {
 			limit = { scope:g = g:fine_art has_variable = tl_fine_art_ape }
 			if = {
-				limit = { var:tl_fine_art_ape < 100000000 }
-				change_variable = { name = tl_fine_art_ape add = 100000000 }
+				limit = { var:tl_fine_art_ape < 100000000000 }
+				change_variable = { name = tl_fine_art_ape add = 100000000000 }
+			}
+		}
+	}
+}
+
+# tl_settings_apply: var:tl_int_lvl 1..4 cost cap 0.5 / 1 / 2 / 5 %, 5 toggle Raise, 6 toggle export advice
+tl_settings_apply = {
+	if = {
+		limit = { NOT = { has_variable = tl_set } }
+		set_variable = { name = tl_set value = 0 }
+	}
+	if = {
+		limit = { var:tl_int_lvl >= 1 var:tl_int_lvl <= 4 }
+		set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }
+		change_variable = { name = tl_set subtract = var:tl_int_dir }
+		if = {
+			limit = { var:tl_int_lvl = 1 }
+			change_variable = { name = tl_set add = 1 }
+		}
+		if = {
+			limit = { var:tl_int_lvl = 3 }
+			change_variable = { name = tl_set add = 2 }
+		}
+		if = {
+			limit = { var:tl_int_lvl = 4 }
+			change_variable = { name = tl_set add = 3 }
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 5 }
+		set_variable = { name = tl_int_dir value = { value = var:tl_set divide = 4 floor = yes modulo = 2 } }
+		if = {
+			limit = { var:tl_int_dir = 1 }
+			change_variable = { name = tl_set subtract = 4 }
+		}
+		else = {
+			change_variable = { name = tl_set add = 4 }
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 6 }
+		set_variable = { name = tl_int_dir value = { value = var:tl_set divide = 8 floor = yes modulo = 2 } }
+		if = {
+			limit = { var:tl_int_dir = 1 }
+			change_variable = { name = tl_set subtract = 8 }
+		}
+		else = {
+			change_variable = { name = tl_set add = 8 }
+		}
+	}
+}
+
+# tl_mute_apply: toggle the mute of one good (var:tl_int_lvl = its index in the goods list of generate.py)
+tl_mute_apply = {
+	if = {
+		limit = { var:tl_int_lvl = 0 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ammunition } } }
+			add_to_variable_list = { name = tl_mute_list target = g:ammunition }
+			if = {
+				limit = { has_variable = tl_ammunition_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ammunition_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_ammunition_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ammunition_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:ammunition }
+			if = {
+				limit = { has_variable = tl_ammunition_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ammunition_api < 100000000000 }
+					change_variable = { name = tl_ammunition_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_ammunition_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ammunition_ape < 100000000000 }
+					change_variable = { name = tl_ammunition_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 1 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:small_arms } } }
+			add_to_variable_list = { name = tl_mute_list target = g:small_arms }
+			if = {
+				limit = { has_variable = tl_small_arms_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_small_arms_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_small_arms_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_small_arms_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:small_arms }
+			if = {
+				limit = { has_variable = tl_small_arms_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_small_arms_api < 100000000000 }
+					change_variable = { name = tl_small_arms_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_small_arms_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_small_arms_ape < 100000000000 }
+					change_variable = { name = tl_small_arms_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 2 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:artillery } } }
+			add_to_variable_list = { name = tl_mute_list target = g:artillery }
+			if = {
+				limit = { has_variable = tl_artillery_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_artillery_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_artillery_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_artillery_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:artillery }
+			if = {
+				limit = { has_variable = tl_artillery_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_artillery_api < 100000000000 }
+					change_variable = { name = tl_artillery_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_artillery_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_artillery_ape < 100000000000 }
+					change_variable = { name = tl_artillery_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 3 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tanks } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tanks }
+			if = {
+				limit = { has_variable = tl_tanks_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tanks_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tanks_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tanks_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tanks }
+			if = {
+				limit = { has_variable = tl_tanks_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tanks_api < 100000000000 }
+					change_variable = { name = tl_tanks_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tanks_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tanks_ape < 100000000000 }
+					change_variable = { name = tl_tanks_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 4 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:aeroplanes } } }
+			add_to_variable_list = { name = tl_mute_list target = g:aeroplanes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_aeroplanes_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_aeroplanes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_aeroplanes_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:aeroplanes }
+			if = {
+				limit = { has_variable = tl_aeroplanes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_aeroplanes_api < 100000000000 }
+					change_variable = { name = tl_aeroplanes_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_aeroplanes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_aeroplanes_ape < 100000000000 }
+					change_variable = { name = tl_aeroplanes_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 5 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:manowars } } }
+			add_to_variable_list = { name = tl_mute_list target = g:manowars }
+			if = {
+				limit = { has_variable = tl_manowars_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_manowars_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_manowars_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_manowars_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:manowars }
+			if = {
+				limit = { has_variable = tl_manowars_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_manowars_api < 100000000000 }
+					change_variable = { name = tl_manowars_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_manowars_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_manowars_ape < 100000000000 }
+					change_variable = { name = tl_manowars_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 6 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ironclads } } }
+			add_to_variable_list = { name = tl_mute_list target = g:ironclads }
+			if = {
+				limit = { has_variable = tl_ironclads_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ironclads_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_ironclads_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ironclads_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:ironclads }
+			if = {
+				limit = { has_variable = tl_ironclads_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ironclads_api < 100000000000 }
+					change_variable = { name = tl_ironclads_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_ironclads_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ironclads_ape < 100000000000 }
+					change_variable = { name = tl_ironclads_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 7 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:grain } } }
+			add_to_variable_list = { name = tl_mute_list target = g:grain }
+			if = {
+				limit = { has_variable = tl_grain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_grain_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_grain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_grain_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:grain }
+			if = {
+				limit = { has_variable = tl_grain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_grain_api < 100000000000 }
+					change_variable = { name = tl_grain_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_grain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_grain_ape < 100000000000 }
+					change_variable = { name = tl_grain_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 8 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fish } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fish }
+			if = {
+				limit = { has_variable = tl_fish_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fish_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fish_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fish_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fish }
+			if = {
+				limit = { has_variable = tl_fish_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fish_api < 100000000000 }
+					change_variable = { name = tl_fish_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fish_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fish_ape < 100000000000 }
+					change_variable = { name = tl_fish_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 9 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fabric } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fabric }
+			if = {
+				limit = { has_variable = tl_fabric_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fabric_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fabric_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fabric_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fabric }
+			if = {
+				limit = { has_variable = tl_fabric_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fabric_api < 100000000000 }
+					change_variable = { name = tl_fabric_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fabric_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fabric_ape < 100000000000 }
+					change_variable = { name = tl_fabric_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 10 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wood } } }
+			add_to_variable_list = { name = tl_mute_list target = g:wood }
+			if = {
+				limit = { has_variable = tl_wood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wood_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_wood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wood_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:wood }
+			if = {
+				limit = { has_variable = tl_wood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wood_api < 100000000000 }
+					change_variable = { name = tl_wood_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_wood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wood_ape < 100000000000 }
+					change_variable = { name = tl_wood_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 11 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:groceries } } }
+			add_to_variable_list = { name = tl_mute_list target = g:groceries }
+			if = {
+				limit = { has_variable = tl_groceries_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_groceries_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_groceries_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_groceries_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:groceries }
+			if = {
+				limit = { has_variable = tl_groceries_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_groceries_api < 100000000000 }
+					change_variable = { name = tl_groceries_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_groceries_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_groceries_ape < 100000000000 }
+					change_variable = { name = tl_groceries_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 12 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clothes } } }
+			add_to_variable_list = { name = tl_mute_list target = g:clothes }
+			if = {
+				limit = { has_variable = tl_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clothes_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clothes_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:clothes }
+			if = {
+				limit = { has_variable = tl_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clothes_api < 100000000000 }
+					change_variable = { name = tl_clothes_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clothes_ape < 100000000000 }
+					change_variable = { name = tl_clothes_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 13 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:furniture } } }
+			add_to_variable_list = { name = tl_mute_list target = g:furniture }
+			if = {
+				limit = { has_variable = tl_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_furniture_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_furniture_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:furniture }
+			if = {
+				limit = { has_variable = tl_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_furniture_api < 100000000000 }
+					change_variable = { name = tl_furniture_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_furniture_ape < 100000000000 }
+					change_variable = { name = tl_furniture_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 14 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:paper } } }
+			add_to_variable_list = { name = tl_mute_list target = g:paper }
+			if = {
+				limit = { has_variable = tl_paper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_paper_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_paper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_paper_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:paper }
+			if = {
+				limit = { has_variable = tl_paper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_paper_api < 100000000000 }
+					change_variable = { name = tl_paper_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_paper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_paper_ape < 100000000000 }
+					change_variable = { name = tl_paper_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 15 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:services } } }
+			add_to_variable_list = { name = tl_mute_list target = g:services }
+			if = {
+				limit = { has_variable = tl_services_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_services_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_services_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_services_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:services }
+			if = {
+				limit = { has_variable = tl_services_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_services_api < 100000000000 }
+					change_variable = { name = tl_services_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_services_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_services_ape < 100000000000 }
+					change_variable = { name = tl_services_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 16 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:transportation } } }
+			add_to_variable_list = { name = tl_mute_list target = g:transportation }
+			if = {
+				limit = { has_variable = tl_transportation_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_transportation_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_transportation_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_transportation_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:transportation }
+			if = {
+				limit = { has_variable = tl_transportation_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_transportation_api < 100000000000 }
+					change_variable = { name = tl_transportation_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_transportation_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_transportation_ape < 100000000000 }
+					change_variable = { name = tl_transportation_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 17 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:electricity } } }
+			add_to_variable_list = { name = tl_mute_list target = g:electricity }
+			if = {
+				limit = { has_variable = tl_electricity_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_electricity_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_electricity_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_electricity_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:electricity }
+			if = {
+				limit = { has_variable = tl_electricity_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_electricity_api < 100000000000 }
+					change_variable = { name = tl_electricity_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_electricity_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_electricity_ape < 100000000000 }
+					change_variable = { name = tl_electricity_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 18 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:merchant_marine } } }
+			add_to_variable_list = { name = tl_mute_list target = g:merchant_marine }
+			if = {
+				limit = { has_variable = tl_merchant_marine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_merchant_marine_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_merchant_marine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_merchant_marine_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:merchant_marine }
+			if = {
+				limit = { has_variable = tl_merchant_marine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_merchant_marine_api < 100000000000 }
+					change_variable = { name = tl_merchant_marine_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_merchant_marine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_merchant_marine_ape < 100000000000 }
+					change_variable = { name = tl_merchant_marine_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 19 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clippers } } }
+			add_to_variable_list = { name = tl_mute_list target = g:clippers }
+			if = {
+				limit = { has_variable = tl_clippers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clippers_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_clippers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clippers_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:clippers }
+			if = {
+				limit = { has_variable = tl_clippers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clippers_api < 100000000000 }
+					change_variable = { name = tl_clippers_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_clippers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clippers_ape < 100000000000 }
+					change_variable = { name = tl_clippers_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 20 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steamers } } }
+			add_to_variable_list = { name = tl_mute_list target = g:steamers }
+			if = {
+				limit = { has_variable = tl_steamers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steamers_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_steamers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steamers_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:steamers }
+			if = {
+				limit = { has_variable = tl_steamers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steamers_api < 100000000000 }
+					change_variable = { name = tl_steamers_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_steamers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steamers_ape < 100000000000 }
+					change_variable = { name = tl_steamers_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 21 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:silk } } }
+			add_to_variable_list = { name = tl_mute_list target = g:silk }
+			if = {
+				limit = { has_variable = tl_silk_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_silk_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_silk_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_silk_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:silk }
+			if = {
+				limit = { has_variable = tl_silk_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_silk_api < 100000000000 }
+					change_variable = { name = tl_silk_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_silk_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_silk_ape < 100000000000 }
+					change_variable = { name = tl_silk_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 22 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:dye } } }
+			add_to_variable_list = { name = tl_mute_list target = g:dye }
+			if = {
+				limit = { has_variable = tl_dye_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_dye_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_dye_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_dye_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:dye }
+			if = {
+				limit = { has_variable = tl_dye_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_dye_api < 100000000000 }
+					change_variable = { name = tl_dye_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_dye_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_dye_ape < 100000000000 }
+					change_variable = { name = tl_dye_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 23 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sulfur } } }
+			add_to_variable_list = { name = tl_mute_list target = g:sulfur }
+			if = {
+				limit = { has_variable = tl_sulfur_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sulfur_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_sulfur_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sulfur_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:sulfur }
+			if = {
+				limit = { has_variable = tl_sulfur_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sulfur_api < 100000000000 }
+					change_variable = { name = tl_sulfur_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_sulfur_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sulfur_ape < 100000000000 }
+					change_variable = { name = tl_sulfur_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 24 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coal } } }
+			add_to_variable_list = { name = tl_mute_list target = g:coal }
+			if = {
+				limit = { has_variable = tl_coal_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coal_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_coal_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coal_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:coal }
+			if = {
+				limit = { has_variable = tl_coal_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coal_api < 100000000000 }
+					change_variable = { name = tl_coal_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_coal_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coal_ape < 100000000000 }
+					change_variable = { name = tl_coal_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 25 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:iron } } }
+			add_to_variable_list = { name = tl_mute_list target = g:iron }
+			if = {
+				limit = { has_variable = tl_iron_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_iron_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_iron_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_iron_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:iron }
+			if = {
+				limit = { has_variable = tl_iron_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_iron_api < 100000000000 }
+					change_variable = { name = tl_iron_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_iron_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_iron_ape < 100000000000 }
+					change_variable = { name = tl_iron_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 26 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:lead } } }
+			add_to_variable_list = { name = tl_mute_list target = g:lead }
+			if = {
+				limit = { has_variable = tl_lead_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_lead_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_lead_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_lead_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:lead }
+			if = {
+				limit = { has_variable = tl_lead_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_lead_api < 100000000000 }
+					change_variable = { name = tl_lead_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_lead_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_lead_ape < 100000000000 }
+					change_variable = { name = tl_lead_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 27 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:copper } } }
+			add_to_variable_list = { name = tl_mute_list target = g:copper }
+			if = {
+				limit = { has_variable = tl_copper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_copper_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_copper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_copper_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:copper }
+			if = {
+				limit = { has_variable = tl_copper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_copper_api < 100000000000 }
+					change_variable = { name = tl_copper_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_copper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_copper_ape < 100000000000 }
+					change_variable = { name = tl_copper_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 28 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:hardwood } } }
+			add_to_variable_list = { name = tl_mute_list target = g:hardwood }
+			if = {
+				limit = { has_variable = tl_hardwood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_hardwood_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_hardwood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_hardwood_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:hardwood }
+			if = {
+				limit = { has_variable = tl_hardwood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_hardwood_api < 100000000000 }
+					change_variable = { name = tl_hardwood_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_hardwood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_hardwood_ape < 100000000000 }
+					change_variable = { name = tl_hardwood_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 29 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:rubber } } }
+			add_to_variable_list = { name = tl_mute_list target = g:rubber }
+			if = {
+				limit = { has_variable = tl_rubber_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_rubber_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_rubber_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_rubber_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:rubber }
+			if = {
+				limit = { has_variable = tl_rubber_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_rubber_api < 100000000000 }
+					change_variable = { name = tl_rubber_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_rubber_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_rubber_ape < 100000000000 }
+					change_variable = { name = tl_rubber_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 30 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:oil } } }
+			add_to_variable_list = { name = tl_mute_list target = g:oil }
+			if = {
+				limit = { has_variable = tl_oil_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_oil_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_oil_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_oil_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:oil }
+			if = {
+				limit = { has_variable = tl_oil_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_oil_api < 100000000000 }
+					change_variable = { name = tl_oil_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_oil_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_oil_ape < 100000000000 }
+					change_variable = { name = tl_oil_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 31 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:engines } } }
+			add_to_variable_list = { name = tl_mute_list target = g:engines }
+			if = {
+				limit = { has_variable = tl_engines_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_engines_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_engines_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_engines_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:engines }
+			if = {
+				limit = { has_variable = tl_engines_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_engines_api < 100000000000 }
+					change_variable = { name = tl_engines_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_engines_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_engines_ape < 100000000000 }
+					change_variable = { name = tl_engines_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 32 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steel } } }
+			add_to_variable_list = { name = tl_mute_list target = g:steel }
+			if = {
+				limit = { has_variable = tl_steel_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steel_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_steel_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steel_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:steel }
+			if = {
+				limit = { has_variable = tl_steel_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steel_api < 100000000000 }
+					change_variable = { name = tl_steel_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_steel_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steel_ape < 100000000000 }
+					change_variable = { name = tl_steel_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 33 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:glass } } }
+			add_to_variable_list = { name = tl_mute_list target = g:glass }
+			if = {
+				limit = { has_variable = tl_glass_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_glass_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_glass_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_glass_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:glass }
+			if = {
+				limit = { has_variable = tl_glass_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_glass_api < 100000000000 }
+					change_variable = { name = tl_glass_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_glass_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_glass_ape < 100000000000 }
+					change_variable = { name = tl_glass_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 34 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fertilizer } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fertilizer }
+			if = {
+				limit = { has_variable = tl_fertilizer_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fertilizer_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fertilizer_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fertilizer_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fertilizer }
+			if = {
+				limit = { has_variable = tl_fertilizer_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fertilizer_api < 100000000000 }
+					change_variable = { name = tl_fertilizer_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fertilizer_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fertilizer_ape < 100000000000 }
+					change_variable = { name = tl_fertilizer_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 35 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tools } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tools }
+			if = {
+				limit = { has_variable = tl_tools_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tools_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tools_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tools_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tools }
+			if = {
+				limit = { has_variable = tl_tools_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tools_api < 100000000000 }
+					change_variable = { name = tl_tools_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tools_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tools_ape < 100000000000 }
+					change_variable = { name = tl_tools_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 36 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:explosives } } }
+			add_to_variable_list = { name = tl_mute_list target = g:explosives }
+			if = {
+				limit = { has_variable = tl_explosives_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_explosives_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_explosives_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_explosives_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:explosives }
+			if = {
+				limit = { has_variable = tl_explosives_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_explosives_api < 100000000000 }
+					change_variable = { name = tl_explosives_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_explosives_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_explosives_ape < 100000000000 }
+					change_variable = { name = tl_explosives_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 37 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:porcelain } } }
+			add_to_variable_list = { name = tl_mute_list target = g:porcelain }
+			if = {
+				limit = { has_variable = tl_porcelain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_porcelain_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_porcelain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_porcelain_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:porcelain }
+			if = {
+				limit = { has_variable = tl_porcelain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_porcelain_api < 100000000000 }
+					change_variable = { name = tl_porcelain_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_porcelain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_porcelain_ape < 100000000000 }
+					change_variable = { name = tl_porcelain_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 38 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:meat } } }
+			add_to_variable_list = { name = tl_mute_list target = g:meat }
+			if = {
+				limit = { has_variable = tl_meat_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_meat_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_meat_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_meat_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:meat }
+			if = {
+				limit = { has_variable = tl_meat_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_meat_api < 100000000000 }
+					change_variable = { name = tl_meat_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_meat_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_meat_ape < 100000000000 }
+					change_variable = { name = tl_meat_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 39 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fruit } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fruit }
+			if = {
+				limit = { has_variable = tl_fruit_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fruit_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fruit_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fruit_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fruit }
+			if = {
+				limit = { has_variable = tl_fruit_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fruit_api < 100000000000 }
+					change_variable = { name = tl_fruit_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fruit_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fruit_ape < 100000000000 }
+					change_variable = { name = tl_fruit_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 40 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:liquor } } }
+			add_to_variable_list = { name = tl_mute_list target = g:liquor }
+			if = {
+				limit = { has_variable = tl_liquor_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_liquor_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_liquor_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_liquor_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:liquor }
+			if = {
+				limit = { has_variable = tl_liquor_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_liquor_api < 100000000000 }
+					change_variable = { name = tl_liquor_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_liquor_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_liquor_ape < 100000000000 }
+					change_variable = { name = tl_liquor_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 41 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wine } } }
+			add_to_variable_list = { name = tl_mute_list target = g:wine }
+			if = {
+				limit = { has_variable = tl_wine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wine_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_wine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wine_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:wine }
+			if = {
+				limit = { has_variable = tl_wine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wine_api < 100000000000 }
+					change_variable = { name = tl_wine_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_wine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wine_ape < 100000000000 }
+					change_variable = { name = tl_wine_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 42 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tea } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tea }
+			if = {
+				limit = { has_variable = tl_tea_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tea_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tea_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tea_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tea }
+			if = {
+				limit = { has_variable = tl_tea_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tea_api < 100000000000 }
+					change_variable = { name = tl_tea_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tea_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tea_ape < 100000000000 }
+					change_variable = { name = tl_tea_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 43 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coffee } } }
+			add_to_variable_list = { name = tl_mute_list target = g:coffee }
+			if = {
+				limit = { has_variable = tl_coffee_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coffee_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_coffee_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coffee_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:coffee }
+			if = {
+				limit = { has_variable = tl_coffee_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coffee_api < 100000000000 }
+					change_variable = { name = tl_coffee_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_coffee_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coffee_ape < 100000000000 }
+					change_variable = { name = tl_coffee_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 44 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sugar } } }
+			add_to_variable_list = { name = tl_mute_list target = g:sugar }
+			if = {
+				limit = { has_variable = tl_sugar_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sugar_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_sugar_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sugar_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:sugar }
+			if = {
+				limit = { has_variable = tl_sugar_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sugar_api < 100000000000 }
+					change_variable = { name = tl_sugar_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_sugar_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sugar_ape < 100000000000 }
+					change_variable = { name = tl_sugar_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 45 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tobacco } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tobacco }
+			if = {
+				limit = { has_variable = tl_tobacco_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tobacco_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tobacco_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tobacco_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tobacco }
+			if = {
+				limit = { has_variable = tl_tobacco_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tobacco_api < 100000000000 }
+					change_variable = { name = tl_tobacco_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tobacco_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tobacco_ape < 100000000000 }
+					change_variable = { name = tl_tobacco_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 46 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:opium } } }
+			add_to_variable_list = { name = tl_mute_list target = g:opium }
+			if = {
+				limit = { has_variable = tl_opium_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_opium_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_opium_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_opium_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:opium }
+			if = {
+				limit = { has_variable = tl_opium_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_opium_api < 100000000000 }
+					change_variable = { name = tl_opium_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_opium_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_opium_ape < 100000000000 }
+					change_variable = { name = tl_opium_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 47 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:automobiles } } }
+			add_to_variable_list = { name = tl_mute_list target = g:automobiles }
+			if = {
+				limit = { has_variable = tl_automobiles_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_automobiles_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_automobiles_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_automobiles_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:automobiles }
+			if = {
+				limit = { has_variable = tl_automobiles_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_automobiles_api < 100000000000 }
+					change_variable = { name = tl_automobiles_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_automobiles_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_automobiles_ape < 100000000000 }
+					change_variable = { name = tl_automobiles_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 48 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:telephones } } }
+			add_to_variable_list = { name = tl_mute_list target = g:telephones }
+			if = {
+				limit = { has_variable = tl_telephones_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_telephones_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_telephones_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_telephones_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:telephones }
+			if = {
+				limit = { has_variable = tl_telephones_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_telephones_api < 100000000000 }
+					change_variable = { name = tl_telephones_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_telephones_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_telephones_ape < 100000000000 }
+					change_variable = { name = tl_telephones_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 49 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:radios } } }
+			add_to_variable_list = { name = tl_mute_list target = g:radios }
+			if = {
+				limit = { has_variable = tl_radios_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_radios_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_radios_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_radios_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:radios }
+			if = {
+				limit = { has_variable = tl_radios_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_radios_api < 100000000000 }
+					change_variable = { name = tl_radios_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_radios_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_radios_ape < 100000000000 }
+					change_variable = { name = tl_radios_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 50 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_clothes } } }
+			add_to_variable_list = { name = tl_mute_list target = g:luxury_clothes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_clothes_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_luxury_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_clothes_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:luxury_clothes }
+			if = {
+				limit = { has_variable = tl_luxury_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_clothes_api < 100000000000 }
+					change_variable = { name = tl_luxury_clothes_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_luxury_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_clothes_ape < 100000000000 }
+					change_variable = { name = tl_luxury_clothes_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 51 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_furniture } } }
+			add_to_variable_list = { name = tl_mute_list target = g:luxury_furniture }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_furniture_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_luxury_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_furniture_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:luxury_furniture }
+			if = {
+				limit = { has_variable = tl_luxury_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_furniture_api < 100000000000 }
+					change_variable = { name = tl_luxury_furniture_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_luxury_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_furniture_ape < 100000000000 }
+					change_variable = { name = tl_luxury_furniture_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 52 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:gold } } }
+			add_to_variable_list = { name = tl_mute_list target = g:gold }
+			if = {
+				limit = { has_variable = tl_gold_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_gold_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_gold_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_gold_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:gold }
+			if = {
+				limit = { has_variable = tl_gold_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_gold_api < 100000000000 }
+					change_variable = { name = tl_gold_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_gold_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_gold_ape < 100000000000 }
+					change_variable = { name = tl_gold_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 53 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fine_art } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fine_art }
+			if = {
+				limit = { has_variable = tl_fine_art_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fine_art_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fine_art_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fine_art_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fine_art }
+			if = {
+				limit = { has_variable = tl_fine_art_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fine_art_api < 100000000000 }
+					change_variable = { name = tl_fine_art_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fine_art_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fine_art_ape < 100000000000 }
+					change_variable = { name = tl_fine_art_ape add = 100000000000 }
+				}
 			}
 		}
 	}
@@ -23214,6 +25425,60 @@ tl_adv_good = {
 		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_cp multiply = 10000 } }
 		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_bverb multiply = 1000000 } }
 		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_bmode multiply = 10000000 } }
+		if = {
+			limit = { var:tl_ar_rec >= 0 }
+			set_variable = { name = tl_ar_key value = 2 }
+			change_variable = { name = tl_ar_key add = { value = var:tl_ar_blc multiply = 2 } }
+			change_variable = { name = tl_ar_key add = var:tl_ar_bkey }
+			if = {
+				limit = { var:tl_ar_bverb = 1 }
+				change_variable = { name = tl_ar_key add = 4 }
+			}
+			else_if = {
+				limit = { var:tl_ar_bverb = 2 }
+				change_variable = { name = tl_ar_key add = 8 }
+			}
+			if = {
+				limit = { var:tl_ar_bkey = 0 }
+				change_variable = { name = tl_adv_pk add = 1 }
+			}
+			else = {
+				change_variable = { name = tl_adv_pk add = 100 }
+			}
+		}
+		else = {
+			set_variable = { name = tl_ar_key value = 1 }
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							var:tl_ar_cm >= 10
+							var:tl_ar_cm < 20
+						}
+						var:tl_ar_cm = 99
+					}
+					OR = {
+						AND = {
+							var:tl_ar_cp >= 10
+							var:tl_ar_cp < 20
+						}
+						var:tl_ar_cp = 99
+					}
+					NOT = {
+						AND = {
+							var:tl_ar_cm = 99
+							var:tl_ar_cp = 99
+						}
+					}
+				}
+				set_variable = { name = tl_ar_key value = 0 }
+			}
+		}
+		if = {
+			limit = { var:tl_ae_muted = 1 }
+			set_variable = { name = tl_ar_key value = 99 }
+		}
+		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_key multiply = 1000000000 } }
 	}
 }
 
@@ -23355,11 +25620,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_ammunition_mute }
-			if = {
-				limit = { var:tl_ammunition_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:ammunition } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -23531,11 +25793,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_small_arms_mute }
-			if = {
-				limit = { var:tl_small_arms_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:small_arms } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -23707,11 +25966,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_artillery_mute }
-			if = {
-				limit = { var:tl_artillery_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:artillery } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -23883,11 +26139,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tanks_mute }
-			if = {
-				limit = { var:tl_tanks_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tanks } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -24059,11 +26312,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_aeroplanes_mute }
-			if = {
-				limit = { var:tl_aeroplanes_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:aeroplanes } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -24235,11 +26485,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_manowars_mute }
-			if = {
-				limit = { var:tl_manowars_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:manowars } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -24411,11 +26658,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_ironclads_mute }
-			if = {
-				limit = { var:tl_ironclads_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:ironclads } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -24587,11 +26831,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_grain_mute }
-			if = {
-				limit = { var:tl_grain_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:grain } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -24763,11 +27004,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fish_mute }
-			if = {
-				limit = { var:tl_fish_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fish } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -24939,11 +27177,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fabric_mute }
-			if = {
-				limit = { var:tl_fabric_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fabric } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -25115,11 +27350,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_wood_mute }
-			if = {
-				limit = { var:tl_wood_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:wood } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -25291,11 +27523,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_groceries_mute }
-			if = {
-				limit = { var:tl_groceries_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:groceries } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -25467,11 +27696,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_clothes_mute }
-			if = {
-				limit = { var:tl_clothes_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:clothes } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -25643,11 +27869,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_furniture_mute }
-			if = {
-				limit = { var:tl_furniture_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:furniture } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -25819,11 +28042,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_paper_mute }
-			if = {
-				limit = { var:tl_paper_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:paper } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -25995,11 +28215,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_services_mute }
-			if = {
-				limit = { var:tl_services_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:services } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -26171,11 +28388,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_transportation_mute }
-			if = {
-				limit = { var:tl_transportation_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:transportation } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -26347,11 +28561,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_electricity_mute }
-			if = {
-				limit = { var:tl_electricity_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:electricity } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -26523,11 +28734,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_merchant_marine_mute }
-			if = {
-				limit = { var:tl_merchant_marine_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:merchant_marine } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -26699,11 +28907,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_clippers_mute }
-			if = {
-				limit = { var:tl_clippers_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:clippers } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -26875,11 +29080,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_steamers_mute }
-			if = {
-				limit = { var:tl_steamers_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:steamers } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -27051,11 +29253,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_silk_mute }
-			if = {
-				limit = { var:tl_silk_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:silk } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -27227,11 +29426,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_dye_mute }
-			if = {
-				limit = { var:tl_dye_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:dye } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -27403,11 +29599,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_sulfur_mute }
-			if = {
-				limit = { var:tl_sulfur_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:sulfur } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -27579,11 +29772,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_coal_mute }
-			if = {
-				limit = { var:tl_coal_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:coal } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -27755,11 +29945,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_iron_mute }
-			if = {
-				limit = { var:tl_iron_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:iron } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -27931,11 +30118,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_lead_mute }
-			if = {
-				limit = { var:tl_lead_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:lead } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -28107,11 +30291,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_copper_mute }
-			if = {
-				limit = { var:tl_copper_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:copper } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -28283,11 +30464,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_hardwood_mute }
-			if = {
-				limit = { var:tl_hardwood_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:hardwood } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -28459,11 +30637,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_rubber_mute }
-			if = {
-				limit = { var:tl_rubber_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:rubber } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -28635,11 +30810,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_oil_mute }
-			if = {
-				limit = { var:tl_oil_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:oil } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -28811,11 +30983,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_engines_mute }
-			if = {
-				limit = { var:tl_engines_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:engines } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -28987,11 +31156,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_steel_mute }
-			if = {
-				limit = { var:tl_steel_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:steel } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -29163,11 +31329,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_glass_mute }
-			if = {
-				limit = { var:tl_glass_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:glass } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -29339,11 +31502,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fertilizer_mute }
-			if = {
-				limit = { var:tl_fertilizer_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fertilizer } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -29515,11 +31675,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tools_mute }
-			if = {
-				limit = { var:tl_tools_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tools } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -29691,11 +31848,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_explosives_mute }
-			if = {
-				limit = { var:tl_explosives_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:explosives } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -29867,11 +32021,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_porcelain_mute }
-			if = {
-				limit = { var:tl_porcelain_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:porcelain } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -30043,11 +32194,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_meat_mute }
-			if = {
-				limit = { var:tl_meat_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:meat } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -30219,11 +32367,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fruit_mute }
-			if = {
-				limit = { var:tl_fruit_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fruit } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -30395,11 +32540,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_liquor_mute }
-			if = {
-				limit = { var:tl_liquor_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:liquor } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -30571,11 +32713,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_wine_mute }
-			if = {
-				limit = { var:tl_wine_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:wine } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -30747,11 +32886,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tea_mute }
-			if = {
-				limit = { var:tl_tea_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tea } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -30923,11 +33059,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_coffee_mute }
-			if = {
-				limit = { var:tl_coffee_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:coffee } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -31099,11 +33232,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_sugar_mute }
-			if = {
-				limit = { var:tl_sugar_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:sugar } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -31275,11 +33405,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tobacco_mute }
-			if = {
-				limit = { var:tl_tobacco_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tobacco } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -31451,11 +33578,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_opium_mute }
-			if = {
-				limit = { var:tl_opium_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:opium } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -31627,11 +33751,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_automobiles_mute }
-			if = {
-				limit = { var:tl_automobiles_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:automobiles } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.04 }
@@ -31803,11 +33924,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_telephones_mute }
-			if = {
-				limit = { var:tl_telephones_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:telephones } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -31979,11 +34097,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_radios_mute }
-			if = {
-				limit = { var:tl_radios_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:radios } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -32155,11 +34270,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_luxury_clothes_mute }
-			if = {
-				limit = { var:tl_luxury_clothes_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_clothes } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -32331,11 +34443,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_luxury_furniture_mute }
-			if = {
-				limit = { var:tl_luxury_furniture_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_furniture } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -32507,11 +34616,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_gold_mute }
-			if = {
-				limit = { var:tl_gold_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:gold } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.04 }
@@ -32683,11 +34789,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fine_art_mute }
-			if = {
-				limit = { var:tl_fine_art_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fine_art } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.02 }
@@ -32791,25 +34894,38 @@ tl_fx04 = {
 
 # tl_adv_run (called once per generation-matched scan publish by tl_scan_end): pass 1 collects the costs of Test candidates, tl_adv_cap fixes the
 # total cap threshold, pass 2 decides, persists and logs. Settings read when set (default otherwise): tl_set_cap (fraction of weekly income, 0.01),
-# tl_set_raise (1 = Raise steps recommendable), tl_<g>_mute (> 0 muted).
+# tl_set = cap code (0 = 1 %, 1 = 0.5 %, 2 = 2 %, 3 = 5 %) + 4 x Raise on + 8 x export advice off (unset = 0: 1 %, Raise off, export on), and the player
+# variable list tl_mute_list (muted goods). Decoded with floor / modulo into the scratch tl_int_dir / tl_int_wk.
 tl_adv_run = {
 	if = {
 		limit = { has_variable = tl_scan_run exists = market }
 		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_int_dir value = 0 }
+		set_variable = { name = tl_int_wk value = 0 }
 		if = {
-			limit = { has_variable = tl_set_raise }
-			if = {
-				limit = { var:tl_set_raise > 0 }
-				set_variable = { name = tl_ae_raise_on value = 1 }
-			}
+			limit = { has_variable = tl_set }
+			set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }
+			set_variable = { name = tl_int_wk value = { value = var:tl_set divide = 4 floor = yes modulo = 2 } }
+		}
+		if = {
+			limit = { var:tl_int_wk = 1 }
+			set_variable = { name = tl_ae_raise_on value = 1 }
 		}
 		set_variable = { name = tl_ar_budget value = 0 }
 		if = {
 			limit = { has_variable = tl_inc }
 			set_variable = { name = tl_ar_budget value = var:tl_inc }
 			if = {
-				limit = { has_variable = tl_set_cap }
-				change_variable = { name = tl_ar_budget multiply = var:tl_set_cap }
+				limit = { var:tl_int_dir = 1 }
+				change_variable = { name = tl_ar_budget multiply = 0.005 }
+			}
+			else_if = {
+				limit = { var:tl_int_dir = 2 }
+				change_variable = { name = tl_ar_budget multiply = 0.02 }
+			}
+			else_if = {
+				limit = { var:tl_int_dir = 3 }
+				change_variable = { name = tl_ar_budget multiply = 0.05 }
 			}
 			else = {
 				change_variable = { name = tl_ar_budget multiply = 0.01 }
@@ -32820,10 +34936,10 @@ tl_adv_run = {
 		tl_fx04 = yes
 		tl_adv_cap = yes
 		set_variable = { name = tl_ar_pass value = 2 }
+		set_variable = { name = tl_adv_pk value = 0 }
 		tl_fx04 = yes
 		set_variable = { name = tl_adv_m value = var:tl_ar_mtot }
 		set_variable = { name = tl_adv_hid value = var:tl_ar_hid }
-		set_variable = { name = tl_adv_gen value = var:tl_scan_run }
 	}
 }
 
@@ -32839,10 +34955,6 @@ tl_hub_best = {
 tl_des_log = {
 }
 tl_gsplit = {
-}
-tl_mute_apply = {
-}
-tl_settings_apply = {
 }
 tl_fx07 = {
 }

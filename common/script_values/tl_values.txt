@@ -8580,11 +8580,11 @@ tl_gvf28 = {
 	value = tl_gvf22
 	modulo = 10
 }
-# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e8 of the pack)
+# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e11 of the pack)
 tl_gvf29 = {
 	value = 0
 	if = {
-		limit = { tl_gvf01 >= 100000000 }
+		limit = { tl_gvf01 >= 100000000000 }
 		value = 3
 	}
 	else_if = {
@@ -8708,11 +8708,11 @@ tl_svx11 = {
 	value = tl_svx05
 	modulo = 10
 }
-# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e8 of the pack)
+# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e11 of the pack)
 tl_svx12 = {
 	value = 0
 	if = {
-		limit = { tl_gvf02 >= 100000000 }
+		limit = { tl_gvf02 >= 100000000000 }
 		value = 3
 	}
 	else_if = {
@@ -8751,6 +8751,22 @@ tl_svx14 = {
 	}
 }
 
+# S2 2.5: Go count / Test count of the last advisor run (player variable tl_adv_pk = Go + 100 x Test)
+tl_svx15 = {
+	value = 0
+	every_country = {
+		limit = { is_player = yes has_variable = tl_adv_pk }
+		add = { value = var:tl_adv_pk modulo = 100 }
+	}
+}
+tl_svx16 = {
+	value = 0
+	every_country = {
+		limit = { is_player = yes has_variable = tl_adv_pk }
+		add = { value = var:tl_adv_pk divide = 100 floor = yes }
+	}
+}
+
 # S2 2.2: share of global exports / imports of the saved market-goods scope scope:tl_mg (see generate.py comment).
 tl_svx01 = {
 	value = 0
@@ -8762,9 +8778,3 @@ tl_svx02 = {
 }
 
 # ======== Reserved script-value names (stubs; GUI fallback fields per design 3.3 and later steps) ========
-tl_svx15 = {
-	value = 0
-}
-tl_svx16 = {
-	value = 0
-}

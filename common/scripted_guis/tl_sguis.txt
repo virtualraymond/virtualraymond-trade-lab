@@ -13843,3 +13843,19 @@ tl_intent = {
 		tl_stale_mark = yes
 	}
 }
+
+tl_set_chip = {
+	scope = country
+	effect = {
+		set_variable = { name = tl_int_lvl value = scope:k }
+		tl_settings_apply = yes
+	}
+}
+
+tl_mute_btn = {
+	scope = country
+	effect = {
+		set_variable = { name = tl_int_lvl value = scope:k }
+		tl_mute_apply = yes
+	}
+}
