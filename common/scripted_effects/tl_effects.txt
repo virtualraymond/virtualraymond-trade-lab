@@ -32554,6 +32554,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 1 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -33080,6 +33085,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 3 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -33606,6 +33616,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 5 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -34132,6 +34147,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 7 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -34658,6 +34678,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 9 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -35184,6 +35209,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 11 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -35710,6 +35740,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 13 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -36236,6 +36271,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 15 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -36762,6 +36802,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 17 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -37288,6 +37333,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 19 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -37814,6 +37864,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 21 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -38340,6 +38395,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 23 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -38866,6 +38926,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 25 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -39392,6 +39457,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 27 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -39918,6 +39988,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 29 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -40444,6 +40519,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 31 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -40970,6 +41050,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 33 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -41496,6 +41581,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 35 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -42022,6 +42112,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 37 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -42548,6 +42643,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 39 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -43074,6 +43174,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 41 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -43600,6 +43705,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 43 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -44126,6 +44236,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 45 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -44652,6 +44767,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 47 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -45178,6 +45298,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 49 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -45704,6 +45829,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 51 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -46230,6 +46360,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 53 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -46756,6 +46891,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 55 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -47282,6 +47422,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 57 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -47808,6 +47953,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 59 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -48334,6 +48484,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 61 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -48860,6 +49015,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 63 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -49386,6 +49546,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 65 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -49912,6 +50077,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 67 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -50438,6 +50608,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 69 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -50964,6 +51139,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 71 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -51490,6 +51670,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 73 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -52016,6 +52201,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 75 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -52542,6 +52732,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 77 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -53068,6 +53263,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 79 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -53594,6 +53794,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 81 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -54120,6 +54325,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 83 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -54646,6 +54856,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 85 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -55172,6 +55387,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 87 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -55698,6 +55918,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 89 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -56224,6 +56449,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 91 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -56750,6 +56980,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 93 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -57276,6 +57511,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 95 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -57802,6 +58042,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 97 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -58328,6 +58573,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 99 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -58854,6 +59104,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 101 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -59380,6 +59635,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 103 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -59906,6 +60166,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 105 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -60432,6 +60697,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_v2_myid value = 107 }
 			set_variable = { name = tl_ae_v2_muted value = var:tl_ae_muted }
 			set_variable = { name = tl_ae_v2_xoff value = var:tl_ar_xoff }
+			set_variable = { name = tl_ae_v2_nohub value = 0 }
+			if = {
+				limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }
+				set_variable = { name = tl_ae_v2_nohub value = 1 }
+			}
 			set_variable = { name = tl_ae_v2_L value = var:tl_ar_L }
 			set_variable = { name = tl_ae_v2_mat value = var:tl_v2_mat }
 			set_variable = { name = tl_ae_v2_budok value = 1 }
@@ -62320,6 +62590,10 @@ tl_adv_run = {
 		if = {
 			limit = { has_variable = tl_ae_v2_n }
 			remove_variable = tl_ae_v2_n
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_nohub }
+			remove_variable = tl_ae_v2_nohub
 		}
 		if = {
 			limit = { has_variable = tl_ae_v2_ntq }
@@ -64910,7 +65184,15 @@ tl_fx11 = {
 						var:tl_ae_v2_row = 10
 					}
 				}
-				set_variable = { name = tl_ae_v2_reason value = 25 }
+				if = {
+					limit = {
+						var:tl_ae_shortage > 0
+					}
+					set_variable = { name = tl_ae_v2_reason value = 25 }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_reason value = 29 }
+				}
 			}
 			else = {
 				if = {
@@ -66105,6 +66387,14 @@ tl_fx13 = {
 					var:tl_ae_v2_e0ok = 0
 				}
 				set_variable = { name = tl_ae_v2_R value = 32 }
+				if = {
+					limit = {
+						var:tl_ae_dirE = 0
+						var:tl_ae_shortage > 0
+						var:tl_ae_v2_nohub = 1
+					}
+					set_variable = { name = tl_ae_v2_snone value = 3 }
+				}
 			}
 			else = {
 				if = {
