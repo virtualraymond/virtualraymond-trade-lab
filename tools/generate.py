@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.0 21:30"
+BUILD = "S3 3.14.1 09:40"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -4264,10 +4264,10 @@ def gen_v2_effects():
     # A trade = one watched good x direction with volume > 0 and a known rate at its best hub (tl_<g>_bxi / bxe, hub index 1..HUBN);
     # its desirability D = trader revenue x traded quantity, revenue as v2's e0: imports mp - bpi - ir x P0, exports bpe - mp - er x P0.
     w = Out()
-    w.l("# tl_fx33 (S3 3.5.0 forecast v3): run start of pass 2: zero the per-hub table tl_ae_v2_hm/hi/hn/hc<1..%d> and insert every watched trade with volume > 0 (tl_fx30)" % HUBN)
+    w.l("# tl_fx33 (S3 3.5.0 forecast v3): run start of pass 2: zero the per-hub table tl_ae_v2_hm/hi/hn/hc (lowest side) and hs/hj/ht (S3 3.14.1 strongest side) <1..%d> and insert every watched trade with volume > 0 (tl_fx30)" % HUBN)
     w.o("tl_fx33")
     for k in range(1, HUBN + 1):
-        for f in ("hm", "hi", "hn", "hc"):
+        for f in ("hm", "hi", "hn", "hc", "hs", "hj", "ht"):
             w.l(sv("tl_ae_v2_%s%d" % (f, k), 0))
     for gi, g in enumerate(ALL):
         P = "tl_%s_" % g
@@ -4975,12 +4975,15 @@ def _v2_logs(w, g, d):
     # S3 3.5.0 forecast v3 inputs (tl_v2_check.py rebuilds the oracle's fc from them; wok/wk = weakest other trade at the hub from tl_fx31)
     ins += " fI=%s fE=%s fpin=%s fhok=%s fcap=%s fcapu=%s fwok=%s fwk=%s" % (f("tl_ae_v2_I", 2), f("tl_ae_v2_E", 2), f("tl_ae_v2_pin", 5), f("tl_ae_v2_hok", 0),
         f("tl_ae_v2_cap", 2), f("tl_ae_v2_capu", 2), f("tl_ae_v2_wok", 0), f("tl_ae_v2_wk", 4))
+    # S3 3.14.1 replacement risk: the strongest OTHER watched trade at the candidate's hub (fsok 1 = exists; tl_v2_check reads it as fc['strong'], lines without it = rule off)
+    ins += " fsok=%s fstr=%s" % (f("tl_ae_v2_sok", 0), f("tl_ae_v2_sk", 4))
     res = ("R=%s optA=%s optB=%s bl=%s brow=%s bvr=%s bImm=%s bTc=%s bTmin=%s bDn=%s bSett=%s bW=%s bbuy=%s bprod=%s btre=%s byc=%s al=%s ol=%s skey=%s" % (
         f("tl_ae_v2_R", 0), f("tl_ae_v2_optA", 0), f("tl_ae_v2_optB", 0), f("tl_ae_v2_b_l", 0), f("tl_ae_v2_b_row", 0), f("tl_ae_v2_bvr", 0),
         f("tl_ae_v2_b_Imm", 3), f("tl_ae_v2_b_Tc", 3), f("tl_ae_v2_b_Tmin", 3), f("tl_ae_v2_b_Dn", 3), f("tl_ae_v2_b_Sett", 3), f("tl_ae_v2_b_W", 3),
         f("tl_ae_v2_b_buyers", 3), f("tl_ae_v2_b_producers", 3), f("tl_ae_v2_b_treasury", 3), f("tl_ae_v2_b_yc", 3), f("tl_ae_v2_a_l", 0), f("tl_ae_v2_o_l", 0),
         f("tl_ae_v2_skey", 0)))
     res += " bsh=%s sun=%s snone=%s" % (f("tl_ae_v2_bsh", 0), f("tl_ae_v2_b_sun", 0), f("tl_ae_v2_snone", 0))   # S3 3.12.0 shortage hint
+    res += " brepl=%s" % f("tl_ae_v2_b_repl", 0)   # S3 3.14.1: the shown card's low end was lowered by the replacement risk (full hub, strong rival)
     w.l('debug_log = "tl SELFCHK %s %s %s %s | %s"' % (D, g, d, ins, res))
 
 

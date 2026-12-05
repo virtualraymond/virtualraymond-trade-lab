@@ -15,6 +15,7 @@ Effect names (all are reserved stubs in generate.py, filled here):
   tl_fx13 the good x direction driver
   tl_fx14 y_est (rounded)      tl_fx15 / tl_fx16 / tl_fx17 copy the candidate into record b (best) / a (option a) / o (option b)
   S3 3.5.0 forecast v3 (tl_v2.forecast_v3): tl_fx30 hub table of the weakest trades, tl_fx31 per-good forecast constants, tl_fx32 lots of one candidate
+  S3 3.14.1 replacement risk (tl_v2.shrink_repl): tl_fx30 also keeps the STRONGEST trades per hub (v2_hs / hj / ht), tl_fx31 reads the strongest other one (v2_sk), tl_fx34 sets v2_repl / v2_ryl
 """
 import math
 import os
@@ -35,7 +36,7 @@ FC_SHR_ITERS = 22    # review H04: bisection steps of the shrink (lots now <= SI
 
 # fields copied into the three records (b best, a option a, o option b); candidate fields are v2_c_<f>
 FIELDS = ["l", "row", "vr", "key", "e1", "D", "r1", "y", "yc", "yl", "yh", "kind", "Imm", "Tc", "Tc_lo", "Tc_hi", "Tmin", "inside",
-          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate", "short", "sun"]   # S3 3.12.0: shortage card, unsure (needs the shortage term)
+          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate", "short", "sun", "repl"]   # S3 3.12.0: shortage card, unsure (needs the shortage term); S3 3.14.1: replacement risk applied
 KEYCLAMP = 400000000
 DPK = 100         # S3 3.12.0 (review C03): price changes v2_dp / v2_dps / v2_sP are kept x DPK
 
@@ -142,7 +143,7 @@ def _classify():
     """rows 1-11 of plan 4.4. in v2_r1 (+ good constants). out v2_row v2_D v2_e1 v2_trd v2_y v2_rate"""
     b = S("v2_D", ("*", ("-", "r0", "v2_r1"), "P0")) + S("v2_e1", ("+", "v2_e0", "v2_D"))
     b += S("v2_trd", 0) + IF(GE("V0", "v2_tqh"), S("v2_trd", 1))
-    b += S("v2_y", 0) + S("v2_rate", 0) + S("v2_row", 11) + S("v2_sg1", 0) + S("v2_sg0", 0) + S("v2_sw1", 0)
+    b += S("v2_y", 0) + S("v2_rate", 0) + S("v2_row", 11) + S("v2_sg1", 0) + S("v2_sg0", 0) + S("v2_sw1", 0) + S("v2_repl", 0) + S("v2_ryl", 0)
     rows = []
     rows.append((AND(EQ("v2_trd", 1), LT("v2_e0", 0)), S("v2_row", 3)))
     # row 4: S3 3.5.1 shrink v3 (v2_smode = 1): all lots lost (v2_sall); otherwise the old test, traders lose money
@@ -186,6 +187,8 @@ def _money():
     r10 += IF(GT("shortage", 0), S("v2_s1", "v2_gap"), S("v2_s1", "v2_y")) + IF(LT("v2_s1", 0), S("v2_s1", 0))
     r10 += S("v2_yc", "v2_s1") + S("v2_yh", ("*", "v2_s1", 2))
     b += IF(EQ("v2_row", 4), r4, IF(EQ("v2_row", 5), r5, IF(EQ("v2_row", 7), r7, IF(EQ("v2_row", 8), r8, IF(EQ("v2_row", 10), r10, S("v2_kind", 0))))))
+    # S3 3.14.1 (tl_v2.money_candidate): replacement risk at a full hub lowers the low end of a shrinking / holding trade (rows 6, 7); downside only
+    b += S("v2_rpl", 0) + IF(AND(OR(EQ("v2_row", 6), EQ("v2_row", 7)), EQ("v2_repl", 1), LT("v2_ryl", "v2_yl")), S("v2_yl", "v2_ryl") + S("v2_rpl", 1))
     # shares and the without-forecast (trend is not applied to the shrinking rows 4 and 7)
     grow = _setset("v2_", [("sh1", V2.SH_GROW[0]), ("sh7", V2.SH_GROW[1]), ("sh13", V2.SH_GROW[2]), ("shs", V2.SH_GROW[3])])
     stop = _setset("v2_", [("sh1", V2.SH_STOP[0]), ("sh7", V2.SH_STOP[1]), ("sh13", V2.SH_STOP[2]), ("shs", V2.SH_STOP[3])])
@@ -285,7 +288,7 @@ def _dnin():
 @proc(FX["cand"], inputs=("v2_l", "v2_r1"))
 def _cand():
     """one candidate level: classify, money, verdict, keep the best / options / group reasons. in v2_l v2_r1"""
-    b = S("v2_fev", 0) + CALL(FX["classify"])
+    b = S("v2_fev", 0) + S("v2_rpl", 0) + CALL(FX["classify"])
     # rate of the candidate: c1 share (union share k for a tariff)
     mon = S("v2_c1", 1) + IF(GT("v2_r1", 0), S("v2_c1", "k")) + S("v2_u1", ("*", ("*", "v2_c1", "v2_r1"), "P0"))
     mon += CALL(FX["money"])
@@ -303,7 +306,7 @@ def _cand():
             + S("v2_c_kind", "v2_kind") + S("v2_c_Imm", "v2_Imm") + S("v2_c_Tc", "v2_Tc") + S("v2_c_Tc_lo", "v2_Tl") + S("v2_c_Tc_hi", "v2_Th")
             + S("v2_c_Tmin", "v2_Tmin") + S("v2_c_inside", "v2_inside") + S("v2_c_Dn", "v2_Dn") + S("v2_c_cost", "v2_cost")
             + S("v2_c_Sett", "v2_Sett") + S("v2_c_buyers", "v2_buyers") + S("v2_c_producers", "v2_producers")
-            + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate") + S("v2_c_short", "v2_short") + S("v2_c_sun", "v2_sun"))
+            + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate") + S("v2_c_short", "v2_short") + S("v2_c_sun", "v2_sun") + S("v2_c_repl", "v2_rpl"))
     track = []
     track += S("v2_grp", 0) + IF(LT("v2_r1", "r0"), S("v2_grp", 1))     # 1 = raise trade, 0 = reduce trade
     track += IF(EQ("v2_grp", 1), S("v2_anyr", 1), S("v2_anyd", 1))
@@ -366,12 +369,16 @@ def _pre():
 @proc(FX["fchub"], inputs=("v2_hv", "v2_hb", "v2_hid"))
 def _fchub():
     """insert one watched trade (D = v2_hv, best hub v2_hb 1..6, id v2_hid) into the per-hub table: lowest v2_hm<k> (id v2_hi<k>),
-    second lowest v2_hn<k>, count v2_hc<k>. The caller zeroes the table at the start of a run."""
+    second lowest v2_hn<k>, count v2_hc<k>. S3 3.14.1 (tl_v2.fc_hub_table): also the highest v2_hs<k> (id v2_hj<k>) and the second highest v2_ht<k>
+    (scratch like the others). The caller zeroes the table at the start of a run."""
     b = []
     for k in range(1, HUBN + 1):
         m, i, n, c = "v2_hm%d" % k, "v2_hi%d" % k, "v2_hn%d" % k, "v2_hc%d" % k
+        hs, hj, ht = "v2_hs%d" % k, "v2_hj%d" % k, "v2_ht%d" % k
         ins = chain([(OR(EQ(c, 0), LT("v2_hv", m)), IF(GE(c, 1), S(n, m)) + S(m, "v2_hv") + S(i, "v2_hid")),
                      (OR(EQ(c, 1), LT("v2_hv", n)), S(n, "v2_hv"))], [])
+        ins += chain([(OR(EQ(c, 0), GT("v2_hv", hs)), IF(GE(c, 1), S(ht, hs)) + S(hs, "v2_hv") + S(hj, "v2_hid")),
+                      (OR(EQ(c, 1), GT("v2_hv", ht)), S(ht, "v2_hv"))], [])
         b += IF(EQ("v2_hb", k), ins + S(c, ("+", c, 1)))
     return b
 
@@ -380,7 +387,7 @@ def _fchub():
 def _fcpre():
     """per-good constants of forecast v3: world price factor now v2_fw0 and the world price base v2_fbw = 0.75 pin / wf(I, E) (review H04: the
     probe tl_fx37 evaluates the price curves per lot count, so the one-lot slopes of earlier versions are gone), world term known for the shrink
-    v2_fsw, lots now v2_flt, speed v2_fsp (lots in 13 weeks), free capacity v2_ffr (whole v2_ffl), weakest other trade at the hub v2_wk (v2_wok 1 = exists).
+    v2_fsw, lots now v2_flt, speed v2_fsp (lots in 13 weeks), free capacity v2_ffr (whole v2_ffl), weakest other trade at the hub v2_wk (v2_wok 1 = exists), S3 3.14.1 strongest other trade at the hub v2_sk (v2_sok 1 = exists).
     Uses v2_g0, v2_bp0 (0.75 P0), v2_tq, V0."""
     # wf now = 1 + 0.75 g(I, E)  (>= 0.25)
     b = S("v2_gB", "v2_I") + S("v2_gS", "v2_E") + CALL(FX["g"]) + S("v2_fw0", ("+", ("*", "v2_gv", V2.BAND), 1))
@@ -390,11 +397,15 @@ def _fcpre():
     b += S("v2_flt", ("/", "V0", "v2_tq"))
     b += S("v2_fsp", ("*", "v2_cap", V2.FC_WEEKS / 10.0)) + FLOOR("v2_fsp", "v2_fsp")
     b += S("v2_ffr", ("-", "v2_cap", "v2_capu")) + FLOOR("v2_ffl", "v2_ffr")
-    b += S("v2_wok", 0) + S("v2_wk", 0)
+    b += S("v2_wok", 0) + S("v2_wk", 0) + S("v2_sok", 0) + S("v2_sk", 0)
     for k in range(1, HUBN + 1):
         m, i, n, c = "v2_hm%d" % k, "v2_hi%d" % k, "v2_hn%d" % k, "v2_hc%d" % k
+        hs, hj, ht = "v2_hs%d" % k, "v2_hj%d" % k, "v2_ht%d" % k
         b += IF(EQ("v2_hx", k), IF(EQ(i, "v2_myid"), IF(GE(c, 2), S("v2_wok", 1) + S("v2_wk", n)),
                                    IF(GE(c, 1), S("v2_wok", 1) + S("v2_wk", m))))
+        # S3 3.14.1 (tl_v2.fc_strongest): the strongest OTHER trade at the candidate's hub, v2_sok 1 = exists
+        b += IF(EQ("v2_hx", k), IF(EQ(hj, "v2_myid"), IF(GE(c, 2), S("v2_sok", 1) + S("v2_sk", ht)),
+                                   IF(GE(c, 1), S("v2_sok", 1) + S("v2_sk", hs))))
     b += S("v2_fw2", 0) + IF(GT("v2_wk", 0), S("v2_fw2", ("*", "v2_wk", V2.FC_STICKY)))
     return b
 
@@ -462,6 +473,11 @@ def _fcshr():
             + S("v2_zmo", 1) + CALL(FX["fcprobe"]) + IF(AND(LT("v2_r1", 0), OR(LE("v2_zk", 0), EQ("v2_fsw", 0))), [], IF(LE("v2_zk", 0), S("v2_sall", 1), _shr_search())))
     b += S("v2_y", ("*", ("*", "v2_zn", "v2_tq"), -1))
     b += IF(EQ("v2_sall", 1), S("v2_y", ("*", "V0", -1)))
+    # S3 3.14.1 (tl_v2.shrink_repl): replacement risk at a FULL hub (free capacity < 1): the strongest other trade has D >= 2 x max(D after, 0)
+    # -> v2_repl 1, v2_ryl = -min(V0, speed lots x tq) (the low end of the range loses lots, downside only)
+    b += S("v2_repl", 0) + S("v2_ryl", 0) + S("v2_frt", "v2_fD") + IF(LT("v2_frt", 0), S("v2_frt", 0)) + S("v2_frt", ("*", "v2_frt", V2.FC_STICKY))
+    b += IF(AND(EQ("v2_hok", 1), LT("v2_ffr", 1), EQ("v2_sok", 1), GE("v2_sk", "v2_frt")),
+            S("v2_repl", 1) + S("v2_ryl", ("*", "v2_fsp", "v2_tq")) + IF(GT("v2_ryl", "V0"), S("v2_ryl", "V0")) + S("v2_ryl", ("*", "v2_ryl", -1)))
     return b
 
 
@@ -634,7 +650,7 @@ def run_sim(inp, mode="trunc"):
 def fc_sim_inputs(sim, fc):
     """forecast v3 inputs as generate.py sets them: the hub table (zeroed, then one tl_fx30 call per watched trade) and the per-good fields"""
     for k in range(1, HUBN + 1):
-        for f in ("hm", "hi", "hn", "hc"):
+        for f in ("hm", "hi", "hn", "hc", "hs", "hj", "ht"):
             sim.setv("v2_%s%d" % (f, k), 0)
     for tid, hub, dd in fc.get('trades', []):
         sim.setv("v2_hv", dd)
@@ -646,9 +662,11 @@ def fc_sim_inputs(sim, fc):
 
 
 def fc_oracle(fc):
-    """the oracle's fc dict: weakest other trade from the same trade list"""
+    """the oracle's fc dict: weakest and (S3 3.14.1) strongest other trade from the same trade list"""
     o = dict(fc)
-    o['weak'] = V2.fc_weakest(V2.fc_hub_table(fc.get('trades', [])), fc.get('hx', 0), fc.get('myid', 0))
+    tab = V2.fc_hub_table(fc.get('trades', []))
+    o['weak'] = V2.fc_weakest(tab, fc.get('hx', 0), fc.get('myid', 0))
+    o['strong'] = V2.fc_strongest(tab, fc.get('hx', 0), fc.get('myid', 0))
     return o
 
 
@@ -666,7 +684,7 @@ def _check_defined():
     errs = []
     base = {"P0", "P", "B", "Sl", "V0", "r0", "dirE", "shortage", "G", "Gc", "prod", "k", "shortage", "v2_tq", "v2_muted", "v2_e0ok", "v2_e0", "v2_xoff", "v2_nohub", "v2_chg", "v2_pm",
             "v2_tr", "v2_mat", "v2_L", "v2_budok", "v2_bud"} | {"v2_rt%d" % l for l in range(7)} | {"v2_vl%d" % l for l in range(7)}
-    base |= {"v2_" + n for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid", "osh")} | {"v2_%s%d" % (f, k) for f in ("hm", "hi", "hn", "hc") for k in range(1, HUBN + 1)}
+    base |= {"v2_" + n for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid", "osh")} | {"v2_%s%d" % (f, k) for f in ("hm", "hi", "hn", "hc", "hs", "hj", "ht") for k in range(1, HUBN + 1)}
     # the driver's shortage name: generate.py sets v2_shortage from tl_ae_shortage (kept separate so the oracle harness owns it)
     out, errors = ir.check_defined(FX["drive"], base)
     out, errors = ir.check_defined(FX["fchub"], base | {"v2_hv", "v2_hb", "v2_hid"}, errors=errors)
@@ -715,6 +733,9 @@ def _rand_fc(rng, P0):
     for tid in rng.sample(range(1, 12), rng.randrange(0, 7)):
         trades.append((tid, rng.randrange(1, HUBN + 1), rng.choice([rng.uniform(-50, 300), 50.0, 0.0])))
     pin = P0 * (rng.uniform(0.5, 2.0) if rng.random() > 0.05 else 1.0 / (1 + 0.25 * -3.9))
+    _rs = random.Random(int(cap * 17 + pin * 3))   # S3 3.14.1: a strong rival (own stream, the other cases stay the same): D 100 .. 1500 at hub 1..3, in 35 % of the cases
+    if _rs.random() < 0.35:
+        trades.append((12, _rs.choice([1, 2, 3]), _rs.choice([_rs.uniform(100, 1500), 50.0, 150.0, 300.0])))
     _ro = random.Random(int(cap * 13 + pin * 7))   # S3 3.13.1 E3: opposite share, own stream
     return dict(I=rng.choice([0.0, 1.0, rng.uniform(0, 9000)]), E=rng.choice([0.0, 1.0, rng.uniform(0, 9000)]), pin=pin, hok=rng.choice([1, 1, 1, 0]),
                 cap=cap, capu=capu, hx=rng.choice([0, 1, 2, 3]), myid=rng.randrange(1, 12), trades=trades,
@@ -744,7 +765,7 @@ def compare(inp, mode="trunc"):
     if _same(o, r):
         if o['best'] is not None:
             bsim, bo = r['b'], o['best']
-            for fld, key in (("l", "level"), ("row", "row"), ("vr", "vr")):
+            for fld, key in (("l", "level"), ("row", "row"), ("vr", "vr"), ("repl", "repl")):
                 if int(round(bsim[fld])) != bo[key]:
                     return 'struct', "best %s %s != %s" % (fld, bsim[fld], bo[key])
             scale = max(abs(bo[k]) for k in ("buyers", "producers", "treasury", "Tc", "Imm", "Sett")) + 1.0
@@ -809,7 +830,7 @@ def fc_shrink_check(n=3000, seed=515, verbose=True):
     slope of 0 (only with tq = 0.001, not a game traded quantity). Returns (ok, border, round, resolution, bad, outcomes)."""
     rng = random.Random(seed)
     ok = border = rnd = bad = res = 0
-    kinds = {'shrink': 0, 'stop': 0, 'hold': 0}
+    kinds = {'shrink': 0, 'stop': 0, 'hold': 0, 'repl': 0, 'repl_border': 0}
 
     def res_o(e1, r1, P0, tq, B, S, V0, fo):
         lost, alll, _ = V2.shrink_v3(e1, r1, P0, tq, B, S, V0, fo)
@@ -837,6 +858,19 @@ def fc_shrink_check(n=3000, seed=515, verbose=True):
             want = res_o(e1, r1, P0, tq, B, S, V0, fo)
             same = lambda a, b: a[0] == b[0] and abs(a[1] - b[1]) <= 2e-5 * (1 + abs(b[1]))
             kinds['stop' if want[0] else ('hold' if want[1] == 0 else 'shrink')] += 1
+            # S3 3.14.1 replacement risk: flag and low-end volume change against tl_v2.shrink_repl (fc here has no shortage: shv 0)
+            gr = (int(round(sim.getf("v2_repl"))), sim.getf("v2_ryl"))
+            wr_ = V2.shrink_repl(e1, r1, tq, V0, fo)
+            wr = (0, 0.0) if wr_ is None else (1, wr_)
+            kinds['repl'] += wr[0]
+            if not (gr[0] == wr[0] and abs(gr[1] - wr[1]) <= 2e-5 * (1 + abs(wr[1]))):
+                nud = [V2.shrink_repl(e1 + x, r1, tq, V0, fo) for x in (0.0005, -0.0005, 0.0002 / tq, -0.0002 / tq)]
+                if any(((0, 0.0) if y is None else (1, y))[0] == gr[0] for y in nud):
+                    kinds['repl_border'] += 1
+                else:
+                    bad += 1
+                    if verbose:
+                        print("REPL MISMATCH sim %s oracle %s" % (gr, wr), dict(P0=P0, tq=tq, V0=V0, e1=e1, r1=r1, fc=fo))
             if same(got, want):
                 ok += 1
             elif any(same(got, res_o(e1 + x, r1, P0, tq, B, S, V0, fo)) for x in (0.0005, -0.0005, 0.0002 / tq, -0.0002 / tq,
@@ -1030,6 +1064,56 @@ def fc_knee_shrink_check(n=4000, seed=707, verbose=True):
     return ok, border, bad, old_diff
 
 
+def repl_inp(rng):
+    """S3 3.14.1: a cut of a traded import at a FULL hub with a strong rival: imports, traded, no shortage, the trade is kept after a cut (e0 high) or
+    shrinks, hub known and full, a rival of D 60 .. 1500 at the candidate's hub (sometimes none, a weak one, or the candidate's own trade only)"""
+    inp = _rand_inp(rng)
+    tq = inp['tq'] if inp['tq'] else 1.0
+    inp.update(dir='i', sh=0.0, muted=False, xoff=False, chg=False, V0=tq * rng.randrange(1, 60) + rng.choice([0.0, 0.0, 0.3 * tq]),
+               e0=rng.choice([rng.uniform(5, 40), rng.uniform(0, 10), rng.uniform(-3, 80)]), L=rng.choice([4, 5, 6, 3, 2]), tr=0.0)
+    inp['G'] = rng.choice([0.0, rng.uniform(0, 300), rng.uniform(50, 3000)])
+    fc = inp['fc']
+    cap = rng.choice([14.0, 55.0, 300.0])
+    hx = rng.choice([1, 2, 3])
+    trades = [t for t in fc['trades'] if t[0] not in (12, fc['myid'])][:4]
+    strong = rng.choice([rng.uniform(60, 1500), rng.uniform(60, 1500), 150.0, None, 30.0])
+    if strong is not None:
+        trades.append((12, hx, strong))
+    if rng.random() < 0.3:
+        trades.append((fc['myid'], hx, rng.uniform(0, 400)))     # the candidate's own trade is excluded from the rivals
+    fc.update(hok=1, cap=cap, capu=cap - rng.choice([0.0, 0.0, 0.5, 40.0]) if cap > 40.0 else cap, hx=hx, trades=trades)
+    fc['capu'] = max(fc['capu'], 0.0)
+    if rng.random() < 0.7:
+        fc['I'], fc['E'] = rng.uniform(500, 9000), rng.uniform(500, 9000)
+    return inp
+
+
+def repl_check(n=1500, seed=3150, verbose=True):
+    """S3 3.14.1: the replacement risk end to end (tl_fx31 strongest rival, tl_fx34 flag and low-end volume, tl_fx11 yl) against the oracle on inputs built to hit it.
+    Returns (bad, cases with repl on any candidate, cases with repl on the shown card, cases where the card is not Saves because of it)."""
+    rng = random.Random(seed)
+    bad = fired = shown = flipped = 0
+    for _ in range(n):
+        inp = repl_inp(rng)
+        kind, note = compare(inp)
+        if kind in ('num', 'struct'):
+            bad += 1
+            if verbose and bad <= 5:
+                print("REPL CASE MISMATCH", kind, note, {k: inp[k] for k in ('P0', 'B', 'S', 'V0', 'tq', 'L', 'e0', 'G')}, inp['fc'])
+        o = V2.evaluate_good(_oin(inp))
+        if any(m.get('repl') for m in o['cands'].values()):
+            fired += 1
+            shown += bool(o['best'] and o['best'].get('repl'))
+            # the same input without the rival: does a candidate that is Saves now lose it?
+            fo = _oin(inp)['fc']
+            o0 = V2.evaluate_good(dict(_oin(inp), fc=dict(fo, strong=None)))
+            flipped += any(m.get('repl') and m['vr'] != V2.V_SAVES and o0['cands'][l]['vr'] == V2.V_SAVES for l, m in o['cands'].items())
+    if verbose:
+        print("TL_V2_IR replacement risk, built cases: %d, mismatches %d, repl on a candidate in %d, on the shown card in %d, a Saves candidate stops being Saves in %d" % (
+            n, bad, fired, shown, flipped))
+    return bad, fired, shown, flipped
+
+
 def selftest(n=1500, seed=11, verbose=True):
     errs = _check_defined()
     assert not errs, errs[:5]
@@ -1043,9 +1127,13 @@ def selftest(n=1500, seed=11, verbose=True):
     assert kbad == 0, "forecast v3 knee mismatches %d" % kbad
     kbad = fc_knee_shrink_check(verbose=verbose)[2]
     assert kbad == 0, "forecast v3 knee shrink mismatches %d" % kbad
+    rbad, rfired = repl_check(verbose=verbose)[:2]
+    assert rbad == 0, "replacement risk mismatches %d" % rbad
+    assert rfired > 100, "the replacement risk fired in only %d built cases" % rfired
     rng = random.Random(seed)
     cnt = {'ok': 0, 'border': 0, 'num': 0, 'struct': 0}
     kinds = {}
+    nrepl = nreplbest = 0
     shown = 0
     for _ in range(n):
         inp = _rand_inp(rng)
@@ -1054,10 +1142,14 @@ def selftest(n=1500, seed=11, verbose=True):
         if kind in ('num', 'struct') and shown < 5:
             shown += 1
             print("MISMATCH", kind, note, {k: inp[k] for k in ('dir', 'P0', 'B', 'S', 'V0', 'tq', 'L', 'e0', 'sh', 'G')})
-        r = V2.evaluate_good(_oin(inp))['R']
+        eo = V2.evaluate_good(_oin(inp))
+        r = eo['R']
         kinds[r] = kinds.get(r, 0) + 1
+        nrepl += any(m.get('repl') for m in eo['cands'].values())
+        nreplbest += bool(eo['best'] and eo['best'].get('repl'))
     if verbose:
         print("TL_V2_IR cases %d: %s; oracle R histogram %s" % (n, cnt, dict(sorted(kinds.items()))))
+        print("TL_V2_IR replacement risk (S3 3.14.1): %d of %d cases have a candidate with the low end lowered (repl = 1), %d of them on the shown card" % (nrepl, n, nreplbest))
     return cnt['num'] + cnt['struct']
 
 

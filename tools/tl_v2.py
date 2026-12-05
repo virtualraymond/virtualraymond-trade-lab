@@ -157,10 +157,17 @@ def fc_room(d, P0, tq, B, S, I, E, pin, n):
 
 def fc_hub_table(trades):
     """trades: list of (id, hub, D) of the watched trades with volume > 0 (D = revenue x tq at the trade's best hub).
-    Returns {hub: [lowest D, id of lowest, second lowest D, count]} built in list order (strict < keeps the first)."""
+    Returns {hub: [lowest D, id of lowest, second lowest D, count, highest D, id of highest, second highest D]} built in list order (strict < / >
+    keeps the first). S3 3.14.1: the three highest-side fields feed the replacement risk of a cut at a full hub (fc_strongest)."""
     t = {}
     for tid, hub, d in trades:
-        e = t.setdefault(hub, [0.0, 0, 0.0, 0])
+        e = t.setdefault(hub, [0.0, 0, 0.0, 0, 0.0, 0, 0.0])
+        if e[3] == 0 or d > e[4]:
+            if e[3] >= 1:
+                e[6] = e[4]
+            e[4], e[5] = d, tid
+        elif e[3] == 1 or d > e[6]:
+            e[6] = d
         if e[3] == 0 or d < e[0]:
             if e[3] >= 1:
                 e[2] = e[0]
@@ -179,6 +186,16 @@ def fc_weakest(table, hub, myid):
     if e[1] == myid:
         return e[2] if e[3] >= 2 else None
     return e[0] if e[3] >= 1 else None
+
+
+def fc_strongest(table, hub, myid):
+    """S3 3.14.1: highest D among the OTHER trades at the hub (None = no other trade known); the candidate's own trade is excluded"""
+    e = table.get(hub)
+    if e is None:
+        return None
+    if e[5] == myid:
+        return e[6] if e[3] >= 2 else None
+    return e[4] if e[3] >= 1 else None
 
 
 def fc_envelope(fc, d):
@@ -260,6 +277,11 @@ def forecast_v3(rev1, r1, P0, tq, B, S, fc):
 #   target still a subvention (r1 < 0): nothing lost  -> the smaller subsidy-bill saving (the bill is paid on what remains)
 # ---------------------------------------------------------------------------
 FC_KEEP = 25.0        # 00_ai.txt:1118 keep threshold of desirability
+# S3 3.14.1 replacement risk (00_ai.txt:1116 AUTONOMOUS_TRADE_STICKYNESS = 2.0, "a new trade has to generate at least this many times more revenue to
+# replace an older trade when trade capacity is fully used up"): a CUT (a change that lowers the desirability of an import that is traded now) at a FULL
+# hub exposes the trade to replacement: if the strongest OTHER watched trade at the hub has D >= FC_STICKY x max(D after the cut, 0), the game may swap it
+# in for lots of this trade. The risk enters the DOWNSIDE only (the low end yl of the range), never the central forecast: at most the hub speed
+# (floor(capacity / 10 x 13) lots in 13 weeks, the same speed limit as growth) and never more lots than the trade has. See shrink_repl.
 
 
 def fc_shrink_slope(P0, tq, B, S, I, E, pin):
@@ -291,8 +313,7 @@ def shrink_v3(rev1, r1, P0, tq, B, S, V0, fc):
     bisection on the exact price curves (was ceil(gap / tq / slope of the first lot): a flat first step read as 'revenue never recovers')."""
     tq = tq if tq and tq > 0 else 1.0
     lots0 = V0 / tq
-    bonus = FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0) - FC_OPP * max(fc.get('osh', 0.0) or 0.0, 0.0)   # S3 3.13.1 E3
-    bonus += FC_SHORT * fc.get('shv', 0.0)   # S3 3.13.1 (review H02): the shortage term keeps a trade too
+    bonus = shrink_d1(rev1, r1, fc)   # + subvention - tariff - E3 opposite share (S3 3.13.1) + E4 shortage term (S3 3.13.1, review H02: it keeps a trade too)
     d1 = rev1 * tq + bonus
     if d1 >= FC_KEEP:
         return 0, False, "keeps: desirability %.1f >= 25" % d1
@@ -314,6 +335,27 @@ def shrink_v3(rev1, r1, P0, tq, B, S, V0, fc):
     if hi >= lots0:
         return lots0, True, "stops"
     return hi, False, "shrinks"
+
+
+def shrink_d1(rev1, r1, fc):
+    """desirability of the trade after the change (the d1 of shrink_v3): revenue x tq is added by the caller as rev1 x tq"""
+    return FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0) - FC_OPP * max(fc.get('osh', 0.0) or 0.0, 0.0) + FC_SHORT * fc.get('shv', 0.0)
+
+
+def shrink_repl(rev1, r1, tq, V0, fc):
+    """S3 3.14.1 replacement risk. Returns the volume change of the low end of the range (<= 0), or None when the rule does not apply.
+    Applies to a cut of a traded import (the caller: classify shrink branch, D < 0, V0 >= tq / 2) when the hub is known and FULL (free capacity < 1) and the
+    strongest other watched trade at the hub has D_s >= FC_STICKY x max(D after, 0). fc['strong'] None (no other trade, or a log line without it) = off.
+    The trade can then be replaced lot by lot, at most the hub speed per 13 weeks and never more than it has: change = -min(V0, speed x tq)."""
+    tq = tq if tq and tq > 0 else 1.0
+    st = fc.get('strong')
+    if st is None or not fc.get('hok') or fc['cap'] - fc['capu'] >= 1:
+        return None
+    d1 = rev1 * tq + shrink_d1(rev1, r1, fc)
+    if st < FC_STICKY * max(d1, 0.0):
+        return None
+    speed = math.floor(fc['cap'] / 10.0 * FC_WEEKS)
+    return -min(V0, speed * tq)
 
 
 def ramp_share(week):
@@ -428,6 +470,9 @@ def classify(inp):
         lost, alll, why = shrink_v3(e1, r1, P0, tq, B, S, V0, fc)
         y = -V0 if alll else -float(lost * tq)
         ex['fc_lost'], ex['fc_all'], ex['fc_why'] = lost, alll, why
+        ylr = shrink_repl(e1, r1, tq, V0, fc)      # S3 3.14.1: replacement risk at a full hub (downside only)
+        if ylr is not None:
+            ex['fc_repl_yl'] = ylr
     elif traded:
         # exports, changes toward tariff, and SELFCHK lines of builds before S3 3.5.0 (no fc inputs): v2 heading volume
         y = _round_to_tq(est(B, S, D, P0), tq)
@@ -613,6 +658,10 @@ def money_candidate(c, r1, cl):
         yl, yc, yh = 0.0, s1, 2 * s1
     else:
         yl = yc = yh = 0.0
+    repl = 0
+    if row in (6, 7) and 'fc_repl_yl' in cl and cl['fc_repl_yl'] < yl:    # S3 3.14.1: the trade can be replaced at a full hub: the low end loses lots
+        yl, repl = cl['fc_repl_yl'], 1
+    out['repl'] = repl
     tr = c.get('tr', 0.0)
     if row in (4, 7):
         tr = 0.0
@@ -1086,6 +1135,29 @@ def _selftest():
             for myid in [t[0] for t in trades] + [99]:
                 want = [d for i, h, d in trades if h == hub and i != myid]
                 ck("v3 weakest other trade", fc_weakest(tab, hub, myid) == (min(want) if want else None))
+                ck("v3 strongest other trade", fc_strongest(tab, hub, myid) == (max(want) if want else None))
+    # S3 3.14.1 replacement risk: a cut of a traded import at a FULL hub with a strong rival loses lots at the low end only
+    rf = dict(FC, cap=55.0, capu=55.0, hok=1)
+    base_i = dict(base, dir='i', P0=60.0, B=120.0, S=74.0, V0=44.0, tq=4.0, e0=25.0, r0=-0.125, r1=0.0)
+    r_no = classify(dict(base_i, fc=dict(rf, strong=None)))
+    r_lo = classify(dict(base_i, fc=dict(rf, strong=100.0)))
+    r_hi = classify(dict(base_i, fc=dict(rf, strong=200.0)))
+    r_fr = classify(dict(base_i, fc=dict(rf, strong=200.0, capu=40.0)))
+    ck("repl: no rival = off", 'fc_repl_yl' not in r_no and r_no['row'] == 6)
+    ck("repl: rival below 2 x D after = off", 'fc_repl_yl' not in r_lo)      # D after = (25 - 7.5) x 4 = 70 -> needs 140
+    ck("repl: rival at 2 x D after = on", 'fc_repl_yl' in classify(dict(base_i, fc=dict(rf, strong=140.0))) and 'fc_repl_yl' not in classify(dict(base_i, fc=dict(rf, strong=139.9))))
+    ck("repl: free hub = off", 'fc_repl_yl' not in r_fr)
+    r_hi = classify(dict(base_i, fc=dict(rf, strong=400.0)))
+    ck("repl: volume change = -min(V0, speed x tq), central unchanged", r_hi['fc_repl_yl'] == -44.0 and r_hi['row'] == 6 and r_hi['y_est'] == 0)
+    r_s = classify(dict(base_i, fc=dict(dict(rf, cap=5.0, capu=5.0), strong=400.0)))
+    ck("repl: slow hub caps the lots", r_s['fc_repl_yl'] == -4.0 * math.floor(5.0 / 10.0 * FC_WEEKS), str(r_s.get('fc_repl_yl')))
+    ev_i = dict(dir='i', P0=60.0, mp=None, B=120.0, S=74.0, V0=44.0, tq=4.0, L=4, rates=[0.5, 0.25, 0.125, 0.0, -0.125, -0.25, -0.5], valid=[False, False, False, True, False, False, False],
+                e0=25.0, sh=0.0, G=113.0, Gc=0.0, Q=30.0, k=1.0, pm=None, tr=0.0, mat=30.0)
+    e_no = evaluate_good(dict(ev_i, fc=dict(rf, strong=None)))
+    e_rv = evaluate_good(dict(ev_i, fc=dict(rf, strong=400.0)))
+    ck("repl: without a rival the cut saves", e_no['best'] is not None and e_no['best']['vr'] == V_SAVES and e_no['best']['repl'] == 0, str(e_no['R']))
+    ck("repl: with a rival the cut is not Saves and Dn < 0", e_rv['cands'][3]['vr'] != V_SAVES and e_rv['cands'][3]['Dn'] < 0 and e_rv['cands'][3]['repl'] == 1, str(e_rv['cands'][3]['Dn']))
+    ck("repl: the central forecast is the same", e_rv['cands'][3]['yc'] == e_no['cands'][3]['yc'] == 0 and e_rv['cands'][3]['Tc'] == e_no['cands'][3]['Tc'])
     # classify with fc: imports toward subvention use v3 (whole lots), y = 0 -> row 6 (traded) / reason 13 (not traded)
     r = classify(dict(base, V0=1600.0, e0=9.0, r1=-0.25, fc=dict(FC)))
     ck("v3 classify row 8 whole lots", r['row'] == 8 and r['y_est'] == r['fc_lots'] * 5 and r['y_est'] > 0, str(r))

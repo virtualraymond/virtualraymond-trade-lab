@@ -4,6 +4,7 @@
 The main build logs, for every watched good x direction and every scan, the inputs of the in-game evaluation and its result:
   tl SELFCHK <date> <good> <i|e> L=.. P0=.. mp=.. B=.. S=.. V0=.. tq=.. e0ok=.. e0=.. sh=.. G=.. Gc=.. Q=.. k=.. pm=.. tr=.. mat=.. xoff=.. muted=.. chg=..
              vl=<7 bits> rt0=.. .. rt6=.. | R=.. optA=.. optB=.. bl=.. brow=.. bvr=.. bImm=.. bTc=.. bTmin=.. bDn=.. bSett=.. bW=.. bbuy=.. bprod=.. btre=.. byc=.. al=.. ol=.. skey=..
+S3 3.14.1: the inputs add fsok=.. fstr=.. (strongest other watched trade at the hub, replacement risk; none = rule off), the results brepl=..
 This tool rebuilds the inputs, runs the oracle tl_v2.evaluate_good and compares the card code R, the level and the money numbers
 (tolerance: the game's fixed-point arithmetic keeps 5 decimals; numbers must agree within 1 % + 0.5 or a few thousandths of B x P0).
 Usage: python tl_v2_check.py <debug.log or a file of SELFCHK lines> [more files]      (exit 1 when a line disagrees)
@@ -39,7 +40,9 @@ def to_input(d, ins):
                 chg=int(f("chg")) == 1, bud=(f("bud") if "bud" in ins else None), nohub=("nohub" in ins and int(f("nohub")) == 1),   # S3 3.12.0: experiment budget (C01 gate)
                 # S3 3.5.0 forecast v3 inputs; lines of older builds have none -> the oracle uses the v2 heading volume (fc None)
                 fc=(dict(I=f("fI"), E=f("fE"), pin=f("fpin"), hok=int(f("fhok")), cap=f("fcap"), capu=f("fcapu"),
-                         weak=(f("fwk") if int(f("fwok")) == 1 else None), osh=(f("fosh") if "fosh" in ins else 0.0)) if "fI" in ins else None))
+                         weak=(f("fwk") if int(f("fwok")) == 1 else None), osh=(f("fosh") if "fosh" in ins else 0.0),
+                         # S3 3.14.1 replacement risk: strongest other trade at the hub; lines of older builds have none -> None (rule off)
+                         strong=(f("fstr") if "fstr" in ins and int(f("fsok")) == 1 else None)) if "fI" in ins else None))
 
 
 def close(a, b, scale=1.0):

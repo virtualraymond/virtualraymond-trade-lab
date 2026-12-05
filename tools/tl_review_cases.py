@@ -226,5 +226,60 @@ fcap = dict(h4, I=10000.0, E=100.0, cap=20.0)
 check("H04 cap still binds on a flat curve (free capacity 20)", v.forecast_v3(10.0, -.25, 40.0, 5.0, 10000.0, 400.0, dict(fcap, weak=None))[0] == 20 == fc_script("grow", 10.0, -.25, 40.0, 5.0, 10000.0, 400.0, 0.0, fcap))
 check("H04 bisection steps: 14 cover the room cap (2^14 > 10,000), 22 the shrink (2^22 > 2e6 lots)", 2 ** ir.FC_GROW_ITERS > v.FC_ROOM_MAX and 2 ** ir.FC_SHR_ITERS > v.SIZE_MAX)
 
+# ---- S3 3.14.1: replacement risk of a cut at a FULL hub (00_ai.txt:1116 stickyness 2.0), the live small_arms case of 2 May 1861 ----
+# The SELFCHK line of the live run (Go card "Saves money now", level 4 -> 3, V0 44, tq 4, e0 25.3, hub Tohoku full 55 / 55, weakest other D 0); the
+# reality: imports fell 44 -> 24-32 in two weeks, hub capacity fell, the home price rose, about -840 a week against the card's +330.
+import tl_v2_check as chk
+
+SC_LINE = ("tl SELFCHK May 2, 1861 small_arms i L=4 P0=60.00000 mp=87.81495 B=120.22575 S=74.30000 V0=44.00000 tq=4.00000 e0ok=1 e0=25.30721 sh=0.00000 "
+           "G=113.26600 Gc=0.00000 Q=30.30000 k=1.00000 pm=-1.00000 tr=0.00000 mat=30.22781 xoff=0 muted=0 chg=0 vl=0001011 rt0=0.50000 rt1=0.25000 "
+           "rt2=0.12500 rt3=0.00000 rt4=-0.12500 rt5=-0.25000 rt6=-0.50000 bud=1511.39073 nohub=0 fI=742.00 fE=648.00 fpin=70.00774 fhok=1 fcap=55.00 "
+           "fcapu=55.00 fwok=1 fwk=0.0000%s | R=51 optA=0 optB=0 bl=3 brow=6 bvr=5 bImm=330.000 bTc=4290.000 bTmin=4290.000 bDn=330.000 bSett=330.000 "
+           "bW=330.000 bbuy=0.000 bprod=0.000 btre=330.000 byc=0.000 al=0 ol=0 skey=5400004290 bsh=0 sun=0 snone=0")
+
+
+def repl_case(extra="", capu=None):
+    line = SC_LINE % extra
+    if capu is not None:
+        line = line.replace("fcapu=55.00", "fcapu=%.2f" % capu)
+    _, _, _, ins, _ = chk.parse(line)
+    inp = chk.to_input("i", ins)
+    o = v.evaluate_good(inp)
+    # the script: the same inputs, the hub table built from a trade list (the candidate's own trade, the weakest rival D 0, the strongest rival)
+    fc = dict(inp["fc"])
+    st = fc.pop("strong")
+    fc.pop("weak")
+    tr = [(1, 1, 90.0), (3, 1, 0.0)] + ([(2, 1, st)] if st is not None else [])
+    sin = dict(inp, fc=dict(fc, trades=tr, hx=1, myid=1))
+    rs = ir.sim_result(ir.run_sim(sin))
+    return inp, o, rs, ir.run_sim(sin)
+
+
+i0, o0, rs0, s0 = repl_case("")
+check("repl fixture: the old line (no fstr) is the live card: Saves money now, level 3, Net +330 (reference)",
+      i0["fc"]["strong"] is None and o0["R"] == 51 and o0["best"]["level"] == 3 and abs(o0["best"]["W"] - 330.0) < 1e-6 and o0["best"]["repl"] == 0, (o0["R"], o0["best"]["level"]))
+check("repl fixture: the old line, script agrees", rs0["R"] == 51 and int(rs0["b"]["l"]) == 3 and int(rs0["b"]["repl"]) == 0 and abs(rs0["b"]["W"] - 330.0) < 1, (rs0["R"], rs0["b"]["W"]))
+for fstr, name in ((58.4, "the real rival (fabric D 58.4)"), (141.0, "just below 2 x D after (D after = 71.2)")):
+    i1, o1, rs1, _ = repl_case(" fsok=1 fstr=%.4f" % fstr)
+    check("repl fixture, %s: unchanged, Saves, no replacement" % name, i1["fc"]["strong"] == fstr and o1["R"] == 51 and o1["cands"][3]["vr"] == v.V_SAVES and o1["cands"][3]["repl"] == 0
+          and rs1["R"] == 51 and int(rs1["b"]["repl"]) == 0, (o1["R"], rs1["R"]))
+for fstr in (143.0, 300.0, 1500.0):
+    i2, o2, rs2, s2 = repl_case(" fsok=1 fstr=%.4f" % fstr)
+    c3 = o2["cands"][3]
+    check("repl fixture, strong rival D %g: not Saves (vr %s), Dn %.0f < 0, central forecast and Tc unchanged (reference)" % (fstr, c3["vr"], c3["Dn"]),
+          c3["vr"] != v.V_SAVES and c3["Dn"] < 0 and c3["repl"] == 1 and c3["yc"] == 0 and abs(c3["Tc"] - 4290.0) < 1e-6 and c3["yl"] == -44.0, (c3["vr"], c3["Dn"], c3["yl"]))
+    b2 = o2["best"]
+    check("repl fixture, strong rival D %g: no Saves card for the cut (R %d, best level %s), script agrees on the card and on candidate 3's low end and Dn" % (fstr, o2["R"], b2 and b2["level"]),
+          o2["R"] != 51 and (b2 is None or b2["level"] != 3) and rs2["R"] == o2["R"], (o2["R"], rs2["R"]))
+    sc3 = ir.run_sim(dict(i2, fc=dict({k: x for k, x in i2["fc"].items() if k not in ("strong", "weak")}, trades=[(1, 1, 90.0), (3, 1, 0.0), (2, 1, fstr)], hx=1, myid=1), valid=[False, False, False, True, False, False, False]))
+    check("repl fixture, strong rival D %g: the script prices candidate 3 like the reference (yl -44, Dn %.0f, flag 1)" % (fstr, c3["Dn"]),
+          abs(sc3.getf("v2_c_yl") + 44.0) < 1e-4 and abs(sc3.getf("v2_c_Dn") - c3["Dn"]) <= 1.0 + 0.01 * abs(c3["Dn"]) and int(sc3.getf("v2_c_repl")) == 1 and int(round(sc3.getf("v2_c_vr"))) != 5
+          and abs(sc3.getf("v2_c_yc")) < 1e-4, (sc3.getf("v2_c_yl"), sc3.getf("v2_c_Dn"), c3["Dn"]))
+i3, o3, rs3, s3 = repl_case(" fsok=1 fstr=400.0000", capu=40.0)
+check("repl fixture: a free hub (55 / 40) with the same rival is unchanged: Saves, no replacement (reference and script)",
+      o3["R"] == 51 and o3["cands"][3]["repl"] == 0 and rs3["R"] == 51 and int(rs3["b"]["repl"]) == 0, (o3["R"], rs3["R"]))
+i4, o4, rs4, s4 = repl_case(" fsok=0 fstr=0.0000")
+check("repl fixture: fsok=0 (no other trade known) = rule off", i4["fc"]["strong"] is None and o4["R"] == 51)
+
 print("TL_REVIEW_CASES %s (%d failed)" % ("PASSED" if not fails else "FAILED", len(fails)))
 sys.exit(1 if fails else 0)
