@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_v2  # noqa: E402
 
-LINE = re.compile(r'^\[(\d\d:\d\d:\d\d)\].*?: tl (ROW|DES|LVL|WEEK) ([A-Z][a-z]+ \d+, \d+) (.*)$')
+LINE = re.compile(r'^\[(\d\d:\d\d:\d\d)\].*?: tl (ROW|DES|LVL|WEEK|WORLD) ([A-Z][a-z]+ \d+, \d+) (.*)$')
 KV = re.compile(r'(\w+)=(\S*)')
 HUB = re.compile(r'hub=(.*?)\s+rev=')
 DAY_LIMIT = 120       # judgement call: a DES older than this many game days is not used
@@ -100,8 +100,14 @@ def build_runs(recs):
     cur = None
     prev = None
     buf_rows, buf_des, buf_t = {}, [], None
+    buf_world = {}
     for (i, t, kind, d, rest) in recs:
-        if kind == 'ROW':
+        if kind == 'WORLD':
+            # S3 3.2.1: `tl WORLD <date> <good> wp= wim= wex= wbal=` (tl WMKT lines do not match LINE and are skipped)
+            parts = rest.split(None, 1)
+            if len(parts) == 2:
+                buf_world[parts[0]] = {k: num(v) for k, v in KV.findall(parts[1])}
+        elif kind == 'ROW':
             r = parse_row(rest)
             if r:
                 buf_rows[r['good']] = r
@@ -114,6 +120,11 @@ def build_runs(recs):
             if buf_t is None:
                 buf_t = t
         elif kind == 'WEEK':
+            for gname, wv in buf_world.items():
+                if gname in buf_rows:
+                    for k in ('wp', 'wim', 'wex', 'wbal'):
+                        buf_rows[gname][k] = wv.get(k)
+            buf_world = {}
             new = prev is None or d <= prev or (d - prev).days > 60
             if new:
                 cur = Run(len(runs) + 1)
@@ -224,7 +235,8 @@ def process(ev):
                l0=int(b[lk]), l1=int(a[lk]), branch=ev['branch'])
     out.update(row=None, case='', y_est=None, e0=None, e1=None, pw_p0=None, adv=None, V0=None, tq=None,
                obs8=None, obs13=None, confounded=None, correct='', rate=None, label='', no_trader=False,
-               central=None, lo=None, hi=None, scen=None, mark8=None, mark13=None)
+               central=None, lo=None, hi=None, scen=None, mark8=None, mark13=None,
+               wim=b.get('wim'), wex=b.get('wex'), wbal=b.get('wbal'), ywr=None)
     r0, r1 = b.get(rk), a.get(rk)
     V0 = b.get(vk)
     # DES: baseline run, before the change
@@ -248,6 +260,8 @@ def process(ev):
     inp = dict(dir=dr, P0=P0, B=B, S=S, V0=V0, tq=tq, r0=r0, r1=r1, e0=des['rev'], sh=b.get('sh'),
                price_off_formula=flag)
     res = tl_v2.classify(inp)
+    if res.get('y_est') is not None and out['wex'] is not None:
+        out['ywr'] = res['y_est'] / max(out['wex'], 1)      # heading volume as a share of what the world sells
     out.update(row=res['row'], case=res['case'], y_est=res.get('y_est'), e0=des['rev'], e1=res.get('e1'),
                rate=res.get('rate'), label=res.get('label'), central=res['central'], lo=res['lo'], hi=res['hi'],
                scen=res.get('scenarios'))
@@ -346,13 +360,14 @@ def main(argv):
     print(f'\nevents: {len(results)}; no trader data: {nt}')
     shown = [r for r in results if not r['no_trader']]
     hdr = ('run date       good           d lv   row case  y_est   e0     e1     pw/p0 adv    V0     '
-           'obs8   obs13  conf ok')
+           'obs8   obs13  conf wim    wex    wbal   ywr    ok')
     print(hdr)
     for r in shown:
         print(f"{r['run']:>3} {r['date']} {r['good'][:14]:<14} {r['dir']} {r['l0']}>{r['l1']} "
               f"{fmt(r['row']):>3} {r['case']:<10} {fmt(r['y_est'],0):>6} {fmt(r['e0'],2):>6} "
               f"{fmt(r['e1'],2):>6} {fmt(r['pw_p0'],2):>5} {fmt(r['adv'],2):>5} {fmt(r['V0'],0):>6} "
               f"{fmt(r['obs8'],0):>6} {fmt(r['obs13'],0):>6} {fmt(r['confounded']):>3} "
+              f"{fmt(r['wim'],0):>6} {fmt(r['wex'],0):>6} {fmt(r['wbal'],0):>6} {fmt(r['ywr'],3):>6} "
               f"{fmt(r['correct']) if r['correct'] != '' else ''}"
               + ('  [branch]' if r['branch'] else ''))
     nd = [r for r in results if r['no_trader']]
@@ -410,10 +425,10 @@ def main(argv):
             if y and y > 0 and chg is not None:
                 pts.append((r['pw_p0'], r['adv'], chg / y, r))
     pts.sort(key=lambda p: (p[0] is None, p[0] if p[0] is not None else 0))
-    print('pw/p0   adv     ratio   run date       good           case conf')
+    print('pw/p0   adv     ratio   run date       good           case conf wim    wex    wbal   ywr')
     for pw, adv, ra, r in pts:
         print(f"{fmt(pw,2):>6} {fmt(adv,3):>7} {ra:7.2f}  {r['run']:>3} {r['date']} {r['good'][:14]:<14} "
-              f"{r['case']:<4} {fmt(r['confounded'])}")
+              f"{r['case']:<4} {fmt(r['confounded']):>4} {fmt(r['wim'],0):>6} {fmt(r['wex'],0):>6} {fmt(r['wbal'],0):>6} {fmt(r['ywr'],3):>6}")
     for nm, sel in (('all', pts), ('not confounded', [p for p in pts if not p[3]['confounded']])):
         a = [p for p in sel if p[0] is not None]
         b = [p for p in sel if p[1] is not None]
@@ -426,7 +441,7 @@ def main(argv):
     if csvp:
         cols = ['run', 'date', 'good', 'dir', 'l0', 'l1', 'branch', 'row', 'case', 'y_est', 'e0', 'e1', 'pw_p0',
                 'adv', 'V0', 'tq', 'obs8', 'mark8', 'obs13', 'confounded', 'correct', 'started', 'rate', 'no_trader',
-                'label']
+                'label', 'wim', 'wex', 'wbal', 'ywr']
         with open(csvp, 'w', newline='', encoding='utf-8') as f:
             w = csv.writer(f)
             w.writerow(cols)

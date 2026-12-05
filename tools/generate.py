@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.2.0 19:47"
+BUILD = "S3 3.2.1 20:19"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -759,9 +759,33 @@ def _bridge_good(w):
         w.l('debug_log = "tl SCANROW %s %s mp=%s bim=[SCOPE.GetValue(\'bim\')|3] bex=[SCOPE.GetValue(\'bex\')|3] tx=%s bsh=%s bir=%s ber=%s vi=%s ve=%s pw=%s"' % (
             D, g, V(P + "mp", "|3"), V(P + "tx", "|3"), V(P + "bsh", "|3"), V(P + "bir", "|4"), V(P + "ber", "|4"),
             V(P + "vi", "|0"), V(P + "ve", "|0"), V(P + "pw", "|3")))
+        if not PROD:
+            # S3 3.2.1 W1: world totals of the good (scope values from bridge_call), logged straight from the scopes (no variables)
+            w.l('debug_log = "tl WORLD %s %s wp=%s wim=[SCOPE.GetValue(\'wim\')|0] wex=[SCOPE.GetValue(\'wex\')|0] wbal=[SCOPE.GetValue(\'wbal\')|0]"' % (D, g, V(P + "pw", "|3")))
         w.c()
 
 def _srates(w):
+    if not PROD:
+        # S3 3.2.1 W2: tl_bridge_srates doubles as the per-market world-trade row logger (marker scope wm > 0, passed only by wmkt_call; srates_call passes wm = 0).
+        # The zero/duplicate test is the first thing evaluated. wm 1 = row from the exporters list, 2 = from the importers list (skipped when the market also exports).
+        w.o("if")
+        w.o("limit")
+        w.l("scope:wm > 0")
+        w.o("OR")
+        w.o("AND")
+        w.l("scope:wm = 1")
+        w.l("scope:wmx > 0")
+        w.c()
+        w.o("AND")
+        w.l("scope:wm = 2")
+        w.l("scope:wmi > 0")
+        w.l("NOT = { scope:wmx > 0 }")
+        w.c()
+        w.c()
+        w.c()
+        w.l('debug_log = "tl WMKT %s [SCOPE.sGoods(\'g\').GetNameNoFormatting] [SCOPE.sCountry(\'o\').GetNameNoFormatting] imp=[SCOPE.GetValue(\'wmi\')|0] exp=[SCOPE.GetValue(\'wmx\')|0] iadv=[SCOPE.GetValue(\'wai\')|3] eadv=[SCOPE.GetValue(\'wax\')|3] ic=[SCOPE.GetValue(\'wci\')|2] ec=[SCOPE.GetValue(\'wcx\')|2]"' % D)
+        w.c()
+        w.o("else")
     for g in ALL:
         P = "tl_%s_" % g
         w.o("if")
@@ -770,6 +794,8 @@ def _srates(w):
             w.l(sv(P + nm, "scope:%s" % t))
             w.l("change_variable = { name = %s%s add = { value = scope:%s multiply = -1 } }" % (P, nm, sub))
         w.c()
+    if not PROD:
+        w.c()   # closes the `else` opened above
 
 def _totals(w):
     w.l(sv("tl_cap", "scope:cap"))
@@ -1676,12 +1702,61 @@ bridge_call = _ex("tl_bridge_good", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('tx', MakeScopeValue(Goods.GetMarketTariffsSubventionsBalance))"
     ".AddScope('bsh', MakeScopeValue(Goods.GetShortageRatioInMarket))"
     ".AddScope('pw', MakeScopeValue(Goods.GetWorldMarketBasePrice))"
+    + ("" if PROD else
+       # S3 3.2.1 W1 (main build only): world totals. Goods.GetWorldMarketImports/Exports/ExportsAndImportsBalance: gui/world_market_panel.gui:823,837,774 (all CFixedPoint)
+       ".AddScope('wim', MakeScopeValue(Goods.GetWorldMarketImports))"
+       ".AddScope('wex', MakeScopeValue(Goods.GetWorldMarketExports))"
+       ".AddScope('wbal', MakeScopeValue(Goods.GetWorldMarketExportsAndImportsBalance))")
     + _valid_scopes("v", "Import") + _valid_scopes("e", "Export") + ".End")
 srates_call = _ex("tl_bridge_srates", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('sit', MakeScopeValue(Goods.GetStateImportTariffRate))"
     ".AddScope('sis', MakeScopeValue(Goods.GetStateImportSubventionRate))"
     ".AddScope('set', MakeScopeValue(Goods.GetStateExportTariffRate))"
-    ".AddScope('ses', MakeScopeValue(Goods.GetStateExportSubventionRate)).End")
+    ".AddScope('ses', MakeScopeValue(Goods.GetStateExportSubventionRate))"
+    + ("" if PROD else ".AddScope('wm', MakeScopeValue('(CFixedPoint)0'))") + ".End")
+# S3 3.2.1 W2 (main build only): per-market world-trade rows. Same scripted GUI as srates (no new name); marker wm = 1 (exporters list) / 2 (importers list).
+# Datamodels Goods.GetWorldMarketExporters / GetWorldMarketImporters (items are Market): gui/world_market_panel.gui:837 / :874 (small_market_flag items).
+# Per-market functions as used by the Markets table in gui/goods_world_market_panel.gui:297 GetImportedAmount, :358 GetExportedAmount, :308 GetRelativeImportAdvantage,
+# :369 GetRelativeExportAdvantage, :330 GetImportAdvantage, :382 GetExportAdvantage; Market.GetOwner: gui/market_states_panel.gui:55 ObjectsEqual(Market.GetOwner, Country.Self); Country.MakeScope: JournalEntry.GetCountry.MakeScope.
+def _wmkt_call(m):
+    return _ex("tl_bridge_srates", _ROOT + ".AddScope('g', Goods.MakeScope).AddScope('o', Market.GetOwner.MakeScope)"
+        ".AddScope('wm', MakeScopeValue('(CFixedPoint)%d'))" % m +
+        ".AddScope('wmi', MakeScopeValue(Market.GetImportedAmount(Goods.Self)))"
+        ".AddScope('wmx', MakeScopeValue(Market.GetExportedAmount(Goods.Self)))"
+        ".AddScope('wai', MakeScopeValue(Market.GetRelativeImportAdvantage(Goods.Self)))"
+        ".AddScope('wax', MakeScopeValue(Market.GetRelativeExportAdvantage(Goods.Self)))"
+        ".AddScope('wci', MakeScopeValue(Market.GetImportAdvantage(Goods.Self)))"
+        ".AddScope('wcx', MakeScopeValue(Market.GetExportAdvantage(Goods.Self))).End")
+wmx_call, wmi_call = _wmkt_call(1), _wmkt_call(2)
+WM_WIDGETS = "" if PROD else """
+									flowcontainer = {{
+										datamodel = "[Goods.GetWorldMarketExporters]"
+										item = {{
+											widget = {{
+												size = {{ 1 1 }}
+												alpha = 0
+												state = {{
+													name = tl_wmx_a
+													trigger_on_create = yes
+													on_start = "{wmx_call}"
+												}}
+											}}
+										}}
+									}}
+									flowcontainer = {{
+										datamodel = "[Goods.GetWorldMarketImporters]"
+										item = {{
+											widget = {{
+												size = {{ 1 1 }}
+												alpha = 0
+												state = {{
+													name = tl_wmi_a
+													trigger_on_create = yes
+													on_start = "{wmi_call}"
+												}}
+											}}
+										}}
+									}}""".format(wmx_call=wmx_call, wmi_call=wmi_call)
 totals_call = _ex("tl_bridge_totals", _ROOT +
     ".AddScope('cap', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacity)))"
     ".AddScope('capu', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacityUsage)))"
@@ -1764,7 +1839,7 @@ workers += f"""
 										trigger_on_create = yes
 										on_start = "{srates_call}"
 									}}
-								}}
+								}}{WM_WIDGETS}
 							}}
 						}}
 					}}
