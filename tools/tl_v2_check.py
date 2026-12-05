@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Offline checker of the `tl SELFCHK` lines of the Trade Lab v2 cards (Stage B part 2).
+
+The main build logs, for every watched good x direction and every scan, the inputs of the in-game evaluation and its result:
+  tl SELFCHK <date> <good> <i|e> L=.. P0=.. mp=.. B=.. S=.. V0=.. tq=.. e0ok=.. e0=.. sh=.. G=.. Gc=.. Q=.. k=.. pm=.. tr=.. mat=.. xoff=.. muted=.. chg=..
+             vl=<7 bits> rt0=.. .. rt6=.. | R=.. optA=.. optB=.. bl=.. brow=.. bvr=.. bImm=.. bTc=.. bTmin=.. bDn=.. bSett=.. bW=.. bbuy=.. bprod=.. btre=.. byc=.. al=.. ol=.. skey=..
+This tool rebuilds the inputs, runs the oracle tl_v2.evaluate_good and compares the card code R, the level and the money numbers
+(tolerance: the game's fixed-point arithmetic keeps 5 decimals; numbers must agree within 1 % + 0.5 or a few thousandths of B x P0).
+Usage: python tl_v2_check.py <debug.log or a file of SELFCHK lines> [more files]      (exit 1 when a line disagrees)
+Also prints the `tl SELFCHK ... SUM` lines it sees (counts of cards and reasons per scan).
+"""
+import re
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tl_v2 as V2
+
+LINE = re.compile(r"tl SELFCHK (?P<date>.*?) (?P<good>[a-z_]+) (?P<dir>[ie]) (?P<ins>L=.*?) \| (?P<res>R=.*)$")
+KV = re.compile(r"(\w+)=(\S+)")
+
+
+def parse(line):
+    m = LINE.search(line)
+    if not m:
+        return None
+    ins = {k: v for k, v in KV.findall(m.group("ins"))}
+    res = {k: v for k, v in KV.findall(m.group("res"))}
+    return m.group("date"), m.group("good"), m.group("dir"), ins, res
+
+
+def to_input(d, ins):
+    f = lambda k: float(ins[k])
+    pm = f("pm")
+    return dict(dir=d, P0=f("P0"), mp=f("mp"), B=f("B"), S=f("S"), V0=f("V0"), tq=f("tq"), L=int(f("L")),
+                rates=[f("rt%d" % i) for i in range(7)], valid=[ins["vl"][i] == "1" for i in range(7)],
+                e0=(f("e0") if int(f("e0ok")) == 1 else None), sh=f("sh"), G=f("G"), Gc=f("Gc"), Q=f("Q"), k=f("k"),
+                pm=(None if pm < 0 else pm), tr=f("tr"), mat=f("mat"), muted=int(f("muted")) == 1, xoff=int(f("xoff")) == 1,
+                chg=int(f("chg")) == 1)
+
+
+def close(a, b, scale=1.0):
+    return abs(a - b) <= 0.5 + 0.01 * max(abs(a), abs(b)) + 0.003 * scale
+
+
+def check_line(parsed):
+    date, good, d, ins, res = parsed
+    inp = to_input(d, ins)
+    r = V2.evaluate_good(inp)
+    bad = []
+    R = int(float(res["R"]))
+    if R != r["R"]:
+        # the game may have found the same card at a neighbouring trade step: report as a number problem only when the reason differs
+        bad.append("R game=%d oracle=%d" % (R, r["R"]))
+    b = r["best"]
+    if b is not None and R in (51, 52, 53, 54) and R == r["R"]:
+        scale = inp["B"] * inp["P0"] * 0.75
+        if int(float(res["bl"])) != b["level"]:
+            bad.append("level game=%s oracle=%d" % (res["bl"], b["level"]))
+        for key, fld in (("bImm", "Imm"), ("bTc", "Tc"), ("bTmin", "Tmin"), ("bDn", "Dn"), ("bSett", "Sett"), ("bW", "W"), ("bbuy", "buyers"),
+                         ("bprod", "producers"), ("btre", "treasury")):
+            if key in res and not close(float(res[key]), b[fld], scale):
+                bad.append("%s game=%s oracle=%.3f" % (key, res[key], b[fld]))
+        if int(float(res.get("optA", 0))) != (1 if r["opt_a"] is not None else 0) or int(float(res.get("optB", 0))) != (1 if r["opt_b"] is not None else 0):
+            bad.append("options game=%s/%s oracle=%d/%d" % (res.get("optA"), res.get("optB"), r["opt_a"] is not None, r["opt_b"] is not None))
+    return bad
+
+
+def main(paths):
+    n = nbad = 0
+    for p in paths:
+        with open(p, "r", errors="replace") as fh:
+            for line in fh:
+                if "tl SELFCHK" in line and " SUM " in line:
+                    print(line.strip())
+                    continue
+                parsed = parse(line)
+                if not parsed:
+                    if "tl SELFCHK" in line and " BAD " in line:
+                        nbad += 1
+                        print("BAD  " + line.strip())
+                    continue
+                n += 1
+                bad = check_line(parsed)
+                if bad:
+                    nbad += 1
+                    print("MISMATCH %s %s %s: %s" % (parsed[0], parsed[1], parsed[2], "; ".join(bad)))
+    print("TL_V2_CHECK lines %d, mismatches %d" % (n, nbad))
+    return 1 if nbad else 0
+
+
+def selftest():
+    """round trip on a synthetic line: build the line from the oracle, parse it, check it"""
+    inp = dict(dir="i", P0=40.0, mp=40.0 * (1 + 0.75 * V2.g(14364.0, 9337.0)), B=14364.0, S=9337.0, V0=5300.0, tq=5.0, L=3, rates=[0.5, 0.25, 0.1, 0.0, -0.1, -0.25, -0.5],
+               valid=[True] * 7, e0=7.77, sh=0.0, G=120.0, Gc=0.0, Q=900.0, k=1.0, pm=None, tr=0.0, mat=1.0)
+    r = V2.evaluate_good(inp)
+    b = r["best"]
+    ins = "L=3 P0=40 mp=%.5f B=14364 S=9337 V0=5300 tq=5 e0ok=1 e0=7.77 sh=0 G=120 Gc=0 Q=900 k=1 pm=-1 tr=0 mat=1 xoff=0 muted=0 chg=0 vl=1111111 " + ""
+    ins = ins % inp["mp"] + " ".join("rt%d=%s" % (i, x) for i, x in enumerate(inp["rates"]))
+    res = "R=%d optA=%d optB=%d bl=%d" % (r["R"], r["opt_a"] is not None, r["opt_b"] is not None, b["level"] if b else 0)
+    if b:
+        res += " " + " ".join("%s=%.5f" % (k, b[f]) for k, f in (("bImm", "Imm"), ("bTc", "Tc"), ("bTmin", "Tmin"), ("bDn", "Dn"), ("bSett", "Sett"), ("bW", "W"),
+                                                              ("bbuy", "buyers"), ("bprod", "producers"), ("btre", "treasury")))
+    line = "tl SELFCHK 1836.1.1 opium i %s | %s" % (ins, res)
+    parsed = parse(line)
+    assert parsed and not check_line(parsed), check_line(parsed)
+    bad = line.replace("R=%d" % r["R"], "R=11")
+    assert check_line(parse(bad)), "a wrong R must be reported"
+    print("TL_V2_CHECK selftest OK (card code %d)" % r["R"])
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        selftest()
+        sys.exit(0)
+    sys.exit(main(sys.argv[1:]))
