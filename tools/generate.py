@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.4.1 16:37"
+BUILD = "S2 2.5 16:57"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1282,7 +1282,17 @@ def _intent(w):
         D, V("tl_int_dir", "|0"), V("tl_int_lvl", "|0"), V("tl_wk", "|0")))
     w.l("tl_stale_mark = yes")
 s += "\n" + sgui("tl_intent", _intent)
-SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm", "tl_intent", "tl_bridge_tot2", "tl_bridge_hubs", "tl_hubs_done", "tl_bridge_hub"]
+# S2 2.5: settings chips (scope:k 1..4 cost cap 0.5 / 1 / 2 / 5 %, 5 Raise toggle, 6 export advice toggle) and per-row mute (scope:k = index of the good in ALL).
+# The GUI passes a number (MakeScopeValue, same form as tl_intent's lvl / dir) because a hard-coded scorecard row has no Goods datacontext.
+def _set_chip(w):
+    w.l(sv("tl_int_lvl", "scope:k"))
+    w.l("tl_settings_apply = yes")
+def _mute_btn(w):
+    w.l(sv("tl_int_lvl", "scope:k"))
+    w.l("tl_mute_apply = yes")
+s += "\n" + sgui("tl_set_chip", _set_chip)
+s += "\n" + sgui("tl_mute_btn", _mute_btn)
+SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm", "tl_intent", "tl_set_chip", "tl_mute_btn", "tl_bridge_tot2", "tl_bridge_hubs", "tl_hubs_done", "tl_bridge_hub"]
 
 # ---------------- Stage 2 step 1: in-game self-test (MAIN build only; the prod build never contains it) ----------------
 def gen_selftest():
@@ -1402,7 +1412,7 @@ def gen_selftest():
         w.l("limit = { var:tl_sn_l%d = %d }" % (e, 10 ** e))
         w.l(sv("tl_sn_rexp", e))
         w.c()
-    LIT = [21474, 21475, 100000, 1000000, 1000000000, 3000000000, 10000000000, 1000000000000, 10000000000000, 90000000000000, 100000000000000, 1000000000000000]
+    LIT = [21474, 21475, 100000, 1000000, 1000000000, 3000000000, 10000000000, 1000000000000, 10000000000000, 90000000000000]
     for i, x in enumerate(LIT):
         setv(pv("u%d" % i), x)
     w.l('debug_log = "tl SELFNUM %s run=%s part=literals %s"' % (D, R, " ".join("u%d=%s" % (i, V("tl_sn_u%d" % i, "|0")) for i in range(len(LIT)))))
@@ -1827,8 +1837,8 @@ for _d in "ie":
         _svt += "%s = {\n\tvalue = %s\n\tmodulo = 10\n}\n" % (S(_d, _c + "L"), S(_d, _c))
     _L = SLOT["L_" + _d]
     _pkk, _rc = _pk, S(_d, "rec")
-    _svt += "# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e8 of the pack)\n%s = {\n\tvalue = 0\n" % S(_d, "ms")
-    _svt += "\tif = {\n\t\tlimit = { %s >= 100000000 }\n\t\tvalue = 3\n\t}\n" % _pkk
+    _svt += "# marker state: 0 plain, 1 Go, 2 Test, 3 stale (stale digit 1e11 of the pack)\n%s = {\n\tvalue = 0\n" % S(_d, "ms")
+    _svt += "\tif = {\n\t\tlimit = { %s >= 100000000000 }\n\t\tvalue = 3\n\t}\n" % _pkk
     for _cmp, _pp, _pv, _val in (("<", S(_d, "cmP"), 2, 1), ("<", S(_d, "cmP"), 3, 2), (">", S(_d, "cpP"), 2, 1), (">", S(_d, "cpP"), 3, 2)):
         _svt += "\telse_if = {\n\t\tlimit = { %s > 0 %s < 7 %s %s %s %s = %d }\n\t\tvalue = %d\n\t}\n" % (_pkk, _rc, _rc, _cmp, _L, _pp, _pv, _val)
     _svt += "}\n"
@@ -1839,7 +1849,7 @@ files["common/script_values/tl_values.txt"] += _svt
 
 # stale mark: tl_stale_mark (reserved name, now defined). Called from tl_intent (root = player country, scope:g goods, scope:dir 1 import 2 export).
 _w = Out()
-_w.l("# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e8) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.")
+_w.l("# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e11) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.")
 _w.o("tl_stale_mark")
 for _dv, _dc in ((1, "i"), (2, "e")):
     _w.o("if")
@@ -1849,8 +1859,8 @@ for _dv, _dc in ((1, "i"), (2, "e")):
         _w.o("if")
         _w.l("limit = { scope:g = g:%s has_variable = %s }" % (_g, _n))
         _w.o("if")
-        _w.l("limit = { var:%s < 100000000 }" % _n)
-        _w.l("change_variable = { name = %s add = 100000000 }" % _n)
+        _w.l("limit = { var:%s < 100000000000 }" % _n)
+        _w.l("change_variable = { name = %s add = 100000000000 }" % _n)
         _w.l('debug_log = "tl STALE %s %s %s"' % (D, _g, _dc))
         _w.c()
         _w.c()
@@ -1858,7 +1868,88 @@ for _dv, _dc in ((1, "i"), (2, "e")):
 _w.c()
 files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
 
+# S2 2.5 settings. tl_set = cap code + 4 x Raise on + 8 x export advice off; cap code 0 = 1 % (default), 1 = 0.5 %, 2 = 2 %, 3 = 5 %. Unset = all defaults.
+# Decoded with floor / modulo (script-value syntax as in _dig). Called from sgui tl_set_chip with var:tl_int_lvl = chip number. Applies at the next weekly scan
+# (tl_adv_run is not re-run from a click: it would clear the stale marks of clicked levels, and it must not run while a scan is rewriting the per-good inputs).
+_w = Out()
+_w.l("# tl_settings_apply: var:tl_int_lvl 1..4 cost cap 0.5 / 1 / 2 / 5 %, 5 toggle Raise, 6 toggle export advice")
+_w.o("tl_settings_apply")
+_w.o("if")
+_w.l("limit = { NOT = { has_variable = tl_set } }")
+_w.l(sv("tl_set", 0))
+_w.c()
+_w.o("if")
+_w.l("limit = { var:tl_int_lvl >= 1 var:tl_int_lvl <= 4 }")
+_w.l("set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }")
+_w.l("change_variable = { name = tl_set subtract = var:tl_int_dir }")
+for _k, _c in ((1, 1), (3, 2), (4, 3)):
+    _w.o("if")
+    _w.l("limit = { var:tl_int_lvl = %d }" % _k)
+    _w.l("change_variable = { name = tl_set add = %d }" % _c)
+    _w.c()
+_w.c()
+for _k, _dv, _b in ((5, 4, 4), (6, 8, 8)):
+    _w.o("if")
+    _w.l("limit = { var:tl_int_lvl = %d }" % _k)
+    _w.l("set_variable = { name = tl_int_dir value = { value = var:tl_set divide = %d floor = yes modulo = 2 } }" % _dv)
+    _w.o("if")
+    _w.l("limit = { var:tl_int_dir = 1 }")
+    _w.l("change_variable = { name = tl_set subtract = %d }" % _b)
+    _w.c()
+    _w.o("else")
+    _w.l("change_variable = { name = tl_set add = %d }" % _b)
+    _w.c()
+    _w.c()
+_w.l('debug_log = "tl SET %s chip=%s set=%s"' % (D, V("tl_int_lvl", "|0"), V("tl_set", "|0")))
+_w.c()
+files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
+
+# S2 2.5 mute: var:tl_int_lvl = index of the good in ALL. Toggles membership of the player list tl_mute_list and patches the cell code (digits 1e9..1e10)
+# of both packs at once (muted = 99; unmute = 0 plus the stale digit, the advisor rewrites it at the next scan).
+_w = Out()
+_w.l("# tl_mute_apply: toggle the mute of one good (var:tl_int_lvl = its index in the goods list of generate.py)")
+_w.o("tl_mute_apply")
+for _i, _g in enumerate(ALL):
+    _w.o("if")
+    _w.l("limit = { var:tl_int_lvl = %d }" % _i)
+    for _on in (True, False):
+        _w.o("if" if _on else "else")
+        if _on:
+            _w.l("limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:%s } } }" % _g)
+            _w.l("add_to_variable_list = { name = tl_mute_list target = g:%s }" % _g)
+        else:
+            _w.l("remove_list_variable = { name = tl_mute_list target = g:%s }" % _g)
+        _w.l('debug_log = "tl MUTE %s %s %s"' % (D, _g, "on" if _on else "off"))
+        for _d in "ie":
+            _n = "tl_%s_ap%s" % (_g, _d)
+            _w.o("if")
+            _w.l("limit = { has_variable = %s }" % _n)
+            _w.l("set_variable = { name = tl_int_dir value = { value = var:%s divide = 1000000000 floor = yes modulo = 100 } }" % _n)
+            _w.l("change_variable = { name = %s add = { value = var:tl_int_dir multiply = -1000000000 } }" % _n)
+            if _on:
+                _w.l("change_variable = { name = %s add = 99000000000 }" % _n)
+            else:
+                _w.o("if")
+                _w.l("limit = { var:%s < 100000000000 }" % _n)
+                _w.l("change_variable = { name = %s add = 100000000000 }" % _n)
+                _w.c()
+            _w.c()
+        _w.c()
+    _w.c()
+_w.c()
+files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
+# decoders of the advisor summary tl_adv_pk = Go + 100 x Test (the GUI has no modulo); the free reserved slots svx15 / svx16
+files["common/script_values/tl_values.txt"] += (
+    "\n# S2 2.5: Go count / Test count of the last advisor run (player variable tl_adv_pk = Go + 100 x Test)\n"
+    "tl_svx15 = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_adv_pk }\n\t\tadd = { value = var:tl_adv_pk modulo = 100 }\n\t}\n}\n"
+    "tl_svx16 = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_adv_pk }\n\t\tadd = { value = var:tl_adv_pk divide = 100 floor = yes }\n\t}\n}\n")
+
 # ---- marker tooltip loc keys (localization/english/tl_l_english.yml) ----
+_PSET = "GetPlayer.MakeScope.Var('tl_set').GetValue"
+def _geq(v, k): return "GreaterThanOrEqualTo_CFixedPoint(%s, '(CFixedPoint)%s')" % (v, k)
+def _ltq(v, k): return "LessThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (v, k)
+RAISE_ON_L = "Or(And(%s, %s), %s)" % (_geq(_PSET, 4), _ltq(_PSET, 8), _geq(_PSET, 12))
+EXPOFF_L = _geq(_PSET, 8)
 _LV = ["Max tariffs", "High tariffs", "Low tariffs", "No tariffs", "Low subventions", "High subventions", "Max subventions"]
 def SELL(slot, mapping, default):
     e = "'%s'" % default
@@ -1887,8 +1978,11 @@ for _d in "ie":
     _vol = SLOT["imp" if _d == "i" else "exp"]
     _uncal = " · uncal." if DESIRE_CAL == 0 else ""
     # header + body
-    _k("tl_tt_" + _d, "Trade Lab · [Goods.GetName] %s[AddLocalizationIf(%s, 'tl_tt_age')][AddTextIf(%s, ' · no scan yet')]%s\\n[SelectLocalization(%s, 'tl_tt_nodata', 'tl_tt_body_%s')]\\nBuild %s" % (
-        _nm, _SCAN, NOT(_SCAN), _uncal, EQ(_pk, 0), _d, BUILD))
+    _body = "SelectLocalization(%s, 'tl_tt_nodata', 'tl_tt_body_%s')" % (EQ(_pk, 0), _d)
+    if _d == "e":
+        _body = "SelectLocalization(%s, 'tl_tt_expoff', %s)" % (EXPOFF_L, _body)
+    _k("tl_tt_" + _d, "Trade Lab · [Goods.GetName] %s[AddLocalizationIf(%s, 'tl_tt_age')][AddTextIf(%s, ' · no scan yet')]%s\\n[%s]\\nBuild %s" % (
+        _nm, _SCAN, NOT(_SCAN), _uncal, _body, BUILD))
     _k("tl_tt_body_" + _d, "Price [%s|1] ([SelectLocalization(%s, '+', '')][%s|0]%%) · world [%s|1] · %s [%s|0]/wk · G [%s|0]-[%s|0]/wk\\n[SelectLocalization(%s, 'tl_tt_stale', 'tl_tt_live_%s')]" % (
         SV(SLOT["mp"]), GE(SLOT["pct"], 0), SV(SLOT["pct"]), SV(SLOT["pw"]), _nm, SV(_vol), SV(SLOT["glo"]), SV(SLOT["ghi"]), EQ(_ms, 3), _d))
     _blk = AND(AND(OR(EQ(_cmP, 1), EQ(_cmP, 9)), OR(EQ(_cpP, 1), EQ(_cpP, 9))), NOT(AND(EQ(_cmP, 9), EQ(_cpP, 9))))
@@ -1901,14 +1995,16 @@ for _d in "ie":
     _k("tl_tt_cm_" + _d, "< [%s] to [%s]: [%s][%s]\\n" % (_vdn, LVL(_L, -1), SELL(_cmP, _POST, "?"), _plaus(_cmP, _cmL)))
     _k("tl_tt_cp_" + _d, "> [%s] to [%s]: [%s][%s]\\n" % (_vup, LVL(_L, 1), SELL(_cpP, _POST, "?"), _plaus(_cpP, _cpL)))
     _vs = SELL(_verb, {1: "Cut", 2: "Try", 3: "Raise"}, "Move")
-    _k("tl_tt_sh_" + _d, "   [%s] to [%s]: [SelectLocalization(%s, '+', '')][%s|0]/wk now; [SelectLocalization(%s, 'tl_tt_m0x_%s', 'tl_tt_m1x_%s')]\\n" % (
-        _vs, LVL(_sh, 0), GE(_n0, 0), SV(_n0), EQ(_mode, 0), _d, _d))
+    _k("tl_tt_sh_" + _d, "   [%s] to [%s]: [SelectLocalization(%s, '+', '')][%s|0]/wk now; [SelectLocalization(%s, 'tl_tt_m0x_%s', 'tl_tt_m1x_%s')][AddLocalizationIf(%s, 'tl_tt_raiseoff')]\\n" % (
+        _vs, LVL(_sh, 0), GE(_n0, 0), SV(_n0), EQ(_mode, 0), _d, _d, AND(EQ(_verb, 3), NOT(RAISE_ON_L))))
     _k("tl_tt_m0x_" + _d, "[SelectLocalization(%s, 'tl_tt_m0n', 'tl_tt_m0_%s')]" % (LT(_x, 0), _d))
     _k("tl_tt_m1x_" + _d, "[SelectLocalization(%s, 'tl_tt_m1n', 'tl_tt_m1_%s')]" % (LT(_x, 0), _d))
     _k("tl_tt_m0_" + _d, "pays if %s rise at least [%s|0]/wk (pessimistic)" % (_nm, SV(_x)))
     _k("tl_tt_m1_" + _d, "still pays unless %s fall more than [%s|0]/wk" % (_nm, SV(_x)))
     _k("tl_tt_rec_" + _d, "Recommendation: [%s] to [%s] · [SelectLocalization(%s, 'Go', 'Test')] · worst [%s|0]/wk ([%s|1]%% of income)" % (
         _vs, LVL(_rec, 0), EQ(_ms, 1), SV(S(_d, "abs")), SV(S(_d, "y"))))
+_k("tl_tt_raiseoff", " · not advised (Raise setting off)")
+_k("tl_tt_expoff", "Export advice is off (Trade Lab settings in the journal entry)")
 _k("tl_tt_age", " · scan [%s|0] wk ago" % _AGE)
 _k("tl_tt_nodata", "No advice yet (first weekly scan pending)")
 _k("tl_tt_hold", "Recommendation: Hold")
@@ -2048,8 +2144,9 @@ def cell(w, tip, cond=None, ta="", tb=DASH, static=None):
     return o
 
 # column widths (sum 504 <= 504). Cells use fontsize 10; each column = widest header/value text + >= 6 px gap. Age column dropped (the Last scan header row shows it).
-W = dict(name=60, imp=64, exp=64, imw=48, exw=40, pd=34, tx=40, g=52, gso=28, sh=28, blk=46)
-assert sum(W.values()) <= 504
+# S2 2.5: two advice columns (56 px) and a 14 px mute column added; the others narrowed so the table stays within the 504 px widget width.
+W = dict(mute=14, name=48, imp=52, exp=52, iadv=56, eadv=56, imw=36, exw=34, pd=24, tx=32, g=34, gso=20, sh=22, blk=24)
+assert sum(W.values()) <= 504, sum(W.values())
 
 TIP = {
  "name": "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned).",
@@ -2062,11 +2159,15 @@ TIP = {
  "g": "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q.",
  "gso": "Estimated: units per week used by other buildings with government expenses (railways, ports, power plants and similar). Read from the game UI.",
  "sh": "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket).",
- "blk": "Bridged from the game UI (IsValid of the level setters). no trade = neither imports nor exports can change (the good is not tradeable, e.g. electricity). locked = exactly one of the two is locked. A dash = changes are possible for both.",
+ "blk": "Bridged from the game UI (IsValid of the level setters). none = neither imports nor exports can change (the good is not tradeable, e.g. electricity). lock = exactly one of the two is locked. A dash = changes are possible for both.",
+ "mute": "Mute advice for this good (the scorecard shows muted and the advisor treats it as blocked from the next weekly scan; observation continues). Click again to unmute.",
+ "iadv": "Advisor result for imports: verb, target level and Go (G) or Test (T), e.g. Cut->None G; Hold = no step recommended; stale = the level changed since the scan; muted = advice off for this good; a dash = no advice. Hover the level-bar marker in the tariff panel for the full numbers. Estimated (uncalibrated advisor).",
+ "eadv": "Advisor result for exports: verb, target level and Go (G) or Test (T), e.g. Try->S-Low T; Hold = no step recommended; stale = the level changed since the scan; muted = advice off for this good; a dash = no advice, or export advice is off in the settings. Hover the level-bar marker in the tariff panel for the full numbers. Estimated (uncalibrated advisor).",
  "age": "Weeks since the last completed scan (same value for every row, see the header).",
 }
-HDR = dict(name="Good", imp="Imp lvl", exp="Exp lvl", imw="Imp/wk", exw="Exp/wk", pd="Px", tx="Nat/wk", g="G", gso="Gso", sh="Shrt", blk="Blk", age="Age")
+HDR = dict(mute="M", name="Good", imp="Imp lvl", exp="Exp lvl", iadv="Imp adv", eadv="Exp adv", imw="Imp/wk", exw="Exp/wk", pd="Px", tx="Nat/wk", g="G", gso="Gso", sh="Shrt", blk="Blk", age="Age")
 HDRTIP = dict(
+    mute="Per-good mute button", iadv="Import advice. " + TIP["iadv"], eadv="Export advice. " + TIP["eadv"],
     name="Goods name", imp="Import level and rate. " + TIP["imp"], exp="Export level and rate. " + TIP["exp"],
     imw="Imports per week and 4-week mean", exw="Exports per week", pd="Price versus base price", tx="Native currency per week from tariffs and subventions",
     g="G: government-paid consumption (units per week) with q2/q1 reliability", gso="Other state-paid building use (units per week)",
@@ -2074,13 +2175,59 @@ HDRTIP = dict(
 
 def header_cells():
     o = []
-    for k in ("name", "imp", "exp", "imw", "exw", "pd", "tx", "g", "gso", "sh", "blk"):
+    for k in ("mute", "name", "imp", "exp", "iadv", "eadv", "imw", "exw", "pd", "tx", "g", "gso", "sh", "blk"):
         o += cell(W[k], HDRTIP[k], static="raw_text = \"%s\"" % HDR[k])
     return o
+
+# ---- S2 2.5: advice cells (read the cell code digits of the persisted pack by range tests; no Goods datacontext in a hard-coded row), settings, mute ----
+SETV = val("tl_set")
+SETSET = isset("tl_set")
+def ge(a, x): return "GreaterThanOrEqualTo_CFixedPoint(%s, %s)" % (a, _cf(x))
+RAISE_ON = AND(SETSET, OR(AND(ge(SETV, 4), lt(SETV, 8)), ge(SETV, 12)))
+EXP_OFF = AND(SETSET, ge(SETV, 8))
+def cap_is(c):   # cap code c: tl_set mod 4 = c
+    e = OR(OR(eq(SETV, c), eq(SETV, c + 4)), OR(eq(SETV, c + 8), eq(SETV, c + 12)))
+    return OR(NOT(SETSET), e) if c == 0 else AND(SETSET, e)
+CAP_TEXT = SEL(cap_is(1), Q("0.5"), SEL(cap_is(2), Q("2"), SEL(cap_is(3), Q("5"), Q("1"))))
+_CELLTXT = {0: DASH, 1: "Hold"}
+for _lc in range(0, 3): _CELLTXT.update({2 + 2 * _lc: "Raise\u2192%s G" % LVL_NAMES[_lc], 3 + 2 * _lc: "Raise\u2192%s T" % LVL_NAMES[_lc]})
+for _lc in range(1, 6): _CELLTXT.update({6 + 2 * _lc: "Cut\u2192%s G" % LVL_NAMES[_lc], 7 + 2 * _lc: "Cut\u2192%s T" % LVL_NAMES[_lc]})
+for _lc in range(4, 7): _CELLTXT.update({10 + 2 * _lc: "Try\u2192%s G" % LVL_NAMES[_lc], 11 + 2 * _lc: "Try\u2192%s T" % LVL_NAMES[_lc]})
+assert len(_CELLTXT) == 2 + 6 + 10 + 6 and max(_CELLTXT) == 23, sorted(_CELLTXT)
+_CELLIV = [(c, _CELLTXT[c]) for c in range(0, 24)] + [(24, DASH), (99, "muted")]   # (first code of the interval, text); interval ends at the next start
+def _tree(p, lo, hi):
+    if hi - lo == 1:
+        return Q(_CELLIV[lo][1])
+    mid = (lo + hi) // 2
+    return SEL(lt(p, "%d000000000" % _CELLIV[mid][0]), _tree(p, lo, mid), _tree(p, mid, hi))
+def adv_expr(P, d):
+    p = val(P + "ap" + d)
+    e = SEL(isset(P + "ap" + d), SEL(gt(p, "99999999999"), Q("stale"), _tree(p, 0, len(_CELLIV))), Q(DASH))
+    if d == "e":
+        e = SEL(EXP_OFF, Q(DASH), e)
+    return e
+def acell(w, tip, expr):
+    return ["\t\ttl_acell = {",
+            "\t\t\tblockoverride \"cell_size\" { size = { %d 16 } }" % w,
+            "\t\t\tblockoverride \"cell_tip\" { raw_tooltip = \"%s\" }" % tip,
+            "\t\t\tblockoverride \"acell_text\" { raw_text = \"[%s]\" }" % expr,
+            "\t\t}"]
+def muted_cond(P):
+    p = val(P + "api")
+    return AND(isset(P + "api"), AND(gt(p, "98999999999"), lt(p, "100000000000")))
+def chip(w, k, text, tip, hl, h=18, sg="tl_set_chip"):
+    return ["\t\ttl_chipbtn = {",
+            "\t\t\tblockoverride \"chip_size\" { size = { %d %d } }" % (w, h),
+            "\t\t\tblockoverride \"chip_click\" { onclick = \"[GetScriptedGui('%s').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)%d')).End)]\" }" % (sg, k),
+            "\t\t\tblockoverride \"chip_tip\" { raw_tooltip = \"%s\" }" % tip,
+            "\t\t\tblockoverride \"chip_text\" { raw_text = \"%s\" }" % text,
+            "\t\t\tblockoverride \"chip_hl\" { visible = \"[%s]\" }" % hl,
+            "\t\t}"]
 
 def good_row(g):
     P = "tl_%s_" % g
     o = ["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % gt(val(P + "rn"), 0), "\t\tspacing = 0"]
+    o += chip(W["mute"], ALL.index(g), "m", TIP["mute"], muted_cond(P), h=16, sg="tl_mute_btn")
     o += cell(W["name"], TIP["name"], static="text = \"%s\"" % g)
     for k, lv, rt, br in (("imp", "il", "ir", "bir"), ("exp", "el", "er", "ber")):
         o += ["\t\ttl_lvcell = {",
@@ -2090,6 +2237,8 @@ def good_row(g):
               "\t\t\tblockoverride \"rate_text_a\" { raw_text = \"[%s|%%0][%s]\" }" % (val(P + rt), mism(P + rt, P + br)),
               "\t\t\tblockoverride \"rate_vis_b\" { visible = \"[%s]\" }" % NOT(isset(P + rt)),
               "\t\t}"]
+    o += acell(W["iadv"], TIP["iadv"], adv_expr(P, "i"))
+    o += acell(W["eadv"], TIP["eadv"], adv_expr(P, "e"))
     o += cell(W["imw"], TIP["imw"], isset(P + "imp"), "%s/%s" % (fmt(P + "imp", "0"), fmt(P + "imp_m", "0")))
     o += cell(W["exw"], TIP["exw"], isset(P + "exp"), fmt(P + "exp", "0"))
     o += cell(W["pd"], TIP["pd"], isset(P + "pd"), fmt(P + "pd", "+%0"))
@@ -2099,8 +2248,8 @@ def good_row(g):
     o += cell(W["gso"], TIP["gso"], isset(P + "gso"), fmt(P + "gso", "0"))
     o += cell(W["sh"], TIP["sh"], isset(P + "bsh"), fmt(P + "bsh", "%0"))
     o += cell(W["blk"], TIP["blk"], AND(isset(P + "vi"), isset(P + "ve")),
-              "[%s]" % SEL(AND(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("no trade"),
-                           SEL(OR(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("locked"), Q(DASH))))
+              "[%s]" % SEL(AND(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("none"),
+                           SEL(OR(eq(val(P + "vi"), 0), eq(val(P + "ve"), 0)), Q("lock"), Q(DASH))))
     o.append("\t}")
     return o
 
@@ -2133,7 +2282,21 @@ _lines += pair(isset("tl_scan_share"), "Construction share: [%s|%%0]" % val("tl_
                "Construction share: " + DASH, "Government share of construction goods expenses: GetGovernmentConstructionGoodsExpenses / (government + private), bridged from the game UI. Falls back to the old estimate (GetConstructionGoodsExpenses over the sampled construction-sector consumption, capped at 100%) when the split is unavailable.")
 _lines += pair(AND(isset("tl_r1"), NOT(lt(val("tl_r1"), 0))), "Reconciliation r1: [%s|%%0]" % val("tl_r1"),
                "Reconciliation r1: " + DASH, "Estimated: sampled treasury-building consumption value divided by the budget total (government plus military goods expenses). Near 100% means the sample matches the budget.")
-_hdr = "\n".join(_lines)
+_GO = "JournalEntry.GetCountry.MakeScope.ScriptValue('tl_svx15')"
+_TE = "JournalEntry.GetCountry.MakeScope.ScriptValue('tl_svx16')"
+_uc = " \u00b7 uncal." if DESIRE_CAL == 0 else ""
+_lines += pair(isset("tl_adv_m"), "Advisor: [%s|0] Go \u00b7 [%s|0] Test \u00b7 cap [%s] of [%s] within [%s]%% of income%s" % (_GO, _TE, fmt("tl_adv_n", "0")[1:-1], fmt("tl_adv_m", "0")[1:-1], CAP_TEXT, _uc),
+               "Advisor: no scan yet%s" % _uc, "Advisor result of the last weekly scan: recommendations Go and Test, how many of the Test candidates (m) fit the total cost cap (n) of the chosen share of weekly income. Estimated; uncalibrated while uncal. is shown.")
+_lines += hrow(AND(isset("tl_adv_hid"), AND(gt(val("tl_adv_hid"), 0), NOT(RAISE_ON))), "[%s] revenue steps hidden (Raise off)" % fmt("tl_adv_hid", "0")[1:-1].replace("|0", "|0"),
+               "Export Raise steps that would raise revenue are not advised while the Raise setting is off (design 2.8).")
+_chips = ["\tflowcontainer = {", "\t\tspacing = 3"]
+_chips += cell(40, "Worst-case weekly cost the advisor may recommend, as a share of weekly income. Applies at the next weekly scan.", static="raw_text = \"Cost cap\"")
+for _lab, _c, _k in (("0.5%", 1, 1), ("1%", 0, 2), ("2%", 2, 3), ("5%", 3, 4)):
+    _chips += chip(30, _k, _lab, "Cost cap %s of weekly income. Applies at the next weekly scan." % _lab, cap_is(_c))
+_chips += chip(54, 5, "[%s]" % SEL(RAISE_ON, Q("Raise: on"), Q("Raise: off")), "Recommend tariff raises (revenue steps). Default off. Applies at the next weekly scan.", RAISE_ON)
+_chips += chip(78, 6, "[%s]" % SEL(EXP_OFF, Q("Export adv.: off"), Q("Export adv.: on")), "Show advice for the export direction. Off: the export advice cells and the export marker say so; the advisor still evaluates and logs. Default on.", EXP_OFF)
+_chips += ["\t}"]
+_hdr = "\n".join(_lines) + "\n\n" + "\n".join(_chips)
 _cols = "\n".join(["\tflowcontainer = {", "\t\tspacing = 0"] + header_cells() + ["\t}"])
 _rows = "\n".join("\n".join(good_row(g)) for g in ALL)
 
@@ -2174,10 +2337,16 @@ files["gui/tl_widgets.gui"] = (
 "types tl_widget_types\n{\n"
 "\ttype tl_row = widget {\n\t\tsize = { @tl_widget_width 18 }\n\t\tblock \"row_visible\" {}\n\t\tblock \"row_tip\" {}\n\n"
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 13\n\t\t\tblock \"row_text\" {}\n\t\t}\n\t}\n\n"
-"\ttype tl_lvcell = widget {\n\t\tsize = { 64 16 }\n\t\tblock \"cell_tip\" {}\n\n"
-"\t\ttextbox = {\n\t\t\tsize = { 30 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"lv_text\" {}\n\t\t}\n"
-"\t\ttextbox = {\n\t\t\tposition = { 30 0 }\n\t\t\tsize = { 34 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"rate_vis_a\" {}\n\t\t\tblock \"rate_text_a\" {}\n\t\t}\n"
-"\t\ttextbox = {\n\t\t\tposition = { 30 0 }\n\t\t\tsize = { 34 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 11\n\t\t\tblock \"rate_vis_b\" {}\n\t\t\traw_text = \"—\"\n\t\t}\n\t}\n\n"
+"\ttype tl_lvcell = widget {\n\t\tsize = { 52 16 }\n\t\tblock \"cell_tip\" {}\n\n"
+"\t\ttextbox = {\n\t\t\tsize = { 28 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"lv_text\" {}\n\t\t}\n"
+"\t\ttextbox = {\n\t\t\tposition = { 28 0 }\n\t\t\tsize = { 24 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"rate_vis_a\" {}\n\t\t\tblock \"rate_text_a\" {}\n\t\t}\n"
+"\t\ttextbox = {\n\t\t\tposition = { 28 0 }\n\t\t\tsize = { 24 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"rate_vis_b\" {}\n\t\t\traw_text = \"—\"\n\t\t}\n\t}\n\n"
+"\ttype tl_acell = widget {\n\t\tblock \"cell_size\" { size = { 56 16 } }\n\t\tblock \"cell_tip\" {}\n\n"
+"\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 9\n\t\t\tblock \"acell_text\" {}\n\t\t}\n\t}\n\n"
+"\ttype tl_chipbtn = button {\n\t\tblock \"chip_size\" { size = { 30 18 } }\n\t\tblock \"chip_click\" {}\n\t\tblock \"chip_tip\" {}\n\t\tusing = default_button_action\n\n"
+"\t\tbackground = {\n\t\t\tusing = paper_bg\n\t\t}\n\n"
+"\t\ticon = {\n\t\t\tsize = { 100% 100% }\n\t\t\talwaystransparent = yes\n\t\t\ttexture = \"gfx/interface/backgrounds/white.dds\"\n\t\t\tcolor = { 1 0.85 0.2 0.5 }\n\t\t\tblock \"chip_hl\" {}\n\t\t}\n\n"
+"\t\ttextbox = {\n\t\t\tparentanchor = center\n\t\t\tautoresize = yes\n\t\t\talign = center|nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"chip_text\" {}\n\t\t}\n\t}\n\n"
 "\ttype tl_cell = widget {\n\t\tblock \"cell_size\" { size = { 30 16 } }\n\t\tblock \"cell_tip\" {}\n\n"
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_a\" {}\n\t\t\tblock \"cell_text_a\" {}\n\t\t}\n"
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_b\" {}\n\t\t\tblock \"cell_text_b\" {}\n\t\t}\n\t}\n}\n\n"
@@ -2365,6 +2534,7 @@ ADV_K = SIM.ADV_K  # sorted cost slots of the total-cap pass (see tl_eval_sim.sc
 #   shown 0..6 level index of the candidate whose numbers are stored (= rec, or the better-ranked candidate when Hold), 7 = none
 #   cm/cp final code (posture*10+plausibility, after the cap pass) of candidate L-1 / L+1, 99 = candidate does not exist
 #   verb  1 Cut 2 Try 3 Raise of the shown candidate (0 none); mode 0 required response x*, 1 tolerance x+ (n0 >= 0) of the shown candidate
+#   + 1e9 x cell code (scorecard advice text, see tl_adv_good: 0 none, 1 Hold, 2..23 verb/target/Go|Test, 99 muted); + 1e11 = stale (tl_stale_mark)
 # plus tl_<g>_an<d> = n0 of the shown candidate and tl_<g>_ax<d> = pessimistic x (x* or x+; -1 = none). x central, worst, D1,
 # other effects and the G interval are NOT persisted (ADV log lines only).
 def gen_adv():
@@ -2650,6 +2820,63 @@ def gen_adv():
     w.l("change_variable = { name = tl_ar_opack add = { value = var:tl_ar_cp multiply = 10000 } }")
     w.l("change_variable = { name = tl_ar_opack add = { value = var:tl_ar_bverb multiply = 1000000 } }")
     w.l("change_variable = { name = tl_ar_opack add = { value = var:tl_ar_bmode multiply = 10000000 } }")
+    # scorecard cell code (digits 1e9..1e10 of the pack, GUI reads it by range tests): 0 none / blocked, 1 Hold, 2..23 verb x target x Go|Test, 99 muted
+    #   code = 2 + 2*lc + t + {Raise 0, Cut 4, Try 8}   (t 0 Go, 1 Test; Raise lc 0..2, Cut lc 1..5, Try lc 4..6)
+    # tl_ar_key is a scratch of tl_adv_pick, free here.
+    w.o("if")
+    w.l("limit = { var:tl_ar_rec >= 0 }")
+    w.l(SV("key", 2))
+    w.l("change_variable = { name = tl_ar_key add = { value = var:tl_ar_blc multiply = 2 } }")
+    w.l("change_variable = { name = tl_ar_key add = var:tl_ar_bkey }")
+    w.o("if")
+    w.l("limit = { var:tl_ar_bverb = 1 }")
+    w.l("change_variable = { name = tl_ar_key add = 4 }")
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tl_ar_bverb = 2 }")
+    w.l("change_variable = { name = tl_ar_key add = 8 }")
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_ar_bkey = 0 }")
+    w.l("change_variable = { name = tl_adv_pk add = 1 }")
+    w.c()
+    w.o("else")
+    w.l("change_variable = { name = tl_adv_pk add = 100 }")
+    w.c()
+    w.c()
+    w.o("else")
+    w.l(SV("key", 1))
+    w.o("if")
+    w.o("limit")
+    w.o("OR")
+    w.o("AND")
+    w.l("var:tl_ar_cm >= 10")
+    w.l("var:tl_ar_cm < 20")
+    w.c()
+    w.l("var:tl_ar_cm = 99")
+    w.c()
+    w.o("OR")
+    w.o("AND")
+    w.l("var:tl_ar_cp >= 10")
+    w.l("var:tl_ar_cp < 20")
+    w.c()
+    w.l("var:tl_ar_cp = 99")
+    w.c()
+    w.o("NOT")
+    w.o("AND")
+    w.l("var:tl_ar_cm = 99")
+    w.l("var:tl_ar_cp = 99")
+    w.c()
+    w.c()
+    w.c()
+    w.l(SV("key", 0))
+    w.c()
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_ae_muted = 1 }")
+    w.l(SV("key", 99))
+    w.c()
+    w.l("change_variable = { name = tl_ar_opack add = { value = var:tl_ar_key multiply = 1000000000 } }")
     w.c()
     w.c()
     out += w.text() + "\n"
@@ -2779,11 +3006,8 @@ def gen_adv_all():
         w.c()
         w.l(sv("tl_ae_muted", 0))
         w.o("if")
-        w.l("limit = { has_variable = %smute }" % P)
-        w.o("if")
-        w.l("limit = { var:%smute > 0 }" % P)
+        w.l("limit = { is_target_in_variable_list = { name = tl_mute_list target = g:%s } }" % g)
         w.l(sv("tl_ae_muted", 1))
-        w.c()
         w.c()
         w.l(sv("tl_ae_cal", DESIRE_CAL))
         w.l(sv("tl_ae_a", fnum(round(DESIRE_K / (0.25 * float(PRICE[g])), 5)) if float(PRICE[g]) > 0 else 0))
@@ -2850,25 +3074,38 @@ def gen_adv_run():
     w = Out()
     w.l("# tl_adv_run (called once per generation-matched scan publish by tl_scan_end): pass 1 collects the costs of Test candidates, tl_adv_cap fixes the")
     w.l("# total cap threshold, pass 2 decides, persists and logs. Settings read when set (default otherwise): tl_set_cap (fraction of weekly income, 0.01),")
-    w.l("# tl_set_raise (1 = Raise steps recommendable), tl_<g>_mute (> 0 muted).")
+    w.l("# tl_set = cap code (0 = 1 %, 1 = 0.5 %, 2 = 2 %, 3 = 5 %) + 4 x Raise on + 8 x export advice off (unset = 0: 1 %, Raise off, export on), and the player")
+    w.l("# variable list tl_mute_list (muted goods). Decoded with floor / modulo into the scratch tl_int_dir / tl_int_wk.")
     w.o("tl_adv_run")
     w.o("if")
     w.l("limit = { has_variable = tl_scan_run exists = market }")
     w.l(sv("tl_ae_raise_on", 0))
+    w.l(sv("tl_int_dir", 0))
+    w.l(sv("tl_int_wk", 0))
     w.o("if")
-    w.l("limit = { has_variable = tl_set_raise }")
-    w.o("if")
-    w.l("limit = { var:tl_set_raise > 0 }")
-    w.l(sv("tl_ae_raise_on", 1))
+    w.l("limit = { has_variable = tl_set }")
+    w.l("set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }")
+    w.l("set_variable = { name = tl_int_wk value = { value = var:tl_set divide = 4 floor = yes modulo = 2 } }")
     w.c()
+    w.o("if")
+    w.l("limit = { var:tl_int_wk = 1 }")
+    w.l(sv("tl_ae_raise_on", 1))
     w.c()
     w.l(sv("tl_ar_budget", 0))
     w.o("if")
     w.l("limit = { has_variable = tl_inc }")
     w.l(sv("tl_ar_budget", "var:tl_inc"))
     w.o("if")
-    w.l("limit = { has_variable = tl_set_cap }")
-    w.l("change_variable = { name = tl_ar_budget multiply = var:tl_set_cap }")
+    w.l("limit = { var:tl_int_dir = 1 }")
+    w.l("change_variable = { name = tl_ar_budget multiply = 0.005 }")
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tl_int_dir = 2 }")
+    w.l("change_variable = { name = tl_ar_budget multiply = 0.02 }")
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tl_int_dir = 3 }")
+    w.l("change_variable = { name = tl_ar_budget multiply = 0.05 }")
     w.c()
     w.o("else")
     w.l("change_variable = { name = tl_ar_budget multiply = 0.01 }")
@@ -2879,10 +3116,10 @@ def gen_adv_run():
     w.l("tl_fx04 = yes")
     w.l("tl_adv_cap = yes")
     w.l(sv("tl_ar_pass", 2))
+    w.l(sv("tl_adv_pk", 0))   # Go count + 100 x Test count of the recommendations of this run (counted in tl_adv_good pass 2); read by tl_svx15 / tl_svx16
     w.l("tl_fx04 = yes")
     w.l(sv("tl_adv_m", "var:tl_ar_mtot"))
     w.l(sv("tl_adv_hid", "var:tl_ar_hid"))
-    w.l(sv("tl_adv_gen", "var:tl_scan_run"))
     w.l('debug_log = "tl ADVSUM %s gen=%s n=%s m=%s hid=%s T=%s tie=%s run=%s budget=%s ovf=%s raise=%s"' % (
         D, V("tl_scan_run", "|0"), V("tl_adv_n", "|0"), V("tl_ar_mtot", "|0"), V("tl_ar_hid", "|0"), V("tl_ar_T", "|2"), V("tl_ar_tie", "|0"),
         V("tl_ar_run", "|2"), V("tl_ar_budget", "|2"), V("tl_ar_ovf", "|0"), V("tl_ae_raise_on", "|0")))
@@ -2949,6 +3186,7 @@ for _n in _names:
     _m = _gp.match(_n)
     if _m:
         _per_good.setdefault(_m.group(1), set()).add(_n)
+_names.add("tl_mute_list")   # S2 2.5: player variable list (add_to_variable_list), counted as one variable
 _other = len(_names) - sum(len(v) for v in _per_good.values())
 _wmax = max(len(v) for v in _per_good.values())
 _always = set()

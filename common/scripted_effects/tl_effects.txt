@@ -20001,10 +20001,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.4.1 16:37 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.5 16:57 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.4.1 16:37 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.5 16:57 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 	}
 }
@@ -20078,7 +20078,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S2 2.4.1 16:37"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S2 2.5 16:57"
 	tl_week = yes
 }
 
@@ -22038,439 +22038,439 @@ tl_adv_eval = {
 }
 
 
-# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e8) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.
+# tl_stale_mark: a level was clicked on a watched good -> add the stale digit (1e11) to the pack tl_<g>_ap<i|e>; the next tl_adv_run rewrites the pack and clears it.
 tl_stale_mark = {
 	if = {
 		limit = { scope:dir = 1 }
 		if = {
 			limit = { scope:g = g:ammunition has_variable = tl_ammunition_api }
 			if = {
-				limit = { var:tl_ammunition_api < 100000000 }
-				change_variable = { name = tl_ammunition_api add = 100000000 }
+				limit = { var:tl_ammunition_api < 100000000000 }
+				change_variable = { name = tl_ammunition_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] ammunition i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:small_arms has_variable = tl_small_arms_api }
 			if = {
-				limit = { var:tl_small_arms_api < 100000000 }
-				change_variable = { name = tl_small_arms_api add = 100000000 }
+				limit = { var:tl_small_arms_api < 100000000000 }
+				change_variable = { name = tl_small_arms_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] small_arms i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:artillery has_variable = tl_artillery_api }
 			if = {
-				limit = { var:tl_artillery_api < 100000000 }
-				change_variable = { name = tl_artillery_api add = 100000000 }
+				limit = { var:tl_artillery_api < 100000000000 }
+				change_variable = { name = tl_artillery_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] artillery i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tanks has_variable = tl_tanks_api }
 			if = {
-				limit = { var:tl_tanks_api < 100000000 }
-				change_variable = { name = tl_tanks_api add = 100000000 }
+				limit = { var:tl_tanks_api < 100000000000 }
+				change_variable = { name = tl_tanks_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tanks i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:aeroplanes has_variable = tl_aeroplanes_api }
 			if = {
-				limit = { var:tl_aeroplanes_api < 100000000 }
-				change_variable = { name = tl_aeroplanes_api add = 100000000 }
+				limit = { var:tl_aeroplanes_api < 100000000000 }
+				change_variable = { name = tl_aeroplanes_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] aeroplanes i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:manowars has_variable = tl_manowars_api }
 			if = {
-				limit = { var:tl_manowars_api < 100000000 }
-				change_variable = { name = tl_manowars_api add = 100000000 }
+				limit = { var:tl_manowars_api < 100000000000 }
+				change_variable = { name = tl_manowars_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] manowars i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:ironclads has_variable = tl_ironclads_api }
 			if = {
-				limit = { var:tl_ironclads_api < 100000000 }
-				change_variable = { name = tl_ironclads_api add = 100000000 }
+				limit = { var:tl_ironclads_api < 100000000000 }
+				change_variable = { name = tl_ironclads_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] ironclads i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:grain has_variable = tl_grain_api }
 			if = {
-				limit = { var:tl_grain_api < 100000000 }
-				change_variable = { name = tl_grain_api add = 100000000 }
+				limit = { var:tl_grain_api < 100000000000 }
+				change_variable = { name = tl_grain_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] grain i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fish has_variable = tl_fish_api }
 			if = {
-				limit = { var:tl_fish_api < 100000000 }
-				change_variable = { name = tl_fish_api add = 100000000 }
+				limit = { var:tl_fish_api < 100000000000 }
+				change_variable = { name = tl_fish_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fish i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fabric has_variable = tl_fabric_api }
 			if = {
-				limit = { var:tl_fabric_api < 100000000 }
-				change_variable = { name = tl_fabric_api add = 100000000 }
+				limit = { var:tl_fabric_api < 100000000000 }
+				change_variable = { name = tl_fabric_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fabric i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:wood has_variable = tl_wood_api }
 			if = {
-				limit = { var:tl_wood_api < 100000000 }
-				change_variable = { name = tl_wood_api add = 100000000 }
+				limit = { var:tl_wood_api < 100000000000 }
+				change_variable = { name = tl_wood_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] wood i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:groceries has_variable = tl_groceries_api }
 			if = {
-				limit = { var:tl_groceries_api < 100000000 }
-				change_variable = { name = tl_groceries_api add = 100000000 }
+				limit = { var:tl_groceries_api < 100000000000 }
+				change_variable = { name = tl_groceries_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] groceries i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:clothes has_variable = tl_clothes_api }
 			if = {
-				limit = { var:tl_clothes_api < 100000000 }
-				change_variable = { name = tl_clothes_api add = 100000000 }
+				limit = { var:tl_clothes_api < 100000000000 }
+				change_variable = { name = tl_clothes_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] clothes i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:furniture has_variable = tl_furniture_api }
 			if = {
-				limit = { var:tl_furniture_api < 100000000 }
-				change_variable = { name = tl_furniture_api add = 100000000 }
+				limit = { var:tl_furniture_api < 100000000000 }
+				change_variable = { name = tl_furniture_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] furniture i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:paper has_variable = tl_paper_api }
 			if = {
-				limit = { var:tl_paper_api < 100000000 }
-				change_variable = { name = tl_paper_api add = 100000000 }
+				limit = { var:tl_paper_api < 100000000000 }
+				change_variable = { name = tl_paper_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] paper i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:services has_variable = tl_services_api }
 			if = {
-				limit = { var:tl_services_api < 100000000 }
-				change_variable = { name = tl_services_api add = 100000000 }
+				limit = { var:tl_services_api < 100000000000 }
+				change_variable = { name = tl_services_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] services i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:transportation has_variable = tl_transportation_api }
 			if = {
-				limit = { var:tl_transportation_api < 100000000 }
-				change_variable = { name = tl_transportation_api add = 100000000 }
+				limit = { var:tl_transportation_api < 100000000000 }
+				change_variable = { name = tl_transportation_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] transportation i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:electricity has_variable = tl_electricity_api }
 			if = {
-				limit = { var:tl_electricity_api < 100000000 }
-				change_variable = { name = tl_electricity_api add = 100000000 }
+				limit = { var:tl_electricity_api < 100000000000 }
+				change_variable = { name = tl_electricity_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] electricity i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:merchant_marine has_variable = tl_merchant_marine_api }
 			if = {
-				limit = { var:tl_merchant_marine_api < 100000000 }
-				change_variable = { name = tl_merchant_marine_api add = 100000000 }
+				limit = { var:tl_merchant_marine_api < 100000000000 }
+				change_variable = { name = tl_merchant_marine_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] merchant_marine i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:clippers has_variable = tl_clippers_api }
 			if = {
-				limit = { var:tl_clippers_api < 100000000 }
-				change_variable = { name = tl_clippers_api add = 100000000 }
+				limit = { var:tl_clippers_api < 100000000000 }
+				change_variable = { name = tl_clippers_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] clippers i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:steamers has_variable = tl_steamers_api }
 			if = {
-				limit = { var:tl_steamers_api < 100000000 }
-				change_variable = { name = tl_steamers_api add = 100000000 }
+				limit = { var:tl_steamers_api < 100000000000 }
+				change_variable = { name = tl_steamers_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] steamers i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:silk has_variable = tl_silk_api }
 			if = {
-				limit = { var:tl_silk_api < 100000000 }
-				change_variable = { name = tl_silk_api add = 100000000 }
+				limit = { var:tl_silk_api < 100000000000 }
+				change_variable = { name = tl_silk_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] silk i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:dye has_variable = tl_dye_api }
 			if = {
-				limit = { var:tl_dye_api < 100000000 }
-				change_variable = { name = tl_dye_api add = 100000000 }
+				limit = { var:tl_dye_api < 100000000000 }
+				change_variable = { name = tl_dye_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] dye i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:sulfur has_variable = tl_sulfur_api }
 			if = {
-				limit = { var:tl_sulfur_api < 100000000 }
-				change_variable = { name = tl_sulfur_api add = 100000000 }
+				limit = { var:tl_sulfur_api < 100000000000 }
+				change_variable = { name = tl_sulfur_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] sulfur i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:coal has_variable = tl_coal_api }
 			if = {
-				limit = { var:tl_coal_api < 100000000 }
-				change_variable = { name = tl_coal_api add = 100000000 }
+				limit = { var:tl_coal_api < 100000000000 }
+				change_variable = { name = tl_coal_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] coal i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:iron has_variable = tl_iron_api }
 			if = {
-				limit = { var:tl_iron_api < 100000000 }
-				change_variable = { name = tl_iron_api add = 100000000 }
+				limit = { var:tl_iron_api < 100000000000 }
+				change_variable = { name = tl_iron_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] iron i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:lead has_variable = tl_lead_api }
 			if = {
-				limit = { var:tl_lead_api < 100000000 }
-				change_variable = { name = tl_lead_api add = 100000000 }
+				limit = { var:tl_lead_api < 100000000000 }
+				change_variable = { name = tl_lead_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] lead i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:copper has_variable = tl_copper_api }
 			if = {
-				limit = { var:tl_copper_api < 100000000 }
-				change_variable = { name = tl_copper_api add = 100000000 }
+				limit = { var:tl_copper_api < 100000000000 }
+				change_variable = { name = tl_copper_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] copper i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:hardwood has_variable = tl_hardwood_api }
 			if = {
-				limit = { var:tl_hardwood_api < 100000000 }
-				change_variable = { name = tl_hardwood_api add = 100000000 }
+				limit = { var:tl_hardwood_api < 100000000000 }
+				change_variable = { name = tl_hardwood_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] hardwood i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:rubber has_variable = tl_rubber_api }
 			if = {
-				limit = { var:tl_rubber_api < 100000000 }
-				change_variable = { name = tl_rubber_api add = 100000000 }
+				limit = { var:tl_rubber_api < 100000000000 }
+				change_variable = { name = tl_rubber_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] rubber i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:oil has_variable = tl_oil_api }
 			if = {
-				limit = { var:tl_oil_api < 100000000 }
-				change_variable = { name = tl_oil_api add = 100000000 }
+				limit = { var:tl_oil_api < 100000000000 }
+				change_variable = { name = tl_oil_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] oil i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:engines has_variable = tl_engines_api }
 			if = {
-				limit = { var:tl_engines_api < 100000000 }
-				change_variable = { name = tl_engines_api add = 100000000 }
+				limit = { var:tl_engines_api < 100000000000 }
+				change_variable = { name = tl_engines_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] engines i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:steel has_variable = tl_steel_api }
 			if = {
-				limit = { var:tl_steel_api < 100000000 }
-				change_variable = { name = tl_steel_api add = 100000000 }
+				limit = { var:tl_steel_api < 100000000000 }
+				change_variable = { name = tl_steel_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] steel i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:glass has_variable = tl_glass_api }
 			if = {
-				limit = { var:tl_glass_api < 100000000 }
-				change_variable = { name = tl_glass_api add = 100000000 }
+				limit = { var:tl_glass_api < 100000000000 }
+				change_variable = { name = tl_glass_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] glass i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fertilizer has_variable = tl_fertilizer_api }
 			if = {
-				limit = { var:tl_fertilizer_api < 100000000 }
-				change_variable = { name = tl_fertilizer_api add = 100000000 }
+				limit = { var:tl_fertilizer_api < 100000000000 }
+				change_variable = { name = tl_fertilizer_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fertilizer i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tools has_variable = tl_tools_api }
 			if = {
-				limit = { var:tl_tools_api < 100000000 }
-				change_variable = { name = tl_tools_api add = 100000000 }
+				limit = { var:tl_tools_api < 100000000000 }
+				change_variable = { name = tl_tools_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tools i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:explosives has_variable = tl_explosives_api }
 			if = {
-				limit = { var:tl_explosives_api < 100000000 }
-				change_variable = { name = tl_explosives_api add = 100000000 }
+				limit = { var:tl_explosives_api < 100000000000 }
+				change_variable = { name = tl_explosives_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] explosives i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:porcelain has_variable = tl_porcelain_api }
 			if = {
-				limit = { var:tl_porcelain_api < 100000000 }
-				change_variable = { name = tl_porcelain_api add = 100000000 }
+				limit = { var:tl_porcelain_api < 100000000000 }
+				change_variable = { name = tl_porcelain_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] porcelain i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:meat has_variable = tl_meat_api }
 			if = {
-				limit = { var:tl_meat_api < 100000000 }
-				change_variable = { name = tl_meat_api add = 100000000 }
+				limit = { var:tl_meat_api < 100000000000 }
+				change_variable = { name = tl_meat_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] meat i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fruit has_variable = tl_fruit_api }
 			if = {
-				limit = { var:tl_fruit_api < 100000000 }
-				change_variable = { name = tl_fruit_api add = 100000000 }
+				limit = { var:tl_fruit_api < 100000000000 }
+				change_variable = { name = tl_fruit_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fruit i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:liquor has_variable = tl_liquor_api }
 			if = {
-				limit = { var:tl_liquor_api < 100000000 }
-				change_variable = { name = tl_liquor_api add = 100000000 }
+				limit = { var:tl_liquor_api < 100000000000 }
+				change_variable = { name = tl_liquor_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] liquor i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:wine has_variable = tl_wine_api }
 			if = {
-				limit = { var:tl_wine_api < 100000000 }
-				change_variable = { name = tl_wine_api add = 100000000 }
+				limit = { var:tl_wine_api < 100000000000 }
+				change_variable = { name = tl_wine_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] wine i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tea has_variable = tl_tea_api }
 			if = {
-				limit = { var:tl_tea_api < 100000000 }
-				change_variable = { name = tl_tea_api add = 100000000 }
+				limit = { var:tl_tea_api < 100000000000 }
+				change_variable = { name = tl_tea_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tea i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:coffee has_variable = tl_coffee_api }
 			if = {
-				limit = { var:tl_coffee_api < 100000000 }
-				change_variable = { name = tl_coffee_api add = 100000000 }
+				limit = { var:tl_coffee_api < 100000000000 }
+				change_variable = { name = tl_coffee_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] coffee i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:sugar has_variable = tl_sugar_api }
 			if = {
-				limit = { var:tl_sugar_api < 100000000 }
-				change_variable = { name = tl_sugar_api add = 100000000 }
+				limit = { var:tl_sugar_api < 100000000000 }
+				change_variable = { name = tl_sugar_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] sugar i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tobacco has_variable = tl_tobacco_api }
 			if = {
-				limit = { var:tl_tobacco_api < 100000000 }
-				change_variable = { name = tl_tobacco_api add = 100000000 }
+				limit = { var:tl_tobacco_api < 100000000000 }
+				change_variable = { name = tl_tobacco_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tobacco i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:opium has_variable = tl_opium_api }
 			if = {
-				limit = { var:tl_opium_api < 100000000 }
-				change_variable = { name = tl_opium_api add = 100000000 }
+				limit = { var:tl_opium_api < 100000000000 }
+				change_variable = { name = tl_opium_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] opium i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:automobiles has_variable = tl_automobiles_api }
 			if = {
-				limit = { var:tl_automobiles_api < 100000000 }
-				change_variable = { name = tl_automobiles_api add = 100000000 }
+				limit = { var:tl_automobiles_api < 100000000000 }
+				change_variable = { name = tl_automobiles_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] automobiles i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:telephones has_variable = tl_telephones_api }
 			if = {
-				limit = { var:tl_telephones_api < 100000000 }
-				change_variable = { name = tl_telephones_api add = 100000000 }
+				limit = { var:tl_telephones_api < 100000000000 }
+				change_variable = { name = tl_telephones_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] telephones i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:radios has_variable = tl_radios_api }
 			if = {
-				limit = { var:tl_radios_api < 100000000 }
-				change_variable = { name = tl_radios_api add = 100000000 }
+				limit = { var:tl_radios_api < 100000000000 }
+				change_variable = { name = tl_radios_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] radios i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_clothes has_variable = tl_luxury_clothes_api }
 			if = {
-				limit = { var:tl_luxury_clothes_api < 100000000 }
-				change_variable = { name = tl_luxury_clothes_api add = 100000000 }
+				limit = { var:tl_luxury_clothes_api < 100000000000 }
+				change_variable = { name = tl_luxury_clothes_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] luxury_clothes i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_furniture has_variable = tl_luxury_furniture_api }
 			if = {
-				limit = { var:tl_luxury_furniture_api < 100000000 }
-				change_variable = { name = tl_luxury_furniture_api add = 100000000 }
+				limit = { var:tl_luxury_furniture_api < 100000000000 }
+				change_variable = { name = tl_luxury_furniture_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] luxury_furniture i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:gold has_variable = tl_gold_api }
 			if = {
-				limit = { var:tl_gold_api < 100000000 }
-				change_variable = { name = tl_gold_api add = 100000000 }
+				limit = { var:tl_gold_api < 100000000000 }
+				change_variable = { name = tl_gold_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] gold i"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fine_art has_variable = tl_fine_art_api }
 			if = {
-				limit = { var:tl_fine_art_api < 100000000 }
-				change_variable = { name = tl_fine_art_api add = 100000000 }
+				limit = { var:tl_fine_art_api < 100000000000 }
+				change_variable = { name = tl_fine_art_api add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fine_art i"
 			}
 		}
@@ -22480,433 +22480,2753 @@ tl_stale_mark = {
 		if = {
 			limit = { scope:g = g:ammunition has_variable = tl_ammunition_ape }
 			if = {
-				limit = { var:tl_ammunition_ape < 100000000 }
-				change_variable = { name = tl_ammunition_ape add = 100000000 }
+				limit = { var:tl_ammunition_ape < 100000000000 }
+				change_variable = { name = tl_ammunition_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] ammunition e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:small_arms has_variable = tl_small_arms_ape }
 			if = {
-				limit = { var:tl_small_arms_ape < 100000000 }
-				change_variable = { name = tl_small_arms_ape add = 100000000 }
+				limit = { var:tl_small_arms_ape < 100000000000 }
+				change_variable = { name = tl_small_arms_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] small_arms e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:artillery has_variable = tl_artillery_ape }
 			if = {
-				limit = { var:tl_artillery_ape < 100000000 }
-				change_variable = { name = tl_artillery_ape add = 100000000 }
+				limit = { var:tl_artillery_ape < 100000000000 }
+				change_variable = { name = tl_artillery_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] artillery e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tanks has_variable = tl_tanks_ape }
 			if = {
-				limit = { var:tl_tanks_ape < 100000000 }
-				change_variable = { name = tl_tanks_ape add = 100000000 }
+				limit = { var:tl_tanks_ape < 100000000000 }
+				change_variable = { name = tl_tanks_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tanks e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:aeroplanes has_variable = tl_aeroplanes_ape }
 			if = {
-				limit = { var:tl_aeroplanes_ape < 100000000 }
-				change_variable = { name = tl_aeroplanes_ape add = 100000000 }
+				limit = { var:tl_aeroplanes_ape < 100000000000 }
+				change_variable = { name = tl_aeroplanes_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] aeroplanes e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:manowars has_variable = tl_manowars_ape }
 			if = {
-				limit = { var:tl_manowars_ape < 100000000 }
-				change_variable = { name = tl_manowars_ape add = 100000000 }
+				limit = { var:tl_manowars_ape < 100000000000 }
+				change_variable = { name = tl_manowars_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] manowars e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:ironclads has_variable = tl_ironclads_ape }
 			if = {
-				limit = { var:tl_ironclads_ape < 100000000 }
-				change_variable = { name = tl_ironclads_ape add = 100000000 }
+				limit = { var:tl_ironclads_ape < 100000000000 }
+				change_variable = { name = tl_ironclads_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] ironclads e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:grain has_variable = tl_grain_ape }
 			if = {
-				limit = { var:tl_grain_ape < 100000000 }
-				change_variable = { name = tl_grain_ape add = 100000000 }
+				limit = { var:tl_grain_ape < 100000000000 }
+				change_variable = { name = tl_grain_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] grain e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fish has_variable = tl_fish_ape }
 			if = {
-				limit = { var:tl_fish_ape < 100000000 }
-				change_variable = { name = tl_fish_ape add = 100000000 }
+				limit = { var:tl_fish_ape < 100000000000 }
+				change_variable = { name = tl_fish_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fish e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fabric has_variable = tl_fabric_ape }
 			if = {
-				limit = { var:tl_fabric_ape < 100000000 }
-				change_variable = { name = tl_fabric_ape add = 100000000 }
+				limit = { var:tl_fabric_ape < 100000000000 }
+				change_variable = { name = tl_fabric_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fabric e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:wood has_variable = tl_wood_ape }
 			if = {
-				limit = { var:tl_wood_ape < 100000000 }
-				change_variable = { name = tl_wood_ape add = 100000000 }
+				limit = { var:tl_wood_ape < 100000000000 }
+				change_variable = { name = tl_wood_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] wood e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:groceries has_variable = tl_groceries_ape }
 			if = {
-				limit = { var:tl_groceries_ape < 100000000 }
-				change_variable = { name = tl_groceries_ape add = 100000000 }
+				limit = { var:tl_groceries_ape < 100000000000 }
+				change_variable = { name = tl_groceries_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] groceries e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:clothes has_variable = tl_clothes_ape }
 			if = {
-				limit = { var:tl_clothes_ape < 100000000 }
-				change_variable = { name = tl_clothes_ape add = 100000000 }
+				limit = { var:tl_clothes_ape < 100000000000 }
+				change_variable = { name = tl_clothes_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] clothes e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:furniture has_variable = tl_furniture_ape }
 			if = {
-				limit = { var:tl_furniture_ape < 100000000 }
-				change_variable = { name = tl_furniture_ape add = 100000000 }
+				limit = { var:tl_furniture_ape < 100000000000 }
+				change_variable = { name = tl_furniture_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] furniture e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:paper has_variable = tl_paper_ape }
 			if = {
-				limit = { var:tl_paper_ape < 100000000 }
-				change_variable = { name = tl_paper_ape add = 100000000 }
+				limit = { var:tl_paper_ape < 100000000000 }
+				change_variable = { name = tl_paper_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] paper e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:services has_variable = tl_services_ape }
 			if = {
-				limit = { var:tl_services_ape < 100000000 }
-				change_variable = { name = tl_services_ape add = 100000000 }
+				limit = { var:tl_services_ape < 100000000000 }
+				change_variable = { name = tl_services_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] services e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:transportation has_variable = tl_transportation_ape }
 			if = {
-				limit = { var:tl_transportation_ape < 100000000 }
-				change_variable = { name = tl_transportation_ape add = 100000000 }
+				limit = { var:tl_transportation_ape < 100000000000 }
+				change_variable = { name = tl_transportation_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] transportation e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:electricity has_variable = tl_electricity_ape }
 			if = {
-				limit = { var:tl_electricity_ape < 100000000 }
-				change_variable = { name = tl_electricity_ape add = 100000000 }
+				limit = { var:tl_electricity_ape < 100000000000 }
+				change_variable = { name = tl_electricity_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] electricity e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:merchant_marine has_variable = tl_merchant_marine_ape }
 			if = {
-				limit = { var:tl_merchant_marine_ape < 100000000 }
-				change_variable = { name = tl_merchant_marine_ape add = 100000000 }
+				limit = { var:tl_merchant_marine_ape < 100000000000 }
+				change_variable = { name = tl_merchant_marine_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] merchant_marine e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:clippers has_variable = tl_clippers_ape }
 			if = {
-				limit = { var:tl_clippers_ape < 100000000 }
-				change_variable = { name = tl_clippers_ape add = 100000000 }
+				limit = { var:tl_clippers_ape < 100000000000 }
+				change_variable = { name = tl_clippers_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] clippers e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:steamers has_variable = tl_steamers_ape }
 			if = {
-				limit = { var:tl_steamers_ape < 100000000 }
-				change_variable = { name = tl_steamers_ape add = 100000000 }
+				limit = { var:tl_steamers_ape < 100000000000 }
+				change_variable = { name = tl_steamers_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] steamers e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:silk has_variable = tl_silk_ape }
 			if = {
-				limit = { var:tl_silk_ape < 100000000 }
-				change_variable = { name = tl_silk_ape add = 100000000 }
+				limit = { var:tl_silk_ape < 100000000000 }
+				change_variable = { name = tl_silk_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] silk e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:dye has_variable = tl_dye_ape }
 			if = {
-				limit = { var:tl_dye_ape < 100000000 }
-				change_variable = { name = tl_dye_ape add = 100000000 }
+				limit = { var:tl_dye_ape < 100000000000 }
+				change_variable = { name = tl_dye_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] dye e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:sulfur has_variable = tl_sulfur_ape }
 			if = {
-				limit = { var:tl_sulfur_ape < 100000000 }
-				change_variable = { name = tl_sulfur_ape add = 100000000 }
+				limit = { var:tl_sulfur_ape < 100000000000 }
+				change_variable = { name = tl_sulfur_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] sulfur e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:coal has_variable = tl_coal_ape }
 			if = {
-				limit = { var:tl_coal_ape < 100000000 }
-				change_variable = { name = tl_coal_ape add = 100000000 }
+				limit = { var:tl_coal_ape < 100000000000 }
+				change_variable = { name = tl_coal_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] coal e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:iron has_variable = tl_iron_ape }
 			if = {
-				limit = { var:tl_iron_ape < 100000000 }
-				change_variable = { name = tl_iron_ape add = 100000000 }
+				limit = { var:tl_iron_ape < 100000000000 }
+				change_variable = { name = tl_iron_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] iron e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:lead has_variable = tl_lead_ape }
 			if = {
-				limit = { var:tl_lead_ape < 100000000 }
-				change_variable = { name = tl_lead_ape add = 100000000 }
+				limit = { var:tl_lead_ape < 100000000000 }
+				change_variable = { name = tl_lead_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] lead e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:copper has_variable = tl_copper_ape }
 			if = {
-				limit = { var:tl_copper_ape < 100000000 }
-				change_variable = { name = tl_copper_ape add = 100000000 }
+				limit = { var:tl_copper_ape < 100000000000 }
+				change_variable = { name = tl_copper_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] copper e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:hardwood has_variable = tl_hardwood_ape }
 			if = {
-				limit = { var:tl_hardwood_ape < 100000000 }
-				change_variable = { name = tl_hardwood_ape add = 100000000 }
+				limit = { var:tl_hardwood_ape < 100000000000 }
+				change_variable = { name = tl_hardwood_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] hardwood e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:rubber has_variable = tl_rubber_ape }
 			if = {
-				limit = { var:tl_rubber_ape < 100000000 }
-				change_variable = { name = tl_rubber_ape add = 100000000 }
+				limit = { var:tl_rubber_ape < 100000000000 }
+				change_variable = { name = tl_rubber_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] rubber e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:oil has_variable = tl_oil_ape }
 			if = {
-				limit = { var:tl_oil_ape < 100000000 }
-				change_variable = { name = tl_oil_ape add = 100000000 }
+				limit = { var:tl_oil_ape < 100000000000 }
+				change_variable = { name = tl_oil_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] oil e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:engines has_variable = tl_engines_ape }
 			if = {
-				limit = { var:tl_engines_ape < 100000000 }
-				change_variable = { name = tl_engines_ape add = 100000000 }
+				limit = { var:tl_engines_ape < 100000000000 }
+				change_variable = { name = tl_engines_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] engines e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:steel has_variable = tl_steel_ape }
 			if = {
-				limit = { var:tl_steel_ape < 100000000 }
-				change_variable = { name = tl_steel_ape add = 100000000 }
+				limit = { var:tl_steel_ape < 100000000000 }
+				change_variable = { name = tl_steel_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] steel e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:glass has_variable = tl_glass_ape }
 			if = {
-				limit = { var:tl_glass_ape < 100000000 }
-				change_variable = { name = tl_glass_ape add = 100000000 }
+				limit = { var:tl_glass_ape < 100000000000 }
+				change_variable = { name = tl_glass_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] glass e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fertilizer has_variable = tl_fertilizer_ape }
 			if = {
-				limit = { var:tl_fertilizer_ape < 100000000 }
-				change_variable = { name = tl_fertilizer_ape add = 100000000 }
+				limit = { var:tl_fertilizer_ape < 100000000000 }
+				change_variable = { name = tl_fertilizer_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fertilizer e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tools has_variable = tl_tools_ape }
 			if = {
-				limit = { var:tl_tools_ape < 100000000 }
-				change_variable = { name = tl_tools_ape add = 100000000 }
+				limit = { var:tl_tools_ape < 100000000000 }
+				change_variable = { name = tl_tools_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tools e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:explosives has_variable = tl_explosives_ape }
 			if = {
-				limit = { var:tl_explosives_ape < 100000000 }
-				change_variable = { name = tl_explosives_ape add = 100000000 }
+				limit = { var:tl_explosives_ape < 100000000000 }
+				change_variable = { name = tl_explosives_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] explosives e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:porcelain has_variable = tl_porcelain_ape }
 			if = {
-				limit = { var:tl_porcelain_ape < 100000000 }
-				change_variable = { name = tl_porcelain_ape add = 100000000 }
+				limit = { var:tl_porcelain_ape < 100000000000 }
+				change_variable = { name = tl_porcelain_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] porcelain e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:meat has_variable = tl_meat_ape }
 			if = {
-				limit = { var:tl_meat_ape < 100000000 }
-				change_variable = { name = tl_meat_ape add = 100000000 }
+				limit = { var:tl_meat_ape < 100000000000 }
+				change_variable = { name = tl_meat_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] meat e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fruit has_variable = tl_fruit_ape }
 			if = {
-				limit = { var:tl_fruit_ape < 100000000 }
-				change_variable = { name = tl_fruit_ape add = 100000000 }
+				limit = { var:tl_fruit_ape < 100000000000 }
+				change_variable = { name = tl_fruit_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fruit e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:liquor has_variable = tl_liquor_ape }
 			if = {
-				limit = { var:tl_liquor_ape < 100000000 }
-				change_variable = { name = tl_liquor_ape add = 100000000 }
+				limit = { var:tl_liquor_ape < 100000000000 }
+				change_variable = { name = tl_liquor_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] liquor e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:wine has_variable = tl_wine_ape }
 			if = {
-				limit = { var:tl_wine_ape < 100000000 }
-				change_variable = { name = tl_wine_ape add = 100000000 }
+				limit = { var:tl_wine_ape < 100000000000 }
+				change_variable = { name = tl_wine_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] wine e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tea has_variable = tl_tea_ape }
 			if = {
-				limit = { var:tl_tea_ape < 100000000 }
-				change_variable = { name = tl_tea_ape add = 100000000 }
+				limit = { var:tl_tea_ape < 100000000000 }
+				change_variable = { name = tl_tea_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tea e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:coffee has_variable = tl_coffee_ape }
 			if = {
-				limit = { var:tl_coffee_ape < 100000000 }
-				change_variable = { name = tl_coffee_ape add = 100000000 }
+				limit = { var:tl_coffee_ape < 100000000000 }
+				change_variable = { name = tl_coffee_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] coffee e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:sugar has_variable = tl_sugar_ape }
 			if = {
-				limit = { var:tl_sugar_ape < 100000000 }
-				change_variable = { name = tl_sugar_ape add = 100000000 }
+				limit = { var:tl_sugar_ape < 100000000000 }
+				change_variable = { name = tl_sugar_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] sugar e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:tobacco has_variable = tl_tobacco_ape }
 			if = {
-				limit = { var:tl_tobacco_ape < 100000000 }
-				change_variable = { name = tl_tobacco_ape add = 100000000 }
+				limit = { var:tl_tobacco_ape < 100000000000 }
+				change_variable = { name = tl_tobacco_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] tobacco e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:opium has_variable = tl_opium_ape }
 			if = {
-				limit = { var:tl_opium_ape < 100000000 }
-				change_variable = { name = tl_opium_ape add = 100000000 }
+				limit = { var:tl_opium_ape < 100000000000 }
+				change_variable = { name = tl_opium_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] opium e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:automobiles has_variable = tl_automobiles_ape }
 			if = {
-				limit = { var:tl_automobiles_ape < 100000000 }
-				change_variable = { name = tl_automobiles_ape add = 100000000 }
+				limit = { var:tl_automobiles_ape < 100000000000 }
+				change_variable = { name = tl_automobiles_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] automobiles e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:telephones has_variable = tl_telephones_ape }
 			if = {
-				limit = { var:tl_telephones_ape < 100000000 }
-				change_variable = { name = tl_telephones_ape add = 100000000 }
+				limit = { var:tl_telephones_ape < 100000000000 }
+				change_variable = { name = tl_telephones_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] telephones e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:radios has_variable = tl_radios_ape }
 			if = {
-				limit = { var:tl_radios_ape < 100000000 }
-				change_variable = { name = tl_radios_ape add = 100000000 }
+				limit = { var:tl_radios_ape < 100000000000 }
+				change_variable = { name = tl_radios_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] radios e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_clothes has_variable = tl_luxury_clothes_ape }
 			if = {
-				limit = { var:tl_luxury_clothes_ape < 100000000 }
-				change_variable = { name = tl_luxury_clothes_ape add = 100000000 }
+				limit = { var:tl_luxury_clothes_ape < 100000000000 }
+				change_variable = { name = tl_luxury_clothes_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] luxury_clothes e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:luxury_furniture has_variable = tl_luxury_furniture_ape }
 			if = {
-				limit = { var:tl_luxury_furniture_ape < 100000000 }
-				change_variable = { name = tl_luxury_furniture_ape add = 100000000 }
+				limit = { var:tl_luxury_furniture_ape < 100000000000 }
+				change_variable = { name = tl_luxury_furniture_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] luxury_furniture e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:gold has_variable = tl_gold_ape }
 			if = {
-				limit = { var:tl_gold_ape < 100000000 }
-				change_variable = { name = tl_gold_ape add = 100000000 }
+				limit = { var:tl_gold_ape < 100000000000 }
+				change_variable = { name = tl_gold_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] gold e"
 			}
 		}
 		if = {
 			limit = { scope:g = g:fine_art has_variable = tl_fine_art_ape }
 			if = {
-				limit = { var:tl_fine_art_ape < 100000000 }
-				change_variable = { name = tl_fine_art_ape add = 100000000 }
+				limit = { var:tl_fine_art_ape < 100000000000 }
+				change_variable = { name = tl_fine_art_ape add = 100000000000 }
 				debug_log = "tl STALE [TimeKeeper.GetCurrentDate.GetString] fine_art e"
+			}
+		}
+	}
+}
+
+# tl_settings_apply: var:tl_int_lvl 1..4 cost cap 0.5 / 1 / 2 / 5 %, 5 toggle Raise, 6 toggle export advice
+tl_settings_apply = {
+	if = {
+		limit = { NOT = { has_variable = tl_set } }
+		set_variable = { name = tl_set value = 0 }
+	}
+	if = {
+		limit = { var:tl_int_lvl >= 1 var:tl_int_lvl <= 4 }
+		set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }
+		change_variable = { name = tl_set subtract = var:tl_int_dir }
+		if = {
+			limit = { var:tl_int_lvl = 1 }
+			change_variable = { name = tl_set add = 1 }
+		}
+		if = {
+			limit = { var:tl_int_lvl = 3 }
+			change_variable = { name = tl_set add = 2 }
+		}
+		if = {
+			limit = { var:tl_int_lvl = 4 }
+			change_variable = { name = tl_set add = 3 }
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 5 }
+		set_variable = { name = tl_int_dir value = { value = var:tl_set divide = 4 floor = yes modulo = 2 } }
+		if = {
+			limit = { var:tl_int_dir = 1 }
+			change_variable = { name = tl_set subtract = 4 }
+		}
+		else = {
+			change_variable = { name = tl_set add = 4 }
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 6 }
+		set_variable = { name = tl_int_dir value = { value = var:tl_set divide = 8 floor = yes modulo = 2 } }
+		if = {
+			limit = { var:tl_int_dir = 1 }
+			change_variable = { name = tl_set subtract = 8 }
+		}
+		else = {
+			change_variable = { name = tl_set add = 8 }
+		}
+	}
+	debug_log = "tl SET [TimeKeeper.GetCurrentDate.GetString] chip=[THIS.GetCountry.MakeScope.Var('tl_int_lvl').GetValue|0] set=[THIS.GetCountry.MakeScope.Var('tl_set').GetValue|0]"
+}
+
+# tl_mute_apply: toggle the mute of one good (var:tl_int_lvl = its index in the goods list of generate.py)
+tl_mute_apply = {
+	if = {
+		limit = { var:tl_int_lvl = 0 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ammunition } } }
+			add_to_variable_list = { name = tl_mute_list target = g:ammunition }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] ammunition on"
+			if = {
+				limit = { has_variable = tl_ammunition_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ammunition_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_ammunition_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ammunition_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:ammunition }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] ammunition off"
+			if = {
+				limit = { has_variable = tl_ammunition_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ammunition_api < 100000000000 }
+					change_variable = { name = tl_ammunition_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_ammunition_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ammunition_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ammunition_ape < 100000000000 }
+					change_variable = { name = tl_ammunition_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 1 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:small_arms } } }
+			add_to_variable_list = { name = tl_mute_list target = g:small_arms }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] small_arms on"
+			if = {
+				limit = { has_variable = tl_small_arms_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_small_arms_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_small_arms_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_small_arms_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:small_arms }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] small_arms off"
+			if = {
+				limit = { has_variable = tl_small_arms_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_small_arms_api < 100000000000 }
+					change_variable = { name = tl_small_arms_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_small_arms_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_small_arms_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_small_arms_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_small_arms_ape < 100000000000 }
+					change_variable = { name = tl_small_arms_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 2 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:artillery } } }
+			add_to_variable_list = { name = tl_mute_list target = g:artillery }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] artillery on"
+			if = {
+				limit = { has_variable = tl_artillery_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_artillery_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_artillery_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_artillery_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:artillery }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] artillery off"
+			if = {
+				limit = { has_variable = tl_artillery_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_artillery_api < 100000000000 }
+					change_variable = { name = tl_artillery_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_artillery_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_artillery_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_artillery_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_artillery_ape < 100000000000 }
+					change_variable = { name = tl_artillery_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 3 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tanks } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tanks }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tanks on"
+			if = {
+				limit = { has_variable = tl_tanks_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tanks_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tanks_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tanks_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tanks }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tanks off"
+			if = {
+				limit = { has_variable = tl_tanks_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tanks_api < 100000000000 }
+					change_variable = { name = tl_tanks_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tanks_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tanks_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tanks_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tanks_ape < 100000000000 }
+					change_variable = { name = tl_tanks_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 4 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:aeroplanes } } }
+			add_to_variable_list = { name = tl_mute_list target = g:aeroplanes }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] aeroplanes on"
+			if = {
+				limit = { has_variable = tl_aeroplanes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_aeroplanes_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_aeroplanes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_aeroplanes_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:aeroplanes }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] aeroplanes off"
+			if = {
+				limit = { has_variable = tl_aeroplanes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_aeroplanes_api < 100000000000 }
+					change_variable = { name = tl_aeroplanes_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_aeroplanes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_aeroplanes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_aeroplanes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_aeroplanes_ape < 100000000000 }
+					change_variable = { name = tl_aeroplanes_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 5 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:manowars } } }
+			add_to_variable_list = { name = tl_mute_list target = g:manowars }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] manowars on"
+			if = {
+				limit = { has_variable = tl_manowars_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_manowars_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_manowars_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_manowars_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:manowars }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] manowars off"
+			if = {
+				limit = { has_variable = tl_manowars_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_manowars_api < 100000000000 }
+					change_variable = { name = tl_manowars_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_manowars_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_manowars_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_manowars_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_manowars_ape < 100000000000 }
+					change_variable = { name = tl_manowars_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 6 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ironclads } } }
+			add_to_variable_list = { name = tl_mute_list target = g:ironclads }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] ironclads on"
+			if = {
+				limit = { has_variable = tl_ironclads_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ironclads_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_ironclads_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_ironclads_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:ironclads }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] ironclads off"
+			if = {
+				limit = { has_variable = tl_ironclads_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ironclads_api < 100000000000 }
+					change_variable = { name = tl_ironclads_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_ironclads_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_ironclads_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_ironclads_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_ironclads_ape < 100000000000 }
+					change_variable = { name = tl_ironclads_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 7 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:grain } } }
+			add_to_variable_list = { name = tl_mute_list target = g:grain }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] grain on"
+			if = {
+				limit = { has_variable = tl_grain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_grain_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_grain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_grain_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:grain }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] grain off"
+			if = {
+				limit = { has_variable = tl_grain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_grain_api < 100000000000 }
+					change_variable = { name = tl_grain_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_grain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_grain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_grain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_grain_ape < 100000000000 }
+					change_variable = { name = tl_grain_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 8 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fish } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fish }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fish on"
+			if = {
+				limit = { has_variable = tl_fish_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fish_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fish_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fish_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fish }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fish off"
+			if = {
+				limit = { has_variable = tl_fish_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fish_api < 100000000000 }
+					change_variable = { name = tl_fish_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fish_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fish_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fish_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fish_ape < 100000000000 }
+					change_variable = { name = tl_fish_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 9 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fabric } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fabric }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fabric on"
+			if = {
+				limit = { has_variable = tl_fabric_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fabric_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fabric_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fabric_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fabric }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fabric off"
+			if = {
+				limit = { has_variable = tl_fabric_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fabric_api < 100000000000 }
+					change_variable = { name = tl_fabric_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fabric_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fabric_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fabric_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fabric_ape < 100000000000 }
+					change_variable = { name = tl_fabric_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 10 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wood } } }
+			add_to_variable_list = { name = tl_mute_list target = g:wood }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] wood on"
+			if = {
+				limit = { has_variable = tl_wood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wood_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_wood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wood_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:wood }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] wood off"
+			if = {
+				limit = { has_variable = tl_wood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wood_api < 100000000000 }
+					change_variable = { name = tl_wood_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_wood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wood_ape < 100000000000 }
+					change_variable = { name = tl_wood_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 11 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:groceries } } }
+			add_to_variable_list = { name = tl_mute_list target = g:groceries }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] groceries on"
+			if = {
+				limit = { has_variable = tl_groceries_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_groceries_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_groceries_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_groceries_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:groceries }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] groceries off"
+			if = {
+				limit = { has_variable = tl_groceries_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_groceries_api < 100000000000 }
+					change_variable = { name = tl_groceries_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_groceries_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_groceries_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_groceries_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_groceries_ape < 100000000000 }
+					change_variable = { name = tl_groceries_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 12 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clothes } } }
+			add_to_variable_list = { name = tl_mute_list target = g:clothes }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] clothes on"
+			if = {
+				limit = { has_variable = tl_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clothes_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clothes_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:clothes }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] clothes off"
+			if = {
+				limit = { has_variable = tl_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clothes_api < 100000000000 }
+					change_variable = { name = tl_clothes_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clothes_ape < 100000000000 }
+					change_variable = { name = tl_clothes_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 13 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:furniture } } }
+			add_to_variable_list = { name = tl_mute_list target = g:furniture }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] furniture on"
+			if = {
+				limit = { has_variable = tl_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_furniture_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_furniture_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:furniture }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] furniture off"
+			if = {
+				limit = { has_variable = tl_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_furniture_api < 100000000000 }
+					change_variable = { name = tl_furniture_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_furniture_ape < 100000000000 }
+					change_variable = { name = tl_furniture_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 14 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:paper } } }
+			add_to_variable_list = { name = tl_mute_list target = g:paper }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] paper on"
+			if = {
+				limit = { has_variable = tl_paper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_paper_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_paper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_paper_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:paper }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] paper off"
+			if = {
+				limit = { has_variable = tl_paper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_paper_api < 100000000000 }
+					change_variable = { name = tl_paper_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_paper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_paper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_paper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_paper_ape < 100000000000 }
+					change_variable = { name = tl_paper_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 15 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:services } } }
+			add_to_variable_list = { name = tl_mute_list target = g:services }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] services on"
+			if = {
+				limit = { has_variable = tl_services_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_services_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_services_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_services_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:services }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] services off"
+			if = {
+				limit = { has_variable = tl_services_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_services_api < 100000000000 }
+					change_variable = { name = tl_services_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_services_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_services_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_services_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_services_ape < 100000000000 }
+					change_variable = { name = tl_services_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 16 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:transportation } } }
+			add_to_variable_list = { name = tl_mute_list target = g:transportation }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] transportation on"
+			if = {
+				limit = { has_variable = tl_transportation_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_transportation_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_transportation_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_transportation_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:transportation }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] transportation off"
+			if = {
+				limit = { has_variable = tl_transportation_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_transportation_api < 100000000000 }
+					change_variable = { name = tl_transportation_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_transportation_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_transportation_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_transportation_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_transportation_ape < 100000000000 }
+					change_variable = { name = tl_transportation_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 17 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:electricity } } }
+			add_to_variable_list = { name = tl_mute_list target = g:electricity }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] electricity on"
+			if = {
+				limit = { has_variable = tl_electricity_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_electricity_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_electricity_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_electricity_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:electricity }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] electricity off"
+			if = {
+				limit = { has_variable = tl_electricity_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_electricity_api < 100000000000 }
+					change_variable = { name = tl_electricity_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_electricity_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_electricity_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_electricity_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_electricity_ape < 100000000000 }
+					change_variable = { name = tl_electricity_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 18 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:merchant_marine } } }
+			add_to_variable_list = { name = tl_mute_list target = g:merchant_marine }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] merchant_marine on"
+			if = {
+				limit = { has_variable = tl_merchant_marine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_merchant_marine_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_merchant_marine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_merchant_marine_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:merchant_marine }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] merchant_marine off"
+			if = {
+				limit = { has_variable = tl_merchant_marine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_merchant_marine_api < 100000000000 }
+					change_variable = { name = tl_merchant_marine_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_merchant_marine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_merchant_marine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_merchant_marine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_merchant_marine_ape < 100000000000 }
+					change_variable = { name = tl_merchant_marine_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 19 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clippers } } }
+			add_to_variable_list = { name = tl_mute_list target = g:clippers }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] clippers on"
+			if = {
+				limit = { has_variable = tl_clippers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clippers_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_clippers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_clippers_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:clippers }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] clippers off"
+			if = {
+				limit = { has_variable = tl_clippers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clippers_api < 100000000000 }
+					change_variable = { name = tl_clippers_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_clippers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_clippers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_clippers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_clippers_ape < 100000000000 }
+					change_variable = { name = tl_clippers_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 20 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steamers } } }
+			add_to_variable_list = { name = tl_mute_list target = g:steamers }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] steamers on"
+			if = {
+				limit = { has_variable = tl_steamers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steamers_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_steamers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steamers_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:steamers }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] steamers off"
+			if = {
+				limit = { has_variable = tl_steamers_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steamers_api < 100000000000 }
+					change_variable = { name = tl_steamers_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_steamers_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steamers_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steamers_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steamers_ape < 100000000000 }
+					change_variable = { name = tl_steamers_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 21 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:silk } } }
+			add_to_variable_list = { name = tl_mute_list target = g:silk }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] silk on"
+			if = {
+				limit = { has_variable = tl_silk_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_silk_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_silk_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_silk_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:silk }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] silk off"
+			if = {
+				limit = { has_variable = tl_silk_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_silk_api < 100000000000 }
+					change_variable = { name = tl_silk_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_silk_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_silk_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_silk_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_silk_ape < 100000000000 }
+					change_variable = { name = tl_silk_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 22 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:dye } } }
+			add_to_variable_list = { name = tl_mute_list target = g:dye }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] dye on"
+			if = {
+				limit = { has_variable = tl_dye_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_dye_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_dye_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_dye_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:dye }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] dye off"
+			if = {
+				limit = { has_variable = tl_dye_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_dye_api < 100000000000 }
+					change_variable = { name = tl_dye_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_dye_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_dye_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_dye_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_dye_ape < 100000000000 }
+					change_variable = { name = tl_dye_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 23 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sulfur } } }
+			add_to_variable_list = { name = tl_mute_list target = g:sulfur }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] sulfur on"
+			if = {
+				limit = { has_variable = tl_sulfur_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sulfur_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_sulfur_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sulfur_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:sulfur }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] sulfur off"
+			if = {
+				limit = { has_variable = tl_sulfur_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sulfur_api < 100000000000 }
+					change_variable = { name = tl_sulfur_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_sulfur_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sulfur_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sulfur_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sulfur_ape < 100000000000 }
+					change_variable = { name = tl_sulfur_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 24 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coal } } }
+			add_to_variable_list = { name = tl_mute_list target = g:coal }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] coal on"
+			if = {
+				limit = { has_variable = tl_coal_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coal_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_coal_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coal_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:coal }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] coal off"
+			if = {
+				limit = { has_variable = tl_coal_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coal_api < 100000000000 }
+					change_variable = { name = tl_coal_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_coal_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coal_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coal_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coal_ape < 100000000000 }
+					change_variable = { name = tl_coal_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 25 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:iron } } }
+			add_to_variable_list = { name = tl_mute_list target = g:iron }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] iron on"
+			if = {
+				limit = { has_variable = tl_iron_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_iron_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_iron_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_iron_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:iron }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] iron off"
+			if = {
+				limit = { has_variable = tl_iron_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_iron_api < 100000000000 }
+					change_variable = { name = tl_iron_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_iron_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_iron_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_iron_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_iron_ape < 100000000000 }
+					change_variable = { name = tl_iron_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 26 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:lead } } }
+			add_to_variable_list = { name = tl_mute_list target = g:lead }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] lead on"
+			if = {
+				limit = { has_variable = tl_lead_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_lead_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_lead_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_lead_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:lead }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] lead off"
+			if = {
+				limit = { has_variable = tl_lead_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_lead_api < 100000000000 }
+					change_variable = { name = tl_lead_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_lead_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_lead_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_lead_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_lead_ape < 100000000000 }
+					change_variable = { name = tl_lead_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 27 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:copper } } }
+			add_to_variable_list = { name = tl_mute_list target = g:copper }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] copper on"
+			if = {
+				limit = { has_variable = tl_copper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_copper_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_copper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_copper_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:copper }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] copper off"
+			if = {
+				limit = { has_variable = tl_copper_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_copper_api < 100000000000 }
+					change_variable = { name = tl_copper_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_copper_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_copper_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_copper_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_copper_ape < 100000000000 }
+					change_variable = { name = tl_copper_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 28 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:hardwood } } }
+			add_to_variable_list = { name = tl_mute_list target = g:hardwood }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] hardwood on"
+			if = {
+				limit = { has_variable = tl_hardwood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_hardwood_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_hardwood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_hardwood_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:hardwood }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] hardwood off"
+			if = {
+				limit = { has_variable = tl_hardwood_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_hardwood_api < 100000000000 }
+					change_variable = { name = tl_hardwood_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_hardwood_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_hardwood_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_hardwood_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_hardwood_ape < 100000000000 }
+					change_variable = { name = tl_hardwood_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 29 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:rubber } } }
+			add_to_variable_list = { name = tl_mute_list target = g:rubber }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] rubber on"
+			if = {
+				limit = { has_variable = tl_rubber_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_rubber_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_rubber_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_rubber_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:rubber }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] rubber off"
+			if = {
+				limit = { has_variable = tl_rubber_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_rubber_api < 100000000000 }
+					change_variable = { name = tl_rubber_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_rubber_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_rubber_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_rubber_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_rubber_ape < 100000000000 }
+					change_variable = { name = tl_rubber_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 30 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:oil } } }
+			add_to_variable_list = { name = tl_mute_list target = g:oil }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] oil on"
+			if = {
+				limit = { has_variable = tl_oil_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_oil_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_oil_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_oil_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:oil }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] oil off"
+			if = {
+				limit = { has_variable = tl_oil_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_oil_api < 100000000000 }
+					change_variable = { name = tl_oil_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_oil_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_oil_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_oil_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_oil_ape < 100000000000 }
+					change_variable = { name = tl_oil_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 31 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:engines } } }
+			add_to_variable_list = { name = tl_mute_list target = g:engines }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] engines on"
+			if = {
+				limit = { has_variable = tl_engines_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_engines_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_engines_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_engines_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:engines }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] engines off"
+			if = {
+				limit = { has_variable = tl_engines_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_engines_api < 100000000000 }
+					change_variable = { name = tl_engines_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_engines_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_engines_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_engines_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_engines_ape < 100000000000 }
+					change_variable = { name = tl_engines_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 32 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steel } } }
+			add_to_variable_list = { name = tl_mute_list target = g:steel }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] steel on"
+			if = {
+				limit = { has_variable = tl_steel_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steel_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_steel_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_steel_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:steel }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] steel off"
+			if = {
+				limit = { has_variable = tl_steel_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steel_api < 100000000000 }
+					change_variable = { name = tl_steel_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_steel_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_steel_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_steel_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_steel_ape < 100000000000 }
+					change_variable = { name = tl_steel_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 33 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:glass } } }
+			add_to_variable_list = { name = tl_mute_list target = g:glass }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] glass on"
+			if = {
+				limit = { has_variable = tl_glass_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_glass_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_glass_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_glass_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:glass }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] glass off"
+			if = {
+				limit = { has_variable = tl_glass_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_glass_api < 100000000000 }
+					change_variable = { name = tl_glass_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_glass_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_glass_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_glass_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_glass_ape < 100000000000 }
+					change_variable = { name = tl_glass_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 34 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fertilizer } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fertilizer }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fertilizer on"
+			if = {
+				limit = { has_variable = tl_fertilizer_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fertilizer_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fertilizer_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fertilizer_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fertilizer }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fertilizer off"
+			if = {
+				limit = { has_variable = tl_fertilizer_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fertilizer_api < 100000000000 }
+					change_variable = { name = tl_fertilizer_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fertilizer_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fertilizer_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fertilizer_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fertilizer_ape < 100000000000 }
+					change_variable = { name = tl_fertilizer_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 35 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tools } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tools }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tools on"
+			if = {
+				limit = { has_variable = tl_tools_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tools_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tools_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tools_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tools }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tools off"
+			if = {
+				limit = { has_variable = tl_tools_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tools_api < 100000000000 }
+					change_variable = { name = tl_tools_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tools_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tools_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tools_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tools_ape < 100000000000 }
+					change_variable = { name = tl_tools_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 36 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:explosives } } }
+			add_to_variable_list = { name = tl_mute_list target = g:explosives }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] explosives on"
+			if = {
+				limit = { has_variable = tl_explosives_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_explosives_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_explosives_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_explosives_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:explosives }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] explosives off"
+			if = {
+				limit = { has_variable = tl_explosives_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_explosives_api < 100000000000 }
+					change_variable = { name = tl_explosives_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_explosives_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_explosives_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_explosives_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_explosives_ape < 100000000000 }
+					change_variable = { name = tl_explosives_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 37 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:porcelain } } }
+			add_to_variable_list = { name = tl_mute_list target = g:porcelain }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] porcelain on"
+			if = {
+				limit = { has_variable = tl_porcelain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_porcelain_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_porcelain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_porcelain_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:porcelain }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] porcelain off"
+			if = {
+				limit = { has_variable = tl_porcelain_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_porcelain_api < 100000000000 }
+					change_variable = { name = tl_porcelain_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_porcelain_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_porcelain_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_porcelain_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_porcelain_ape < 100000000000 }
+					change_variable = { name = tl_porcelain_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 38 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:meat } } }
+			add_to_variable_list = { name = tl_mute_list target = g:meat }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] meat on"
+			if = {
+				limit = { has_variable = tl_meat_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_meat_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_meat_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_meat_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:meat }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] meat off"
+			if = {
+				limit = { has_variable = tl_meat_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_meat_api < 100000000000 }
+					change_variable = { name = tl_meat_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_meat_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_meat_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_meat_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_meat_ape < 100000000000 }
+					change_variable = { name = tl_meat_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 39 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fruit } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fruit }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fruit on"
+			if = {
+				limit = { has_variable = tl_fruit_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fruit_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fruit_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fruit_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fruit }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fruit off"
+			if = {
+				limit = { has_variable = tl_fruit_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fruit_api < 100000000000 }
+					change_variable = { name = tl_fruit_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fruit_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fruit_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fruit_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fruit_ape < 100000000000 }
+					change_variable = { name = tl_fruit_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 40 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:liquor } } }
+			add_to_variable_list = { name = tl_mute_list target = g:liquor }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] liquor on"
+			if = {
+				limit = { has_variable = tl_liquor_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_liquor_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_liquor_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_liquor_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:liquor }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] liquor off"
+			if = {
+				limit = { has_variable = tl_liquor_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_liquor_api < 100000000000 }
+					change_variable = { name = tl_liquor_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_liquor_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_liquor_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_liquor_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_liquor_ape < 100000000000 }
+					change_variable = { name = tl_liquor_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 41 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wine } } }
+			add_to_variable_list = { name = tl_mute_list target = g:wine }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] wine on"
+			if = {
+				limit = { has_variable = tl_wine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wine_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_wine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_wine_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:wine }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] wine off"
+			if = {
+				limit = { has_variable = tl_wine_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wine_api < 100000000000 }
+					change_variable = { name = tl_wine_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_wine_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_wine_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_wine_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_wine_ape < 100000000000 }
+					change_variable = { name = tl_wine_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 42 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tea } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tea }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tea on"
+			if = {
+				limit = { has_variable = tl_tea_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tea_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tea_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tea_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tea }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tea off"
+			if = {
+				limit = { has_variable = tl_tea_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tea_api < 100000000000 }
+					change_variable = { name = tl_tea_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tea_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tea_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tea_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tea_ape < 100000000000 }
+					change_variable = { name = tl_tea_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 43 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coffee } } }
+			add_to_variable_list = { name = tl_mute_list target = g:coffee }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] coffee on"
+			if = {
+				limit = { has_variable = tl_coffee_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coffee_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_coffee_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_coffee_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:coffee }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] coffee off"
+			if = {
+				limit = { has_variable = tl_coffee_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coffee_api < 100000000000 }
+					change_variable = { name = tl_coffee_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_coffee_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_coffee_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_coffee_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_coffee_ape < 100000000000 }
+					change_variable = { name = tl_coffee_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 44 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sugar } } }
+			add_to_variable_list = { name = tl_mute_list target = g:sugar }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] sugar on"
+			if = {
+				limit = { has_variable = tl_sugar_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sugar_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_sugar_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_sugar_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:sugar }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] sugar off"
+			if = {
+				limit = { has_variable = tl_sugar_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sugar_api < 100000000000 }
+					change_variable = { name = tl_sugar_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_sugar_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_sugar_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_sugar_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_sugar_ape < 100000000000 }
+					change_variable = { name = tl_sugar_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 45 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tobacco } } }
+			add_to_variable_list = { name = tl_mute_list target = g:tobacco }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tobacco on"
+			if = {
+				limit = { has_variable = tl_tobacco_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tobacco_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_tobacco_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_tobacco_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:tobacco }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] tobacco off"
+			if = {
+				limit = { has_variable = tl_tobacco_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tobacco_api < 100000000000 }
+					change_variable = { name = tl_tobacco_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_tobacco_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_tobacco_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_tobacco_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_tobacco_ape < 100000000000 }
+					change_variable = { name = tl_tobacco_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 46 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:opium } } }
+			add_to_variable_list = { name = tl_mute_list target = g:opium }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] opium on"
+			if = {
+				limit = { has_variable = tl_opium_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_opium_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_opium_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_opium_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:opium }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] opium off"
+			if = {
+				limit = { has_variable = tl_opium_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_opium_api < 100000000000 }
+					change_variable = { name = tl_opium_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_opium_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_opium_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_opium_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_opium_ape < 100000000000 }
+					change_variable = { name = tl_opium_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 47 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:automobiles } } }
+			add_to_variable_list = { name = tl_mute_list target = g:automobiles }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] automobiles on"
+			if = {
+				limit = { has_variable = tl_automobiles_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_automobiles_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_automobiles_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_automobiles_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:automobiles }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] automobiles off"
+			if = {
+				limit = { has_variable = tl_automobiles_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_automobiles_api < 100000000000 }
+					change_variable = { name = tl_automobiles_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_automobiles_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_automobiles_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_automobiles_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_automobiles_ape < 100000000000 }
+					change_variable = { name = tl_automobiles_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 48 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:telephones } } }
+			add_to_variable_list = { name = tl_mute_list target = g:telephones }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] telephones on"
+			if = {
+				limit = { has_variable = tl_telephones_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_telephones_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_telephones_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_telephones_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:telephones }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] telephones off"
+			if = {
+				limit = { has_variable = tl_telephones_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_telephones_api < 100000000000 }
+					change_variable = { name = tl_telephones_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_telephones_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_telephones_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_telephones_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_telephones_ape < 100000000000 }
+					change_variable = { name = tl_telephones_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 49 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:radios } } }
+			add_to_variable_list = { name = tl_mute_list target = g:radios }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] radios on"
+			if = {
+				limit = { has_variable = tl_radios_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_radios_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_radios_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_radios_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:radios }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] radios off"
+			if = {
+				limit = { has_variable = tl_radios_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_radios_api < 100000000000 }
+					change_variable = { name = tl_radios_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_radios_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_radios_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_radios_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_radios_ape < 100000000000 }
+					change_variable = { name = tl_radios_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 50 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_clothes } } }
+			add_to_variable_list = { name = tl_mute_list target = g:luxury_clothes }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] luxury_clothes on"
+			if = {
+				limit = { has_variable = tl_luxury_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_clothes_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_luxury_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_clothes_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:luxury_clothes }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] luxury_clothes off"
+			if = {
+				limit = { has_variable = tl_luxury_clothes_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_clothes_api < 100000000000 }
+					change_variable = { name = tl_luxury_clothes_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_luxury_clothes_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_clothes_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_clothes_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_clothes_ape < 100000000000 }
+					change_variable = { name = tl_luxury_clothes_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 51 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_furniture } } }
+			add_to_variable_list = { name = tl_mute_list target = g:luxury_furniture }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] luxury_furniture on"
+			if = {
+				limit = { has_variable = tl_luxury_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_furniture_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_luxury_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_luxury_furniture_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:luxury_furniture }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] luxury_furniture off"
+			if = {
+				limit = { has_variable = tl_luxury_furniture_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_furniture_api < 100000000000 }
+					change_variable = { name = tl_luxury_furniture_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_luxury_furniture_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_luxury_furniture_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_luxury_furniture_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_luxury_furniture_ape < 100000000000 }
+					change_variable = { name = tl_luxury_furniture_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 52 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:gold } } }
+			add_to_variable_list = { name = tl_mute_list target = g:gold }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] gold on"
+			if = {
+				limit = { has_variable = tl_gold_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_gold_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_gold_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_gold_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:gold }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] gold off"
+			if = {
+				limit = { has_variable = tl_gold_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_gold_api < 100000000000 }
+					change_variable = { name = tl_gold_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_gold_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_gold_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_gold_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_gold_ape < 100000000000 }
+					change_variable = { name = tl_gold_ape add = 100000000000 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 53 }
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fine_art } } }
+			add_to_variable_list = { name = tl_mute_list target = g:fine_art }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fine_art on"
+			if = {
+				limit = { has_variable = tl_fine_art_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fine_art_api add = 99000000000 }
+			}
+			if = {
+				limit = { has_variable = tl_fine_art_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				change_variable = { name = tl_fine_art_ape add = 99000000000 }
+			}
+		}
+		else = {
+			remove_list_variable = { name = tl_mute_list target = g:fine_art }
+			debug_log = "tl MUTE [TimeKeeper.GetCurrentDate.GetString] fine_art off"
+			if = {
+				limit = { has_variable = tl_fine_art_api }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_api divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_api add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fine_art_api < 100000000000 }
+					change_variable = { name = tl_fine_art_api add = 100000000000 }
+				}
+			}
+			if = {
+				limit = { has_variable = tl_fine_art_ape }
+				set_variable = { name = tl_int_dir value = { value = var:tl_fine_art_ape divide = 1000000000 floor = yes modulo = 100 } }
+				change_variable = { name = tl_fine_art_ape add = { value = var:tl_int_dir multiply = -1000000000 } }
+				if = {
+					limit = { var:tl_fine_art_ape < 100000000000 }
+					change_variable = { name = tl_fine_art_ape add = 100000000000 }
+				}
 			}
 		}
 	}
@@ -36238,6 +38558,60 @@ tl_adv_good = {
 		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_cp multiply = 10000 } }
 		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_bverb multiply = 1000000 } }
 		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_bmode multiply = 10000000 } }
+		if = {
+			limit = { var:tl_ar_rec >= 0 }
+			set_variable = { name = tl_ar_key value = 2 }
+			change_variable = { name = tl_ar_key add = { value = var:tl_ar_blc multiply = 2 } }
+			change_variable = { name = tl_ar_key add = var:tl_ar_bkey }
+			if = {
+				limit = { var:tl_ar_bverb = 1 }
+				change_variable = { name = tl_ar_key add = 4 }
+			}
+			else_if = {
+				limit = { var:tl_ar_bverb = 2 }
+				change_variable = { name = tl_ar_key add = 8 }
+			}
+			if = {
+				limit = { var:tl_ar_bkey = 0 }
+				change_variable = { name = tl_adv_pk add = 1 }
+			}
+			else = {
+				change_variable = { name = tl_adv_pk add = 100 }
+			}
+		}
+		else = {
+			set_variable = { name = tl_ar_key value = 1 }
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							var:tl_ar_cm >= 10
+							var:tl_ar_cm < 20
+						}
+						var:tl_ar_cm = 99
+					}
+					OR = {
+						AND = {
+							var:tl_ar_cp >= 10
+							var:tl_ar_cp < 20
+						}
+						var:tl_ar_cp = 99
+					}
+					NOT = {
+						AND = {
+							var:tl_ar_cm = 99
+							var:tl_ar_cp = 99
+						}
+					}
+				}
+				set_variable = { name = tl_ar_key value = 0 }
+			}
+		}
+		if = {
+			limit = { var:tl_ae_muted = 1 }
+			set_variable = { name = tl_ar_key value = 99 }
+		}
+		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_key multiply = 1000000000 } }
 	}
 }
 
@@ -36379,11 +38753,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_ammunition_mute }
-			if = {
-				limit = { var:tl_ammunition_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:ammunition } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -36557,11 +38928,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_small_arms_mute }
-			if = {
-				limit = { var:tl_small_arms_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:small_arms } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -36735,11 +39103,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_artillery_mute }
-			if = {
-				limit = { var:tl_artillery_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:artillery } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -36913,11 +39278,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tanks_mute }
-			if = {
-				limit = { var:tl_tanks_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tanks } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -37091,11 +39453,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_aeroplanes_mute }
-			if = {
-				limit = { var:tl_aeroplanes_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:aeroplanes } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -37269,11 +39628,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_manowars_mute }
-			if = {
-				limit = { var:tl_manowars_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:manowars } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -37447,11 +39803,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_ironclads_mute }
-			if = {
-				limit = { var:tl_ironclads_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:ironclads } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -37625,11 +39978,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_grain_mute }
-			if = {
-				limit = { var:tl_grain_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:grain } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -37803,11 +40153,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fish_mute }
-			if = {
-				limit = { var:tl_fish_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fish } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -37981,11 +40328,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fabric_mute }
-			if = {
-				limit = { var:tl_fabric_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fabric } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -38159,11 +40503,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_wood_mute }
-			if = {
-				limit = { var:tl_wood_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:wood } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.2 }
@@ -38337,11 +40678,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_groceries_mute }
-			if = {
-				limit = { var:tl_groceries_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:groceries } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -38515,11 +40853,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_clothes_mute }
-			if = {
-				limit = { var:tl_clothes_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:clothes } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -38693,11 +41028,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_furniture_mute }
-			if = {
-				limit = { var:tl_furniture_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:furniture } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -38871,11 +41203,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_paper_mute }
-			if = {
-				limit = { var:tl_paper_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:paper } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -39049,11 +41378,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_services_mute }
-			if = {
-				limit = { var:tl_services_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:services } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -39227,11 +41553,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_transportation_mute }
-			if = {
-				limit = { var:tl_transportation_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:transportation } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -39405,11 +41728,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_electricity_mute }
-			if = {
-				limit = { var:tl_electricity_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:electricity } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -39583,11 +41903,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_merchant_marine_mute }
-			if = {
-				limit = { var:tl_merchant_marine_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:merchant_marine } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -39761,11 +42078,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_clippers_mute }
-			if = {
-				limit = { var:tl_clippers_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:clippers } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -39939,11 +42253,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_steamers_mute }
-			if = {
-				limit = { var:tl_steamers_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:steamers } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -40117,11 +42428,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_silk_mute }
-			if = {
-				limit = { var:tl_silk_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:silk } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -40295,11 +42603,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_dye_mute }
-			if = {
-				limit = { var:tl_dye_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:dye } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -40473,11 +42778,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_sulfur_mute }
-			if = {
-				limit = { var:tl_sulfur_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:sulfur } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -40651,11 +42953,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_coal_mute }
-			if = {
-				limit = { var:tl_coal_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:coal } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -40829,11 +43128,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_iron_mute }
-			if = {
-				limit = { var:tl_iron_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:iron } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -41007,11 +43303,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_lead_mute }
-			if = {
-				limit = { var:tl_lead_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:lead } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -41185,11 +43478,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_copper_mute }
-			if = {
-				limit = { var:tl_copper_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:copper } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -41363,11 +43653,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_hardwood_mute }
-			if = {
-				limit = { var:tl_hardwood_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:hardwood } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -41541,11 +43828,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_rubber_mute }
-			if = {
-				limit = { var:tl_rubber_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:rubber } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -41719,11 +44003,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_oil_mute }
-			if = {
-				limit = { var:tl_oil_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:oil } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -41897,11 +44178,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_engines_mute }
-			if = {
-				limit = { var:tl_engines_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:engines } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -42075,11 +44353,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_steel_mute }
-			if = {
-				limit = { var:tl_steel_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:steel } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -42253,11 +44528,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_glass_mute }
-			if = {
-				limit = { var:tl_glass_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:glass } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -42431,11 +44703,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fertilizer_mute }
-			if = {
-				limit = { var:tl_fertilizer_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fertilizer } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -42609,11 +44878,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tools_mute }
-			if = {
-				limit = { var:tl_tools_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tools } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -42787,11 +45053,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_explosives_mute }
-			if = {
-				limit = { var:tl_explosives_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:explosives } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -42965,11 +45228,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_porcelain_mute }
-			if = {
-				limit = { var:tl_porcelain_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:porcelain } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -43143,11 +45403,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_meat_mute }
-			if = {
-				limit = { var:tl_meat_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:meat } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -43321,11 +45578,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fruit_mute }
-			if = {
-				limit = { var:tl_fruit_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fruit } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -43499,11 +45753,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_liquor_mute }
-			if = {
-				limit = { var:tl_liquor_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:liquor } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -43677,11 +45928,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_wine_mute }
-			if = {
-				limit = { var:tl_wine_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:wine } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -43855,11 +46103,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tea_mute }
-			if = {
-				limit = { var:tl_tea_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tea } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -44033,11 +46278,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_coffee_mute }
-			if = {
-				limit = { var:tl_coffee_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:coffee } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -44211,11 +46453,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_sugar_mute }
-			if = {
-				limit = { var:tl_sugar_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:sugar } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.13333 }
@@ -44389,11 +46628,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_tobacco_mute }
-			if = {
-				limit = { var:tl_tobacco_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:tobacco } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.1 }
@@ -44567,11 +46803,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_opium_mute }
-			if = {
-				limit = { var:tl_opium_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:opium } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.08 }
@@ -44745,11 +46978,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_automobiles_mute }
-			if = {
-				limit = { var:tl_automobiles_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:automobiles } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.04 }
@@ -44923,11 +47153,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_telephones_mute }
-			if = {
-				limit = { var:tl_telephones_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:telephones } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05714 }
@@ -45101,11 +47328,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_radios_mute }
-			if = {
-				limit = { var:tl_radios_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:radios } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.05 }
@@ -45279,11 +47503,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_luxury_clothes_mute }
-			if = {
-				limit = { var:tl_luxury_clothes_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_clothes } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -45457,11 +47678,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_luxury_furniture_mute }
-			if = {
-				limit = { var:tl_luxury_furniture_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_furniture } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.06667 }
@@ -45635,11 +47853,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_gold_mute }
-			if = {
-				limit = { var:tl_gold_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:gold } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.04 }
@@ -45813,11 +48028,8 @@ tl_fx04 = {
 		}
 		set_variable = { name = tl_ae_muted value = 0 }
 		if = {
-			limit = { has_variable = tl_fine_art_mute }
-			if = {
-				limit = { var:tl_fine_art_mute > 0 }
-				set_variable = { name = tl_ae_muted value = 1 }
-			}
+			limit = { is_target_in_variable_list = { name = tl_mute_list target = g:fine_art } }
+			set_variable = { name = tl_ae_muted value = 1 }
 		}
 		set_variable = { name = tl_ae_cal value = 0 }
 		set_variable = { name = tl_ae_a value = 0.02 }
@@ -45923,25 +48135,38 @@ tl_fx04 = {
 
 # tl_adv_run (called once per generation-matched scan publish by tl_scan_end): pass 1 collects the costs of Test candidates, tl_adv_cap fixes the
 # total cap threshold, pass 2 decides, persists and logs. Settings read when set (default otherwise): tl_set_cap (fraction of weekly income, 0.01),
-# tl_set_raise (1 = Raise steps recommendable), tl_<g>_mute (> 0 muted).
+# tl_set = cap code (0 = 1 %, 1 = 0.5 %, 2 = 2 %, 3 = 5 %) + 4 x Raise on + 8 x export advice off (unset = 0: 1 %, Raise off, export on), and the player
+# variable list tl_mute_list (muted goods). Decoded with floor / modulo into the scratch tl_int_dir / tl_int_wk.
 tl_adv_run = {
 	if = {
 		limit = { has_variable = tl_scan_run exists = market }
 		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_int_dir value = 0 }
+		set_variable = { name = tl_int_wk value = 0 }
 		if = {
-			limit = { has_variable = tl_set_raise }
-			if = {
-				limit = { var:tl_set_raise > 0 }
-				set_variable = { name = tl_ae_raise_on value = 1 }
-			}
+			limit = { has_variable = tl_set }
+			set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }
+			set_variable = { name = tl_int_wk value = { value = var:tl_set divide = 4 floor = yes modulo = 2 } }
+		}
+		if = {
+			limit = { var:tl_int_wk = 1 }
+			set_variable = { name = tl_ae_raise_on value = 1 }
 		}
 		set_variable = { name = tl_ar_budget value = 0 }
 		if = {
 			limit = { has_variable = tl_inc }
 			set_variable = { name = tl_ar_budget value = var:tl_inc }
 			if = {
-				limit = { has_variable = tl_set_cap }
-				change_variable = { name = tl_ar_budget multiply = var:tl_set_cap }
+				limit = { var:tl_int_dir = 1 }
+				change_variable = { name = tl_ar_budget multiply = 0.005 }
+			}
+			else_if = {
+				limit = { var:tl_int_dir = 2 }
+				change_variable = { name = tl_ar_budget multiply = 0.02 }
+			}
+			else_if = {
+				limit = { var:tl_int_dir = 3 }
+				change_variable = { name = tl_ar_budget multiply = 0.05 }
 			}
 			else = {
 				change_variable = { name = tl_ar_budget multiply = 0.01 }
@@ -45952,10 +48177,10 @@ tl_adv_run = {
 		tl_fx04 = yes
 		tl_adv_cap = yes
 		set_variable = { name = tl_ar_pass value = 2 }
+		set_variable = { name = tl_adv_pk value = 0 }
 		tl_fx04 = yes
 		set_variable = { name = tl_adv_m value = var:tl_ar_mtot }
 		set_variable = { name = tl_adv_hid value = var:tl_ar_hid }
-		set_variable = { name = tl_adv_gen value = var:tl_scan_run }
 		debug_log = "tl ADVSUM [TimeKeeper.GetCurrentDate.GetString] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] T=[THIS.GetCountry.MakeScope.Var('tl_ar_T').GetValue|2] tie=[THIS.GetCountry.MakeScope.Var('tl_ar_tie').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_ar_run').GetValue|2] budget=[THIS.GetCountry.MakeScope.Var('tl_ar_budget').GetValue|2] ovf=[THIS.GetCountry.MakeScope.Var('tl_ar_ovf').GetValue|0] raise=[THIS.GetCountry.MakeScope.Var('tl_ae_raise_on').GetValue|0]"
 	}
 }
@@ -45970,10 +48195,6 @@ tl_hub_row = {
 tl_hub_best = {
 }
 tl_gsplit = {
-}
-tl_mute_apply = {
-}
-tl_settings_apply = {
 }
 tl_fx07 = {
 }

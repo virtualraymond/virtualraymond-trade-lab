@@ -14513,6 +14513,22 @@ tl_intent = {
 	}
 }
 
+tl_set_chip = {
+	scope = country
+	effect = {
+		set_variable = { name = tl_int_lvl value = scope:k }
+		tl_settings_apply = yes
+	}
+}
+
+tl_mute_btn = {
+	scope = country
+	effect = {
+		set_variable = { name = tl_int_lvl value = scope:k }
+		tl_mute_apply = yes
+	}
+}
+
 # tl_selftest: Stage 2 step 1 self-test (main build only). Inputs are embedded from tools/tl_cases.json; outputs are logged as `tl SELF <case> ...`.
 tl_selftest = {
 	scope = country
@@ -14523,7 +14539,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S2 2.4.1 16:37 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S2 2.5 16:57 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }
@@ -18501,9 +18517,7 @@ tl_selftest = {
 		set_variable = { name = tl_sn_u7 value = 1000000000000 }
 		set_variable = { name = tl_sn_u8 value = 10000000000000 }
 		set_variable = { name = tl_sn_u9 value = 90000000000000 }
-		set_variable = { name = tl_sn_u10 value = 100000000000000 }
-		set_variable = { name = tl_sn_u11 value = 1000000000000000 }
-		debug_log = "tl SELFNUM [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] part=literals u0=[THIS.GetCountry.MakeScope.Var('tl_sn_u0').GetValue|0] u1=[THIS.GetCountry.MakeScope.Var('tl_sn_u1').GetValue|0] u2=[THIS.GetCountry.MakeScope.Var('tl_sn_u2').GetValue|0] u3=[THIS.GetCountry.MakeScope.Var('tl_sn_u3').GetValue|0] u4=[THIS.GetCountry.MakeScope.Var('tl_sn_u4').GetValue|0] u5=[THIS.GetCountry.MakeScope.Var('tl_sn_u5').GetValue|0] u6=[THIS.GetCountry.MakeScope.Var('tl_sn_u6').GetValue|0] u7=[THIS.GetCountry.MakeScope.Var('tl_sn_u7').GetValue|0] u8=[THIS.GetCountry.MakeScope.Var('tl_sn_u8').GetValue|0] u9=[THIS.GetCountry.MakeScope.Var('tl_sn_u9').GetValue|0] u10=[THIS.GetCountry.MakeScope.Var('tl_sn_u10').GetValue|0] u11=[THIS.GetCountry.MakeScope.Var('tl_sn_u11').GetValue|0]"
+		debug_log = "tl SELFNUM [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] part=literals u0=[THIS.GetCountry.MakeScope.Var('tl_sn_u0').GetValue|0] u1=[THIS.GetCountry.MakeScope.Var('tl_sn_u1').GetValue|0] u2=[THIS.GetCountry.MakeScope.Var('tl_sn_u2').GetValue|0] u3=[THIS.GetCountry.MakeScope.Var('tl_sn_u3').GetValue|0] u4=[THIS.GetCountry.MakeScope.Var('tl_sn_u4').GetValue|0] u5=[THIS.GetCountry.MakeScope.Var('tl_sn_u5').GetValue|0] u6=[THIS.GetCountry.MakeScope.Var('tl_sn_u6').GetValue|0] u7=[THIS.GetCountry.MakeScope.Var('tl_sn_u7').GetValue|0] u8=[THIS.GetCountry.MakeScope.Var('tl_sn_u8').GetValue|0] u9=[THIS.GetCountry.MakeScope.Var('tl_sn_u9').GetValue|0]"
 		set_variable = { name = tl_sn_pa value = 100000 }
 		change_variable = { name = tl_sn_pa multiply = 100000 }
 		set_variable = { name = tl_sn_pb value = 50000 }
@@ -18553,8 +18567,6 @@ tl_selftest = {
 		remove_variable = tl_sn_u7
 		remove_variable = tl_sn_u8
 		remove_variable = tl_sn_u9
-		remove_variable = tl_sn_u10
-		remove_variable = tl_sn_u11
 		remove_variable = tl_sn_pa
 		remove_variable = tl_sn_pb
 		remove_variable = tl_sn_pc

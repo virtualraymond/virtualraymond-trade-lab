@@ -246,11 +246,11 @@ def interpret_selfnum(body):
             out.append("   OK for the evaluator (needs values up to ~%.0e, products up to ~%.1e)" % (NEED_MAX_VALUE, NEED_MAX_PRODUCT))
     lit = parts.get("literals")
     if lit:
-        LIT = [21474, 21475, 100000, 1000000, 1000000000, 3000000000, 10000000000, 1000000000000, 10000000000000, 90000000000000, 100000000000000, 1000000000000000]
+        LIT = [21474, 21475, 100000, 1000000, 1000000000, 3000000000, 10000000000, 1000000000000, 10000000000000, 90000000000000]
         good = [x for i, x in enumerate(LIT) if lit.get("u%d" % i) is not None and abs(lit["u%d" % i] - x) <= 1]
         bad = [(x, lit.get("u%d" % i)) for i, x in enumerate(LIT) if not (lit.get("u%d" % i) is not None and abs(lit["u%d" % i] - x) <= 1)]
         out.append("storage of literals: largest stored exactly %s; first mismatch %s" % (("%.0e" % max(good)) if good else "none",
-                   ("%.0e -> %s" % bad[0]) if bad else "none (all 12 literals up to 1e15 held)"))
+                   ("%.0e -> %s" % bad[0]) if bad else "none (all %d literals up to 9e13 held)" % len(LIT) + ""))
     pr = parts.get("prod")
     if pr:
         out.append("products: 1e5*1e5 = %.0f (want 1e10), 5e4*5e4 = %.0f (2.5e9), 3e4*3e4 = %.0f (9e8), 3.1e4*3.1e4 = %.0f (9.61e8)" % (
@@ -384,7 +384,7 @@ def synth_lines(mode, run_id=7, corrupt=False, ladder="ok"):
         for e, v in zip(range(9, 16), (-1.2e6, 5.5e5, -3e7, 9e3, -77.0, 1.0, 4.0)):
             lad[e] = v
     L.append("tl SELFNUM February 3, 1934 run=%d part=ladder %s" % (run_id, " ".join("l%d=%.0f" % (e, lad[e]) for e in range(3, 16))))
-    LIT = [21474, 21475, 100000, 1000000, 1000000000, 3000000000, 10000000000, 1000000000000, 10000000000000, 90000000000000, 100000000000000, 1000000000000000]
+    LIT = [21474, 21475, 100000, 1000000, 1000000000, 3000000000, 10000000000, 1000000000000, 10000000000000, 90000000000000]
     L.append("tl SELFNUM February 3, 1934 run=%d part=literals %s" % (run_id, " ".join("u%d=%d" % (i, x if x < 1e14 else 92233720368547) for i, x in enumerate(LIT))))
     L.append("tl SELFNUM February 3, 1934 run=%d part=prod pa=10000000000 pb=2500000000 pc=900000000 pd=961000000 dv7=3333333.33 dv8=33333333.33 dv9=333333333.33 dv10=3333333333.33 rexp=15" % run_id)
     L.append("tl SELFNUM February 3, 1934 run=%d part=summary prec=0.33333 range=15 negdiv=-3.50000" % run_id)
