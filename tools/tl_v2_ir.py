@@ -433,6 +433,9 @@ def _fcpre():
 def _fcshr():
     """S3 3.5.1 forecast v3 shrink of one candidate (tl_v2.shrink_v3): v2_sall = 1 all lots lost (row 4), else v2_y = -(lots lost x tq) (0 = holds)"""
     b = S("v2_fb", 0) + IF(LT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_SUBV))) + IF(GT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_TARIFF)))
+    b += IF(GT("v2_osh", 0), S("v2_fb", ("-", "v2_fb", ("*", "v2_osh", V2.FC_OPP))))   # S3 3.13.1 E3
+    b += S("v2_fsv", "shortage") + IF(GT("v2_fsv", 1), S("v2_fsv", 1)) + IF(LT("v2_fsv", 0), S("v2_fsv", 0))   # S3 3.13.1: E4 keeps a trade too
+    b += S("v2_fsv", ("*", "v2_fsv", V2.FC_SHORT)) + S("v2_fb", ("+", "v2_fb", "v2_fsv"))
     b += S("v2_fD", ("*", "v2_e1", "v2_tq")) + S("v2_fD", ("+", "v2_fD", "v2_fb"))
     b += S("v2_sall", 0) + S("v2_y", 0)
     # (25 - D) / tq, written as -D + 25 (the IR's left operand is a variable)
@@ -456,14 +459,18 @@ def _fccand():
     without (v2_sg0) the shortage term E4 = 300 x min(shortage, 1); the hub envelope v2_fenv uses the desirability with it"""
     b = S("v2_fb", 0) + IF(LT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_SUBV))) + IF(GT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_TARIFF)))
     b += IF(AND(LT("v2_r1", 0), LE("Sl", 0)), S("v2_fb", ("*", "v2_fb", V2.FC_NEWGOOD)))
+    b += IF(GT("v2_osh", 0), S("v2_fb", ("-", "v2_fb", ("*", "v2_osh", V2.FC_OPP))))   # S3 3.13.1 E3 (after the x 20, which applies to the subvention term only)
     b += S("v2_fD", ("*", "v2_e1", "v2_tq")) + S("v2_fD", ("+", "v2_fD", "v2_fb"))
+    # S3 3.13.1 (review H03, tl_v2.fc_swap_cap): a full hub frees at most its capacity less the candidate's own lots
+    b += S("v2_fsc", ("/", "V0", "v2_tq")) + S("v2_fsc", ("*", "v2_fsc", -1)) + S("v2_fsc", ("+", "v2_fsc", "v2_cap")) + FLOOR("v2_fsc", "v2_fsc")
+    b += IF(LT("v2_fsc", 0), S("v2_fsc", 0))
     b += S("v2_fl", 0)
     room = S("v2_fq", ("/", ("-", "v2_fD", V2.FC_GROW), "v2_tq"))
     room += IF(AND(GT("v2_fsl", 0), LT("v2_fq", "v2_fsm")), S("v2_fl", ("/", "v2_fq", "v2_fsl")) + FLOOR("v2_fl", "v2_fl") + S("v2_fl", ("+", "v2_fl", 1)),
                S("v2_fl", V2.FC_ROOM_MAX))
     room += IF(GT("v2_fl", "v2_fsp"), S("v2_fl", "v2_fsp"))
     room += IF(GE("v2_ffr", 1), IF(GT("v2_fl", "v2_ffl"), S("v2_fl", "v2_ffl")),
-               IF(OR(EQ("v2_wok", 0), LT("v2_fD", "v2_fw2")), S("v2_fl", 0)))
+               IF(OR(EQ("v2_wok", 0), LT("v2_fD", "v2_fw2")), S("v2_fl", 0), IF(GT("v2_fl", "v2_fsc"), S("v2_fl", "v2_fsc"))))
     b += IF(AND(GE("v2_fD", V2.FC_GROW), EQ("v2_hok", 1)), room)
     b += S("v2_y", ("*", "v2_fl", "v2_tq"))
     # S3 3.12.0 (review C06, tl_v2.fc_envelope): most lots the hub can carry within 13 weeks, whatever the shortage says
@@ -471,7 +478,7 @@ def _fccand():
     b += S("v2_fDs", ("*", "v2_fsv", V2.FC_SHORT)) + S("v2_fDs", ("+", "v2_fDs", "v2_fD"))
     for d_, e_ in (("v2_fDs", "v2_fen"), ("v2_fD", "v2_fe0")):
         env = S(e_, "v2_fsp") + IF(GE("v2_ffr", 1), IF(GT(e_, "v2_ffl"), S(e_, "v2_ffl")),
-                                   IF(OR(EQ("v2_wok", 0), LT(d_, "v2_fw2")), S(e_, 0)))
+                                   IF(OR(EQ("v2_wok", 0), LT(d_, "v2_fw2")), S(e_, 0), IF(GT(e_, "v2_fsc"), S(e_, "v2_fsc"))))
         b += S(e_, 0) + IF(EQ("v2_hok", 1), env)
     b += S("v2_fenv", ("*", "v2_fen", "v2_tq")) + S("v2_fev", 1)
     # shortage hint (tl_v2.shortage_grows): why 3 no hub, 1 desirability under 50, 2 the hub cannot carry a lot
@@ -616,7 +623,7 @@ def fc_sim_inputs(sim, fc):
         sim.setv("v2_hb", hub)
         sim.setv("v2_hid", tid)
         sim.run(PROCS[FX["fchub"]]["body"])
-    for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid"):
+    for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid", "osh"):
         sim.setv("v2_" + n, fc.get(n, 0))
 
 
@@ -641,7 +648,7 @@ def _check_defined():
     errs = []
     base = {"P0", "P", "B", "Sl", "V0", "r0", "dirE", "shortage", "G", "Gc", "prod", "k", "shortage", "v2_tq", "v2_muted", "v2_e0ok", "v2_e0", "v2_xoff", "v2_nohub", "v2_chg", "v2_pm",
             "v2_tr", "v2_mat", "v2_L", "v2_budok", "v2_bud"} | {"v2_rt%d" % l for l in range(7)} | {"v2_vl%d" % l for l in range(7)}
-    base |= {"v2_" + n for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid")} | {"v2_%s%d" % (f, k) for f in ("hm", "hi", "hn", "hc") for k in range(1, HUBN + 1)}
+    base |= {"v2_" + n for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid", "osh")} | {"v2_%s%d" % (f, k) for f in ("hm", "hi", "hn", "hc") for k in range(1, HUBN + 1)}
     # the driver's shortage name: generate.py sets v2_shortage from tl_ae_shortage (kept separate so the oracle harness owns it)
     out, errors = ir.check_defined(FX["drive"], base)
     out, errors = ir.check_defined(FX["fchub"], base | {"v2_hv", "v2_hb", "v2_hid"}, errors=errors)
@@ -690,8 +697,10 @@ def _rand_fc(rng, P0):
     for tid in rng.sample(range(1, 12), rng.randrange(0, 7)):
         trades.append((tid, rng.randrange(1, HUBN + 1), rng.choice([rng.uniform(-50, 300), 50.0, 0.0])))
     pin = P0 * (rng.uniform(0.5, 2.0) if rng.random() > 0.05 else 1.0 / (1 + 0.25 * -3.9))
+    _ro = random.Random(int(cap * 13 + pin * 7))   # S3 3.13.1 E3: opposite share, own stream
     return dict(I=rng.choice([0.0, 1.0, rng.uniform(0, 9000)]), E=rng.choice([0.0, 1.0, rng.uniform(0, 9000)]), pin=pin, hok=rng.choice([1, 1, 1, 0]),
-                cap=cap, capu=capu, hx=rng.choice([0, 1, 2, 3]), myid=rng.randrange(1, 12), trades=trades)
+                cap=cap, capu=capu, hx=rng.choice([0, 1, 2, 3]), myid=rng.randrange(1, 12), trades=trades,
+                osh=_ro.choice([0.0, 0.0, 0.0, 0.02, 0.05, _ro.uniform(0, 0.4), 1.0]))
 
 
 def _oin(inp):

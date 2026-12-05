@@ -109,6 +109,9 @@ FC_TARIFF = 25.0      # 00_ai.txt:1129 desirability per 1.0 tariff (subtracted)
 FC_STICKY = 2.0       # 00_ai.txt:1116 a swap needs twice the desirability of the replaced trade
 FC_NEWGOOD = 20.0     # S3 3.12.0 (review H02 / E2) 00_ai.txt:1128 AUTONOMOUS_TRADE_DESIRE_SUBVENTIONS_FACTOR_NEW_GOODS_MULT: the subvention term x 20
                       # for importing a good that does not exist in the market (read here as: no sell orders at all, S <= 0)
+FC_OPP = 1000.0       # S3 3.13.1 (review H02 / E3; miss audit: the top cause) 00_ai.txt AUTONOMOUS_TRADE_DESIRE_OPPOSITE_MARKET_SHARE_FACTOR = -1000:
+                      # desire changes by -1000 x the share of opposite-direction world trade coming from the country. Input fc['osh'] = the
+                      # MARKET's share (market_goods_export_share for imports): exact for a one-country market, an upper bound in a customs union.
 FC_SHORT = 300.0      # S3 3.12.0 (E4) 00_ai.txt:1131 AUTONOMOUS_TRADE_DESIRE_SHORTAGE_FACTOR: + 300 x the severity of the shortage penalty.
                       # The scale of the game's severity against market_goods_shortage_ratio (our sh) is NOT proven by the game files, so
                       # sev = min(sh, 1) is used and a card that needs the term is marked unsure (short_unsure).
@@ -165,13 +168,19 @@ def fc_envelope(fc, d):
     w = fc.get('weak')
     if w is None or d < FC_STICKY * max(w, 0.0):
         return 0
-    return speed
+    return min(speed, fc_swap_cap(fc))
 
 
-def fc_bonus(r1, S):
-    """desirability terms of the level itself: + 100 x subvention (x 20 for a good not in the market, E2), - 25 x tariff"""
+def fc_swap_cap(fc):
+    """S3 3.13.1 (review H03): a full hub frees at most its whole capacity less the candidate's own lots (fc['own'] = V0 / tq)"""
+    return max(math.floor(fc['cap'] - fc.get('own', 0.0)), 0)
+
+
+def fc_bonus(r1, S, osh=0.0):
+    """desirability terms of the level itself: + 100 x subvention (x 20 for a good not in the market, E2), - 25 x tariff,
+    S3 3.13.1: - 1000 x the opposite-direction world share (E3)"""
     m = FC_NEWGOOD if S <= 0 else 1.0
-    return FC_SUBV * m * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)
+    return FC_SUBV * m * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0) - FC_OPP * max(osh or 0.0, 0.0)
 
 
 def shortage_grows(d, fc, tq):
@@ -192,7 +201,7 @@ def forecast_v3(rev1, r1, P0, tq, B, S, fc):
     fc: I, E world imports / exports, pin hub import price now, hok hub known, cap / capu hub capacity / used, weak (None or
     lowest D of the other trades at the hub). Returns (lots, reason)."""
     tq = tq if tq and tq > 0 else 1.0
-    d = rev1 * tq + fc_bonus(r1, S)
+    d = rev1 * tq + fc_bonus(r1, S, fc.get('osh', 0.0))
     if d < FC_GROW:
         return 0, "desirability under 50"
     if not fc.get('hok'):
@@ -210,7 +219,7 @@ def forecast_v3(rev1, r1, P0, tq, B, S, fc):
     w = fc.get('weak')
     if w is None or d < FC_STICKY * max(w, 0.0):
         return 0, "hub full"
-    return lots, "hub full, swap allowed"
+    return min(lots, fc_swap_cap(fc)), "hub full, swap allowed"
 
 
 # ---------------------------------------------------------------------------
@@ -242,7 +251,8 @@ def shrink_v3(rev1, r1, P0, tq, B, S, V0, fc):
     """Lots an import loses after the change. Returns (lost lots, all lost?, reason). lots now = V0 / tq (may be fractional)."""
     tq = tq if tq and tq > 0 else 1.0
     lots0 = V0 / tq
-    bonus = FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)
+    bonus = FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0) - FC_OPP * max(fc.get('osh', 0.0) or 0.0, 0.0)   # S3 3.13.1 E3
+    bonus += FC_SHORT * fc.get('shv', 0.0)   # S3 3.13.1 (review H02): the shortage term keeps a trade too
     d1 = rev1 * tq + bonus
     if d1 >= FC_KEEP:
         return 0, False, "keeps: desirability %.1f >= 25" % d1
@@ -353,13 +363,15 @@ def classify(inp):
         d = out("cannot_say", 2, reason="price or hub does not follow the model")
         return _fmt(d)
     fc = inp.get('fc')
+    if fc is not None:   # S3 3.13.1: own lots (H03 swap cap) and the clamped shortage severity (shrink keeps with E4)
+        fc = dict(fc, own=V0 / tq, shv=min(max(sh, 0.0), 1.0))
     if direction == 'i' and D > 0 and fc is not None:
         # S3 3.5.0 forecast v3 (imports toward subvention): whole lots within 13 weeks at today's demand
         lots, why = forecast_v3(e1, r1, P0, tq, B, S, fc)
         y = float(lots * tq)
         ex['fc_lots'], ex['fc_why'] = lots, why
         # S3 3.12.0 shortage hint: desirability with and without the shortage term E4; the envelope uses the one with it
-        d0 = e1 * tq + fc_bonus(r1, S)
+        d0 = e1 * tq + fc_bonus(r1, S, fc.get('osh', 0.0))
         d1 = d0 + FC_SHORT * min(max(sh, 0.0), 1.0)
         ex['fc_env'] = fc_envelope(fc, d1) * tq
         if sh > 0:
