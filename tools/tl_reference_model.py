@@ -1450,6 +1450,7 @@ def main(argv: Sequence[str]) -> int:
     if "--emit-cases" in argv:
         emit = argv[list(argv).index("--emit-cases") + 1]
     f = run_tests() + run_v12_tests()
+    import tl_v2; f += 0 if tl_v2.selftest() else 1  # Stage B: v2 logic self-test (asserts on failure)
     print(f"\nTOTAL {CHECK_COUNT[0]} checks, {f} failure(s)")
     if f:
         return 1
