@@ -19993,6 +19993,18 @@ tl_week = {
 		}
 		change_variable = { name = tl_scan_gen add = 1 }
 		set_variable = { name = tl_scan_due value = var:tl_scan_gen }
+		capital = {
+			save_scope_as = tl_pst
+		}
+		set_variable = { name = tl_pr_iron value = { value = 0 scope:tl_pst = { sg:iron = { add = state_goods_pricier } } } }
+		set_variable = { name = tl_pr_tools value = { value = 0 scope:tl_pst = { sg:tools = { add = state_goods_pricier } } } }
+		set_variable = { name = tl_pr_wood value = { value = 0 scope:tl_pst = { sg:wood = { add = state_goods_pricier } } } }
+		set_variable = { name = tl_pr_ma value = { value = 0 scope:tl_pst = { add = market_access } } }
+		set_variable = { name = tl_pr_con value = modifier:country_construction_add }
+		set_variable = { name = tl_pr_mil value = military_expenses }
+		set_variable = { name = tl_pr_nfi value = net_fixed_income }
+		set_variable = { name = tl_pr_inc value = income }
+		debug_log = "tl PROBE [TimeKeeper.GetCurrentDate.GetString] iron=[THIS.GetCountry.MakeScope.Var('tl_pr_iron').GetValue|4] tools=[THIS.GetCountry.MakeScope.Var('tl_pr_tools').GetValue|4] wood=[THIS.GetCountry.MakeScope.Var('tl_pr_wood').GetValue|4] ma=[THIS.GetCountry.MakeScope.Var('tl_pr_ma').GetValue|4] con=[THIS.GetCountry.MakeScope.Var('tl_pr_con').GetValue|2] mil=[THIS.GetCountry.MakeScope.Var('tl_pr_mil').GetValue|2] nfi=[THIS.GetCountry.MakeScope.Var('tl_pr_nfi').GetValue|2] inc=[THIS.GetCountry.MakeScope.Var('tl_pr_inc').GetValue|2]"
 		set_variable = { name = tl_age value = -1 }
 		if = {
 			limit = { has_variable = tl_scan_done_wk }
@@ -20001,10 +20013,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.1.1 19:29 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.1.2 19:33 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.1.1 19:29 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.1.2 19:33 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 	}
 }
@@ -20078,7 +20090,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.1.1 19:29"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.1.2 19:33"
 	tl_week = yes
 }
 

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.1.1 19:29"
+BUILD = "S3 3.1.2 19:33"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -398,6 +398,19 @@ def gen_week():
     # ---- scan request (consumed in step 2) ----
     w.l(cv("tl_scan_gen", 1))
     w.l(sv("tl_scan_due", "var:tl_scan_gen"))
+    # ---- S3 3.1.2 TEMPORARY PROBE (Stage A): which price / budget / construction readers work as values. Remove once Stage A logging is built. ----
+    if not PROD:
+        w.o("capital")
+        w.l("save_scope_as = tl_pst")
+        w.c()
+        for _g in ("iron", "tools", "wood"):
+            w.l("set_variable = { name = tl_pr_%s value = { value = 0 scope:tl_pst = { sg:%s = { add = state_goods_pricier } } } }" % (_g, _g))
+        w.l("set_variable = { name = tl_pr_ma value = { value = 0 scope:tl_pst = { add = market_access } } }")
+        w.l("set_variable = { name = tl_pr_con value = modifier:country_construction_add }")
+        w.l("set_variable = { name = tl_pr_mil value = military_expenses }")
+        w.l("set_variable = { name = tl_pr_nfi value = net_fixed_income }")
+        w.l("set_variable = { name = tl_pr_inc value = income }")
+        w.l('debug_log = "tl PROBE %s iron=%s tools=%s wood=%s ma=%s con=%s mil=%s nfi=%s inc=%s"' % (D, V("tl_pr_iron", "|4"), V("tl_pr_tools", "|4"), V("tl_pr_wood", "|4"), V("tl_pr_ma", "|4"), V("tl_pr_con", "|2"), V("tl_pr_mil", "|2"), V("tl_pr_nfi", "|2"), V("tl_pr_inc", "|2")))
     # ---- WEEK line (age = weeks since the last completed scan, -1 = none yet) ----
     w.l(sv("tl_age", -1))
     w.o("if")
