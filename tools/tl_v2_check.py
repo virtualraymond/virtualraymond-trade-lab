@@ -36,14 +36,18 @@ def to_input(d, ins):
                 rates=[f("rt%d" % i) for i in range(7)], valid=[ins["vl"][i] == "1" for i in range(7)],
                 e0=(f("e0") if int(f("e0ok")) == 1 else None), sh=f("sh"), G=f("G"), Gc=f("Gc"), Q=f("Q"), k=f("k"),
                 pm=(None if pm < 0 else pm), tr=f("tr"), mat=f("mat"), muted=int(f("muted")) == 1, xoff=int(f("xoff")) == 1,
-                chg=int(f("chg")) == 1,
+                chg=int(f("chg")) == 1, bud=(f("bud") if "bud" in ins else None),   # S3 3.12.0: experiment budget (C01 gate)
                 # S3 3.5.0 forecast v3 inputs; lines of older builds have none -> the oracle uses the v2 heading volume (fc None)
                 fc=(dict(I=f("fI"), E=f("fE"), pin=f("fpin"), hok=int(f("fhok")), cap=f("fcap"), capu=f("fcapu"),
                          weak=(f("fwk") if int(f("fwok")) == 1 else None)) if "fI" in ins else None))
 
 
 def close(a, b, scale=1.0):
-    return abs(a - b) <= 0.5 + 0.01 * max(abs(a), abs(b)) + 0.003 * scale
+    """S3 3.12.0 (review C03): the in-game price changes are written out per sloped part and kept x 100, so the noise term is 10x smaller
+    (0.0003 x B x 0.75 P0, was 0.003), and a sign difference beyond a few units is always a mismatch."""
+    if a * b < 0 and min(abs(a), abs(b)) > 0.5 + 0.002 * max(abs(a), abs(b)):
+        return False
+    return abs(a - b) <= 0.5 + 0.01 * max(abs(a), abs(b)) + 0.0003 * scale
 
 
 def check_line(parsed):

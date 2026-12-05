@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.11.1 16:00"
+BUILD = "S3 3.12.0 18:00"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1313,6 +1313,15 @@ def _sprice(w):
             w.l("remove_variable = %s%s" % (P, _a))
         w.c()
 
+def _pm_clear(w):
+    """S3 3.12.0 (review C05): remove the pass-through rings of the old measurement (one-off in effect: nothing writes them any more)"""
+    for g in ALL:
+        w.o("if")
+        w.l("limit = { has_variable = tl_%s_pmr }" % g)
+        w.l("remove_variable = tl_%s_pmr" % g)
+        w.c()
+
+
 def _pm_update(w):
     """S3 3.3.0: per watched good, push the pass-through sample p = (spx/spu)/pd of this scan into the ring tl_<g>_pmr (tl_fx22), 4 samples; prod build drops the sums here"""
     w.l("# measured pass-through sample = state price offset the government pays / market price offset; only when the market offset is at least 5 % (else no sample)")
@@ -1419,7 +1428,7 @@ def _end(w):
     w.l("var:tl_scan_run = var:tl_scan_due")
     w.c()
     _publish(w)
-    _pm_update(w)   # S3 3.3.2: measured pass-through ring for the v2 engine (needs the SPRICE sums, so before _sprice removes them); S3 3.4.0: both builds
+    _pm_clear(w)    # S3 3.12.0 (review C05): no measured pass-through any more; old rings go
     if PROD:   # S3 3.4.0: prod has no SPRICE log, so drop the state-price sums here
         for g in ALL:
             w.o("if")
@@ -4184,7 +4193,7 @@ def gen_adv():
 # Persistent variables of the engine: tl_v2_f1..16, tl_v2_fy1..16, tl_v2_fT1..16, tl_v2_fI1..16, tl_v2_fD1..16 (forecast table, 80) and tl_<g>_pmr (ring, one per watched good).
 # Everything else (tl_ae_v2_*, tl_v2_*, tl_fc_*, tl_pn ..) is scratch and is removed again before tl_adv_run ends (see gen_adv_run) / inside the writer.
 FTAB = ("f", "fy", "fT", "fI", "fD")
-FT_PERSIST = ["tl_v2_%s%d" % (a, i) for a in FTAB for i in range(1, KS + 1)]
+FT_PERSIST = ["tl_v2_%s%d" % (a, i) for a in FTAB + ("i",) for i in range(1, KS + 1)]   # S3 3.12.0: + the card id tl_v2_i<n> (tl_fx27 matches on it, C02)
 
 
 def gen_v2_effects():
@@ -4264,7 +4273,7 @@ def gen_v2_effects():
     out += w.text() + "\n"
     # ---- tl_fx20: sorted insert (key descending) ----
     w = Out()
-    w.l("# tl_fx20: insert the card (key var:tl_v2_ik, id var:tl_v2_ii = 1 + 2 x good index + direction, cost var:tl_v2_ic, forecast pack tl_v2_ip = id + 100 x target level + 1000 x verdict + 1e6 x week,")
+    w.l("# tl_fx20: insert the card (key var:tl_v2_ik, id var:tl_v2_ii = 1 + 2 x good index + direction, cost var:tl_v2_ic, forecast pack tl_v2_ip = good index (0..53) + 100 x target level + 1000 x verdict + 1e6 x week,")
     w.l("# yc / Tc / Imm / Dn of the shown option in tl_v2_iy / iT / iI / iD) into the list sorted by key, best first; the last one falls off. The forecast fields travel with the card (persistent entries).")
     w.o("tl_fx20")
     for i in range(1, KS + 1):
@@ -4415,6 +4424,7 @@ def gen_v2_effects():
     # ---- tl_fx27: forecast lookup at a level change (main build) ----
     w = Out()
     w.l("# tl_fx27: in var:tl_fc_id (1 + 2 x good index + direction; 0 = clean up). out tl_fc_hit (1 = this good x direction has an entry in the forecast table of the last scan),")
+    w.l("# S3 3.12.0 (review C02): matched on the card id tl_v2_i<n> (persistent in the main build), the week is taken off the pack before any digit is read")
     w.l("# tl_fc_pl (target level) tl_fc_vr (verdict 2 trap, 3 strategic, 4 experiment, 5 saves) tl_fc_x (0 admitted, 15 over budget, 16 no place, 17 other direction better)")
     w.l("# tl_fc_age (weeks since that scan) tl_fc_yc tl_fc_Tc tl_fc_Imm tl_fc_Dn. The caller logs `tl FCAST` and calls again with tl_fc_id = 0 (removes the tl_fc_* scratch).")
     w.o("tl_fx27")
@@ -4430,15 +4440,15 @@ def gen_v2_effects():
     w.l(sv("tl_fc_hit", 0))
     for i in range(1, KS + 1):
         w.o("if")
-        w.l("limit = { var:tl_fc_hit = 0 has_variable = tl_v2_f%d }" % i)
-        w.l("set_variable = { name = tl_fc_t value = { value = var:tl_v2_f%d modulo = 100 } }" % i)
+        w.l("limit = { var:tl_fc_hit = 0 has_variable = tl_v2_f%d has_variable = tl_v2_i%d }" % (i, i))
         w.o("if")
-        w.l("limit = { var:tl_fc_t = var:tl_fc_id }")
+        w.l("limit = { var:tl_v2_i%d = var:tl_fc_id }" % i)
         w.l(sv("tl_fc_hit", 1))
-        w.l("set_variable = { name = tl_fc_pl value = { value = var:tl_v2_f%d divide = 100 floor = yes modulo = 10 } }" % i)
-        w.l("set_variable = { name = tl_fc_vr value = { value = var:tl_v2_f%d divide = 1000 floor = yes modulo = 10 } }" % i)
-        w.l("set_variable = { name = tl_fc_x value = { value = var:tl_v2_f%d divide = 10000 floor = yes modulo = 100 } }" % i)
         w.l("set_variable = { name = tl_fc_wk value = { value = var:tl_v2_f%d divide = 1000000 floor = yes } }" % i)
+        w.l("set_variable = { name = tl_fc_t value = { value = var:tl_v2_f%d subtract = { value = var:tl_fc_wk multiply = 1000000 } } }" % i)
+        w.l("set_variable = { name = tl_fc_pl value = { value = var:tl_fc_t divide = 100 floor = yes modulo = 10 } }")
+        w.l("set_variable = { name = tl_fc_vr value = { value = var:tl_fc_t divide = 1000 floor = yes modulo = 10 } }")
+        w.l("set_variable = { name = tl_fc_x value = { value = var:tl_fc_t divide = 10000 floor = yes modulo = 100 } }")
         w.l(sv("tl_fc_age", "var:tl_wk"))
         w.l("change_variable = { name = tl_fc_age subtract = var:tl_fc_wk }")
         w.l(sv("tl_fc_yc", "var:tl_v2_fy%d" % i))
@@ -4746,6 +4756,8 @@ def v2_glue(w, g, d, P, il, vol, rt, bpv, bxv, myid):
     w.l(sv("tl_ae_v2_xoff", "var:tl_ar_xoff"))
     w.l(sv("tl_ae_v2_L", "var:tl_ar_L"))
     w.l(sv("tl_ae_v2_mat", "var:tl_v2_mat"))
+    w.l(sv("tl_ae_v2_budok", 1))                       # S3 3.12.0 (review C01): an experiment's weekly cost must fit the budget before it is ranked
+    w.l(sv("tl_ae_v2_bud", "var:tl_ar_budget"))
     w.l(sv("tl_ae_v2_chg", 0))
     w.o("if")
     w.l("limit = { has_variable = %s%s_chg }" % (P, d))
@@ -4794,13 +4806,13 @@ def v2_glue(w, g, d, P, il, vol, rt, bpv, bxv, myid):
 
 
 def v2_pm_read(w, P):
-    """tl_pmv from the per-good packed ring tl_<g>_pmr (n x 1e8 + samples); then tl_fx23 -> tl_ae_v2_pm"""
-    w.l(sv("tl_pmv", 0))
+    """S3 3.12.0 (review C05): pass-through is always the assumed range (tl_ae_v2_pm = -1). The old "measured" value was a ratio of price
+    levels, not of changes; its ring tl_<g>_pmr is removed (here and in _pm_update) and the "measured" label goes with tl_<g>_vpm."""
+    w.l(sv("tl_ae_v2_pm", -1))
     w.o("if")
     w.l("limit = { has_variable = %spmr }" % P)
-    w.l(sv("tl_pmv", "var:%spmr" % P))
+    w.l("remove_variable = %spmr" % P)
     w.c()
-    w.l("tl_fx23 = yes")
 
 
 def v2_dir(w, g, d, P, il, vol, rt, bpv, bxv, gi):
@@ -4820,12 +4832,12 @@ def v2_dir(w, g, d, P, il, vol, rt, bpv, bxv, gi):
         w.c()
         _v2_logs(w, g, d)
     if d == "i":   # S3 3.4.0: exports are paused; only import cards enter the sorted list (admission walk)
-        _v2_insert(w, myid)
+        _v2_insert(w, myid, gi)
         v2_ui_import(w, g, P)
     w.c()
 
 
-def _v2_insert(w, myid):
+def _v2_insert(w, myid, gi):
     w.o("if")
     w.l("limit = { var:tl_ae_v2_R >= 51 }")
     w.l(sv("tl_v2_ii", myid))
@@ -4840,7 +4852,7 @@ def _v2_insert(w, myid):
             w.l(sv("tl_v2_iT", "var:tl_ae_v2_%s_Tc" % src))
             w.l(sv("tl_v2_iI", "var:tl_ae_v2_%s_Imm" % src))
             w.l(sv("tl_v2_iD", "var:tl_ae_v2_%s_Dn" % src))
-        w.l(sv("tl_v2_ip", myid))
+        w.l(sv("tl_v2_ip", gi))   # S3 3.12.0 (review C02): good index 0..53 (the id 1 + 2 x index + direction reached 107 and spilled into the level digit)
         w.l("change_variable = { name = tl_v2_ip add = { value = var:tl_ae_v2_%s_l multiply = 100 } }" % src)
         w.c()
     w.l("change_variable = { name = tl_v2_ip add = { value = var:tl_ae_v2_bvr multiply = 1000 } }")
@@ -4862,6 +4874,7 @@ def _v2_logs(w, g, d):
         f("tl_ae_v2_L", 0), f("tl_ae_P0", 5), f("tl_ae_P", 5), f("tl_ae_B", 5), f("tl_ae_Sl", 5), f("tl_ae_V0", 5), f("tl_ae_v2_tq", 5), f("tl_ae_v2_e0ok", 0),
         f("tl_ae_v2_e0", 5), f("tl_ae_shortage", 5), f("tl_ae_G", 5), f("tl_ae_Gc", 5), f("tl_ae_prod", 5), f("tl_ae_k", 5), f("tl_ae_v2_pm", 5), f("tl_ae_v2_tr", 5),
         f("tl_ae_v2_mat", 5), f("tl_ae_v2_xoff", 0), f("tl_ae_v2_muted", 0), f("tl_ae_v2_chg", 0), vls, rts))
+    ins += " bud=%s" % f("tl_ae_v2_bud", 5)   # S3 3.12.0 (C01 gate)
     # S3 3.5.0 forecast v3 inputs (tl_v2_check.py rebuilds the oracle's fc from them; wok/wk = weakest other trade at the hub from tl_fx31)
     ins += " fI=%s fE=%s fpin=%s fhok=%s fcap=%s fcapu=%s fwok=%s fwk=%s" % (f("tl_ae_v2_I", 2), f("tl_ae_v2_E", 2), f("tl_ae_v2_pin", 5), f("tl_ae_v2_hok", 0),
         f("tl_ae_v2_cap", 2), f("tl_ae_v2_capu", 2), f("tl_ae_v2_wok", 0), f("tl_ae_v2_wk", 4))
@@ -5568,3 +5581,18 @@ print("S2 2.2 new variables at %d watched goods: persistent per-good %d x %d = %
     len(_NEW_PG) * _W + len(_NEW_GL) + len(_NEW_TR) * _W))
 print("variables: non-good %d, per-good max %d; all-54-watched upper bound %d; estimate with %d watched ~ %d" % (
     _other, _wmax, len(_names), _W, _other + len(_always) + _W * (_wmax - len(_always) // len(ALL))))
+# H07 (S3 3.12.0): the impact tracker's tli_ names live on the same player country but were not counted above.
+# Mature save = NS slots and NH history rows fully populated, every optional per-good name present (G ms mt nl ga ca: upper bound).
+_ivt = _vtxt + "".join(files.get(_k, "") for _k in ("common/scripted_effects/tli_effects.txt", "common/scripted_guis/tli_sguis.txt"))
+_inames = set(re.findall(r"(?:set_variable|change_variable) = \{\s*name = (tli_\w+)", _ivt))
+_inames -= {"tli_not_owner", "tli_scan_due", "tli_scan_go", "tli_scan_rearm"}   # removed again in the same run
+_i_slot = {n for n in _inames if re.match(r"tli_s\d+_", n)}
+_i_hist = {n for n in _inames if re.match(r"tli_h\d+_", n)}
+_i_good = {n for n in _inames if re.match(r"tli_(%s)_" % "|".join(sorted(ALL, key=len, reverse=True)), n)}
+_i_core = {n for n in _i_good if not re.search(r"_(G|ms|mt|nl|ga|ca)$", n)}
+_i_est = _other + len(_always) + _W * (_wmax - len(_always) // len(ALL))
+print("tracker tli_: %d names = slots %d (%d x %d) + history %d (%d x %d) + per good %d (core %d + optional G/ms/mt/nl/ga/ca %d) + other %d" % (
+    len(_inames), len(_i_slot), tli_gen.NS, len(tli_gen.SLOTF), len(_i_hist), tli_gen.NH, len(tli_gen.HISTF), len(_i_good), len(_i_core),
+    len(_i_good) - len(_i_core), len(_inames) - len(_i_slot) - len(_i_hist) - len(_i_good)))
+print("persistent variables per player country, mature save (upper bound): tl_ %d + tli_ %d = %d%s" % (
+    _i_est, len(_inames), _i_est + len(_inames), "   (prod build: no forecast table)" if PROD else ""))

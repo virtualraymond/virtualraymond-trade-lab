@@ -14,7 +14,7 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
-BUILD = "I 0.6.1"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.6.2"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -183,6 +183,8 @@ DIRS = [
 # tag codes: 0 too early, 1 no effect, 2 good (so far), 3 costs money, 4 cannot attribute, 5 no baseline, 6 cannot judge (S3 3.7.0, history only)
 # history end codes: 0 full window (26 weeks; 13 before S3 3.7.0), 1 level changed again, 2 cut short (all slots busy),
 #   S3 3.7.0: 3 cannot judge - the market owner's trade law changed, 4 cannot judge - the market owner changed (tag 6; checkpoints kept)
+#   I 0.6.2 (S3 3.12.0 H08): 5 cannot judge - no data for the good (not in the market, or the level unreadable) for 2 weeks in a row;
+#   end 3 also covers a rewritten rate table (the law's base rates differ from last week's without a law change; WEEK lawchg=2)
 # S3 3.7.0 settled: sw = weeks since the traded volume of the slot's good and direction last changed (|change| < 0.01 counts as none).
 # S3 3.7.0 other changes: oc = other level changes (any good / direction) detected while the slot was open; a new slot starts with the
 #   decisions already detected earlier in the same scan (tli_decn), so changes in one scan count both ways.
@@ -742,9 +744,9 @@ def dir_block(w, g, X):
         V("tli_b_i0", "|3"), V("tli_b_l0", "|3"), V("tli_b_p0", "|5"), V("tli_lawchg", "|0"),
         V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0"), V("tli_b_au", "|0"), V("tli_b_og", "|0"), V("tli_b_cl", "|0"), V("tli_b_cn", "|2")))   # x_oc = the new slot's starting count (tli_decn was already advanced)
     w.c()
-    # ---- weekly update of this good's open slot in this direction
+    # ---- weekly update of this good's open slot in this direction (I 0.6.2: only with a readable level; line 0 would read as a lost tariff)
     w.o("if")
-    w.l("limit = { var:%s > 0 }" % SL)
+    w.l("limit = { var:%s > 0 var:%s >= 0 }" % (SL, X["lv"]))
     w.l(sv("tli_k", "var:%s" % SL))
     w.l("tli_slot_load = yes")
     w.l(sv("tli_vol", "var:" + X["vol"]))
@@ -840,6 +842,28 @@ def missed_block(w, g):
     w.c()
     w.c()
 
+def miss_dir(w, g, X):
+    """I 0.6.2 (S3 3.12.0 H08): this week has no data for this good and direction (the good is not in the market, or its level is unreadable).
+    An open slot is not touched (no week, no sums), so no Net is added from nothing. The first week marks the good's last level il / el
+    +10 (readable levels are 0..6, the marker is stripped again as soon as data returns, before the level comparison); the second week in a
+    row closes the slot as "cannot judge" (tag 6, end 5, checkpoints kept) because the market moved on without it."""
+    P = "tli_%s_" % g
+    SL, IL = P + X["slot"], P + X["il"]
+    w.o("if")
+    w.l("limit = { has_variable = %s var:%s > 0 }" % (SL, SL))
+    w.o("if")
+    w.l("limit = { has_variable = %s var:%s >= 0 var:%s < 10 }" % (IL, IL, IL))
+    w.l(cv(IL, 10))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_k", "var:%s" % SL))
+    w.l("tli_slot_load = yes")
+    w.l(sv("tli_x_tag", 6))
+    w.l(sv("tli_end", 5))
+    w.l("tli_hist_push = yes")
+    w.c()
+    w.c()
+
 def good_block(w, g):
     P = "tli_%s_" % g
     base, tq = PRICE[g], TQ[g]
@@ -869,12 +893,21 @@ def good_block(w, g):
             w.l(sv(P + f, 0))
             w.c()
     for X in DIRS:
+        IL = P + X["il"]
+        w.iff("has_variable = %s var:%s >= 0 var:%s >= 10" % (IL, X["lv"], IL))   # I 0.6.2: data is back, strip the no-data marker
+        w.l("change_variable = { name = %s subtract = 10 }" % IL)
+        w.c()
+        w.iff("var:%s < 0" % X["lv"])
+        miss_dir(w, g, X)
+        w.c()
+    for X in DIRS:
         dir_block(w, g, X)
     missed_block(w, g)
     # ---- push this week into the baseline rings (newest = 0); the price ring p rides with the import count rn
     for X in DIRS:
         RN = P + X["rn"]
         rings = (X["q"], X["t"]) + (("p",) if X["d"] == 0 else ())
+        w.iff("var:%s >= 0" % X["lv"])   # I 0.6.2: an unreadable level (rate 0) must not enter the baseline rings
         for hold, src in ((3, 2), (2, 1), (1, 0)):
             w.iff("var:%s >= %d" % (RN, hold))
             for r in rings:
@@ -888,7 +921,12 @@ def good_block(w, g):
         w.l(cv(RN, 1))
         w.c()
         w.l(sv(P + X["il"], "var:" + X["lv"]))
+        w.c()
     w.c()  # exists mg
+    w.o("else")   # I 0.6.2: the good is not in the market this week
+    for X in DIRS:
+        miss_dir(w, g, X)
+    w.c()
 
 def sc_week(w):
     """S3 3.10.0 scorecard shown on Your changes: finished totals (tli_scf*) plus the open evaluations of this week (slot an so far).
@@ -943,6 +981,12 @@ def sc_week(w):
             + ["sc_dv", "sc_dn", "sc_pok", "sc_pct", "ms_h", "ms_n", "ms_t"])
     w.l('debug_log = "tli SCORE %s %s %s"' % (D, " ".join("%s=%s" % (v, V("tli_" + v, "|2")) for v in vals),
                                              " ".join("f%s=%s" % (f, V("tli_scf" + f, "|2")) for f in SCF)))
+
+def rate_sum(w, out):
+    """I 0.6.2: out = weighted sum of the four base rates (exact fixed-point constants), a checksum of the law's rate table."""
+    w.l(sv(out, "var:tli_bti"))
+    for n, k in (("tli_bsi", 2), ("tli_bte", 4), ("tli_bse", 8)):
+        w.l("change_variable = { name = %s add = { value = var:%s multiply = %d } }" % (out, n, k))
 
 def eff_week():
     w = Out()
@@ -1047,6 +1091,11 @@ def eff_week():
     w.iff("has_variable = tli_law")
     w.l(sv("tli_lawprev", "var:tli_law"))
     w.c()
+    # I 0.6.2 (H08): checksum of last week's base rate table (the law_chain below overwrites it); -1 = none stored yet
+    w.l(sv("tli_mn", -1))
+    w.iff("has_variable = tli_bti has_variable = tli_bsi has_variable = tli_bte has_variable = tli_bse")
+    rate_sum(w, "tli_mn")
+    w.c()
     w.o("if")
     w.l("limit = { exists = market }")
     w.o("market")
@@ -1062,6 +1111,15 @@ def eff_week():
     w.o("if")
     w.l("limit = { var:tli_lawprev >= 0 var:tli_lawprev != var:tli_law }")
     w.l(sv("tli_lawchg", 1))
+    w.c()
+    # I 0.6.2 (H08): same law, but its base rates differ from last week's (rate table rewritten, e.g. a game or mod update): the same regime
+    # break, marked lawchg = 2 (1 = the law itself changed); the baseline and the open evaluations were measured at the old rates
+    w.o("if")
+    w.l("limit = { var:tli_lawchg = 0 var:tli_mn >= 0 }")
+    rate_sum(w, "tli_sd")
+    w.iff("var:tli_sd != var:tli_mn")
+    w.l(sv("tli_lawchg", 2))
+    w.c()
     w.c()
     w.l(sv("tli_ownf", 0))
     w.o("if")
@@ -1081,7 +1139,7 @@ def eff_week():
     # S3 3.7.0: a trade law change or a market owner change ends every open evaluation ("cannot judge"), before this week's
     # numbers enter; the checkpoints taken so far stay in the history row. Decisions found below (e.g. levels reset by the law) open new slots.
     w.o("if")
-    w.l("limit = { OR = { var:tli_lawchg = 1 var:tli_ownchg = 1 } }")
+    w.l("limit = { OR = { var:tli_lawchg >= 1 var:tli_ownchg = 1 } }")
     w.l(sv("tli_end", 3))
     w.iff("var:tli_ownchg = 1")
     w.l(sv("tli_end", 4))
@@ -1650,7 +1708,7 @@ def ck_block(P, hist):
 def hist_block(h):
     P = "tli_h%d_" % h
     LOC[P + "tag"] = chain(P + "tag", [(t, "tli_htag%d" % t) for t in range(7)], "tli_q")
-    LOC[P + "end"] = "[%s]" % ("".join("SelectLocalization(%s, 'tli_end%d', " % (EQ(P + "end", e), e) for e in (1, 2, 3, 4)) + "'tli_empty'" + ")" * 4)
+    LOC[P + "end"] = "[%s]" % ("".join("SelectLocalization(%s, 'tli_end%d', " % (EQ(P + "end", e), e) for e in (1, 2, 3, 4, 5)) + "'tli_empty'" + ")" * 5)
     LOC[P + "lvl"] = "%s → #b %s#! #grey · [%s|0] weeks%s#!" % (lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), LOC[P + "end"])
     LOC[P + "tip"] = ("After [%s|0] weeks. Treasury [%s|0+], industry [%s|0+].\\nPrice [%s|1] → [%s|1], %s [%s|0] → [%s|0]." % (
         JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
@@ -1667,8 +1725,9 @@ for _o, _t in ORIGINS.items():   # S3 3.10.0 origin tag after the direction
 LOC["tli_law_note"] = "#grey . A law change reset this level.#!"
 LOC["tli_end1"] = ", changed again"
 LOC["tli_end2"] = ", cut short"
-LOC["tli_end3"] = ", cannot judge: the trade law changed"
+LOC["tli_end3"] = ", cannot judge: the trade law (or its rates) changed"
 LOC["tli_end4"] = ", cannot judge: the market owner changed"
+LOC["tli_end5"] = ", cannot judge: no data for this good for two weeks"
 LOC["tli_intro"] = "What really happened after each import or export change, next to what Trade Lab predicted. Checked every week for %d weeks (about 6 months), with checkpoints at weeks %s and %d. Hover a card for details." % (
     WEEKS, ", ".join(str(X) for X in CKPTS), WEEKS)
 LOC["tli_none"] = "#grey No changes yet. Change an import or export tariff or subsidy and it shows up here the next week.#!"

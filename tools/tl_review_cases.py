@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""S3 3.12.0: acceptance cases of the external code review of b0b017d (S3 3.6.2), critical findings C01-C06.
+
+The review's fixture script asserted the BAD behaviour; here every case asserts the intended result, on the reference model
+(tl_v2.evaluate_good) AND the in-game fixed-point script (tl_v2_ir.run_sim), plus the forecast pack decoding of the generated script (C02).
+Run from the repo root:  python tools/tl_review_cases.py      (exit 1 when a case fails)
+"""
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tl_v2 as v
+import tl_v2_ir as ir
+
+ROOT = Path(__file__).resolve().parent.parent
+rates = [.5, .25, .125, 0, -.125, -.25, -.5]
+fails = []
+
+
+def check(name, cond, detail=""):
+    print(("ok   " if cond else "FAIL ") + name + ("" if cond else "  " + str(detail)))
+    if not cond:
+        fails.append(name)
+
+
+def sample(B=1000, S=700, V=0, G=700, L=3, e0=0, allowed=(4, 5, 6), worlds=(1000, 1000), hub=(100, 0), shortage=0, pm=None):
+    price = 40 * (1 + .75 * v.g(B, S))
+    return dict(dir="i", P0=40, B=B, S=S, V0=V, G=G, Gc=0, Q=S - V, tq=5, L=L, rates=rates, valid=[i in allowed for i in range(7)],
+                e0=e0, sh=shortage, k=1, pm=pm, tr=0, mat=1, mp=price,
+                fc=dict(I=worlds[0], E=worlds[1], pin=price - rates[L] * 40 - e0, hok=1, cap=hub[0], capu=hub[1], hx=1, myid=1, weak=None, trades=[]))
+
+
+def sim_card(a):
+    s = ir.run_sim(a)
+    r = ir.sim_result(s)
+    return s, r
+
+
+# C01: one selected record; an experiment with Net < 0 is not eligible, so level 5 (+357 a week) is the card at every stage
+a = sample()
+r = v.evaluate_good(a)
+s, rs = sim_card(a)
+check("C01 reference: level 5, Worth an experiment, Net > 0", r['R'] == 52 and r['best']['level'] == 5 and r['best']['W'] > 0, (r['R'], r['best'] and r['best']['level']))
+check("C01 reference: level 6 rejected for Net < 0 (reason 27)", r['cands'][6]['vr'] == 0 and r['cands'][6]['reason'] == 27)
+check("C01 script: same card (R 52, level 5, verdict 4)", rs['R'] == 52 and int(rs['b']['l']) == 5 and int(rs['b']['vr']) == 4, (rs['R'], rs.get('b', {}).get('l')))
+check("C01 script: the shown option is the selected record", rs['optA'] == 0 or (int(rs['a']['l']) == int(rs['b']['l']) and int(rs['a']['vr']) == int(rs['b']['vr'])))
+check("C01 script: forecast pack level / verdict = 5 / 4 (what Apply, auto and the tracker read)",
+      int(s.getf("v2_b_l")) == 5 and int(s.getf("v2_bvr")) == 4)
+r0 = v.evaluate_good(dict(a, bud=0.0))
+s0, rs0 = sim_card(dict(a, bud=0.0))
+check("C01 budget 0: no experiment that costs money", (r0['best'] is None or r0['best']['cost'] <= 0) and r0['R'] == rs0['R'], (r0['R'], rs0['R']))
+
+# C02: every good x direction x level x verdict x override round-trips through the forecast pack as the script decodes it
+effects = (ROOT / "common/scripted_effects/tl_effects.txt").read_text(encoding="utf-8-sig")
+goods = re.findall(r"^\s*# (\w+) import$", effects, re.M)
+check("C02 goods list found", len(goods) >= 50, len(goods))
+gen = (ROOT / "tools/generate.py").read_text(encoding="utf-8")
+check("C02 generator packs the good index, not the id", 'w.l(sv("tl_v2_ip", gi))' in gen)
+bad = 0
+for gi, good in enumerate(goods):
+    for dE in (0, 1):
+        gid = 1 + 2 * gi + dE
+        for lvl in range(7):
+            for vr in (2, 3, 4, 5):
+                for x in (0, 15, 16, 17):
+                    for wk in (1, 900, 2100, 3000):
+                        pack = gi + 100 * lvl + 1000 * vr + 10000 * x + 1000000 * wk
+                        # tl_fx27 / promotion: week off first, then the digits (32-bit safe: the remainder is < 1e6)
+                        wf = pack - (pack // 1000000) * 1000000
+                        if (wf // 100 % 10, wf // 1000 % 10, wf // 10000 % 100, wf % 100) != (lvl, vr, x, gi):
+                            bad += 1
+check("C02 pack round trip (54 goods x 2 directions x 7 levels x 4 verdicts x 4 overrides x 4 weeks)", bad == 0, bad)
+for good in ("luxury_clothes", "luxury_furniture", "fine_art"):
+    if good in goods:
+        gi = goods.index(good)
+        pack = gi + 100 * 4 + 1000 * 4 + 7_000_000
+        wf = pack % 1_000_000
+        check("C02 %s level-4 experiment decodes as level 4" % good, wf // 100 % 10 == 4 and wf % 100 == gi)
+check("C02 forecast lookup matches the card id", "var:tl_v2_i%d = var:tl_fc_id" in gen)
+
+# C03: the script's money keeps the sign (price changes per sloped part, kept x 100)
+a = sample(B=1_200_000, S=950_000, G=240_000, e0=8, allowed=(4,), worlds=(1_000_000, 1_000_000), hub=(100, 99), pm=.8)
+py = v.evaluate_good(a)
+s = ir.run_sim(a)
+check("C03 same card code", py["R"] == int(s.getf("v2_R")), (py["R"], s.getf("v2_R")))
+check("C03 treasury forecast within 1 %% + 0.5 (reference %.2f, script %.2f)" % (py["cands"][4]["Tc"], s.getf("v2_c_Tc")),
+      abs(py["cands"][4]["Tc"] - s.getf("v2_c_Tc")) <= 0.5 + 0.01 * abs(py["cands"][4]["Tc"]))
+
+# C04: no Saves card that loses money inside its own range; the reported downside covers the kink
+a = sample(S=550, V=370, G=790, L=6, e0=1, allowed=(5,), worlds=(10_000, 5_000), hub=(200, 80), pm=.8)
+m = v.evaluate_good(a)["cands"][5]
+y = -50
+inside = m["u1"] * (370 + y) - m["u0"] * 370 - 1.1 * 790 * v.dP(1000, 550, 40, y, "i")
+check("C04 downside <= the loss at the kink (%.1f <= %.1f)" % (m["Dn"], inside), m["Dn"] <= inside + 1e-6)
+check("C04 not Saves money now", m["vr"] != 5, m["vr"])
+s = ir.run_sim(a)
+check("C04 script downside covers the kink too (%.1f)" % s.getf("v2_c_Dn"), s.getf("v2_c_Dn") <= inside + 0.5 + 0.01 * abs(inside))
+
+# C05: pass-through is the assumed range whatever the old measurement said
+a = sample(S=600, V=5, G=80, e0=10, allowed=(4,), worlds=(5000, 5000), hub=(200, 80), pm=1)
+t1 = v.evaluate_good(a)["cands"][4]["Tc"]
+t2 = v.evaluate_good(dict(a, pm=.75))["cands"][4]["Tc"]
+check("C05 same treasury forecast for any stored pass-through", t1 == t2, (t1, t2))
+check("C05 script ignores it too", abs(ir.run_sim(a).getf("v2_c_Tc") - ir.run_sim(dict(a, pm=.75)).getf("v2_c_Tc")) < 1e-9)
+check("C05 generator: no pass-through sample is written", "_pm_update(w)" not in gen.replace("def _pm_update(w)", ""))
+
+# C06: a shortage card never promises more than the hub can carry
+a = sample(S=460, G=500, e0=5, allowed=(4,), worlds=(15_000, 10_000), hub=(1, 1), shortage=.1, pm=.8)
+m = v.evaluate_good(a)["cands"][4]
+s, rs = sim_card(a)
+check("C06 reference: no volume through a full hub with no swap", m["yc"] == 0 and m["vr"] == 0, (m["yc"], m["vr"]))
+check("C06 script: no card", rs["R"] < 51, rs["R"])
+for sev in (0.05, 0.5, 2.0, 4.0):
+    m2 = v.evaluate_good(dict(a, sh=sev, fc=dict(a["fc"], cap=60, capu=0)))["cands"][4]
+    check("C06 severity %.2f: volume within the free capacity (%s <= 60)" % (sev, m2["yc"]), m2["yc"] <= 60 and m2["yh"] <= 120)
+
+print("TL_REVIEW_CASES %s (%d failed)" % ("PASSED" if not fails else "FAILED", len(fails)))
+sys.exit(1 if fails else 0)

@@ -147,6 +147,22 @@ def fc_weakest(table, hub, myid):
     return e[0] if e[3] >= 1 else None
 
 
+def fc_envelope(fc, d):
+    """S3 3.12.0 (review C06): most lots the hub can physically carry within FC_WEEKS weeks, whatever the shortage says:
+    0 when the hub is unknown; else the speed limit, cut to the whole free capacity when there is any; a full hub only by a verified
+    swap (another trade at the hub, and desirability d at least twice the weakest one)."""
+    if not fc.get('hok'):
+        return 0
+    speed = math.floor(fc['cap'] / 10.0 * FC_WEEKS)
+    free = fc['cap'] - fc['capu']
+    if free >= 1:
+        return min(speed, math.floor(free))
+    w = fc.get('weak')
+    if w is None or d < FC_STICKY * max(w, 0.0):
+        return 0
+    return speed
+
+
 def forecast_v3(rev1, r1, P0, tq, B, S, fc):
     """Lots (whole traded-quantity steps) an import can gain within FC_WEEKS weeks after the change.
     rev1 trader revenue per unit after the change, r1 signed rate after the change (tariff +, subvention -).
@@ -320,6 +336,7 @@ def classify(inp):
         lots, why = forecast_v3(e1, r1, P0, tq, B, S, fc)
         y = float(lots * tq)
         ex['fc_lots'], ex['fc_why'] = lots, why
+        ex['fc_env'] = fc_envelope(fc, e1 * tq + FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)) * tq
     elif direction == 'i' and D < 0 and fc is not None and traded:
         # S3 3.5.1 forecast v3 shrink: keep line 25, lots lost until D is back at 25; all lost -> row 4, none -> row 6, else row 7
         lost, alll, why = shrink_v3(e1, r1, P0, tq, B, S, V0, fc)
@@ -406,6 +423,7 @@ REASON = {
     36: "Advice for this good is muted.",
     37: "Advice on exports is switched off.",
     38: "You changed the level this week. I will check again next week.",
+    27: "It would cost the country more than it gains (Net below 0).",
 }
 
 
@@ -419,10 +437,9 @@ def pass_through(samples):
 
 
 def p_range(pm):
-    """(low, central, high) pass-through: assumed 0.6 / 0.8 / 1.0, or the measured value plus and minus 0.1."""
-    if pm is None:
-        return P_ASSUMED
-    return (max(pm - 0.1, 0.1), pm, min(pm + 0.1, 1.0))
+    """(low, central, high) pass-through. S3 3.12.0 (review C05): always the assumed 0.6 / 0.8 / 1.0. The old "measured" value was a ratio
+    of price levels, not of changes, so it is ignored (pm stays in the inputs for old log lines)."""
+    return P_ASSUMED
 
 
 def trend_per_week(ring, tq, V0):
@@ -446,6 +463,25 @@ def _price_up(direction, D):
 def _dpx(B, S, P0, y, direction):
     """Home price change after a volume change y (volume never below zero)."""
     return dP(B, S, P0, y, direction)
+
+
+def downside_points(d, B, S, P0, z0, yl, yh, u1, K):
+    """S3 3.12.0 (C04): volume changes strictly inside (min(yl, yh), max(yl, yh)) where the weekly result u1 x ys - K x dP(z0 + ys) can be
+    lower than at both ends: the kinks of g (the moving side at half, equal to and twice the other side) and, for exports on the part where
+    g = 1 - S / B (convex in B), the stationary point B = sqrt(K x 0.75 P0 x S / u1). Imports: g is concave or linear between kinks."""
+    lo, hi = min(yl, yh), max(yl, yh)
+    if hi - lo <= 0:
+        return []
+    if d == 'i':
+        base, other = S, B
+    else:
+        base, other = B, S
+    pts = [0.5 * other - base - z0, other - base - z0, 2 * other - base - z0]
+    if d == 'e' and u1 > 0 and K > 0 and S > 0:
+        bs = math.sqrt(K * BAND * P0 * S / u1)
+        if 0.5 * S < bs < S:
+            pts.append(bs - B - z0)
+    return [y for y in pts if lo < y < hi]
 
 
 def money_candidate(c, r1, cl):
@@ -473,12 +509,16 @@ def money_candidate(c, r1, cl):
         yl, yc, yh, kind = -V0, -V0, 0.0, 'stop'
     elif row == 5:
         yl, yc, yh = 0.0, 0.0, max(0.5 * B - S, 0.0) + tq
+        if 'fc_env' in cl:
+            yh = min(yh, cl['fc_env'])      # S3 3.12.0 (C06): no more than the hub can carry
     elif row == 7:
         yl, yc, yh = max(2 * y, -V0), y, 0.5 * y
     elif row == 8:
         yl, yc, yh = 0.0, y, 1.5 * y
     elif row == 10:
         gap = max(0.5 * B - S, 0.0) + tq
+        if 'fc_env' in cl:
+            gap = min(gap, cl['fc_env'])    # S3 3.12.0 (C06): the shortage gap only as far as the hub can carry
         s1 = gap if c['sh'] > 0 else y
         s1 = max(s1, 0.0)
         yl, yc, yh = 0.0, s1, 2 * s1
@@ -531,6 +571,11 @@ def money_candidate(c, r1, cl):
     far = []
     for nm in ('lo', 'hi'):
         far.append(sc[nm][2] - Gdn * pdn * sc[nm][3])
+    # S3 3.12.0 (review C04): the weekly result is not linear in the volume change; check every kink of the price curve inside the range
+    # and (exports, where the curve is convex) the interior minimum, so the reported downside is the worst point of the whole range
+    for ys in downside_points(d, B, S, P0, b[2], yl, yh, u1, Gdn * pdn):
+        st = u1 * (V0 + 13 * tr + ys) - u0 * (V0 + 13 * tr)
+        far.append(st - Gdn * pdn * (_dpx(B, S, P0, b[2] + ys, d) - dpb[2]))
     Dn = min([Imm] + far)
     # settled weekly number and the country line (central scenario)
     st_c, dps_c = sc['c'][2], sc['c'][3]
@@ -541,7 +586,7 @@ def money_candidate(c, r1, cl):
     treasury = st_c
     out.update(yl=yl, yc=yc, yh=yh, kind=kind, Imm=Imm, Tc=Tc['c'], Tc_lo=Tc['lo'], Tc_hi=Tc['hi'], Tmin=Tmin,
                inside=inside, Dn=Dn, cost=max(-Dn, 0.0), Sett=Sett, buyers=buyers, producers=producers, treasury=treasury,
-               W=buyers + producers + treasury, dps=dps_c, sh=sh, p_assumed=c.get('pm') is None)
+               W=buyers + producers + treasury, dps=dps_c, sh=sh, p_assumed=True)
     # ---- verdict ----
     mat = c['mat']
     vr, reason = 0, 0
@@ -586,7 +631,7 @@ def import_valid_mask(valid, L, raise_on):
 
 def evaluate_good(inp):
     """One good, one direction: walk every other valid level, keep the best card (or the one reason).
-    inp: dir,P0,mp,B,S,V0,tq,L,rates[7],valid[7],e0,sh,G,Gc,Q,k,pm,tr,mat,muted.
+    inp: dir,P0,mp,B,S,V0,tq,L,rates[7],valid[7],e0,sh,G,Gc,Q,k,pm,tr,mat,muted, optional bud (weekly experiment budget).
     Returns dict(R, best, opt_a, opt_b, reason_raise, reason_reduce, cands)."""
     P0, B, S = inp['P0'], inp['B'], inp['S']
     L = inp['L']
@@ -630,6 +675,13 @@ def evaluate_good(inp):
         m = money_candidate(ci, r1, cl)
         m.update(level=l, r1=r1, e1=cl['e1'], D=cl['D'], rate=cl.get('rate'), case=cl['case'], label=cl.get('label'),
                  y_est=cl.get('y_est'), traded=cl['traded'])
+        # S3 3.12.0 (review C01): an experiment must pass the rules of a visible card before it can be ranked or shown:
+        # Net for the country (W) at least 0, and its weekly downside cost inside the experiment budget (when the budget is known)
+        if m['vr'] == V_EXPERIMENT:
+            if m['W'] < 0:
+                m['vr'], m['reason'] = 0, 27
+            elif inp.get('bud') is not None and m['cost'] > inp['bud']:
+                m['vr'], m['reason'] = 0, 15
         res['cands'][l] = m
         if m['vr'] == 0:
             if m['reason'] > rz[grp]:
@@ -637,7 +689,7 @@ def evaluate_good(inp):
         else:
             if best is None or (m['vr'], m['key']) > (best['vr'], best['key']):
                 best = m
-        if cl['row'] in (5, 10) and not m['rev'] and cl['e1'] > 0:
+        if cl['row'] in (5, 10) and not m['rev'] and cl['e1'] > 0 and m['vr'] > 0:   # S3 3.12.0: options only from eligible records
             if oa is None or r1 > oa['r1']:
                 oa = m
             if cl['e1'] >= E_BASE * P0 and (ob is None or r1 > ob['r1']):
@@ -645,10 +697,12 @@ def evaluate_good(inp):
     res.update(best=best, reason_raise=rz['raise'], reason_reduce=rz['reduce'], any_raise=anyvalid['raise'],
                any_reduce=anyvalid['reduce'])
     if best is not None:
-        res['R'] = CARD_CODE[best['vr']]
         if best['row'] in (5, 10) and oa is not None and best['vr'] in (V_EXPERIMENT, V_STRATEGIC):
             res['opt_a'] = oa
             res['opt_b'] = ob if (ob is not None and ob['level'] != oa['level']) else None
+            best = oa     # S3 3.12.0 (C01): the shown option IS the selected record (level, verdict, money, rank, budget)
+            res['best'] = best
+        res['R'] = CARD_CODE[best['vr']]
     else:
         if anyvalid['raise']:
             res['R'] = rz['raise'] or 13
@@ -862,7 +916,11 @@ def _selftest():
             i2 = dict(inp)
             i2['Q'] = inp['Q'] * 3 + 100.0
             r2 = evaluate_good(i2)
-            ck("home production (W) never changes the verdict (it may only reorder strategic cards)", r2['R'] == r['R'] and (b['vr'] == V_STRATEGIC or (r2['best'] or {}).get('level') == b['level']))
+            # S3 3.12.0: experiments need W >= 0 to be eligible, so W may change which experiment (or whether one) is shown; a Saves card never changes
+            if b['vr'] == V_SAVES:
+                ck("home production (W) never changes a Saves card", r2['R'] == r['R'] and (r2['best'] or {}).get('level') == b['level'])
+            if r2['best'] is not None and r2['best']['vr'] == V_EXPERIMENT:
+                ck("an experiment shown has W >= 0", r2['best']['W'] >= 0)
     ck("property test covers cards and reasons", any(c in counts for c in CARD_CODE.values()) and len(counts) >= 6, str(counts))
 
     # ---- S3 3.5.0 forecast v3 ----
@@ -977,6 +1035,51 @@ def _selftest():
        and import_valid_mask([True] * 7, 1, 0) == [False, True, True, True, True, True, True] and import_valid_mask([True] * 7, 6, 1) == [True] * 7)
     r = evaluate_good(dict(wood, valid=import_valid_mask(wood['valid'], 6, 0)))
     ck("wood 1839, raise off: a Saves card at a subsidy step-down / none", r['R'] == 51 and r['best']['level'] in (3, 4, 5) and r['best']['row'] == 7, str(r['R']))
+
+    # ---- S3 3.12.0: the external review's critical cases (C01, C04, C05, C06), intended results ----
+    rt = [.5, .25, .125, 0, -.125, -.25, -.5]
+
+    def rv(B=1000, S=700, V=0, G=700, L=3, e0=0, allowed=(4, 5, 6), worlds=(1000, 1000), hub=(100, 0), shortage=0, pm=None):
+        price = 40 * (1 + .75 * g(B, S))
+        return dict(dir="i", P0=40, B=B, S=S, V0=V, G=G, Gc=0, Q=S - V, tq=5, L=L, rates=rt, valid=[i in allowed for i in range(7)],
+                    e0=e0, sh=shortage, k=1, pm=pm, tr=0, mat=1, mp=price,
+                    fc=dict(I=worlds[0], E=worlds[1], pin=price - rt[L] * 40 - e0, hok=1, cap=hub[0], capu=hub[1], hx=1, myid=1, weak=None, trades=[]))
+    r = evaluate_good(rv())
+    ck("C01 one selected record: level 5 shown and ranked", r['best']['level'] == 5 and r['best']['vr'] == V_EXPERIMENT and r['best']['W'] > 0
+       and r['R'] == 52 and (r['opt_a'] is None or r['opt_a']['level'] == 5), str((r['best']['level'], r['opt_a'] and r['opt_a']['level'])))
+    ck("C01 level 6 (Net < 0) not eligible", r['cands'][6]['vr'] == 0 and r['cands'][6]['reason'] == 27)
+    ck("C01 budget gate", evaluate_good(dict(rv(), bud=0.0))['best'] is None or evaluate_good(dict(rv(), bud=0.0))['best']['cost'] <= 0)
+    m = evaluate_good(rv(S=550, V=370, G=790, L=6, e0=1, allowed=(5,), worlds=(10_000, 5_000), hub=(200, 80), pm=.8))['cands'][5]
+    yy = -50
+    inside = m['u1'] * (370 + yy) - m['u0'] * 370 - 1.1 * 790 * dP(1000, 550, 40, yy, "i")
+    ck("C04 downside covers the kink inside the range", m['Dn'] <= inside + 1e-6 and not (m['vr'] == V_SAVES and inside < 0), str((m['vr'], m['Dn'], inside)))
+    a5 = rv(S=600, V=5, G=80, e0=10, allowed=(4,), worlds=(5000, 5000), hub=(200, 80), pm=1)
+    ck("C05 pass-through input ignored", evaluate_good(a5)['cands'][4]['Tc'] == evaluate_good(dict(a5, pm=.75))['cands'][4]['Tc'] == evaluate_good(dict(a5, pm=None))['cands'][4]['Tc'])
+    m = evaluate_good(rv(S=460, G=500, e0=5, allowed=(4,), worlds=(15_000, 10_000), hub=(1, 1), shortage=.1, pm=.8))['cands'][4]
+    ck("C06 shortage volume capped by the hub", m['yc'] == 0 and m['yh'] == 0 and m['vr'] == 0, str((m['yc'], m['vr'])))
+    for sev in (0.1, 1.0, 4.0):
+        for hub in ((1, 1), (60, 0), (300, 100)):
+            for S_ in (300, 460, 499):
+                m = evaluate_good(rv(S=S_, G=500, e0=5, allowed=(4,), worlds=(15_000, 10_000), hub=hub, shortage=sev))['cands'][4]
+                env = fc_envelope(dict(hok=1, cap=hub[0], capu=hub[1], weak=None), 0) * 5
+                ck("C06 never above the envelope", m['yc'] <= env + 1e-9 and m['yh'] <= 2 * env + 1e-9, str((sev, hub, S_, m['yc'], env)))
+    # C04 brute force: the downside is never above the worst point of a fine grid of the range
+    rng3 = random.Random(312)
+    for _ in range(3000):
+        d_ = rng3.choice(['i', 'e'])
+        B_ = rng3.uniform(100, 5000)
+        S_ = B_ * rng3.uniform(0.3, 2.4)
+        inp = dict(dir=d_, P0=40.0, mp=None, B=B_, S=S_, V0=rng3.uniform(0, 1500), tq=5.0, L=rng3.randrange(7), rates=rt, valid=[True] * 7,
+                   e0=rng3.uniform(-2, 12), sh=0.0, G=rng3.choice([0.0, rng3.uniform(0, 3000)]), Gc=0.0, Q=rng3.uniform(0, 3000), k=1.0, pm=None, tr=0.0, mat=1.0)
+        res3 = evaluate_good(inp)
+        for l, m in res3['cands'].items():
+            if m['row'] not in (4, 5, 7, 8, 10) or m['yl'] == m['yh']:
+                continue
+            up = _price_up(d_, m['D'])
+            K = (1.1 * inp['G']) if up else P_DOWNSIDE * inp['G']
+            lo, hi = min(m['yl'], m['yh']), max(m['yl'], m['yh'])
+            worst = min(m['u1'] * (inp['V0'] + lo + (hi - lo) * j / 400.0) - m['u0'] * inp['V0'] - K * dP(B_, S_, 40.0, lo + (hi - lo) * j / 400.0, d_) for j in range(401))
+            ck("C04 grid", m['Dn'] <= worst + 1e-6 * max(1.0, abs(worst)) + 1e-6, str((d_, B_, S_, l, m['Dn'], worst)))
 
     print(f"TL_V2 OK {n[0]} checks")
     return n[0]
