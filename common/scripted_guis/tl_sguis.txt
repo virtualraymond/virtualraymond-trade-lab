@@ -3612,6 +3612,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_ammunition_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_ammunition_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] ammunition mp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_ammunition_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_ammunition_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_ammunition_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_ammunition_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_ammunition_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_ammunition_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_ammunition_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] ammunition wp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:small_arms }
@@ -3634,6 +3635,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_small_arms_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_small_arms_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] small_arms mp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_small_arms_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_small_arms_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_small_arms_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_small_arms_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_small_arms_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_small_arms_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_small_arms_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] small_arms wp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:artillery }
@@ -3656,6 +3658,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_artillery_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_artillery_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] artillery mp=[THIS.GetCountry.MakeScope.Var('tl_artillery_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_artillery_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_artillery_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_artillery_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_artillery_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_artillery_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_artillery_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_artillery_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] artillery wp=[THIS.GetCountry.MakeScope.Var('tl_artillery_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:tanks }
@@ -3678,6 +3681,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_tanks_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_tanks_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] tanks mp=[THIS.GetCountry.MakeScope.Var('tl_tanks_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_tanks_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_tanks_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_tanks_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_tanks_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_tanks_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_tanks_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_tanks_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] tanks wp=[THIS.GetCountry.MakeScope.Var('tl_tanks_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:aeroplanes }
@@ -3700,6 +3704,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_aeroplanes_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] aeroplanes mp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] aeroplanes wp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:manowars }
@@ -3722,6 +3727,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_manowars_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_manowars_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] manowars mp=[THIS.GetCountry.MakeScope.Var('tl_manowars_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_manowars_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_manowars_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_manowars_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_manowars_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_manowars_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_manowars_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_manowars_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] manowars wp=[THIS.GetCountry.MakeScope.Var('tl_manowars_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:ironclads }
@@ -3744,6 +3750,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_ironclads_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_ironclads_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] ironclads mp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_ironclads_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_ironclads_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_ironclads_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_ironclads_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_ironclads_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_ironclads_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_ironclads_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] ironclads wp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:grain }
@@ -3766,6 +3773,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_grain_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_grain_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] grain mp=[THIS.GetCountry.MakeScope.Var('tl_grain_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_grain_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_grain_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_grain_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_grain_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_grain_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_grain_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_grain_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] grain wp=[THIS.GetCountry.MakeScope.Var('tl_grain_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:fish }
@@ -3788,6 +3796,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_fish_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_fish_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] fish mp=[THIS.GetCountry.MakeScope.Var('tl_fish_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_fish_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_fish_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_fish_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_fish_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_fish_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_fish_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_fish_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] fish wp=[THIS.GetCountry.MakeScope.Var('tl_fish_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:fabric }
@@ -3810,6 +3819,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_fabric_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_fabric_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] fabric mp=[THIS.GetCountry.MakeScope.Var('tl_fabric_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_fabric_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_fabric_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_fabric_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_fabric_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_fabric_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_fabric_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_fabric_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] fabric wp=[THIS.GetCountry.MakeScope.Var('tl_fabric_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:wood }
@@ -3832,6 +3842,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_wood_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_wood_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] wood mp=[THIS.GetCountry.MakeScope.Var('tl_wood_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_wood_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_wood_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_wood_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_wood_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_wood_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_wood_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_wood_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] wood wp=[THIS.GetCountry.MakeScope.Var('tl_wood_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:groceries }
@@ -3854,6 +3865,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_groceries_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_groceries_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] groceries mp=[THIS.GetCountry.MakeScope.Var('tl_groceries_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_groceries_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_groceries_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_groceries_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_groceries_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_groceries_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_groceries_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_groceries_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] groceries wp=[THIS.GetCountry.MakeScope.Var('tl_groceries_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:clothes }
@@ -3876,6 +3888,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_clothes_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_clothes_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] clothes mp=[THIS.GetCountry.MakeScope.Var('tl_clothes_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_clothes_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_clothes_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_clothes_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_clothes_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_clothes_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_clothes_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_clothes_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] clothes wp=[THIS.GetCountry.MakeScope.Var('tl_clothes_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:furniture }
@@ -3898,6 +3911,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_furniture_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_furniture_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] furniture mp=[THIS.GetCountry.MakeScope.Var('tl_furniture_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_furniture_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_furniture_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_furniture_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_furniture_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_furniture_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_furniture_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_furniture_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] furniture wp=[THIS.GetCountry.MakeScope.Var('tl_furniture_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:paper }
@@ -3920,6 +3934,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_paper_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_paper_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] paper mp=[THIS.GetCountry.MakeScope.Var('tl_paper_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_paper_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_paper_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_paper_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_paper_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_paper_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_paper_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_paper_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] paper wp=[THIS.GetCountry.MakeScope.Var('tl_paper_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:services }
@@ -3942,6 +3957,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_services_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_services_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] services mp=[THIS.GetCountry.MakeScope.Var('tl_services_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_services_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_services_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_services_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_services_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_services_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_services_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_services_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] services wp=[THIS.GetCountry.MakeScope.Var('tl_services_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:transportation }
@@ -3964,6 +3980,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_transportation_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_transportation_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] transportation mp=[THIS.GetCountry.MakeScope.Var('tl_transportation_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_transportation_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_transportation_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_transportation_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_transportation_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_transportation_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_transportation_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_transportation_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] transportation wp=[THIS.GetCountry.MakeScope.Var('tl_transportation_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:electricity }
@@ -3986,6 +4003,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_electricity_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_electricity_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] electricity mp=[THIS.GetCountry.MakeScope.Var('tl_electricity_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_electricity_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_electricity_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_electricity_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_electricity_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_electricity_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_electricity_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_electricity_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] electricity wp=[THIS.GetCountry.MakeScope.Var('tl_electricity_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:merchant_marine }
@@ -4008,6 +4026,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_merchant_marine_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] merchant_marine mp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] merchant_marine wp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:clippers }
@@ -4030,6 +4049,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_clippers_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_clippers_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] clippers mp=[THIS.GetCountry.MakeScope.Var('tl_clippers_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_clippers_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_clippers_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_clippers_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_clippers_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_clippers_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_clippers_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_clippers_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] clippers wp=[THIS.GetCountry.MakeScope.Var('tl_clippers_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:steamers }
@@ -4052,6 +4072,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_steamers_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_steamers_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] steamers mp=[THIS.GetCountry.MakeScope.Var('tl_steamers_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_steamers_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_steamers_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_steamers_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_steamers_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_steamers_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_steamers_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_steamers_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] steamers wp=[THIS.GetCountry.MakeScope.Var('tl_steamers_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:silk }
@@ -4074,6 +4095,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_silk_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_silk_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] silk mp=[THIS.GetCountry.MakeScope.Var('tl_silk_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_silk_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_silk_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_silk_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_silk_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_silk_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_silk_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_silk_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] silk wp=[THIS.GetCountry.MakeScope.Var('tl_silk_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:dye }
@@ -4096,6 +4118,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_dye_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_dye_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] dye mp=[THIS.GetCountry.MakeScope.Var('tl_dye_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_dye_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_dye_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_dye_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_dye_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_dye_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_dye_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_dye_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] dye wp=[THIS.GetCountry.MakeScope.Var('tl_dye_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:sulfur }
@@ -4118,6 +4141,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_sulfur_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_sulfur_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] sulfur mp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_sulfur_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_sulfur_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_sulfur_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_sulfur_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_sulfur_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_sulfur_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_sulfur_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] sulfur wp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:coal }
@@ -4140,6 +4164,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_coal_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_coal_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] coal mp=[THIS.GetCountry.MakeScope.Var('tl_coal_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_coal_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_coal_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_coal_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_coal_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_coal_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_coal_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_coal_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] coal wp=[THIS.GetCountry.MakeScope.Var('tl_coal_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:iron }
@@ -4162,6 +4187,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_iron_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_iron_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] iron mp=[THIS.GetCountry.MakeScope.Var('tl_iron_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_iron_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_iron_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_iron_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_iron_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_iron_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_iron_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_iron_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] iron wp=[THIS.GetCountry.MakeScope.Var('tl_iron_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:lead }
@@ -4184,6 +4210,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_lead_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_lead_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] lead mp=[THIS.GetCountry.MakeScope.Var('tl_lead_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_lead_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_lead_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_lead_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_lead_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_lead_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_lead_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_lead_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] lead wp=[THIS.GetCountry.MakeScope.Var('tl_lead_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:copper }
@@ -4206,6 +4233,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_copper_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_copper_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] copper mp=[THIS.GetCountry.MakeScope.Var('tl_copper_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_copper_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_copper_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_copper_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_copper_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_copper_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_copper_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_copper_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] copper wp=[THIS.GetCountry.MakeScope.Var('tl_copper_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:hardwood }
@@ -4228,6 +4256,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_hardwood_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_hardwood_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] hardwood mp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_hardwood_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_hardwood_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_hardwood_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_hardwood_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_hardwood_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_hardwood_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_hardwood_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] hardwood wp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:rubber }
@@ -4250,6 +4279,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_rubber_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_rubber_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] rubber mp=[THIS.GetCountry.MakeScope.Var('tl_rubber_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_rubber_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_rubber_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_rubber_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_rubber_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_rubber_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_rubber_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_rubber_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] rubber wp=[THIS.GetCountry.MakeScope.Var('tl_rubber_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:oil }
@@ -4272,6 +4302,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_oil_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_oil_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] oil mp=[THIS.GetCountry.MakeScope.Var('tl_oil_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_oil_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_oil_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_oil_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_oil_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_oil_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_oil_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_oil_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] oil wp=[THIS.GetCountry.MakeScope.Var('tl_oil_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:engines }
@@ -4294,6 +4325,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_engines_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_engines_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] engines mp=[THIS.GetCountry.MakeScope.Var('tl_engines_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_engines_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_engines_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_engines_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_engines_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_engines_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_engines_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_engines_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] engines wp=[THIS.GetCountry.MakeScope.Var('tl_engines_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:steel }
@@ -4316,6 +4348,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_steel_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_steel_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] steel mp=[THIS.GetCountry.MakeScope.Var('tl_steel_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_steel_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_steel_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_steel_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_steel_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_steel_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_steel_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_steel_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] steel wp=[THIS.GetCountry.MakeScope.Var('tl_steel_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:glass }
@@ -4338,6 +4371,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_glass_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_glass_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] glass mp=[THIS.GetCountry.MakeScope.Var('tl_glass_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_glass_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_glass_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_glass_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_glass_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_glass_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_glass_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_glass_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] glass wp=[THIS.GetCountry.MakeScope.Var('tl_glass_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:fertilizer }
@@ -4360,6 +4394,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_fertilizer_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_fertilizer_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] fertilizer mp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] fertilizer wp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:tools }
@@ -4382,6 +4417,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_tools_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_tools_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] tools mp=[THIS.GetCountry.MakeScope.Var('tl_tools_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_tools_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_tools_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_tools_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_tools_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_tools_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_tools_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_tools_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] tools wp=[THIS.GetCountry.MakeScope.Var('tl_tools_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:explosives }
@@ -4404,6 +4440,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_explosives_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_explosives_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] explosives mp=[THIS.GetCountry.MakeScope.Var('tl_explosives_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_explosives_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_explosives_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_explosives_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_explosives_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_explosives_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_explosives_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_explosives_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] explosives wp=[THIS.GetCountry.MakeScope.Var('tl_explosives_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:porcelain }
@@ -4426,6 +4463,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_porcelain_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_porcelain_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] porcelain mp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_porcelain_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_porcelain_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_porcelain_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_porcelain_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_porcelain_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_porcelain_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_porcelain_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] porcelain wp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:meat }
@@ -4448,6 +4486,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_meat_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_meat_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] meat mp=[THIS.GetCountry.MakeScope.Var('tl_meat_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_meat_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_meat_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_meat_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_meat_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_meat_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_meat_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_meat_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] meat wp=[THIS.GetCountry.MakeScope.Var('tl_meat_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:fruit }
@@ -4470,6 +4509,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_fruit_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_fruit_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] fruit mp=[THIS.GetCountry.MakeScope.Var('tl_fruit_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_fruit_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_fruit_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_fruit_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_fruit_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_fruit_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_fruit_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_fruit_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] fruit wp=[THIS.GetCountry.MakeScope.Var('tl_fruit_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:liquor }
@@ -4492,6 +4532,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_liquor_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_liquor_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] liquor mp=[THIS.GetCountry.MakeScope.Var('tl_liquor_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_liquor_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_liquor_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_liquor_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_liquor_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_liquor_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_liquor_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_liquor_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] liquor wp=[THIS.GetCountry.MakeScope.Var('tl_liquor_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:wine }
@@ -4514,6 +4555,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_wine_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_wine_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] wine mp=[THIS.GetCountry.MakeScope.Var('tl_wine_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_wine_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_wine_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_wine_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_wine_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_wine_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_wine_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_wine_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] wine wp=[THIS.GetCountry.MakeScope.Var('tl_wine_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:tea }
@@ -4536,6 +4578,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_tea_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_tea_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] tea mp=[THIS.GetCountry.MakeScope.Var('tl_tea_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_tea_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_tea_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_tea_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_tea_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_tea_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_tea_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_tea_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] tea wp=[THIS.GetCountry.MakeScope.Var('tl_tea_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:coffee }
@@ -4558,6 +4601,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_coffee_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_coffee_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] coffee mp=[THIS.GetCountry.MakeScope.Var('tl_coffee_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_coffee_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_coffee_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_coffee_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_coffee_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_coffee_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_coffee_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_coffee_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] coffee wp=[THIS.GetCountry.MakeScope.Var('tl_coffee_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:sugar }
@@ -4580,6 +4624,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_sugar_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_sugar_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] sugar mp=[THIS.GetCountry.MakeScope.Var('tl_sugar_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_sugar_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_sugar_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_sugar_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_sugar_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_sugar_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_sugar_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_sugar_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] sugar wp=[THIS.GetCountry.MakeScope.Var('tl_sugar_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:tobacco }
@@ -4602,6 +4647,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_tobacco_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_tobacco_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] tobacco mp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_tobacco_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_tobacco_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_tobacco_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_tobacco_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_tobacco_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_tobacco_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_tobacco_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] tobacco wp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:opium }
@@ -4624,6 +4670,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_opium_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_opium_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] opium mp=[THIS.GetCountry.MakeScope.Var('tl_opium_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_opium_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_opium_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_opium_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_opium_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_opium_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_opium_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_opium_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] opium wp=[THIS.GetCountry.MakeScope.Var('tl_opium_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:automobiles }
@@ -4646,6 +4693,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_automobiles_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_automobiles_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] automobiles mp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_automobiles_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_automobiles_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_automobiles_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_automobiles_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_automobiles_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_automobiles_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_automobiles_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] automobiles wp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:telephones }
@@ -4668,6 +4716,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_telephones_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_telephones_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] telephones mp=[THIS.GetCountry.MakeScope.Var('tl_telephones_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_telephones_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_telephones_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_telephones_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_telephones_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_telephones_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_telephones_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_telephones_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] telephones wp=[THIS.GetCountry.MakeScope.Var('tl_telephones_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:radios }
@@ -4690,6 +4739,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_radios_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_radios_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] radios mp=[THIS.GetCountry.MakeScope.Var('tl_radios_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_radios_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_radios_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_radios_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_radios_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_radios_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_radios_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_radios_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] radios wp=[THIS.GetCountry.MakeScope.Var('tl_radios_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:luxury_clothes }
@@ -4712,6 +4762,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_luxury_clothes_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] luxury_clothes mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] luxury_clothes wp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:luxury_furniture }
@@ -4734,6 +4785,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_luxury_furniture_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] luxury_furniture mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] luxury_furniture wp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:gold }
@@ -4756,6 +4808,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_gold_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_gold_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] gold mp=[THIS.GetCountry.MakeScope.Var('tl_gold_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_gold_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_gold_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_gold_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_gold_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_gold_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_gold_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_gold_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] gold wp=[THIS.GetCountry.MakeScope.Var('tl_gold_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 		if = {
 			limit = { scope:g = g:fine_art }
@@ -4778,6 +4831,7 @@ tl_bridge_good = {
 			change_variable = { name = tl_fine_art_ve add = { value = scope:e5 multiply = 32 } }
 			change_variable = { name = tl_fine_art_ve add = { value = scope:e6 multiply = 64 } }
 			debug_log = "tl SCANROW [TimeKeeper.GetCurrentDate.GetString] fine_art mp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_mp').GetValue|3] bim=[SCOPE.GetValue('bim')|3] bex=[SCOPE.GetValue('bex')|3] tx=[THIS.GetCountry.MakeScope.Var('tl_fine_art_tx').GetValue|3] bsh=[THIS.GetCountry.MakeScope.Var('tl_fine_art_bsh').GetValue|3] bir=[THIS.GetCountry.MakeScope.Var('tl_fine_art_bir').GetValue|4] ber=[THIS.GetCountry.MakeScope.Var('tl_fine_art_ber').GetValue|4] vi=[THIS.GetCountry.MakeScope.Var('tl_fine_art_vi').GetValue|0] ve=[THIS.GetCountry.MakeScope.Var('tl_fine_art_ve').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tl_fine_art_pw').GetValue|3]"
+			debug_log = "tl WORLD [TimeKeeper.GetCurrentDate.GetString] fine_art wp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_pw').GetValue|3] wim=[SCOPE.GetValue('wim')|0] wex=[SCOPE.GetValue('wex')|0] wbal=[SCOPE.GetValue('wbal')|0]"
 		}
 	}
 }
@@ -4786,382 +4840,401 @@ tl_bridge_srates = {
 	scope = country
 	effect = {
 		if = {
-			limit = { scope:g = g:ammunition }
-			set_variable = { name = tl_ammunition_bir value = scope:sit }
-			change_variable = { name = tl_ammunition_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_ammunition_ber value = scope:set }
-			change_variable = { name = tl_ammunition_ber add = { value = scope:ses multiply = -1 } }
+			limit = {
+				scope:wm > 0
+				OR = {
+					AND = {
+						scope:wm = 1
+						scope:wmx > 0
+					}
+					AND = {
+						scope:wm = 2
+						scope:wmi > 0
+						NOT = { scope:wmx > 0 }
+					}
+				}
+			}
+			debug_log = "tl WMKT [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetNameNoFormatting] [SCOPE.sCountry('o').GetNameNoFormatting] imp=[SCOPE.GetValue('wmi')|0] exp=[SCOPE.GetValue('wmx')|0] iadv=[SCOPE.GetValue('wai')|3] eadv=[SCOPE.GetValue('wax')|3] ic=[SCOPE.GetValue('wci')|2] ec=[SCOPE.GetValue('wcx')|2]"
 		}
-		if = {
-			limit = { scope:g = g:small_arms }
-			set_variable = { name = tl_small_arms_bir value = scope:sit }
-			change_variable = { name = tl_small_arms_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_small_arms_ber value = scope:set }
-			change_variable = { name = tl_small_arms_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:artillery }
-			set_variable = { name = tl_artillery_bir value = scope:sit }
-			change_variable = { name = tl_artillery_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_artillery_ber value = scope:set }
-			change_variable = { name = tl_artillery_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:tanks }
-			set_variable = { name = tl_tanks_bir value = scope:sit }
-			change_variable = { name = tl_tanks_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_tanks_ber value = scope:set }
-			change_variable = { name = tl_tanks_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:aeroplanes }
-			set_variable = { name = tl_aeroplanes_bir value = scope:sit }
-			change_variable = { name = tl_aeroplanes_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_aeroplanes_ber value = scope:set }
-			change_variable = { name = tl_aeroplanes_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:manowars }
-			set_variable = { name = tl_manowars_bir value = scope:sit }
-			change_variable = { name = tl_manowars_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_manowars_ber value = scope:set }
-			change_variable = { name = tl_manowars_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:ironclads }
-			set_variable = { name = tl_ironclads_bir value = scope:sit }
-			change_variable = { name = tl_ironclads_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_ironclads_ber value = scope:set }
-			change_variable = { name = tl_ironclads_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:grain }
-			set_variable = { name = tl_grain_bir value = scope:sit }
-			change_variable = { name = tl_grain_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_grain_ber value = scope:set }
-			change_variable = { name = tl_grain_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:fish }
-			set_variable = { name = tl_fish_bir value = scope:sit }
-			change_variable = { name = tl_fish_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_fish_ber value = scope:set }
-			change_variable = { name = tl_fish_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:fabric }
-			set_variable = { name = tl_fabric_bir value = scope:sit }
-			change_variable = { name = tl_fabric_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_fabric_ber value = scope:set }
-			change_variable = { name = tl_fabric_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:wood }
-			set_variable = { name = tl_wood_bir value = scope:sit }
-			change_variable = { name = tl_wood_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_wood_ber value = scope:set }
-			change_variable = { name = tl_wood_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:groceries }
-			set_variable = { name = tl_groceries_bir value = scope:sit }
-			change_variable = { name = tl_groceries_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_groceries_ber value = scope:set }
-			change_variable = { name = tl_groceries_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:clothes }
-			set_variable = { name = tl_clothes_bir value = scope:sit }
-			change_variable = { name = tl_clothes_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_clothes_ber value = scope:set }
-			change_variable = { name = tl_clothes_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:furniture }
-			set_variable = { name = tl_furniture_bir value = scope:sit }
-			change_variable = { name = tl_furniture_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_furniture_ber value = scope:set }
-			change_variable = { name = tl_furniture_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:paper }
-			set_variable = { name = tl_paper_bir value = scope:sit }
-			change_variable = { name = tl_paper_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_paper_ber value = scope:set }
-			change_variable = { name = tl_paper_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:services }
-			set_variable = { name = tl_services_bir value = scope:sit }
-			change_variable = { name = tl_services_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_services_ber value = scope:set }
-			change_variable = { name = tl_services_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:transportation }
-			set_variable = { name = tl_transportation_bir value = scope:sit }
-			change_variable = { name = tl_transportation_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_transportation_ber value = scope:set }
-			change_variable = { name = tl_transportation_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:electricity }
-			set_variable = { name = tl_electricity_bir value = scope:sit }
-			change_variable = { name = tl_electricity_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_electricity_ber value = scope:set }
-			change_variable = { name = tl_electricity_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:merchant_marine }
-			set_variable = { name = tl_merchant_marine_bir value = scope:sit }
-			change_variable = { name = tl_merchant_marine_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_merchant_marine_ber value = scope:set }
-			change_variable = { name = tl_merchant_marine_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:clippers }
-			set_variable = { name = tl_clippers_bir value = scope:sit }
-			change_variable = { name = tl_clippers_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_clippers_ber value = scope:set }
-			change_variable = { name = tl_clippers_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:steamers }
-			set_variable = { name = tl_steamers_bir value = scope:sit }
-			change_variable = { name = tl_steamers_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_steamers_ber value = scope:set }
-			change_variable = { name = tl_steamers_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:silk }
-			set_variable = { name = tl_silk_bir value = scope:sit }
-			change_variable = { name = tl_silk_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_silk_ber value = scope:set }
-			change_variable = { name = tl_silk_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:dye }
-			set_variable = { name = tl_dye_bir value = scope:sit }
-			change_variable = { name = tl_dye_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_dye_ber value = scope:set }
-			change_variable = { name = tl_dye_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:sulfur }
-			set_variable = { name = tl_sulfur_bir value = scope:sit }
-			change_variable = { name = tl_sulfur_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_sulfur_ber value = scope:set }
-			change_variable = { name = tl_sulfur_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:coal }
-			set_variable = { name = tl_coal_bir value = scope:sit }
-			change_variable = { name = tl_coal_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_coal_ber value = scope:set }
-			change_variable = { name = tl_coal_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:iron }
-			set_variable = { name = tl_iron_bir value = scope:sit }
-			change_variable = { name = tl_iron_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_iron_ber value = scope:set }
-			change_variable = { name = tl_iron_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:lead }
-			set_variable = { name = tl_lead_bir value = scope:sit }
-			change_variable = { name = tl_lead_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_lead_ber value = scope:set }
-			change_variable = { name = tl_lead_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:copper }
-			set_variable = { name = tl_copper_bir value = scope:sit }
-			change_variable = { name = tl_copper_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_copper_ber value = scope:set }
-			change_variable = { name = tl_copper_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:hardwood }
-			set_variable = { name = tl_hardwood_bir value = scope:sit }
-			change_variable = { name = tl_hardwood_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_hardwood_ber value = scope:set }
-			change_variable = { name = tl_hardwood_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:rubber }
-			set_variable = { name = tl_rubber_bir value = scope:sit }
-			change_variable = { name = tl_rubber_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_rubber_ber value = scope:set }
-			change_variable = { name = tl_rubber_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:oil }
-			set_variable = { name = tl_oil_bir value = scope:sit }
-			change_variable = { name = tl_oil_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_oil_ber value = scope:set }
-			change_variable = { name = tl_oil_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:engines }
-			set_variable = { name = tl_engines_bir value = scope:sit }
-			change_variable = { name = tl_engines_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_engines_ber value = scope:set }
-			change_variable = { name = tl_engines_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:steel }
-			set_variable = { name = tl_steel_bir value = scope:sit }
-			change_variable = { name = tl_steel_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_steel_ber value = scope:set }
-			change_variable = { name = tl_steel_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:glass }
-			set_variable = { name = tl_glass_bir value = scope:sit }
-			change_variable = { name = tl_glass_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_glass_ber value = scope:set }
-			change_variable = { name = tl_glass_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:fertilizer }
-			set_variable = { name = tl_fertilizer_bir value = scope:sit }
-			change_variable = { name = tl_fertilizer_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_fertilizer_ber value = scope:set }
-			change_variable = { name = tl_fertilizer_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:tools }
-			set_variable = { name = tl_tools_bir value = scope:sit }
-			change_variable = { name = tl_tools_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_tools_ber value = scope:set }
-			change_variable = { name = tl_tools_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:explosives }
-			set_variable = { name = tl_explosives_bir value = scope:sit }
-			change_variable = { name = tl_explosives_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_explosives_ber value = scope:set }
-			change_variable = { name = tl_explosives_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:porcelain }
-			set_variable = { name = tl_porcelain_bir value = scope:sit }
-			change_variable = { name = tl_porcelain_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_porcelain_ber value = scope:set }
-			change_variable = { name = tl_porcelain_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:meat }
-			set_variable = { name = tl_meat_bir value = scope:sit }
-			change_variable = { name = tl_meat_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_meat_ber value = scope:set }
-			change_variable = { name = tl_meat_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:fruit }
-			set_variable = { name = tl_fruit_bir value = scope:sit }
-			change_variable = { name = tl_fruit_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_fruit_ber value = scope:set }
-			change_variable = { name = tl_fruit_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:liquor }
-			set_variable = { name = tl_liquor_bir value = scope:sit }
-			change_variable = { name = tl_liquor_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_liquor_ber value = scope:set }
-			change_variable = { name = tl_liquor_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:wine }
-			set_variable = { name = tl_wine_bir value = scope:sit }
-			change_variable = { name = tl_wine_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_wine_ber value = scope:set }
-			change_variable = { name = tl_wine_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:tea }
-			set_variable = { name = tl_tea_bir value = scope:sit }
-			change_variable = { name = tl_tea_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_tea_ber value = scope:set }
-			change_variable = { name = tl_tea_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:coffee }
-			set_variable = { name = tl_coffee_bir value = scope:sit }
-			change_variable = { name = tl_coffee_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_coffee_ber value = scope:set }
-			change_variable = { name = tl_coffee_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:sugar }
-			set_variable = { name = tl_sugar_bir value = scope:sit }
-			change_variable = { name = tl_sugar_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_sugar_ber value = scope:set }
-			change_variable = { name = tl_sugar_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:tobacco }
-			set_variable = { name = tl_tobacco_bir value = scope:sit }
-			change_variable = { name = tl_tobacco_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_tobacco_ber value = scope:set }
-			change_variable = { name = tl_tobacco_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:opium }
-			set_variable = { name = tl_opium_bir value = scope:sit }
-			change_variable = { name = tl_opium_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_opium_ber value = scope:set }
-			change_variable = { name = tl_opium_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:automobiles }
-			set_variable = { name = tl_automobiles_bir value = scope:sit }
-			change_variable = { name = tl_automobiles_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_automobiles_ber value = scope:set }
-			change_variable = { name = tl_automobiles_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:telephones }
-			set_variable = { name = tl_telephones_bir value = scope:sit }
-			change_variable = { name = tl_telephones_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_telephones_ber value = scope:set }
-			change_variable = { name = tl_telephones_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:radios }
-			set_variable = { name = tl_radios_bir value = scope:sit }
-			change_variable = { name = tl_radios_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_radios_ber value = scope:set }
-			change_variable = { name = tl_radios_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:luxury_clothes }
-			set_variable = { name = tl_luxury_clothes_bir value = scope:sit }
-			change_variable = { name = tl_luxury_clothes_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_luxury_clothes_ber value = scope:set }
-			change_variable = { name = tl_luxury_clothes_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:luxury_furniture }
-			set_variable = { name = tl_luxury_furniture_bir value = scope:sit }
-			change_variable = { name = tl_luxury_furniture_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_luxury_furniture_ber value = scope:set }
-			change_variable = { name = tl_luxury_furniture_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:gold }
-			set_variable = { name = tl_gold_bir value = scope:sit }
-			change_variable = { name = tl_gold_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_gold_ber value = scope:set }
-			change_variable = { name = tl_gold_ber add = { value = scope:ses multiply = -1 } }
-		}
-		if = {
-			limit = { scope:g = g:fine_art }
-			set_variable = { name = tl_fine_art_bir value = scope:sit }
-			change_variable = { name = tl_fine_art_bir add = { value = scope:sis multiply = -1 } }
-			set_variable = { name = tl_fine_art_ber value = scope:set }
-			change_variable = { name = tl_fine_art_ber add = { value = scope:ses multiply = -1 } }
+		else = {
+			if = {
+				limit = { scope:g = g:ammunition }
+				set_variable = { name = tl_ammunition_bir value = scope:sit }
+				change_variable = { name = tl_ammunition_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_ammunition_ber value = scope:set }
+				change_variable = { name = tl_ammunition_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:small_arms }
+				set_variable = { name = tl_small_arms_bir value = scope:sit }
+				change_variable = { name = tl_small_arms_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_small_arms_ber value = scope:set }
+				change_variable = { name = tl_small_arms_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:artillery }
+				set_variable = { name = tl_artillery_bir value = scope:sit }
+				change_variable = { name = tl_artillery_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_artillery_ber value = scope:set }
+				change_variable = { name = tl_artillery_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:tanks }
+				set_variable = { name = tl_tanks_bir value = scope:sit }
+				change_variable = { name = tl_tanks_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_tanks_ber value = scope:set }
+				change_variable = { name = tl_tanks_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:aeroplanes }
+				set_variable = { name = tl_aeroplanes_bir value = scope:sit }
+				change_variable = { name = tl_aeroplanes_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_aeroplanes_ber value = scope:set }
+				change_variable = { name = tl_aeroplanes_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:manowars }
+				set_variable = { name = tl_manowars_bir value = scope:sit }
+				change_variable = { name = tl_manowars_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_manowars_ber value = scope:set }
+				change_variable = { name = tl_manowars_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:ironclads }
+				set_variable = { name = tl_ironclads_bir value = scope:sit }
+				change_variable = { name = tl_ironclads_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_ironclads_ber value = scope:set }
+				change_variable = { name = tl_ironclads_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:grain }
+				set_variable = { name = tl_grain_bir value = scope:sit }
+				change_variable = { name = tl_grain_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_grain_ber value = scope:set }
+				change_variable = { name = tl_grain_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:fish }
+				set_variable = { name = tl_fish_bir value = scope:sit }
+				change_variable = { name = tl_fish_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_fish_ber value = scope:set }
+				change_variable = { name = tl_fish_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:fabric }
+				set_variable = { name = tl_fabric_bir value = scope:sit }
+				change_variable = { name = tl_fabric_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_fabric_ber value = scope:set }
+				change_variable = { name = tl_fabric_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:wood }
+				set_variable = { name = tl_wood_bir value = scope:sit }
+				change_variable = { name = tl_wood_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_wood_ber value = scope:set }
+				change_variable = { name = tl_wood_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:groceries }
+				set_variable = { name = tl_groceries_bir value = scope:sit }
+				change_variable = { name = tl_groceries_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_groceries_ber value = scope:set }
+				change_variable = { name = tl_groceries_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:clothes }
+				set_variable = { name = tl_clothes_bir value = scope:sit }
+				change_variable = { name = tl_clothes_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_clothes_ber value = scope:set }
+				change_variable = { name = tl_clothes_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:furniture }
+				set_variable = { name = tl_furniture_bir value = scope:sit }
+				change_variable = { name = tl_furniture_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_furniture_ber value = scope:set }
+				change_variable = { name = tl_furniture_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:paper }
+				set_variable = { name = tl_paper_bir value = scope:sit }
+				change_variable = { name = tl_paper_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_paper_ber value = scope:set }
+				change_variable = { name = tl_paper_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:services }
+				set_variable = { name = tl_services_bir value = scope:sit }
+				change_variable = { name = tl_services_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_services_ber value = scope:set }
+				change_variable = { name = tl_services_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:transportation }
+				set_variable = { name = tl_transportation_bir value = scope:sit }
+				change_variable = { name = tl_transportation_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_transportation_ber value = scope:set }
+				change_variable = { name = tl_transportation_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:electricity }
+				set_variable = { name = tl_electricity_bir value = scope:sit }
+				change_variable = { name = tl_electricity_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_electricity_ber value = scope:set }
+				change_variable = { name = tl_electricity_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:merchant_marine }
+				set_variable = { name = tl_merchant_marine_bir value = scope:sit }
+				change_variable = { name = tl_merchant_marine_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_merchant_marine_ber value = scope:set }
+				change_variable = { name = tl_merchant_marine_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:clippers }
+				set_variable = { name = tl_clippers_bir value = scope:sit }
+				change_variable = { name = tl_clippers_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_clippers_ber value = scope:set }
+				change_variable = { name = tl_clippers_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:steamers }
+				set_variable = { name = tl_steamers_bir value = scope:sit }
+				change_variable = { name = tl_steamers_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_steamers_ber value = scope:set }
+				change_variable = { name = tl_steamers_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:silk }
+				set_variable = { name = tl_silk_bir value = scope:sit }
+				change_variable = { name = tl_silk_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_silk_ber value = scope:set }
+				change_variable = { name = tl_silk_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:dye }
+				set_variable = { name = tl_dye_bir value = scope:sit }
+				change_variable = { name = tl_dye_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_dye_ber value = scope:set }
+				change_variable = { name = tl_dye_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:sulfur }
+				set_variable = { name = tl_sulfur_bir value = scope:sit }
+				change_variable = { name = tl_sulfur_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_sulfur_ber value = scope:set }
+				change_variable = { name = tl_sulfur_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:coal }
+				set_variable = { name = tl_coal_bir value = scope:sit }
+				change_variable = { name = tl_coal_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_coal_ber value = scope:set }
+				change_variable = { name = tl_coal_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:iron }
+				set_variable = { name = tl_iron_bir value = scope:sit }
+				change_variable = { name = tl_iron_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_iron_ber value = scope:set }
+				change_variable = { name = tl_iron_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:lead }
+				set_variable = { name = tl_lead_bir value = scope:sit }
+				change_variable = { name = tl_lead_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_lead_ber value = scope:set }
+				change_variable = { name = tl_lead_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:copper }
+				set_variable = { name = tl_copper_bir value = scope:sit }
+				change_variable = { name = tl_copper_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_copper_ber value = scope:set }
+				change_variable = { name = tl_copper_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:hardwood }
+				set_variable = { name = tl_hardwood_bir value = scope:sit }
+				change_variable = { name = tl_hardwood_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_hardwood_ber value = scope:set }
+				change_variable = { name = tl_hardwood_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:rubber }
+				set_variable = { name = tl_rubber_bir value = scope:sit }
+				change_variable = { name = tl_rubber_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_rubber_ber value = scope:set }
+				change_variable = { name = tl_rubber_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:oil }
+				set_variable = { name = tl_oil_bir value = scope:sit }
+				change_variable = { name = tl_oil_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_oil_ber value = scope:set }
+				change_variable = { name = tl_oil_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:engines }
+				set_variable = { name = tl_engines_bir value = scope:sit }
+				change_variable = { name = tl_engines_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_engines_ber value = scope:set }
+				change_variable = { name = tl_engines_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:steel }
+				set_variable = { name = tl_steel_bir value = scope:sit }
+				change_variable = { name = tl_steel_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_steel_ber value = scope:set }
+				change_variable = { name = tl_steel_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:glass }
+				set_variable = { name = tl_glass_bir value = scope:sit }
+				change_variable = { name = tl_glass_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_glass_ber value = scope:set }
+				change_variable = { name = tl_glass_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:fertilizer }
+				set_variable = { name = tl_fertilizer_bir value = scope:sit }
+				change_variable = { name = tl_fertilizer_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_fertilizer_ber value = scope:set }
+				change_variable = { name = tl_fertilizer_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:tools }
+				set_variable = { name = tl_tools_bir value = scope:sit }
+				change_variable = { name = tl_tools_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_tools_ber value = scope:set }
+				change_variable = { name = tl_tools_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:explosives }
+				set_variable = { name = tl_explosives_bir value = scope:sit }
+				change_variable = { name = tl_explosives_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_explosives_ber value = scope:set }
+				change_variable = { name = tl_explosives_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:porcelain }
+				set_variable = { name = tl_porcelain_bir value = scope:sit }
+				change_variable = { name = tl_porcelain_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_porcelain_ber value = scope:set }
+				change_variable = { name = tl_porcelain_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:meat }
+				set_variable = { name = tl_meat_bir value = scope:sit }
+				change_variable = { name = tl_meat_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_meat_ber value = scope:set }
+				change_variable = { name = tl_meat_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:fruit }
+				set_variable = { name = tl_fruit_bir value = scope:sit }
+				change_variable = { name = tl_fruit_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_fruit_ber value = scope:set }
+				change_variable = { name = tl_fruit_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:liquor }
+				set_variable = { name = tl_liquor_bir value = scope:sit }
+				change_variable = { name = tl_liquor_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_liquor_ber value = scope:set }
+				change_variable = { name = tl_liquor_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:wine }
+				set_variable = { name = tl_wine_bir value = scope:sit }
+				change_variable = { name = tl_wine_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_wine_ber value = scope:set }
+				change_variable = { name = tl_wine_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:tea }
+				set_variable = { name = tl_tea_bir value = scope:sit }
+				change_variable = { name = tl_tea_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_tea_ber value = scope:set }
+				change_variable = { name = tl_tea_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:coffee }
+				set_variable = { name = tl_coffee_bir value = scope:sit }
+				change_variable = { name = tl_coffee_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_coffee_ber value = scope:set }
+				change_variable = { name = tl_coffee_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:sugar }
+				set_variable = { name = tl_sugar_bir value = scope:sit }
+				change_variable = { name = tl_sugar_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_sugar_ber value = scope:set }
+				change_variable = { name = tl_sugar_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:tobacco }
+				set_variable = { name = tl_tobacco_bir value = scope:sit }
+				change_variable = { name = tl_tobacco_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_tobacco_ber value = scope:set }
+				change_variable = { name = tl_tobacco_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:opium }
+				set_variable = { name = tl_opium_bir value = scope:sit }
+				change_variable = { name = tl_opium_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_opium_ber value = scope:set }
+				change_variable = { name = tl_opium_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:automobiles }
+				set_variable = { name = tl_automobiles_bir value = scope:sit }
+				change_variable = { name = tl_automobiles_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_automobiles_ber value = scope:set }
+				change_variable = { name = tl_automobiles_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:telephones }
+				set_variable = { name = tl_telephones_bir value = scope:sit }
+				change_variable = { name = tl_telephones_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_telephones_ber value = scope:set }
+				change_variable = { name = tl_telephones_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:radios }
+				set_variable = { name = tl_radios_bir value = scope:sit }
+				change_variable = { name = tl_radios_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_radios_ber value = scope:set }
+				change_variable = { name = tl_radios_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:luxury_clothes }
+				set_variable = { name = tl_luxury_clothes_bir value = scope:sit }
+				change_variable = { name = tl_luxury_clothes_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_luxury_clothes_ber value = scope:set }
+				change_variable = { name = tl_luxury_clothes_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:luxury_furniture }
+				set_variable = { name = tl_luxury_furniture_bir value = scope:sit }
+				change_variable = { name = tl_luxury_furniture_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_luxury_furniture_ber value = scope:set }
+				change_variable = { name = tl_luxury_furniture_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:gold }
+				set_variable = { name = tl_gold_bir value = scope:sit }
+				change_variable = { name = tl_gold_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_gold_ber value = scope:set }
+				change_variable = { name = tl_gold_ber add = { value = scope:ses multiply = -1 } }
+			}
+			if = {
+				limit = { scope:g = g:fine_art }
+				set_variable = { name = tl_fine_art_bir value = scope:sit }
+				change_variable = { name = tl_fine_art_bir add = { value = scope:sis multiply = -1 } }
+				set_variable = { name = tl_fine_art_ber value = scope:set }
+				change_variable = { name = tl_fine_art_ber add = { value = scope:ses multiply = -1 } }
+			}
 		}
 	}
 }
@@ -21844,7 +21917,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.2.0 19:47 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.2.1 20:19 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }

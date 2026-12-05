@@ -89,7 +89,7 @@ types tl_hud_types
 								state = {
 									name = tl_bridge_a
 									trigger_on_create = yes
-									on_start = "[GetScriptedGui('tl_bridge_good').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('mp', MakeScopeValue(Goods.GetMarketPrice)).AddScope('bim', MakeScopeValue(Goods.GetMarketImports)).AddScope('bex', MakeScopeValue(Goods.GetMarketExports)).AddScope('tx', MakeScopeValue(Goods.GetMarketTariffsSubventionsBalance)).AddScope('bsh', MakeScopeValue(Goods.GetShortageRatioInMarket)).AddScope('pw', MakeScopeValue(Goods.GetWorldMarketBasePrice)).AddScope('v0', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v1', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v2', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v3', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsNone(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v4', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v5', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v6', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e0', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e1', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e2', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e3', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsNone(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e4', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e5', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e6', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).End)]"
+									on_start = "[GetScriptedGui('tl_bridge_good').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('mp', MakeScopeValue(Goods.GetMarketPrice)).AddScope('bim', MakeScopeValue(Goods.GetMarketImports)).AddScope('bex', MakeScopeValue(Goods.GetMarketExports)).AddScope('tx', MakeScopeValue(Goods.GetMarketTariffsSubventionsBalance)).AddScope('bsh', MakeScopeValue(Goods.GetShortageRatioInMarket)).AddScope('pw', MakeScopeValue(Goods.GetWorldMarketBasePrice)).AddScope('wim', MakeScopeValue(Goods.GetWorldMarketImports)).AddScope('wex', MakeScopeValue(Goods.GetWorldMarketExports)).AddScope('wbal', MakeScopeValue(Goods.GetWorldMarketExportsAndImportsBalance)).AddScope('v0', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v1', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v2', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v3', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportTariffsNone(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v4', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v5', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('v6', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetImportSubventionsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e0', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e1', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e2', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e3', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportTariffsNone(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e4', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsLow(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e5', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsHigh(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('e6', MakeScopeValue(Select_CFixedPoint(IsValid(GetPlayer.SetExportSubventionsMax(Goods.Self)), '(CFixedPoint)1', '(CFixedPoint)0'))).End)]"
 								}
 								widget = {
 									size = { 1 1 }
@@ -98,9 +98,37 @@ types tl_hud_types
 									state = {
 										name = tl_srates_a
 										trigger_on_create = yes
-										on_start = "[GetScriptedGui('tl_bridge_srates').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('sit', MakeScopeValue(Goods.GetStateImportTariffRate)).AddScope('sis', MakeScopeValue(Goods.GetStateImportSubventionRate)).AddScope('set', MakeScopeValue(Goods.GetStateExportTariffRate)).AddScope('ses', MakeScopeValue(Goods.GetStateExportSubventionRate)).End)]"
+										on_start = "[GetScriptedGui('tl_bridge_srates').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('sit', MakeScopeValue(Goods.GetStateImportTariffRate)).AddScope('sis', MakeScopeValue(Goods.GetStateImportSubventionRate)).AddScope('set', MakeScopeValue(Goods.GetStateExportTariffRate)).AddScope('ses', MakeScopeValue(Goods.GetStateExportSubventionRate)).AddScope('wm', MakeScopeValue('(CFixedPoint)0')).End)]"
 									}
 								}
+									flowcontainer = {
+										datamodel = "[Goods.GetWorldMarketExporters]"
+										item = {
+											widget = {
+												size = { 1 1 }
+												alpha = 0
+												state = {
+													name = tl_wmx_a
+													trigger_on_create = yes
+													on_start = "[GetScriptedGui('tl_bridge_srates').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('o', Market.GetOwner.MakeScope).AddScope('wm', MakeScopeValue('(CFixedPoint)1')).AddScope('wmi', MakeScopeValue(Market.GetImportedAmount(Goods.Self))).AddScope('wmx', MakeScopeValue(Market.GetExportedAmount(Goods.Self))).AddScope('wai', MakeScopeValue(Market.GetRelativeImportAdvantage(Goods.Self))).AddScope('wax', MakeScopeValue(Market.GetRelativeExportAdvantage(Goods.Self))).AddScope('wci', MakeScopeValue(Market.GetImportAdvantage(Goods.Self))).AddScope('wcx', MakeScopeValue(Market.GetExportAdvantage(Goods.Self))).End)]"
+												}
+											}
+										}
+									}
+									flowcontainer = {
+										datamodel = "[Goods.GetWorldMarketImporters]"
+										item = {
+											widget = {
+												size = { 1 1 }
+												alpha = 0
+												state = {
+													name = tl_wmi_a
+													trigger_on_create = yes
+													on_start = "[GetScriptedGui('tl_bridge_srates').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('o', Market.GetOwner.MakeScope).AddScope('wm', MakeScopeValue('(CFixedPoint)2')).AddScope('wmi', MakeScopeValue(Market.GetImportedAmount(Goods.Self))).AddScope('wmx', MakeScopeValue(Market.GetExportedAmount(Goods.Self))).AddScope('wai', MakeScopeValue(Market.GetRelativeImportAdvantage(Goods.Self))).AddScope('wax', MakeScopeValue(Market.GetRelativeExportAdvantage(Goods.Self))).AddScope('wci', MakeScopeValue(Market.GetImportAdvantage(Goods.Self))).AddScope('wcx', MakeScopeValue(Market.GetExportAdvantage(Goods.Self))).End)]"
+												}
+											}
+										}
+									}
 							}
 						}
 					}

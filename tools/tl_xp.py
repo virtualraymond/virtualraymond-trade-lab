@@ -3,7 +3,7 @@
 
 Usage: python tools/tl_xp.py <tl_capture.log> [--good iron] [--from "19:38:00"] [--to "20:10:00"] [--compare A B]
 
-Parses the lines `tl ROW`, `tl DES`, `tl SPRICE`, `tl ECON`, `tl SUBV`, `tl LVL`, `tl WEEK`. Each log line starts with a real-time
+Parses the lines `tl ROW`, `tl DES`, `tl SPRICE`, `tl ECON`, `tl SUBV`, `tl LVL`, `tl WEEK`, `tl WORLD` (`tl WMKT` is ignored). Each log line starts with a real-time
 stamp `[HH:MM:SS]`, then a source ref, then `tl <KIND> <game date> ...` (key=value tokens; tokens without '=' are skipped).
 The log is split into segments wherever the game date goes backward (a save was reloaded). Per segment and selected good a
 week-by-week table is printed. SPRICE / SUBV are logged once per scanner run, so their values are carried forward to the following
@@ -16,7 +16,7 @@ import re, sys
 
 MONTHS = {m: i for i, m in enumerate(
     "January February March April May June July August September October November December".split(), 1)}
-LINE = re.compile(r"^\[(\d\d:\d\d:\d\d)\].*?\btl (ROW|DES|SPRICE|ECON|SUBV|LVL|WEEK) ([A-Z][a-z]+ \d+, \d+) ?(.*)$")
+LINE = re.compile(r"^\[(\d\d:\d\d:\d\d)\].*?\btl (ROW|DES|SPRICE|ECON|SUBV|LVL|WEEK|WORLD) ([A-Z][a-z]+ \d+, \d+) ?(.*)$")
 DASH = "-"
 
 
@@ -60,7 +60,7 @@ def parse(path, tfrom, tto):
             continue
         toks = rest.split()
         good, extra = None, None
-        if kind in ("ROW", "SPRICE", "DES", "LVL") and toks:
+        if kind in ("ROW", "SPRICE", "DES", "LVL", "WORLD") and toks:
             good = toks[0]
             if kind == "DES" and len(toks) > 1:
                 extra = toks[1]
@@ -103,11 +103,12 @@ def seg_index(seg, good):
     econ = sorted(((r["date"], r["kv"]) for r in seg if r["kind"] == "ECON"), key=lambda x: x[0])
     subv = sorted(((r["date"], r["kv"]) for r in seg if r["kind"] == "SUBV"), key=lambda x: x[0])
     lvl = [r for r in seg if r["kind"] == "LVL" and r["good"] == good]
+    world = sorted(((r["date"], r["kv"]) for r in seg if r["kind"] == "WORLD" and r["good"] == good), key=lambda x: x[0])
     tq = 5.0
     for r in seg:
         if r["kind"] == "DES" and r["good"] == good and num(r["kv"].get("tq")) is not None:
             tq = num(r["kv"]["tq"])
-    return {"rows": rows, "dates": sorted(rows), "sp": sp, "econ": econ, "subv": subv, "lvl": lvl, "tq": tq}
+    return {"rows": rows, "dates": sorted(rows), "world": world, "sp": sp, "econ": econ, "subv": subv, "lvl": lvl, "tq": tq}
 
 
 def week_values(ix, d):
@@ -115,16 +116,18 @@ def week_values(ix, d):
     s = carried(ix["sp"], d) or {}
     e = carried(ix["econ"], d) or {}
     b = carried(ix["subv"], d) or {}
+    wd = carried(ix["world"], d) or {}
     return {
         "il": row.get("il"), "el": row.get("el"), "imp": row.get("imp"), "exp": row.get("exp"), "pd": row.get("pd"),
         "mp": row.get("mp"), "bo": row.get("bo"), "so": row.get("so"), "sh": row.get("sh"), "G": row.get("G"),
         "sp": s.get("sp"), "p": s.get("p"),
         "con": e.get("con"), "gspend": e.get("gspend"), "cspend": e.get("cspend"), "mil": e.get("mil"), "inc": e.get("inc"),
         "subv": b.get("total"),
+        "wim": wd.get("wim"), "wex": wd.get("wex"), "wbal": wd.get("wbal"),   # S3 3.2.1: `tl WORLD` (world totals), carried forward like SPRICE
     }
 
 
-COLS = ["il", "el", "imp", "exp", "pd", "mp", "bo", "so", "sh", "G", "sp", "p", "con", "gspend", "cspend", "mil", "inc", "subv"]
+COLS = ["il", "el", "imp", "exp", "pd", "mp", "bo", "so", "sh", "G", "sp", "p", "con", "gspend", "cspend", "mil", "inc", "subv", "wim", "wex", "wbal"]
 
 
 def fmt_date(d):
