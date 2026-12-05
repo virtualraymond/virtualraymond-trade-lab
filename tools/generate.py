@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.4 16:33"
+BUILD = "S2 2.4.1 16:37"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1887,28 +1887,31 @@ for _d in "ie":
     _vol = SLOT["imp" if _d == "i" else "exp"]
     _uncal = " · uncal." if DESIRE_CAL == 0 else ""
     # header + body
-    _k("tl_tt_" + _d, "Trade Lab · [Goods.GetName] %s[AddTextIf(%s, Localize('tl_tt_age'))][AddTextIf(%s, ' · no scan yet')]%s\\n[Select_CString(%s, Localize('tl_tt_nodata'), Localize('tl_tt_body_%s'))]\\nBuild %s" % (
+    _k("tl_tt_" + _d, "Trade Lab · [Goods.GetName] %s[AddLocalizationIf(%s, 'tl_tt_age')][AddTextIf(%s, ' · no scan yet')]%s\\n[SelectLocalization(%s, 'tl_tt_nodata', 'tl_tt_body_%s')]\\nBuild %s" % (
         _nm, _SCAN, NOT(_SCAN), _uncal, EQ(_pk, 0), _d, BUILD))
-    _k("tl_tt_body_" + _d, "Price [%s|1] ([SelectLocalization(%s, '+', '')][%s|0]%%) · world [%s|1] · %s [%s|0]/wk · G [%s|0]-[%s|0]/wk\\n[Select_CString(%s, Localize('tl_tt_stale'), Localize('tl_tt_live_%s'))]" % (
+    _k("tl_tt_body_" + _d, "Price [%s|1] ([SelectLocalization(%s, '+', '')][%s|0]%%) · world [%s|1] · %s [%s|0]/wk · G [%s|0]-[%s|0]/wk\\n[SelectLocalization(%s, 'tl_tt_stale', 'tl_tt_live_%s')]" % (
         SV(SLOT["mp"]), GE(SLOT["pct"], 0), SV(SLOT["pct"]), SV(SLOT["pw"]), _nm, SV(_vol), SV(SLOT["glo"]), SV(SLOT["ghi"]), EQ(_ms, 3), _d))
     _blk = AND(AND(OR(EQ(_cmP, 1), EQ(_cmP, 9)), OR(EQ(_cpP, 1), EQ(_cpP, 9))), NOT(AND(EQ(_cmP, 9), EQ(_cpP, 9))))
-    _k("tl_tt_live_" + _d, "[Select_CString(%s, Localize('tl_tt_blocked'), Localize('tl_tt_cands_%s'))]" % (_blk, _d))
-    _k("tl_tt_cands_" + _d, "[AddTextIf(%s, Concatenate(Localize('tl_tt_cm_%s'), '\\n'))][AddTextIf(%s, Concatenate(Localize('tl_tt_cp_%s'), '\\n'))][AddTextIf(%s, Concatenate(Localize('tl_tt_sh_%s'), '\\n'))][Select_CString(%s, Localize('tl_tt_rec_%s'), 'Recommendation: Hold')]" % (
+    _k("tl_tt_live_" + _d, "[SelectLocalization(%s, 'tl_tt_blocked', 'tl_tt_cands_%s')]" % (_blk, _d))
+    _k("tl_tt_cands_" + _d, "[AddLocalizationIf(%s, 'tl_tt_cm_%s')][AddLocalizationIf(%s, 'tl_tt_cp_%s')][AddLocalizationIf(%s, 'tl_tt_sh_%s')][SelectLocalization(%s, 'tl_tt_rec_%s', 'tl_tt_hold')]" % (
         LT(_cmP, 9), _d, LT(_cpP, 9), _d, LT(_sh, 7), _d, LT(_rec, 7), _d))
     # candidate lines: L-1 is a Raise (tariff side, target < 3) or a Cut (target >= 3); L+1 is a Cut (target <= 3) or a Try (target > 3)
     _vdn = SELL(_L, {k: ("Raise" if k - 1 < 3 else "Cut") for k in range(7)}, "?")
     _vup = SELL(_L, {k: ("Cut" if k + 1 <= 3 else "Try") for k in range(7)}, "?")
-    _k("tl_tt_cm_" + _d, "< [%s] to [%s]: [%s][%s]" % (_vdn, LVL(_L, -1), SELL(_cmP, _POST, "?"), _plaus(_cmP, _cmL)))
-    _k("tl_tt_cp_" + _d, "> [%s] to [%s]: [%s][%s]" % (_vup, LVL(_L, 1), SELL(_cpP, _POST, "?"), _plaus(_cpP, _cpL)))
+    _k("tl_tt_cm_" + _d, "< [%s] to [%s]: [%s][%s]\\n" % (_vdn, LVL(_L, -1), SELL(_cmP, _POST, "?"), _plaus(_cmP, _cmL)))
+    _k("tl_tt_cp_" + _d, "> [%s] to [%s]: [%s][%s]\\n" % (_vup, LVL(_L, 1), SELL(_cpP, _POST, "?"), _plaus(_cpP, _cpL)))
     _vs = SELL(_verb, {1: "Cut", 2: "Try", 3: "Raise"}, "Move")
-    _k("tl_tt_sh_" + _d, "   [%s] to [%s]: [SelectLocalization(%s, '+', '')][%s|0]/wk now; [Select_CString(%s, Select_CString(%s, Localize('tl_tt_m0n'), Localize('tl_tt_m0_%s')), Select_CString(%s, Localize('tl_tt_m1n'), Localize('tl_tt_m1_%s')))]" % (
-        _vs, LVL(_sh, 0), GE(_n0, 0), SV(_n0), EQ(_mode, 0), LT(_x, 0), _d, LT(_x, 0), _d))
+    _k("tl_tt_sh_" + _d, "   [%s] to [%s]: [SelectLocalization(%s, '+', '')][%s|0]/wk now; [SelectLocalization(%s, 'tl_tt_m0x_%s', 'tl_tt_m1x_%s')]\\n" % (
+        _vs, LVL(_sh, 0), GE(_n0, 0), SV(_n0), EQ(_mode, 0), _d, _d))
+    _k("tl_tt_m0x_" + _d, "[SelectLocalization(%s, 'tl_tt_m0n', 'tl_tt_m0_%s')]" % (LT(_x, 0), _d))
+    _k("tl_tt_m1x_" + _d, "[SelectLocalization(%s, 'tl_tt_m1n', 'tl_tt_m1_%s')]" % (LT(_x, 0), _d))
     _k("tl_tt_m0_" + _d, "pays if %s rise at least [%s|0]/wk (pessimistic)" % (_nm, SV(_x)))
     _k("tl_tt_m1_" + _d, "still pays unless %s fall more than [%s|0]/wk" % (_nm, SV(_x)))
     _k("tl_tt_rec_" + _d, "Recommendation: [%s] to [%s] · [SelectLocalization(%s, 'Go', 'Test')] · worst [%s|0]/wk ([%s|1]%% of income)" % (
         _vs, LVL(_rec, 0), EQ(_ms, 1), SV(S(_d, "abs")), SV(S(_d, "y"))))
 _k("tl_tt_age", " · scan [%s|0] wk ago" % _AGE)
 _k("tl_tt_nodata", "No advice yet (first weekly scan pending)")
+_k("tl_tt_hold", "Recommendation: Hold")
 _k("tl_tt_stale", "Level changed - re-evaluated at next weekly scan")
 _k("tl_tt_blocked", "Blocked: [Select_CString(GetPlayer.MakeScope.Var('tl_not_owner').IsSet, 'not the market owner', 'no valid candidate (good muted or unavailable)')]")
 _k("tl_tt_m0n", "never pays")
@@ -1966,7 +1969,7 @@ def _tl_icons(d):
         o += ["\t\t\ticon = {", "\t\t\t\tsize = { 14 14 }",
               "\t\t\t\ttexture = \"gfx/interface/icons/generic_icons/%s\"" % tex,
               "\t\t\t\tvisible = \"[And(%s, %s)]\"" % (WATCHED, c),
-              "\t\t\t\traw_tooltip = \"[Localize('tl_tt_%s')]\"" % d,
+              "\t\t\t\ttooltip = \"tl_tt_%s\"" % d,
               "\t\t\t}"]
     return o
 _stamp = [
