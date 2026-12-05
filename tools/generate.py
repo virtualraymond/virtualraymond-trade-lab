@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.5.1 23:40"
+BUILD = "S3 3.5.2 00:50"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -3125,7 +3125,8 @@ _names_fine, _names_chg, _names_mut = [], [], []
 _chg_c, _mut_c = [], []
 for _g in ALL:
     _P = "tl_%s_" % _g
-    _anyc = OR(OR(code_in(_P, "i", 2, 26), code_in(_P, "e", 2, 26)), OR(is_stale(_P, "i"), is_stale(_P, "e")))
+    # S3 3.5.2 (owner Dec 5 2026: "trap screen is not needed ... what's not recommended clearly is a trap"): no Traps tab; an import trap (code 25) is listed under Fine
+    _anyc = OR(OR(code_in(_P, "i", 2, 25), code_in(_P, "e", 2, 26)), OR(is_stale(_P, "i"), is_stale(_P, "e")))
     _fine = AND(AND(_SEEN(_P), isset(_P + "api")), AND(NOT(_anyc), NOT(muted_cond(_P))))
     _names_fine.append(SEL(_fine, Q("  \u2022 " + ENAME[_g]), Q("")))
     _names_chg.append(SEL(OR(is_stale(_P, "i"), is_stale(_P, "e")), Q("  \u2022 " + ENAME[_g]), Q("")))
@@ -3140,7 +3141,7 @@ for _c in _mut_c[1:]: _any_mut = OR(_any_mut, _c)
 # journal entry reason text) and four tabs. Tabs use the GUI variable system (GetVariableSystem.Set / HasValue: gui/diplomatic_overview.gui:900-913);
 # unset = first tab. Not saved with the game.
 _TV = "GetVariableSystem.HasValue('tl_tab', '%s')"
-TAB = {"try": OR(NOT("GetVariableSystem.Exists('tl_tab')"), _TV % "try"), "trap": _TV % "trap", "fine": _TV % "fine", "set": _TV % "set"}
+TAB = {"try": OR(OR(NOT("GetVariableSystem.Exists('tl_tab')"), _TV % "try"), _TV % "trap"), "trap": _TV % "trap", "fine": _TV % "fine", "set": _TV % "set"}
 def section(cond, items):
     return (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % cond, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 4", ""]
             + ["\t" + l for l in items] + ["\t}"])
@@ -3156,10 +3157,9 @@ _adv += tb("Trade Lab was updated. The new advice appears after the next weekly 
 _LIST = AND(AND(_SCANNED, V2ON), NOT(isset("tl_not_owner")))
 _tabs = ["\tflowcontainer = {", "\t\tspacing = 3"]
 for _key, _lab, _tip in (("try", "Worth trying ([%s|0])" % _NTRY, "Changes worth trying this week."),
-                         ("trap", "Traps ([%s|0])" % _NTRAP, "Changes that look profitable in the game but cost you overall."),
                          ("fine", "Fine", "Goods where no change is worth making."),
                          ("set", "Settings", "Limits and options, and the detailed numbers.")):
-    _tabs += chip(123, 0, _lab, _tip, TAB[_key], h=30, fs=16, click="GetVariableSystem.Set('tl_tab', '%s')" % _key)
+    _tabs += chip(165, 0, _lab, _tip, TAB[_key], h=30, fs=16, click="GetVariableSystem.Set('tl_tab', '%s')" % _key)
 _tabs += ["\t}"]
 _s_try = []
 _s_try += tb("Nothing worth trying this week.", AND(_LIST, lt(_NTRY, "0.5")), ind="\t")
@@ -3191,7 +3191,7 @@ _s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show de
 _details = (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % _DET, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 1", ""]
             + _lines + [""] + _cols.splitlines() + [""] + _rows.splitlines() + _st_tail.splitlines() + ["\t}"])
 _s_set += _details
-_hdr = "\n".join(_adv + _tabs + ["", "\tdivider_clean = {}", ""] + section(AND(_LIST, TAB["try"]), _s_try) + section(AND(_LIST, TAB["trap"]), _s_trap)
+_hdr = "\n".join(_adv + _tabs + ["", "\tdivider_clean = {}", ""] + section(AND(_LIST, TAB["try"]), _s_try)
                  + section(AND(_LIST, TAB["fine"]), _s_fine) + section(TAB["set"], _s_set))
 
 files["gui/tl_widgets.gui"] = (
@@ -4475,11 +4475,17 @@ def v2_ui_import(w, g, P):
     w.c()
     w.o("else_if")
     w.l("limit = { var:tl_ae_v2_R = 53 }")
+    w.o("if")   # rule (d), S3 3.5.2 (owner Dec 5 2026: "net is negative surprised that it is recommending"): a strategic card whose country line W is clearly negative is not shown
+    w.l("limit = { var:tl_v2_sW < var:tl_v2_nmat }")
+    w.l(cv("tl_v2_hid", 1))
+    w.c()
+    w.o("else")
     w.l(sv("tl_v2_wk", 2))
     w.l("change_variable = { name = tl_v2_wF add = 2 }")
     w.l("tl_fx29 = yes")
     w.l(sv("tl_v2_kv", 1))
     w.l(cv("tl_v2_ny", 1))
+    w.c()
     w.c()
     w.o("else_if")
     w.l("limit = { var:tl_ae_v2_R = 54 }")
