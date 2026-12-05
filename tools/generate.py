@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.1.0 18:51"
+BUILD = "S3 3.1.1 19:29"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2042,7 +2042,7 @@ _k("tl_tt_trapcut", "Cutting the subsidy")
 _k("tl_tt_g", " Your government and army use about [%s|0] to [%s|0] a week." % (SV(SLOT["glo"]), SV(SLOT["ghi"])))
 _k("tl_tt_never", "It may never pay for itself.")
 _k("tl_tt_sure", "How sure: fairly sure.")
-_k("tl_tt_maybe", "How sure: not very. Try it and check again in a few weeks.")
+_k("tl_tt_maybe", "Experiment: this is an untested estimate. Try it and check again in a few weeks.")
 _k("tl_tt_hold", "#b Trade Lab: no change needed#!\\nNo change would earn or save you enough to matter.")
 _k("tl_tt_expoff", "#b Trade Lab: advice on exports is off#!\\nTurn it on in the Trade Lab journal entry.")
 _k("tl_tt_nodata", "#b Trade Lab: no advice yet#!\\nI check your market once a week; the first check runs soon.")
@@ -2404,7 +2404,7 @@ def _ptree(p, iv, lo, hi):
     mid = (lo + hi) // 2
     return SEL(lt(p, "%d000000000" % iv[mid][0]), _ptree(p, iv, lo, mid), _ptree(p, iv, mid, hi))
 _IV_TGT = [(c, _TGT[c]) for c in range(2, 24) if c == 2 or _TGT[c] != _TGT[c - 1]]   # Go/Test pairs share a target: merged intervals
-_IV_SURE = [(c, "How sure: fairly sure." if c % 2 == 0 else "How sure: not very. Try it and check again in a few weeks.") for c in range(2, 24)]
+_IV_SURE = [(c, "How sure: fairly sure." if c % 2 == 0 else "Experiment: this is an untested estimate. Try it and check again in a few weeks.") for c in range(2, 24)]
 _SEEN = lambda P: gt(val(P + "rn"), 0)
 def code_in(P, d, lo, hi):
     pk = P + "ap" + d

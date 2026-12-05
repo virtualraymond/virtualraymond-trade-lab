@@ -292,7 +292,8 @@ def mean_or_none(xs: Sequence[Optional[float]]) -> Optional[float]:
 #       net_s the central net there. Hub headroom does NOT cap y_s (a full route is a queue: a better trade displaces
 #       a weaker one - Raymond, 5 Dec 2026). A required response whose central x* exceeds y_s can never be reached -> Avoid.
 #  SR16 ranking score inside one good x direction (all levels are candidates): net_s when y_s exists, else n0.
-ORACLE_VERSION = "1.3"
+#  S3 3.1.1: SR15's Avoid rule and SR16's score are withdrawn (y_s / net_s are still computed and logged, but decide nothing).
+ORACLE_VERSION = "1.4"
 ORACLE_DATE = "2026-12-04"
 
 # Integer codes (document identical copies in tl_cases.json "meta").
@@ -802,16 +803,14 @@ def evaluate(inp: Dict) -> Dict:
                 posture, reason = POSTURE_AVOID, "trade shrinks"
         else:   # mode 'req' (n0 < 0, or untraded Try with n0 = 0)
             if x_ok and pl in (PL_LIKELY, PL_POSSIBLE):
-                if out["y_s"] is not None and out["x_c"] is not None and out["x_c"] > out["y_s"]:
-                    posture, reason = POSTURE_AVOID, "cannot grow enough"      # SR15
-                else:
-                    posture = POSTURE_TEST
+                # SR15 rejection removed in S3 3.1.1: trades hold steady at positive earnings (log evidence), so the settle point is not a growth limit
+                posture = POSTURE_TEST
             else:
                 posture = POSTURE_AVOID
                 reason = "never pays" if not x_ok else "implausible response"
     out.update(posture=posture, plaus=pl, code=posture * 10 + pl, reason=reason)
     out["amb"] = int(bool(plaus["amb"]))
-    out["score"] = out["net_s"] if out["y_s"] is not None else n0                  # SR16
+    out["score"] = n0                  # SR16 withdrawn in S3 3.1.1: ranking score is n0 again
     return out
 
 
@@ -999,8 +998,8 @@ def build_cases() -> List[Dict]:
          expect=dict(posture=POSTURE_TEST), g_con=1, **IRON)
     cand("S3-002-construction-good-unreliable", "Same good, split not reliable (g_con 0): G_lo = 0.9 G1 -> never pays -> Avoid",
          expect=dict(posture=POSTURE_AVOID), g_con=0, **IRON)
-    cand("S3-003-cannot-grow-enough", "Central x* 354 above the settle point 157 (revenue 0.1/unit): Avoid although plausible (code 41)",
-         expect=dict(code=41), G1=14400.0, Gc=1500.0, G=16000.0, sep=0.0, hubs=H(36.65))
+    cand("S3-003-settle-point-ignored", "Central x* 354 above the settle point 157 (revenue 0.1/unit): the settle point no longer rejects, Test (code 31)",
+         expect=dict(code=31), G1=14400.0, Gc=1500.0, G=16000.0, sep=0.0, hubs=H(36.65))
     cand("S2-015-untraded-never-go", "V0 = 0 Cut-type step on untraded good with n0 = 0: never Go",
          expect=dict(posture=POSTURE_TEST),
          verb=VERB_CUT, V0=0.0, r0=0.125, r1=0.0, s=1, hubs=H(18.0))   # S2 2.3: was r0 = r1 = 0, which is now 'no fiscal effect'

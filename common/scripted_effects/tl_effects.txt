@@ -21944,17 +21944,7 @@ tl_adv_eval = {
 									var:tl_ae_pl = 2
 								}
 							}
-							if = {
-								limit = {
-									var:tl_ae_ysok = 1
-									var:tl_ae_xcok = 1
-									var:tl_ae_xc > var:tl_ae_ys
-								}
-								set_variable = { name = tl_ae_posture value = 4 }
-							}
-							else = {
-								set_variable = { name = tl_ae_posture value = 3 }
-							}
+							set_variable = { name = tl_ae_posture value = 3 }
 						}
 						else = {
 							set_variable = { name = tl_ae_posture value = 4 }
@@ -21968,12 +21958,6 @@ tl_adv_eval = {
 	change_variable = { name = tl_ae_code multiply = 10 }
 	change_variable = { name = tl_ae_code add = var:tl_ae_pl }
 	set_variable = { name = tl_ae_sc value = var:tl_ae_n0 }
-	if = {
-		limit = {
-			var:tl_ae_ysok = 1
-		}
-		set_variable = { name = tl_ae_sc value = var:tl_ae_nets }
-	}
 	set_variable = { name = tl_ae_nonem value = 0 }
 	if = {
 		limit = {
