@@ -28982,6 +28982,14 @@ tl_adv_good = {
 			limit = { var:tl_ar_bkey < 10 }
 			set_variable = { name = tl_ar_rec value = var:tl_ar_blc }
 		}
+		if = {
+			limit = { var:tl_ar_rec >= 0 var:tl_ar_blc < var:tl_ar_L var:tl_ar_m_n0 > -1 var:tl_ar_m_n0 < 1 var:tl_ar_m_w > -1 var:tl_ar_m_w < 1 }
+			set_variable = { name = tl_ar_rec value = -1 }
+		}
+		if = {
+			limit = { var:tl_ar_rec >= 0 var:tl_ar_blc > var:tl_ar_L var:tl_ar_p_n0 > -1 var:tl_ar_p_n0 < 1 var:tl_ar_p_w > -1 var:tl_ar_p_w < 1 }
+			set_variable = { name = tl_ar_rec value = -1 }
+		}
 		set_variable = { name = tl_ar_opack value = 7 }
 		if = {
 			limit = { var:tl_ar_rec >= 0 }

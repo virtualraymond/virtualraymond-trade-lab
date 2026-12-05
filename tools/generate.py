@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.7.2 18:00"
+BUILD = "S2 2.7.3 18:10"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -3016,6 +3016,13 @@ def gen_adv():
     w.l("limit = { var:tl_ar_bkey < 10 }")
     w.l(SV("rec", "var:tl_ar_blc"))
     w.c()
+    # S2 2.7.3 (Raymond, Dec 4 2026, new game log): no suggestion that changes nothing - the shown step earns / costs under 1 a week now
+    # (|n0| < 1) and its worst case is also under 1 (no effect on state purchases), e.g. a tariff raise on a good with zero imports. -> Hold.
+    for _c, _cmp in (("m", "<"), ("p", ">")):
+        w.o("if")
+        w.l("limit = { var:tl_ar_rec >= 0 var:tl_ar_blc %s var:tl_ar_L var:tl_ar_%s_n0 > -1 var:tl_ar_%s_n0 < 1 var:tl_ar_%s_w > -1 var:tl_ar_%s_w < 1 }" % (_cmp, _c, _c, _c, _c))
+        w.l(SV("rec", -1))
+        w.c()
     w.l(SV("opack", 7))
     w.o("if")
     w.l("limit = { var:tl_ar_rec >= 0 }")
