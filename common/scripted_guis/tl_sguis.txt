@@ -4842,19 +4842,23 @@ tl_bridge_srates = {
 		if = {
 			limit = {
 				scope:wm > 0
-				OR = {
-					AND = {
-						scope:wm = 1
-						scope:wmx > 0
-					}
-					AND = {
-						scope:wm = 2
-						scope:wmi > 0
-						NOT = { scope:wmx > 0 }
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							scope:wm = 1
+							scope:wmx > 0
+						}
+						AND = {
+							scope:wm = 2
+							scope:wmi > 0
+							NOT = { scope:wmx > 0 }
+						}
 					}
 				}
+				debug_log = "tl WMKT [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetNameNoFormatting] [SCOPE.sCountry('o').GetNameNoFormatting] imp=[SCOPE.GetValue('wmi')|0] exp=[SCOPE.GetValue('wmx')|0] iadv=[SCOPE.GetValue('wai')|3] eadv=[SCOPE.GetValue('wax')|3] ic=[SCOPE.GetValue('wci')|2] ec=[SCOPE.GetValue('wcx')|2]"
 			}
-			debug_log = "tl WMKT [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetNameNoFormatting] [SCOPE.sCountry('o').GetNameNoFormatting] imp=[SCOPE.GetValue('wmi')|0] exp=[SCOPE.GetValue('wmx')|0] iadv=[SCOPE.GetValue('wai')|3] eadv=[SCOPE.GetValue('wax')|3] ic=[SCOPE.GetValue('wci')|2] ec=[SCOPE.GetValue('wcx')|2]"
 		}
 		else = {
 			if = {
@@ -21917,7 +21921,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.2.1 20:19 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.2.2 20:36 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }
