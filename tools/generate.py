@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.2.1 20:19"
+BUILD = "S3 3.2.2 20:36"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -771,6 +771,9 @@ def _srates(w):
         w.o("if")
         w.o("limit")
         w.l("scope:wm > 0")
+        w.c()
+        w.o("if")      # S3 3.2.2: skipped market rows must NOT fall through to the tariff-reading branch below
+        w.o("limit")
         w.o("OR")
         w.o("AND")
         w.l("scope:wm = 1")
@@ -784,6 +787,7 @@ def _srates(w):
         w.c()
         w.c()
         w.l('debug_log = "tl WMKT %s [SCOPE.sGoods(\'g\').GetNameNoFormatting] [SCOPE.sCountry(\'o\').GetNameNoFormatting] imp=[SCOPE.GetValue(\'wmi\')|0] exp=[SCOPE.GetValue(\'wmx\')|0] iadv=[SCOPE.GetValue(\'wai\')|3] eadv=[SCOPE.GetValue(\'wax\')|3] ic=[SCOPE.GetValue(\'wci\')|2] ec=[SCOPE.GetValue(\'wcx\')|2]"' % D)
+        w.c()
         w.c()
         w.o("else")
     for g in ALL:
