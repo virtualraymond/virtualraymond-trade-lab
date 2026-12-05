@@ -1173,6 +1173,10 @@ tl_week = {
 			limit = { has_variable = tl_ammunition_aud }
 			remove_variable = tl_ammunition_aud
 		}
+		if = {
+			limit = { has_variable = tl_ammunition_adi }
+			remove_variable = tl_ammunition_adi
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:ammunition = {
@@ -1245,10 +1249,22 @@ tl_week = {
 					remove_variable = tl_ammunition_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_ammunition_abi var:tl_ammunition_abi = var:tl_lv }
+				set_variable = { name = tl_ammunition_adi value = 1 }
+			}
 			set_variable = { name = tl_ammunition_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ammunition_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_ammunition_abi }
+			remove_variable = tl_ammunition_abi
+		}
 		# ammunition export
+		if = {
+			limit = { has_variable = tl_ammunition_ade }
+			remove_variable = tl_ammunition_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:ammunition = {
@@ -1291,13 +1307,25 @@ tl_week = {
 				has_variable = tl_ammunition_el
 				var:tl_ammunition_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_ammunition_abe var:tl_ammunition_abe = var:tl_lv }
+				set_variable = { name = tl_ammunition_ade value = 1 }
+			}
 			set_variable = { name = tl_ammunition_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ammunition_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_ammunition_abe }
+			remove_variable = tl_ammunition_abe
+		}
 		# small_arms import
 		if = {
 			limit = { has_variable = tl_small_arms_aud }
 			remove_variable = tl_small_arms_aud
+		}
+		if = {
+			limit = { has_variable = tl_small_arms_adi }
+			remove_variable = tl_small_arms_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -1371,10 +1399,22 @@ tl_week = {
 					remove_variable = tl_small_arms_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_small_arms_abi var:tl_small_arms_abi = var:tl_lv }
+				set_variable = { name = tl_small_arms_adi value = 1 }
+			}
 			set_variable = { name = tl_small_arms_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_small_arms_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_small_arms_abi }
+			remove_variable = tl_small_arms_abi
+		}
 		# small_arms export
+		if = {
+			limit = { has_variable = tl_small_arms_ade }
+			remove_variable = tl_small_arms_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:small_arms = {
@@ -1417,13 +1457,25 @@ tl_week = {
 				has_variable = tl_small_arms_el
 				var:tl_small_arms_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_small_arms_abe var:tl_small_arms_abe = var:tl_lv }
+				set_variable = { name = tl_small_arms_ade value = 1 }
+			}
 			set_variable = { name = tl_small_arms_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_small_arms_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_small_arms_abe }
+			remove_variable = tl_small_arms_abe
+		}
 		# artillery import
 		if = {
 			limit = { has_variable = tl_artillery_aud }
 			remove_variable = tl_artillery_aud
+		}
+		if = {
+			limit = { has_variable = tl_artillery_adi }
+			remove_variable = tl_artillery_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -1497,10 +1549,22 @@ tl_week = {
 					remove_variable = tl_artillery_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_artillery_abi var:tl_artillery_abi = var:tl_lv }
+				set_variable = { name = tl_artillery_adi value = 1 }
+			}
 			set_variable = { name = tl_artillery_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_artillery_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_artillery_abi }
+			remove_variable = tl_artillery_abi
+		}
 		# artillery export
+		if = {
+			limit = { has_variable = tl_artillery_ade }
+			remove_variable = tl_artillery_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:artillery = {
@@ -1543,13 +1607,25 @@ tl_week = {
 				has_variable = tl_artillery_el
 				var:tl_artillery_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_artillery_abe var:tl_artillery_abe = var:tl_lv }
+				set_variable = { name = tl_artillery_ade value = 1 }
+			}
 			set_variable = { name = tl_artillery_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_artillery_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_artillery_abe }
+			remove_variable = tl_artillery_abe
+		}
 		# tanks import
 		if = {
 			limit = { has_variable = tl_tanks_aud }
 			remove_variable = tl_tanks_aud
+		}
+		if = {
+			limit = { has_variable = tl_tanks_adi }
+			remove_variable = tl_tanks_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -1623,10 +1699,22 @@ tl_week = {
 					remove_variable = tl_tanks_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_tanks_abi var:tl_tanks_abi = var:tl_lv }
+				set_variable = { name = tl_tanks_adi value = 1 }
+			}
 			set_variable = { name = tl_tanks_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tanks_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tanks_abi }
+			remove_variable = tl_tanks_abi
+		}
 		# tanks export
+		if = {
+			limit = { has_variable = tl_tanks_ade }
+			remove_variable = tl_tanks_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:tanks = {
@@ -1669,13 +1757,25 @@ tl_week = {
 				has_variable = tl_tanks_el
 				var:tl_tanks_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_tanks_abe var:tl_tanks_abe = var:tl_lv }
+				set_variable = { name = tl_tanks_ade value = 1 }
+			}
 			set_variable = { name = tl_tanks_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tanks_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tanks_abe }
+			remove_variable = tl_tanks_abe
+		}
 		# aeroplanes import
 		if = {
 			limit = { has_variable = tl_aeroplanes_aud }
 			remove_variable = tl_aeroplanes_aud
+		}
+		if = {
+			limit = { has_variable = tl_aeroplanes_adi }
+			remove_variable = tl_aeroplanes_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -1749,10 +1849,22 @@ tl_week = {
 					remove_variable = tl_aeroplanes_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_aeroplanes_abi var:tl_aeroplanes_abi = var:tl_lv }
+				set_variable = { name = tl_aeroplanes_adi value = 1 }
+			}
 			set_variable = { name = tl_aeroplanes_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_aeroplanes_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_aeroplanes_abi }
+			remove_variable = tl_aeroplanes_abi
+		}
 		# aeroplanes export
+		if = {
+			limit = { has_variable = tl_aeroplanes_ade }
+			remove_variable = tl_aeroplanes_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:aeroplanes = {
@@ -1795,13 +1907,25 @@ tl_week = {
 				has_variable = tl_aeroplanes_el
 				var:tl_aeroplanes_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_aeroplanes_abe var:tl_aeroplanes_abe = var:tl_lv }
+				set_variable = { name = tl_aeroplanes_ade value = 1 }
+			}
 			set_variable = { name = tl_aeroplanes_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_aeroplanes_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_aeroplanes_abe }
+			remove_variable = tl_aeroplanes_abe
+		}
 		# manowars import
 		if = {
 			limit = { has_variable = tl_manowars_aud }
 			remove_variable = tl_manowars_aud
+		}
+		if = {
+			limit = { has_variable = tl_manowars_adi }
+			remove_variable = tl_manowars_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -1875,10 +1999,22 @@ tl_week = {
 					remove_variable = tl_manowars_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_manowars_abi var:tl_manowars_abi = var:tl_lv }
+				set_variable = { name = tl_manowars_adi value = 1 }
+			}
 			set_variable = { name = tl_manowars_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_manowars_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_manowars_abi }
+			remove_variable = tl_manowars_abi
+		}
 		# manowars export
+		if = {
+			limit = { has_variable = tl_manowars_ade }
+			remove_variable = tl_manowars_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:manowars = {
@@ -1921,13 +2057,25 @@ tl_week = {
 				has_variable = tl_manowars_el
 				var:tl_manowars_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_manowars_abe var:tl_manowars_abe = var:tl_lv }
+				set_variable = { name = tl_manowars_ade value = 1 }
+			}
 			set_variable = { name = tl_manowars_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_manowars_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_manowars_abe }
+			remove_variable = tl_manowars_abe
+		}
 		# ironclads import
 		if = {
 			limit = { has_variable = tl_ironclads_aud }
 			remove_variable = tl_ironclads_aud
+		}
+		if = {
+			limit = { has_variable = tl_ironclads_adi }
+			remove_variable = tl_ironclads_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2001,10 +2149,22 @@ tl_week = {
 					remove_variable = tl_ironclads_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_ironclads_abi var:tl_ironclads_abi = var:tl_lv }
+				set_variable = { name = tl_ironclads_adi value = 1 }
+			}
 			set_variable = { name = tl_ironclads_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ironclads_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_ironclads_abi }
+			remove_variable = tl_ironclads_abi
+		}
 		# ironclads export
+		if = {
+			limit = { has_variable = tl_ironclads_ade }
+			remove_variable = tl_ironclads_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:ironclads = {
@@ -2047,13 +2207,25 @@ tl_week = {
 				has_variable = tl_ironclads_el
 				var:tl_ironclads_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_ironclads_abe var:tl_ironclads_abe = var:tl_lv }
+				set_variable = { name = tl_ironclads_ade value = 1 }
+			}
 			set_variable = { name = tl_ironclads_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_ironclads_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_ironclads_abe }
+			remove_variable = tl_ironclads_abe
+		}
 		# grain import
 		if = {
 			limit = { has_variable = tl_grain_aud }
 			remove_variable = tl_grain_aud
+		}
+		if = {
+			limit = { has_variable = tl_grain_adi }
+			remove_variable = tl_grain_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2127,10 +2299,22 @@ tl_week = {
 					remove_variable = tl_grain_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_grain_abi var:tl_grain_abi = var:tl_lv }
+				set_variable = { name = tl_grain_adi value = 1 }
+			}
 			set_variable = { name = tl_grain_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_grain_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_grain_abi }
+			remove_variable = tl_grain_abi
+		}
 		# grain export
+		if = {
+			limit = { has_variable = tl_grain_ade }
+			remove_variable = tl_grain_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:grain = {
@@ -2173,13 +2357,25 @@ tl_week = {
 				has_variable = tl_grain_el
 				var:tl_grain_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_grain_abe var:tl_grain_abe = var:tl_lv }
+				set_variable = { name = tl_grain_ade value = 1 }
+			}
 			set_variable = { name = tl_grain_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_grain_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_grain_abe }
+			remove_variable = tl_grain_abe
+		}
 		# fish import
 		if = {
 			limit = { has_variable = tl_fish_aud }
 			remove_variable = tl_fish_aud
+		}
+		if = {
+			limit = { has_variable = tl_fish_adi }
+			remove_variable = tl_fish_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2253,10 +2449,22 @@ tl_week = {
 					remove_variable = tl_fish_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_fish_abi var:tl_fish_abi = var:tl_lv }
+				set_variable = { name = tl_fish_adi value = 1 }
+			}
 			set_variable = { name = tl_fish_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fish_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fish_abi }
+			remove_variable = tl_fish_abi
+		}
 		# fish export
+		if = {
+			limit = { has_variable = tl_fish_ade }
+			remove_variable = tl_fish_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:fish = {
@@ -2299,13 +2507,25 @@ tl_week = {
 				has_variable = tl_fish_el
 				var:tl_fish_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_fish_abe var:tl_fish_abe = var:tl_lv }
+				set_variable = { name = tl_fish_ade value = 1 }
+			}
 			set_variable = { name = tl_fish_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fish_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fish_abe }
+			remove_variable = tl_fish_abe
+		}
 		# fabric import
 		if = {
 			limit = { has_variable = tl_fabric_aud }
 			remove_variable = tl_fabric_aud
+		}
+		if = {
+			limit = { has_variable = tl_fabric_adi }
+			remove_variable = tl_fabric_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2379,10 +2599,22 @@ tl_week = {
 					remove_variable = tl_fabric_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_fabric_abi var:tl_fabric_abi = var:tl_lv }
+				set_variable = { name = tl_fabric_adi value = 1 }
+			}
 			set_variable = { name = tl_fabric_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fabric_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fabric_abi }
+			remove_variable = tl_fabric_abi
+		}
 		# fabric export
+		if = {
+			limit = { has_variable = tl_fabric_ade }
+			remove_variable = tl_fabric_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:fabric = {
@@ -2425,13 +2657,25 @@ tl_week = {
 				has_variable = tl_fabric_el
 				var:tl_fabric_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_fabric_abe var:tl_fabric_abe = var:tl_lv }
+				set_variable = { name = tl_fabric_ade value = 1 }
+			}
 			set_variable = { name = tl_fabric_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fabric_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fabric_abe }
+			remove_variable = tl_fabric_abe
+		}
 		# wood import
 		if = {
 			limit = { has_variable = tl_wood_aud }
 			remove_variable = tl_wood_aud
+		}
+		if = {
+			limit = { has_variable = tl_wood_adi }
+			remove_variable = tl_wood_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2505,10 +2749,22 @@ tl_week = {
 					remove_variable = tl_wood_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_wood_abi var:tl_wood_abi = var:tl_lv }
+				set_variable = { name = tl_wood_adi value = 1 }
+			}
 			set_variable = { name = tl_wood_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wood_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_wood_abi }
+			remove_variable = tl_wood_abi
+		}
 		# wood export
+		if = {
+			limit = { has_variable = tl_wood_ade }
+			remove_variable = tl_wood_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:wood = {
@@ -2551,13 +2807,25 @@ tl_week = {
 				has_variable = tl_wood_el
 				var:tl_wood_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_wood_abe var:tl_wood_abe = var:tl_lv }
+				set_variable = { name = tl_wood_ade value = 1 }
+			}
 			set_variable = { name = tl_wood_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wood_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_wood_abe }
+			remove_variable = tl_wood_abe
+		}
 		# groceries import
 		if = {
 			limit = { has_variable = tl_groceries_aud }
 			remove_variable = tl_groceries_aud
+		}
+		if = {
+			limit = { has_variable = tl_groceries_adi }
+			remove_variable = tl_groceries_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2631,10 +2899,22 @@ tl_week = {
 					remove_variable = tl_groceries_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_groceries_abi var:tl_groceries_abi = var:tl_lv }
+				set_variable = { name = tl_groceries_adi value = 1 }
+			}
 			set_variable = { name = tl_groceries_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_groceries_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_groceries_abi }
+			remove_variable = tl_groceries_abi
+		}
 		# groceries export
+		if = {
+			limit = { has_variable = tl_groceries_ade }
+			remove_variable = tl_groceries_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:groceries = {
@@ -2677,13 +2957,25 @@ tl_week = {
 				has_variable = tl_groceries_el
 				var:tl_groceries_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_groceries_abe var:tl_groceries_abe = var:tl_lv }
+				set_variable = { name = tl_groceries_ade value = 1 }
+			}
 			set_variable = { name = tl_groceries_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_groceries_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_groceries_abe }
+			remove_variable = tl_groceries_abe
+		}
 		# clothes import
 		if = {
 			limit = { has_variable = tl_clothes_aud }
 			remove_variable = tl_clothes_aud
+		}
+		if = {
+			limit = { has_variable = tl_clothes_adi }
+			remove_variable = tl_clothes_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2757,10 +3049,22 @@ tl_week = {
 					remove_variable = tl_clothes_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_clothes_abi var:tl_clothes_abi = var:tl_lv }
+				set_variable = { name = tl_clothes_adi value = 1 }
+			}
 			set_variable = { name = tl_clothes_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clothes_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_clothes_abi }
+			remove_variable = tl_clothes_abi
+		}
 		# clothes export
+		if = {
+			limit = { has_variable = tl_clothes_ade }
+			remove_variable = tl_clothes_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:clothes = {
@@ -2803,13 +3107,25 @@ tl_week = {
 				has_variable = tl_clothes_el
 				var:tl_clothes_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_clothes_abe var:tl_clothes_abe = var:tl_lv }
+				set_variable = { name = tl_clothes_ade value = 1 }
+			}
 			set_variable = { name = tl_clothes_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clothes_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_clothes_abe }
+			remove_variable = tl_clothes_abe
+		}
 		# furniture import
 		if = {
 			limit = { has_variable = tl_furniture_aud }
 			remove_variable = tl_furniture_aud
+		}
+		if = {
+			limit = { has_variable = tl_furniture_adi }
+			remove_variable = tl_furniture_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -2883,10 +3199,22 @@ tl_week = {
 					remove_variable = tl_furniture_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_furniture_abi var:tl_furniture_abi = var:tl_lv }
+				set_variable = { name = tl_furniture_adi value = 1 }
+			}
 			set_variable = { name = tl_furniture_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_furniture_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_furniture_abi }
+			remove_variable = tl_furniture_abi
+		}
 		# furniture export
+		if = {
+			limit = { has_variable = tl_furniture_ade }
+			remove_variable = tl_furniture_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:furniture = {
@@ -2929,13 +3257,25 @@ tl_week = {
 				has_variable = tl_furniture_el
 				var:tl_furniture_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_furniture_abe var:tl_furniture_abe = var:tl_lv }
+				set_variable = { name = tl_furniture_ade value = 1 }
+			}
 			set_variable = { name = tl_furniture_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_furniture_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_furniture_abe }
+			remove_variable = tl_furniture_abe
+		}
 		# paper import
 		if = {
 			limit = { has_variable = tl_paper_aud }
 			remove_variable = tl_paper_aud
+		}
+		if = {
+			limit = { has_variable = tl_paper_adi }
+			remove_variable = tl_paper_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3009,10 +3349,22 @@ tl_week = {
 					remove_variable = tl_paper_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_paper_abi var:tl_paper_abi = var:tl_lv }
+				set_variable = { name = tl_paper_adi value = 1 }
+			}
 			set_variable = { name = tl_paper_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_paper_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_paper_abi }
+			remove_variable = tl_paper_abi
+		}
 		# paper export
+		if = {
+			limit = { has_variable = tl_paper_ade }
+			remove_variable = tl_paper_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:paper = {
@@ -3055,13 +3407,25 @@ tl_week = {
 				has_variable = tl_paper_el
 				var:tl_paper_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_paper_abe var:tl_paper_abe = var:tl_lv }
+				set_variable = { name = tl_paper_ade value = 1 }
+			}
 			set_variable = { name = tl_paper_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_paper_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_paper_abe }
+			remove_variable = tl_paper_abe
+		}
 		# services import
 		if = {
 			limit = { has_variable = tl_services_aud }
 			remove_variable = tl_services_aud
+		}
+		if = {
+			limit = { has_variable = tl_services_adi }
+			remove_variable = tl_services_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3135,10 +3499,22 @@ tl_week = {
 					remove_variable = tl_services_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_services_abi var:tl_services_abi = var:tl_lv }
+				set_variable = { name = tl_services_adi value = 1 }
+			}
 			set_variable = { name = tl_services_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_services_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_services_abi }
+			remove_variable = tl_services_abi
+		}
 		# services export
+		if = {
+			limit = { has_variable = tl_services_ade }
+			remove_variable = tl_services_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:services = {
@@ -3181,13 +3557,25 @@ tl_week = {
 				has_variable = tl_services_el
 				var:tl_services_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_services_abe var:tl_services_abe = var:tl_lv }
+				set_variable = { name = tl_services_ade value = 1 }
+			}
 			set_variable = { name = tl_services_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_services_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_services_abe }
+			remove_variable = tl_services_abe
+		}
 		# transportation import
 		if = {
 			limit = { has_variable = tl_transportation_aud }
 			remove_variable = tl_transportation_aud
+		}
+		if = {
+			limit = { has_variable = tl_transportation_adi }
+			remove_variable = tl_transportation_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3261,10 +3649,22 @@ tl_week = {
 					remove_variable = tl_transportation_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_transportation_abi var:tl_transportation_abi = var:tl_lv }
+				set_variable = { name = tl_transportation_adi value = 1 }
+			}
 			set_variable = { name = tl_transportation_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_transportation_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_transportation_abi }
+			remove_variable = tl_transportation_abi
+		}
 		# transportation export
+		if = {
+			limit = { has_variable = tl_transportation_ade }
+			remove_variable = tl_transportation_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:transportation = {
@@ -3307,13 +3707,25 @@ tl_week = {
 				has_variable = tl_transportation_el
 				var:tl_transportation_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_transportation_abe var:tl_transportation_abe = var:tl_lv }
+				set_variable = { name = tl_transportation_ade value = 1 }
+			}
 			set_variable = { name = tl_transportation_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_transportation_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_transportation_abe }
+			remove_variable = tl_transportation_abe
+		}
 		# electricity import
 		if = {
 			limit = { has_variable = tl_electricity_aud }
 			remove_variable = tl_electricity_aud
+		}
+		if = {
+			limit = { has_variable = tl_electricity_adi }
+			remove_variable = tl_electricity_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3387,10 +3799,22 @@ tl_week = {
 					remove_variable = tl_electricity_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_electricity_abi var:tl_electricity_abi = var:tl_lv }
+				set_variable = { name = tl_electricity_adi value = 1 }
+			}
 			set_variable = { name = tl_electricity_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_electricity_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_electricity_abi }
+			remove_variable = tl_electricity_abi
+		}
 		# electricity export
+		if = {
+			limit = { has_variable = tl_electricity_ade }
+			remove_variable = tl_electricity_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:electricity = {
@@ -3433,13 +3857,25 @@ tl_week = {
 				has_variable = tl_electricity_el
 				var:tl_electricity_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_electricity_abe var:tl_electricity_abe = var:tl_lv }
+				set_variable = { name = tl_electricity_ade value = 1 }
+			}
 			set_variable = { name = tl_electricity_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_electricity_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_electricity_abe }
+			remove_variable = tl_electricity_abe
+		}
 		# merchant_marine import
 		if = {
 			limit = { has_variable = tl_merchant_marine_aud }
 			remove_variable = tl_merchant_marine_aud
+		}
+		if = {
+			limit = { has_variable = tl_merchant_marine_adi }
+			remove_variable = tl_merchant_marine_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3513,10 +3949,22 @@ tl_week = {
 					remove_variable = tl_merchant_marine_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_merchant_marine_abi var:tl_merchant_marine_abi = var:tl_lv }
+				set_variable = { name = tl_merchant_marine_adi value = 1 }
+			}
 			set_variable = { name = tl_merchant_marine_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_merchant_marine_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_merchant_marine_abi }
+			remove_variable = tl_merchant_marine_abi
+		}
 		# merchant_marine export
+		if = {
+			limit = { has_variable = tl_merchant_marine_ade }
+			remove_variable = tl_merchant_marine_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:merchant_marine = {
@@ -3559,13 +4007,25 @@ tl_week = {
 				has_variable = tl_merchant_marine_el
 				var:tl_merchant_marine_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_merchant_marine_abe var:tl_merchant_marine_abe = var:tl_lv }
+				set_variable = { name = tl_merchant_marine_ade value = 1 }
+			}
 			set_variable = { name = tl_merchant_marine_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_merchant_marine_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_merchant_marine_abe }
+			remove_variable = tl_merchant_marine_abe
+		}
 		# clippers import
 		if = {
 			limit = { has_variable = tl_clippers_aud }
 			remove_variable = tl_clippers_aud
+		}
+		if = {
+			limit = { has_variable = tl_clippers_adi }
+			remove_variable = tl_clippers_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3639,10 +4099,22 @@ tl_week = {
 					remove_variable = tl_clippers_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_clippers_abi var:tl_clippers_abi = var:tl_lv }
+				set_variable = { name = tl_clippers_adi value = 1 }
+			}
 			set_variable = { name = tl_clippers_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clippers_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_clippers_abi }
+			remove_variable = tl_clippers_abi
+		}
 		# clippers export
+		if = {
+			limit = { has_variable = tl_clippers_ade }
+			remove_variable = tl_clippers_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:clippers = {
@@ -3685,13 +4157,25 @@ tl_week = {
 				has_variable = tl_clippers_el
 				var:tl_clippers_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_clippers_abe var:tl_clippers_abe = var:tl_lv }
+				set_variable = { name = tl_clippers_ade value = 1 }
+			}
 			set_variable = { name = tl_clippers_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_clippers_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_clippers_abe }
+			remove_variable = tl_clippers_abe
+		}
 		# steamers import
 		if = {
 			limit = { has_variable = tl_steamers_aud }
 			remove_variable = tl_steamers_aud
+		}
+		if = {
+			limit = { has_variable = tl_steamers_adi }
+			remove_variable = tl_steamers_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3765,10 +4249,22 @@ tl_week = {
 					remove_variable = tl_steamers_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_steamers_abi var:tl_steamers_abi = var:tl_lv }
+				set_variable = { name = tl_steamers_adi value = 1 }
+			}
 			set_variable = { name = tl_steamers_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steamers_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_steamers_abi }
+			remove_variable = tl_steamers_abi
+		}
 		# steamers export
+		if = {
+			limit = { has_variable = tl_steamers_ade }
+			remove_variable = tl_steamers_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:steamers = {
@@ -3811,13 +4307,25 @@ tl_week = {
 				has_variable = tl_steamers_el
 				var:tl_steamers_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_steamers_abe var:tl_steamers_abe = var:tl_lv }
+				set_variable = { name = tl_steamers_ade value = 1 }
+			}
 			set_variable = { name = tl_steamers_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steamers_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_steamers_abe }
+			remove_variable = tl_steamers_abe
+		}
 		# silk import
 		if = {
 			limit = { has_variable = tl_silk_aud }
 			remove_variable = tl_silk_aud
+		}
+		if = {
+			limit = { has_variable = tl_silk_adi }
+			remove_variable = tl_silk_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -3891,10 +4399,22 @@ tl_week = {
 					remove_variable = tl_silk_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_silk_abi var:tl_silk_abi = var:tl_lv }
+				set_variable = { name = tl_silk_adi value = 1 }
+			}
 			set_variable = { name = tl_silk_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_silk_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_silk_abi }
+			remove_variable = tl_silk_abi
+		}
 		# silk export
+		if = {
+			limit = { has_variable = tl_silk_ade }
+			remove_variable = tl_silk_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:silk = {
@@ -3937,13 +4457,25 @@ tl_week = {
 				has_variable = tl_silk_el
 				var:tl_silk_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_silk_abe var:tl_silk_abe = var:tl_lv }
+				set_variable = { name = tl_silk_ade value = 1 }
+			}
 			set_variable = { name = tl_silk_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_silk_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_silk_abe }
+			remove_variable = tl_silk_abe
+		}
 		# dye import
 		if = {
 			limit = { has_variable = tl_dye_aud }
 			remove_variable = tl_dye_aud
+		}
+		if = {
+			limit = { has_variable = tl_dye_adi }
+			remove_variable = tl_dye_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4017,10 +4549,22 @@ tl_week = {
 					remove_variable = tl_dye_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_dye_abi var:tl_dye_abi = var:tl_lv }
+				set_variable = { name = tl_dye_adi value = 1 }
+			}
 			set_variable = { name = tl_dye_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_dye_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_dye_abi }
+			remove_variable = tl_dye_abi
+		}
 		# dye export
+		if = {
+			limit = { has_variable = tl_dye_ade }
+			remove_variable = tl_dye_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:dye = {
@@ -4063,13 +4607,25 @@ tl_week = {
 				has_variable = tl_dye_el
 				var:tl_dye_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_dye_abe var:tl_dye_abe = var:tl_lv }
+				set_variable = { name = tl_dye_ade value = 1 }
+			}
 			set_variable = { name = tl_dye_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_dye_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_dye_abe }
+			remove_variable = tl_dye_abe
+		}
 		# sulfur import
 		if = {
 			limit = { has_variable = tl_sulfur_aud }
 			remove_variable = tl_sulfur_aud
+		}
+		if = {
+			limit = { has_variable = tl_sulfur_adi }
+			remove_variable = tl_sulfur_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4143,10 +4699,22 @@ tl_week = {
 					remove_variable = tl_sulfur_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_sulfur_abi var:tl_sulfur_abi = var:tl_lv }
+				set_variable = { name = tl_sulfur_adi value = 1 }
+			}
 			set_variable = { name = tl_sulfur_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sulfur_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_sulfur_abi }
+			remove_variable = tl_sulfur_abi
+		}
 		# sulfur export
+		if = {
+			limit = { has_variable = tl_sulfur_ade }
+			remove_variable = tl_sulfur_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:sulfur = {
@@ -4189,13 +4757,25 @@ tl_week = {
 				has_variable = tl_sulfur_el
 				var:tl_sulfur_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_sulfur_abe var:tl_sulfur_abe = var:tl_lv }
+				set_variable = { name = tl_sulfur_ade value = 1 }
+			}
 			set_variable = { name = tl_sulfur_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sulfur_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_sulfur_abe }
+			remove_variable = tl_sulfur_abe
+		}
 		# coal import
 		if = {
 			limit = { has_variable = tl_coal_aud }
 			remove_variable = tl_coal_aud
+		}
+		if = {
+			limit = { has_variable = tl_coal_adi }
+			remove_variable = tl_coal_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4269,10 +4849,22 @@ tl_week = {
 					remove_variable = tl_coal_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_coal_abi var:tl_coal_abi = var:tl_lv }
+				set_variable = { name = tl_coal_adi value = 1 }
+			}
 			set_variable = { name = tl_coal_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coal_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_coal_abi }
+			remove_variable = tl_coal_abi
+		}
 		# coal export
+		if = {
+			limit = { has_variable = tl_coal_ade }
+			remove_variable = tl_coal_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:coal = {
@@ -4315,13 +4907,25 @@ tl_week = {
 				has_variable = tl_coal_el
 				var:tl_coal_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_coal_abe var:tl_coal_abe = var:tl_lv }
+				set_variable = { name = tl_coal_ade value = 1 }
+			}
 			set_variable = { name = tl_coal_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coal_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_coal_abe }
+			remove_variable = tl_coal_abe
+		}
 		# iron import
 		if = {
 			limit = { has_variable = tl_iron_aud }
 			remove_variable = tl_iron_aud
+		}
+		if = {
+			limit = { has_variable = tl_iron_adi }
+			remove_variable = tl_iron_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4395,10 +4999,22 @@ tl_week = {
 					remove_variable = tl_iron_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_iron_abi var:tl_iron_abi = var:tl_lv }
+				set_variable = { name = tl_iron_adi value = 1 }
+			}
 			set_variable = { name = tl_iron_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_iron_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_iron_abi }
+			remove_variable = tl_iron_abi
+		}
 		# iron export
+		if = {
+			limit = { has_variable = tl_iron_ade }
+			remove_variable = tl_iron_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:iron = {
@@ -4441,13 +5057,25 @@ tl_week = {
 				has_variable = tl_iron_el
 				var:tl_iron_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_iron_abe var:tl_iron_abe = var:tl_lv }
+				set_variable = { name = tl_iron_ade value = 1 }
+			}
 			set_variable = { name = tl_iron_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_iron_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_iron_abe }
+			remove_variable = tl_iron_abe
+		}
 		# lead import
 		if = {
 			limit = { has_variable = tl_lead_aud }
 			remove_variable = tl_lead_aud
+		}
+		if = {
+			limit = { has_variable = tl_lead_adi }
+			remove_variable = tl_lead_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4521,10 +5149,22 @@ tl_week = {
 					remove_variable = tl_lead_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_lead_abi var:tl_lead_abi = var:tl_lv }
+				set_variable = { name = tl_lead_adi value = 1 }
+			}
 			set_variable = { name = tl_lead_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_lead_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_lead_abi }
+			remove_variable = tl_lead_abi
+		}
 		# lead export
+		if = {
+			limit = { has_variable = tl_lead_ade }
+			remove_variable = tl_lead_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:lead = {
@@ -4567,13 +5207,25 @@ tl_week = {
 				has_variable = tl_lead_el
 				var:tl_lead_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_lead_abe var:tl_lead_abe = var:tl_lv }
+				set_variable = { name = tl_lead_ade value = 1 }
+			}
 			set_variable = { name = tl_lead_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_lead_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_lead_abe }
+			remove_variable = tl_lead_abe
+		}
 		# copper import
 		if = {
 			limit = { has_variable = tl_copper_aud }
 			remove_variable = tl_copper_aud
+		}
+		if = {
+			limit = { has_variable = tl_copper_adi }
+			remove_variable = tl_copper_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4647,10 +5299,22 @@ tl_week = {
 					remove_variable = tl_copper_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_copper_abi var:tl_copper_abi = var:tl_lv }
+				set_variable = { name = tl_copper_adi value = 1 }
+			}
 			set_variable = { name = tl_copper_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_copper_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_copper_abi }
+			remove_variable = tl_copper_abi
+		}
 		# copper export
+		if = {
+			limit = { has_variable = tl_copper_ade }
+			remove_variable = tl_copper_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:copper = {
@@ -4693,13 +5357,25 @@ tl_week = {
 				has_variable = tl_copper_el
 				var:tl_copper_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_copper_abe var:tl_copper_abe = var:tl_lv }
+				set_variable = { name = tl_copper_ade value = 1 }
+			}
 			set_variable = { name = tl_copper_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_copper_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_copper_abe }
+			remove_variable = tl_copper_abe
+		}
 		# hardwood import
 		if = {
 			limit = { has_variable = tl_hardwood_aud }
 			remove_variable = tl_hardwood_aud
+		}
+		if = {
+			limit = { has_variable = tl_hardwood_adi }
+			remove_variable = tl_hardwood_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4773,10 +5449,22 @@ tl_week = {
 					remove_variable = tl_hardwood_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_hardwood_abi var:tl_hardwood_abi = var:tl_lv }
+				set_variable = { name = tl_hardwood_adi value = 1 }
+			}
 			set_variable = { name = tl_hardwood_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_hardwood_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_hardwood_abi }
+			remove_variable = tl_hardwood_abi
+		}
 		# hardwood export
+		if = {
+			limit = { has_variable = tl_hardwood_ade }
+			remove_variable = tl_hardwood_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:hardwood = {
@@ -4819,13 +5507,25 @@ tl_week = {
 				has_variable = tl_hardwood_el
 				var:tl_hardwood_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_hardwood_abe var:tl_hardwood_abe = var:tl_lv }
+				set_variable = { name = tl_hardwood_ade value = 1 }
+			}
 			set_variable = { name = tl_hardwood_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_hardwood_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_hardwood_abe }
+			remove_variable = tl_hardwood_abe
+		}
 		# rubber import
 		if = {
 			limit = { has_variable = tl_rubber_aud }
 			remove_variable = tl_rubber_aud
+		}
+		if = {
+			limit = { has_variable = tl_rubber_adi }
+			remove_variable = tl_rubber_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -4899,10 +5599,22 @@ tl_week = {
 					remove_variable = tl_rubber_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_rubber_abi var:tl_rubber_abi = var:tl_lv }
+				set_variable = { name = tl_rubber_adi value = 1 }
+			}
 			set_variable = { name = tl_rubber_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_rubber_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_rubber_abi }
+			remove_variable = tl_rubber_abi
+		}
 		# rubber export
+		if = {
+			limit = { has_variable = tl_rubber_ade }
+			remove_variable = tl_rubber_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:rubber = {
@@ -4945,13 +5657,25 @@ tl_week = {
 				has_variable = tl_rubber_el
 				var:tl_rubber_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_rubber_abe var:tl_rubber_abe = var:tl_lv }
+				set_variable = { name = tl_rubber_ade value = 1 }
+			}
 			set_variable = { name = tl_rubber_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_rubber_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_rubber_abe }
+			remove_variable = tl_rubber_abe
+		}
 		# oil import
 		if = {
 			limit = { has_variable = tl_oil_aud }
 			remove_variable = tl_oil_aud
+		}
+		if = {
+			limit = { has_variable = tl_oil_adi }
+			remove_variable = tl_oil_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5025,10 +5749,22 @@ tl_week = {
 					remove_variable = tl_oil_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_oil_abi var:tl_oil_abi = var:tl_lv }
+				set_variable = { name = tl_oil_adi value = 1 }
+			}
 			set_variable = { name = tl_oil_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_oil_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_oil_abi }
+			remove_variable = tl_oil_abi
+		}
 		# oil export
+		if = {
+			limit = { has_variable = tl_oil_ade }
+			remove_variable = tl_oil_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:oil = {
@@ -5071,13 +5807,25 @@ tl_week = {
 				has_variable = tl_oil_el
 				var:tl_oil_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_oil_abe var:tl_oil_abe = var:tl_lv }
+				set_variable = { name = tl_oil_ade value = 1 }
+			}
 			set_variable = { name = tl_oil_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_oil_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_oil_abe }
+			remove_variable = tl_oil_abe
+		}
 		# engines import
 		if = {
 			limit = { has_variable = tl_engines_aud }
 			remove_variable = tl_engines_aud
+		}
+		if = {
+			limit = { has_variable = tl_engines_adi }
+			remove_variable = tl_engines_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5151,10 +5899,22 @@ tl_week = {
 					remove_variable = tl_engines_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_engines_abi var:tl_engines_abi = var:tl_lv }
+				set_variable = { name = tl_engines_adi value = 1 }
+			}
 			set_variable = { name = tl_engines_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_engines_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_engines_abi }
+			remove_variable = tl_engines_abi
+		}
 		# engines export
+		if = {
+			limit = { has_variable = tl_engines_ade }
+			remove_variable = tl_engines_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:engines = {
@@ -5197,13 +5957,25 @@ tl_week = {
 				has_variable = tl_engines_el
 				var:tl_engines_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_engines_abe var:tl_engines_abe = var:tl_lv }
+				set_variable = { name = tl_engines_ade value = 1 }
+			}
 			set_variable = { name = tl_engines_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_engines_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_engines_abe }
+			remove_variable = tl_engines_abe
+		}
 		# steel import
 		if = {
 			limit = { has_variable = tl_steel_aud }
 			remove_variable = tl_steel_aud
+		}
+		if = {
+			limit = { has_variable = tl_steel_adi }
+			remove_variable = tl_steel_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5277,10 +6049,22 @@ tl_week = {
 					remove_variable = tl_steel_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_steel_abi var:tl_steel_abi = var:tl_lv }
+				set_variable = { name = tl_steel_adi value = 1 }
+			}
 			set_variable = { name = tl_steel_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steel_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_steel_abi }
+			remove_variable = tl_steel_abi
+		}
 		# steel export
+		if = {
+			limit = { has_variable = tl_steel_ade }
+			remove_variable = tl_steel_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:steel = {
@@ -5323,13 +6107,25 @@ tl_week = {
 				has_variable = tl_steel_el
 				var:tl_steel_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_steel_abe var:tl_steel_abe = var:tl_lv }
+				set_variable = { name = tl_steel_ade value = 1 }
+			}
 			set_variable = { name = tl_steel_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_steel_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_steel_abe }
+			remove_variable = tl_steel_abe
+		}
 		# glass import
 		if = {
 			limit = { has_variable = tl_glass_aud }
 			remove_variable = tl_glass_aud
+		}
+		if = {
+			limit = { has_variable = tl_glass_adi }
+			remove_variable = tl_glass_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5403,10 +6199,22 @@ tl_week = {
 					remove_variable = tl_glass_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_glass_abi var:tl_glass_abi = var:tl_lv }
+				set_variable = { name = tl_glass_adi value = 1 }
+			}
 			set_variable = { name = tl_glass_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_glass_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_glass_abi }
+			remove_variable = tl_glass_abi
+		}
 		# glass export
+		if = {
+			limit = { has_variable = tl_glass_ade }
+			remove_variable = tl_glass_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:glass = {
@@ -5449,13 +6257,25 @@ tl_week = {
 				has_variable = tl_glass_el
 				var:tl_glass_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_glass_abe var:tl_glass_abe = var:tl_lv }
+				set_variable = { name = tl_glass_ade value = 1 }
+			}
 			set_variable = { name = tl_glass_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_glass_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_glass_abe }
+			remove_variable = tl_glass_abe
+		}
 		# fertilizer import
 		if = {
 			limit = { has_variable = tl_fertilizer_aud }
 			remove_variable = tl_fertilizer_aud
+		}
+		if = {
+			limit = { has_variable = tl_fertilizer_adi }
+			remove_variable = tl_fertilizer_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5529,10 +6349,22 @@ tl_week = {
 					remove_variable = tl_fertilizer_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_fertilizer_abi var:tl_fertilizer_abi = var:tl_lv }
+				set_variable = { name = tl_fertilizer_adi value = 1 }
+			}
 			set_variable = { name = tl_fertilizer_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fertilizer_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fertilizer_abi }
+			remove_variable = tl_fertilizer_abi
+		}
 		# fertilizer export
+		if = {
+			limit = { has_variable = tl_fertilizer_ade }
+			remove_variable = tl_fertilizer_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:fertilizer = {
@@ -5575,13 +6407,25 @@ tl_week = {
 				has_variable = tl_fertilizer_el
 				var:tl_fertilizer_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_fertilizer_abe var:tl_fertilizer_abe = var:tl_lv }
+				set_variable = { name = tl_fertilizer_ade value = 1 }
+			}
 			set_variable = { name = tl_fertilizer_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fertilizer_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fertilizer_abe }
+			remove_variable = tl_fertilizer_abe
+		}
 		# tools import
 		if = {
 			limit = { has_variable = tl_tools_aud }
 			remove_variable = tl_tools_aud
+		}
+		if = {
+			limit = { has_variable = tl_tools_adi }
+			remove_variable = tl_tools_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5655,10 +6499,22 @@ tl_week = {
 					remove_variable = tl_tools_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_tools_abi var:tl_tools_abi = var:tl_lv }
+				set_variable = { name = tl_tools_adi value = 1 }
+			}
 			set_variable = { name = tl_tools_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tools_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tools_abi }
+			remove_variable = tl_tools_abi
+		}
 		# tools export
+		if = {
+			limit = { has_variable = tl_tools_ade }
+			remove_variable = tl_tools_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:tools = {
@@ -5701,13 +6557,25 @@ tl_week = {
 				has_variable = tl_tools_el
 				var:tl_tools_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_tools_abe var:tl_tools_abe = var:tl_lv }
+				set_variable = { name = tl_tools_ade value = 1 }
+			}
 			set_variable = { name = tl_tools_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tools_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tools_abe }
+			remove_variable = tl_tools_abe
+		}
 		# explosives import
 		if = {
 			limit = { has_variable = tl_explosives_aud }
 			remove_variable = tl_explosives_aud
+		}
+		if = {
+			limit = { has_variable = tl_explosives_adi }
+			remove_variable = tl_explosives_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5781,10 +6649,22 @@ tl_week = {
 					remove_variable = tl_explosives_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_explosives_abi var:tl_explosives_abi = var:tl_lv }
+				set_variable = { name = tl_explosives_adi value = 1 }
+			}
 			set_variable = { name = tl_explosives_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_explosives_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_explosives_abi }
+			remove_variable = tl_explosives_abi
+		}
 		# explosives export
+		if = {
+			limit = { has_variable = tl_explosives_ade }
+			remove_variable = tl_explosives_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:explosives = {
@@ -5827,13 +6707,25 @@ tl_week = {
 				has_variable = tl_explosives_el
 				var:tl_explosives_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_explosives_abe var:tl_explosives_abe = var:tl_lv }
+				set_variable = { name = tl_explosives_ade value = 1 }
+			}
 			set_variable = { name = tl_explosives_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_explosives_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_explosives_abe }
+			remove_variable = tl_explosives_abe
+		}
 		# porcelain import
 		if = {
 			limit = { has_variable = tl_porcelain_aud }
 			remove_variable = tl_porcelain_aud
+		}
+		if = {
+			limit = { has_variable = tl_porcelain_adi }
+			remove_variable = tl_porcelain_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -5907,10 +6799,22 @@ tl_week = {
 					remove_variable = tl_porcelain_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_porcelain_abi var:tl_porcelain_abi = var:tl_lv }
+				set_variable = { name = tl_porcelain_adi value = 1 }
+			}
 			set_variable = { name = tl_porcelain_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_porcelain_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_porcelain_abi }
+			remove_variable = tl_porcelain_abi
+		}
 		# porcelain export
+		if = {
+			limit = { has_variable = tl_porcelain_ade }
+			remove_variable = tl_porcelain_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:porcelain = {
@@ -5953,13 +6857,25 @@ tl_week = {
 				has_variable = tl_porcelain_el
 				var:tl_porcelain_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_porcelain_abe var:tl_porcelain_abe = var:tl_lv }
+				set_variable = { name = tl_porcelain_ade value = 1 }
+			}
 			set_variable = { name = tl_porcelain_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_porcelain_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_porcelain_abe }
+			remove_variable = tl_porcelain_abe
+		}
 		# meat import
 		if = {
 			limit = { has_variable = tl_meat_aud }
 			remove_variable = tl_meat_aud
+		}
+		if = {
+			limit = { has_variable = tl_meat_adi }
+			remove_variable = tl_meat_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6033,10 +6949,22 @@ tl_week = {
 					remove_variable = tl_meat_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_meat_abi var:tl_meat_abi = var:tl_lv }
+				set_variable = { name = tl_meat_adi value = 1 }
+			}
 			set_variable = { name = tl_meat_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_meat_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_meat_abi }
+			remove_variable = tl_meat_abi
+		}
 		# meat export
+		if = {
+			limit = { has_variable = tl_meat_ade }
+			remove_variable = tl_meat_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:meat = {
@@ -6079,13 +7007,25 @@ tl_week = {
 				has_variable = tl_meat_el
 				var:tl_meat_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_meat_abe var:tl_meat_abe = var:tl_lv }
+				set_variable = { name = tl_meat_ade value = 1 }
+			}
 			set_variable = { name = tl_meat_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_meat_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_meat_abe }
+			remove_variable = tl_meat_abe
+		}
 		# fruit import
 		if = {
 			limit = { has_variable = tl_fruit_aud }
 			remove_variable = tl_fruit_aud
+		}
+		if = {
+			limit = { has_variable = tl_fruit_adi }
+			remove_variable = tl_fruit_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6159,10 +7099,22 @@ tl_week = {
 					remove_variable = tl_fruit_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_fruit_abi var:tl_fruit_abi = var:tl_lv }
+				set_variable = { name = tl_fruit_adi value = 1 }
+			}
 			set_variable = { name = tl_fruit_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fruit_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fruit_abi }
+			remove_variable = tl_fruit_abi
+		}
 		# fruit export
+		if = {
+			limit = { has_variable = tl_fruit_ade }
+			remove_variable = tl_fruit_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:fruit = {
@@ -6205,13 +7157,25 @@ tl_week = {
 				has_variable = tl_fruit_el
 				var:tl_fruit_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_fruit_abe var:tl_fruit_abe = var:tl_lv }
+				set_variable = { name = tl_fruit_ade value = 1 }
+			}
 			set_variable = { name = tl_fruit_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fruit_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fruit_abe }
+			remove_variable = tl_fruit_abe
+		}
 		# liquor import
 		if = {
 			limit = { has_variable = tl_liquor_aud }
 			remove_variable = tl_liquor_aud
+		}
+		if = {
+			limit = { has_variable = tl_liquor_adi }
+			remove_variable = tl_liquor_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6285,10 +7249,22 @@ tl_week = {
 					remove_variable = tl_liquor_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_liquor_abi var:tl_liquor_abi = var:tl_lv }
+				set_variable = { name = tl_liquor_adi value = 1 }
+			}
 			set_variable = { name = tl_liquor_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_liquor_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_liquor_abi }
+			remove_variable = tl_liquor_abi
+		}
 		# liquor export
+		if = {
+			limit = { has_variable = tl_liquor_ade }
+			remove_variable = tl_liquor_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:liquor = {
@@ -6331,13 +7307,25 @@ tl_week = {
 				has_variable = tl_liquor_el
 				var:tl_liquor_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_liquor_abe var:tl_liquor_abe = var:tl_lv }
+				set_variable = { name = tl_liquor_ade value = 1 }
+			}
 			set_variable = { name = tl_liquor_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_liquor_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_liquor_abe }
+			remove_variable = tl_liquor_abe
+		}
 		# wine import
 		if = {
 			limit = { has_variable = tl_wine_aud }
 			remove_variable = tl_wine_aud
+		}
+		if = {
+			limit = { has_variable = tl_wine_adi }
+			remove_variable = tl_wine_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6411,10 +7399,22 @@ tl_week = {
 					remove_variable = tl_wine_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_wine_abi var:tl_wine_abi = var:tl_lv }
+				set_variable = { name = tl_wine_adi value = 1 }
+			}
 			set_variable = { name = tl_wine_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wine_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_wine_abi }
+			remove_variable = tl_wine_abi
+		}
 		# wine export
+		if = {
+			limit = { has_variable = tl_wine_ade }
+			remove_variable = tl_wine_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:wine = {
@@ -6457,13 +7457,25 @@ tl_week = {
 				has_variable = tl_wine_el
 				var:tl_wine_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_wine_abe var:tl_wine_abe = var:tl_lv }
+				set_variable = { name = tl_wine_ade value = 1 }
+			}
 			set_variable = { name = tl_wine_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_wine_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_wine_abe }
+			remove_variable = tl_wine_abe
+		}
 		# tea import
 		if = {
 			limit = { has_variable = tl_tea_aud }
 			remove_variable = tl_tea_aud
+		}
+		if = {
+			limit = { has_variable = tl_tea_adi }
+			remove_variable = tl_tea_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6537,10 +7549,22 @@ tl_week = {
 					remove_variable = tl_tea_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_tea_abi var:tl_tea_abi = var:tl_lv }
+				set_variable = { name = tl_tea_adi value = 1 }
+			}
 			set_variable = { name = tl_tea_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tea_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tea_abi }
+			remove_variable = tl_tea_abi
+		}
 		# tea export
+		if = {
+			limit = { has_variable = tl_tea_ade }
+			remove_variable = tl_tea_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:tea = {
@@ -6583,13 +7607,25 @@ tl_week = {
 				has_variable = tl_tea_el
 				var:tl_tea_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_tea_abe var:tl_tea_abe = var:tl_lv }
+				set_variable = { name = tl_tea_ade value = 1 }
+			}
 			set_variable = { name = tl_tea_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tea_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tea_abe }
+			remove_variable = tl_tea_abe
+		}
 		# coffee import
 		if = {
 			limit = { has_variable = tl_coffee_aud }
 			remove_variable = tl_coffee_aud
+		}
+		if = {
+			limit = { has_variable = tl_coffee_adi }
+			remove_variable = tl_coffee_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6663,10 +7699,22 @@ tl_week = {
 					remove_variable = tl_coffee_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_coffee_abi var:tl_coffee_abi = var:tl_lv }
+				set_variable = { name = tl_coffee_adi value = 1 }
+			}
 			set_variable = { name = tl_coffee_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coffee_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_coffee_abi }
+			remove_variable = tl_coffee_abi
+		}
 		# coffee export
+		if = {
+			limit = { has_variable = tl_coffee_ade }
+			remove_variable = tl_coffee_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:coffee = {
@@ -6709,13 +7757,25 @@ tl_week = {
 				has_variable = tl_coffee_el
 				var:tl_coffee_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_coffee_abe var:tl_coffee_abe = var:tl_lv }
+				set_variable = { name = tl_coffee_ade value = 1 }
+			}
 			set_variable = { name = tl_coffee_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_coffee_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_coffee_abe }
+			remove_variable = tl_coffee_abe
+		}
 		# sugar import
 		if = {
 			limit = { has_variable = tl_sugar_aud }
 			remove_variable = tl_sugar_aud
+		}
+		if = {
+			limit = { has_variable = tl_sugar_adi }
+			remove_variable = tl_sugar_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6789,10 +7849,22 @@ tl_week = {
 					remove_variable = tl_sugar_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_sugar_abi var:tl_sugar_abi = var:tl_lv }
+				set_variable = { name = tl_sugar_adi value = 1 }
+			}
 			set_variable = { name = tl_sugar_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sugar_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_sugar_abi }
+			remove_variable = tl_sugar_abi
+		}
 		# sugar export
+		if = {
+			limit = { has_variable = tl_sugar_ade }
+			remove_variable = tl_sugar_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:sugar = {
@@ -6835,13 +7907,25 @@ tl_week = {
 				has_variable = tl_sugar_el
 				var:tl_sugar_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_sugar_abe var:tl_sugar_abe = var:tl_lv }
+				set_variable = { name = tl_sugar_ade value = 1 }
+			}
 			set_variable = { name = tl_sugar_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_sugar_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_sugar_abe }
+			remove_variable = tl_sugar_abe
+		}
 		# tobacco import
 		if = {
 			limit = { has_variable = tl_tobacco_aud }
 			remove_variable = tl_tobacco_aud
+		}
+		if = {
+			limit = { has_variable = tl_tobacco_adi }
+			remove_variable = tl_tobacco_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -6915,10 +7999,22 @@ tl_week = {
 					remove_variable = tl_tobacco_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_tobacco_abi var:tl_tobacco_abi = var:tl_lv }
+				set_variable = { name = tl_tobacco_adi value = 1 }
+			}
 			set_variable = { name = tl_tobacco_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tobacco_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tobacco_abi }
+			remove_variable = tl_tobacco_abi
+		}
 		# tobacco export
+		if = {
+			limit = { has_variable = tl_tobacco_ade }
+			remove_variable = tl_tobacco_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:tobacco = {
@@ -6961,13 +8057,25 @@ tl_week = {
 				has_variable = tl_tobacco_el
 				var:tl_tobacco_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_tobacco_abe var:tl_tobacco_abe = var:tl_lv }
+				set_variable = { name = tl_tobacco_ade value = 1 }
+			}
 			set_variable = { name = tl_tobacco_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_tobacco_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_tobacco_abe }
+			remove_variable = tl_tobacco_abe
+		}
 		# opium import
 		if = {
 			limit = { has_variable = tl_opium_aud }
 			remove_variable = tl_opium_aud
+		}
+		if = {
+			limit = { has_variable = tl_opium_adi }
+			remove_variable = tl_opium_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7041,10 +8149,22 @@ tl_week = {
 					remove_variable = tl_opium_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_opium_abi var:tl_opium_abi = var:tl_lv }
+				set_variable = { name = tl_opium_adi value = 1 }
+			}
 			set_variable = { name = tl_opium_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_opium_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_opium_abi }
+			remove_variable = tl_opium_abi
+		}
 		# opium export
+		if = {
+			limit = { has_variable = tl_opium_ade }
+			remove_variable = tl_opium_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:opium = {
@@ -7087,13 +8207,25 @@ tl_week = {
 				has_variable = tl_opium_el
 				var:tl_opium_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_opium_abe var:tl_opium_abe = var:tl_lv }
+				set_variable = { name = tl_opium_ade value = 1 }
+			}
 			set_variable = { name = tl_opium_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_opium_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_opium_abe }
+			remove_variable = tl_opium_abe
+		}
 		# automobiles import
 		if = {
 			limit = { has_variable = tl_automobiles_aud }
 			remove_variable = tl_automobiles_aud
+		}
+		if = {
+			limit = { has_variable = tl_automobiles_adi }
+			remove_variable = tl_automobiles_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7167,10 +8299,22 @@ tl_week = {
 					remove_variable = tl_automobiles_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_automobiles_abi var:tl_automobiles_abi = var:tl_lv }
+				set_variable = { name = tl_automobiles_adi value = 1 }
+			}
 			set_variable = { name = tl_automobiles_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_automobiles_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_automobiles_abi }
+			remove_variable = tl_automobiles_abi
+		}
 		# automobiles export
+		if = {
+			limit = { has_variable = tl_automobiles_ade }
+			remove_variable = tl_automobiles_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:automobiles = {
@@ -7213,13 +8357,25 @@ tl_week = {
 				has_variable = tl_automobiles_el
 				var:tl_automobiles_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_automobiles_abe var:tl_automobiles_abe = var:tl_lv }
+				set_variable = { name = tl_automobiles_ade value = 1 }
+			}
 			set_variable = { name = tl_automobiles_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_automobiles_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_automobiles_abe }
+			remove_variable = tl_automobiles_abe
+		}
 		# telephones import
 		if = {
 			limit = { has_variable = tl_telephones_aud }
 			remove_variable = tl_telephones_aud
+		}
+		if = {
+			limit = { has_variable = tl_telephones_adi }
+			remove_variable = tl_telephones_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7293,10 +8449,22 @@ tl_week = {
 					remove_variable = tl_telephones_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_telephones_abi var:tl_telephones_abi = var:tl_lv }
+				set_variable = { name = tl_telephones_adi value = 1 }
+			}
 			set_variable = { name = tl_telephones_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_telephones_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_telephones_abi }
+			remove_variable = tl_telephones_abi
+		}
 		# telephones export
+		if = {
+			limit = { has_variable = tl_telephones_ade }
+			remove_variable = tl_telephones_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:telephones = {
@@ -7339,13 +8507,25 @@ tl_week = {
 				has_variable = tl_telephones_el
 				var:tl_telephones_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_telephones_abe var:tl_telephones_abe = var:tl_lv }
+				set_variable = { name = tl_telephones_ade value = 1 }
+			}
 			set_variable = { name = tl_telephones_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_telephones_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_telephones_abe }
+			remove_variable = tl_telephones_abe
+		}
 		# radios import
 		if = {
 			limit = { has_variable = tl_radios_aud }
 			remove_variable = tl_radios_aud
+		}
+		if = {
+			limit = { has_variable = tl_radios_adi }
+			remove_variable = tl_radios_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7419,10 +8599,22 @@ tl_week = {
 					remove_variable = tl_radios_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_radios_abi var:tl_radios_abi = var:tl_lv }
+				set_variable = { name = tl_radios_adi value = 1 }
+			}
 			set_variable = { name = tl_radios_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_radios_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_radios_abi }
+			remove_variable = tl_radios_abi
+		}
 		# radios export
+		if = {
+			limit = { has_variable = tl_radios_ade }
+			remove_variable = tl_radios_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:radios = {
@@ -7465,13 +8657,25 @@ tl_week = {
 				has_variable = tl_radios_el
 				var:tl_radios_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_radios_abe var:tl_radios_abe = var:tl_lv }
+				set_variable = { name = tl_radios_ade value = 1 }
+			}
 			set_variable = { name = tl_radios_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_radios_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_radios_abe }
+			remove_variable = tl_radios_abe
+		}
 		# luxury_clothes import
 		if = {
 			limit = { has_variable = tl_luxury_clothes_aud }
 			remove_variable = tl_luxury_clothes_aud
+		}
+		if = {
+			limit = { has_variable = tl_luxury_clothes_adi }
+			remove_variable = tl_luxury_clothes_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7545,10 +8749,22 @@ tl_week = {
 					remove_variable = tl_luxury_clothes_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_luxury_clothes_abi var:tl_luxury_clothes_abi = var:tl_lv }
+				set_variable = { name = tl_luxury_clothes_adi value = 1 }
+			}
 			set_variable = { name = tl_luxury_clothes_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_clothes_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_luxury_clothes_abi }
+			remove_variable = tl_luxury_clothes_abi
+		}
 		# luxury_clothes export
+		if = {
+			limit = { has_variable = tl_luxury_clothes_ade }
+			remove_variable = tl_luxury_clothes_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:luxury_clothes = {
@@ -7591,13 +8807,25 @@ tl_week = {
 				has_variable = tl_luxury_clothes_el
 				var:tl_luxury_clothes_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_luxury_clothes_abe var:tl_luxury_clothes_abe = var:tl_lv }
+				set_variable = { name = tl_luxury_clothes_ade value = 1 }
+			}
 			set_variable = { name = tl_luxury_clothes_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_clothes_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_luxury_clothes_abe }
+			remove_variable = tl_luxury_clothes_abe
+		}
 		# luxury_furniture import
 		if = {
 			limit = { has_variable = tl_luxury_furniture_aud }
 			remove_variable = tl_luxury_furniture_aud
+		}
+		if = {
+			limit = { has_variable = tl_luxury_furniture_adi }
+			remove_variable = tl_luxury_furniture_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7671,10 +8899,22 @@ tl_week = {
 					remove_variable = tl_luxury_furniture_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_luxury_furniture_abi var:tl_luxury_furniture_abi = var:tl_lv }
+				set_variable = { name = tl_luxury_furniture_adi value = 1 }
+			}
 			set_variable = { name = tl_luxury_furniture_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_furniture_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_luxury_furniture_abi }
+			remove_variable = tl_luxury_furniture_abi
+		}
 		# luxury_furniture export
+		if = {
+			limit = { has_variable = tl_luxury_furniture_ade }
+			remove_variable = tl_luxury_furniture_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:luxury_furniture = {
@@ -7717,13 +8957,25 @@ tl_week = {
 				has_variable = tl_luxury_furniture_el
 				var:tl_luxury_furniture_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_luxury_furniture_abe var:tl_luxury_furniture_abe = var:tl_lv }
+				set_variable = { name = tl_luxury_furniture_ade value = 1 }
+			}
 			set_variable = { name = tl_luxury_furniture_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_luxury_furniture_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_luxury_furniture_abe }
+			remove_variable = tl_luxury_furniture_abe
+		}
 		# gold import
 		if = {
 			limit = { has_variable = tl_gold_aud }
 			remove_variable = tl_gold_aud
+		}
+		if = {
+			limit = { has_variable = tl_gold_adi }
+			remove_variable = tl_gold_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7797,10 +9049,22 @@ tl_week = {
 					remove_variable = tl_gold_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_gold_abi var:tl_gold_abi = var:tl_lv }
+				set_variable = { name = tl_gold_adi value = 1 }
+			}
 			set_variable = { name = tl_gold_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_gold_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_gold_abi }
+			remove_variable = tl_gold_abi
+		}
 		# gold export
+		if = {
+			limit = { has_variable = tl_gold_ade }
+			remove_variable = tl_gold_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:gold = {
@@ -7843,13 +9107,25 @@ tl_week = {
 				has_variable = tl_gold_el
 				var:tl_gold_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_gold_abe var:tl_gold_abe = var:tl_lv }
+				set_variable = { name = tl_gold_ade value = 1 }
+			}
 			set_variable = { name = tl_gold_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_gold_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_gold_abe }
+			remove_variable = tl_gold_abe
+		}
 		# fine_art import
 		if = {
 			limit = { has_variable = tl_fine_art_aud }
 			remove_variable = tl_fine_art_aud
+		}
+		if = {
+			limit = { has_variable = tl_fine_art_adi }
+			remove_variable = tl_fine_art_adi
 		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
@@ -7923,10 +9199,22 @@ tl_week = {
 					remove_variable = tl_fine_art_aua
 				}
 			}
+			if = {
+				limit = { has_variable = tl_fine_art_abi var:tl_fine_art_abi = var:tl_lv }
+				set_variable = { name = tl_fine_art_adi value = 1 }
+			}
 			set_variable = { name = tl_fine_art_i_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fine_art_il value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fine_art_abi }
+			remove_variable = tl_fine_art_abi
+		}
 		# fine_art export
+		if = {
+			limit = { has_variable = tl_fine_art_ade }
+			remove_variable = tl_fine_art_ade
+		}
 		set_variable = { name = tl_lv value = -1 }
 		capital = {
 			sg:fine_art = {
@@ -7969,9 +9257,17 @@ tl_week = {
 				has_variable = tl_fine_art_el
 				var:tl_fine_art_el != var:tl_lv
 			}
+			if = {
+				limit = { has_variable = tl_fine_art_abe var:tl_fine_art_abe = var:tl_lv }
+				set_variable = { name = tl_fine_art_ade value = 1 }
+			}
 			set_variable = { name = tl_fine_art_e_chg value = var:tl_wk }
 		}
 		set_variable = { name = tl_fine_art_el value = var:tl_lv }
+		if = {
+			limit = { has_variable = tl_fine_art_abe }
+			remove_variable = tl_fine_art_abe
+		}
 		if = {
 			limit = { var:tl_e_lvl > 0 }
 		}
@@ -24949,6 +26245,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:ammunition level = max_subventions }
 			}
 			change_variable = { name = tl_ammunition_api add = 100000000000 }
+			set_variable = { name = tl_ammunition_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1001 has_variable = tl_ammunition_ape var:tl_ammunition_ape >= 2000000000 var:tl_ammunition_ape < 24000000000 }
@@ -24982,6 +26279,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:ammunition level = max_subventions }
 			}
 			change_variable = { name = tl_ammunition_ape add = 100000000000 }
+			set_variable = { name = tl_ammunition_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1002 has_variable = tl_small_arms_api var:tl_small_arms_api >= 2000000000 var:tl_small_arms_api < 24000000000 }
@@ -25015,6 +26313,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:small_arms level = max_subventions }
 			}
 			change_variable = { name = tl_small_arms_api add = 100000000000 }
+			set_variable = { name = tl_small_arms_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1003 has_variable = tl_small_arms_ape var:tl_small_arms_ape >= 2000000000 var:tl_small_arms_ape < 24000000000 }
@@ -25048,6 +26347,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:small_arms level = max_subventions }
 			}
 			change_variable = { name = tl_small_arms_ape add = 100000000000 }
+			set_variable = { name = tl_small_arms_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1004 has_variable = tl_artillery_api var:tl_artillery_api >= 2000000000 var:tl_artillery_api < 24000000000 }
@@ -25081,6 +26381,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:artillery level = max_subventions }
 			}
 			change_variable = { name = tl_artillery_api add = 100000000000 }
+			set_variable = { name = tl_artillery_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1005 has_variable = tl_artillery_ape var:tl_artillery_ape >= 2000000000 var:tl_artillery_ape < 24000000000 }
@@ -25114,6 +26415,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:artillery level = max_subventions }
 			}
 			change_variable = { name = tl_artillery_ape add = 100000000000 }
+			set_variable = { name = tl_artillery_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1006 has_variable = tl_tanks_api var:tl_tanks_api >= 2000000000 var:tl_tanks_api < 24000000000 }
@@ -25147,6 +26449,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:tanks level = max_subventions }
 			}
 			change_variable = { name = tl_tanks_api add = 100000000000 }
+			set_variable = { name = tl_tanks_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1007 has_variable = tl_tanks_ape var:tl_tanks_ape >= 2000000000 var:tl_tanks_ape < 24000000000 }
@@ -25180,6 +26483,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:tanks level = max_subventions }
 			}
 			change_variable = { name = tl_tanks_ape add = 100000000000 }
+			set_variable = { name = tl_tanks_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1008 has_variable = tl_aeroplanes_api var:tl_aeroplanes_api >= 2000000000 var:tl_aeroplanes_api < 24000000000 }
@@ -25213,6 +26517,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:aeroplanes level = max_subventions }
 			}
 			change_variable = { name = tl_aeroplanes_api add = 100000000000 }
+			set_variable = { name = tl_aeroplanes_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1009 has_variable = tl_aeroplanes_ape var:tl_aeroplanes_ape >= 2000000000 var:tl_aeroplanes_ape < 24000000000 }
@@ -25246,6 +26551,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:aeroplanes level = max_subventions }
 			}
 			change_variable = { name = tl_aeroplanes_ape add = 100000000000 }
+			set_variable = { name = tl_aeroplanes_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1010 has_variable = tl_manowars_api var:tl_manowars_api >= 2000000000 var:tl_manowars_api < 24000000000 }
@@ -25279,6 +26585,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:manowars level = max_subventions }
 			}
 			change_variable = { name = tl_manowars_api add = 100000000000 }
+			set_variable = { name = tl_manowars_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1011 has_variable = tl_manowars_ape var:tl_manowars_ape >= 2000000000 var:tl_manowars_ape < 24000000000 }
@@ -25312,6 +26619,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:manowars level = max_subventions }
 			}
 			change_variable = { name = tl_manowars_ape add = 100000000000 }
+			set_variable = { name = tl_manowars_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1012 has_variable = tl_ironclads_api var:tl_ironclads_api >= 2000000000 var:tl_ironclads_api < 24000000000 }
@@ -25345,6 +26653,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:ironclads level = max_subventions }
 			}
 			change_variable = { name = tl_ironclads_api add = 100000000000 }
+			set_variable = { name = tl_ironclads_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1013 has_variable = tl_ironclads_ape var:tl_ironclads_ape >= 2000000000 var:tl_ironclads_ape < 24000000000 }
@@ -25378,6 +26687,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:ironclads level = max_subventions }
 			}
 			change_variable = { name = tl_ironclads_ape add = 100000000000 }
+			set_variable = { name = tl_ironclads_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1014 has_variable = tl_grain_api var:tl_grain_api >= 2000000000 var:tl_grain_api < 24000000000 }
@@ -25411,6 +26721,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:grain level = max_subventions }
 			}
 			change_variable = { name = tl_grain_api add = 100000000000 }
+			set_variable = { name = tl_grain_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1015 has_variable = tl_grain_ape var:tl_grain_ape >= 2000000000 var:tl_grain_ape < 24000000000 }
@@ -25444,6 +26755,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:grain level = max_subventions }
 			}
 			change_variable = { name = tl_grain_ape add = 100000000000 }
+			set_variable = { name = tl_grain_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1016 has_variable = tl_fish_api var:tl_fish_api >= 2000000000 var:tl_fish_api < 24000000000 }
@@ -25477,6 +26789,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:fish level = max_subventions }
 			}
 			change_variable = { name = tl_fish_api add = 100000000000 }
+			set_variable = { name = tl_fish_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1017 has_variable = tl_fish_ape var:tl_fish_ape >= 2000000000 var:tl_fish_ape < 24000000000 }
@@ -25510,6 +26823,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:fish level = max_subventions }
 			}
 			change_variable = { name = tl_fish_ape add = 100000000000 }
+			set_variable = { name = tl_fish_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1018 has_variable = tl_fabric_api var:tl_fabric_api >= 2000000000 var:tl_fabric_api < 24000000000 }
@@ -25543,6 +26857,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:fabric level = max_subventions }
 			}
 			change_variable = { name = tl_fabric_api add = 100000000000 }
+			set_variable = { name = tl_fabric_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1019 has_variable = tl_fabric_ape var:tl_fabric_ape >= 2000000000 var:tl_fabric_ape < 24000000000 }
@@ -25576,6 +26891,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:fabric level = max_subventions }
 			}
 			change_variable = { name = tl_fabric_ape add = 100000000000 }
+			set_variable = { name = tl_fabric_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1020 has_variable = tl_wood_api var:tl_wood_api >= 2000000000 var:tl_wood_api < 24000000000 }
@@ -25609,6 +26925,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:wood level = max_subventions }
 			}
 			change_variable = { name = tl_wood_api add = 100000000000 }
+			set_variable = { name = tl_wood_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1021 has_variable = tl_wood_ape var:tl_wood_ape >= 2000000000 var:tl_wood_ape < 24000000000 }
@@ -25642,6 +26959,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:wood level = max_subventions }
 			}
 			change_variable = { name = tl_wood_ape add = 100000000000 }
+			set_variable = { name = tl_wood_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1022 has_variable = tl_groceries_api var:tl_groceries_api >= 2000000000 var:tl_groceries_api < 24000000000 }
@@ -25675,6 +26993,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:groceries level = max_subventions }
 			}
 			change_variable = { name = tl_groceries_api add = 100000000000 }
+			set_variable = { name = tl_groceries_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1023 has_variable = tl_groceries_ape var:tl_groceries_ape >= 2000000000 var:tl_groceries_ape < 24000000000 }
@@ -25708,6 +27027,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:groceries level = max_subventions }
 			}
 			change_variable = { name = tl_groceries_ape add = 100000000000 }
+			set_variable = { name = tl_groceries_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1024 has_variable = tl_clothes_api var:tl_clothes_api >= 2000000000 var:tl_clothes_api < 24000000000 }
@@ -25741,6 +27061,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:clothes level = max_subventions }
 			}
 			change_variable = { name = tl_clothes_api add = 100000000000 }
+			set_variable = { name = tl_clothes_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1025 has_variable = tl_clothes_ape var:tl_clothes_ape >= 2000000000 var:tl_clothes_ape < 24000000000 }
@@ -25774,6 +27095,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:clothes level = max_subventions }
 			}
 			change_variable = { name = tl_clothes_ape add = 100000000000 }
+			set_variable = { name = tl_clothes_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1026 has_variable = tl_furniture_api var:tl_furniture_api >= 2000000000 var:tl_furniture_api < 24000000000 }
@@ -25807,6 +27129,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:furniture level = max_subventions }
 			}
 			change_variable = { name = tl_furniture_api add = 100000000000 }
+			set_variable = { name = tl_furniture_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1027 has_variable = tl_furniture_ape var:tl_furniture_ape >= 2000000000 var:tl_furniture_ape < 24000000000 }
@@ -25840,6 +27163,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:furniture level = max_subventions }
 			}
 			change_variable = { name = tl_furniture_ape add = 100000000000 }
+			set_variable = { name = tl_furniture_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1028 has_variable = tl_paper_api var:tl_paper_api >= 2000000000 var:tl_paper_api < 24000000000 }
@@ -25873,6 +27197,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:paper level = max_subventions }
 			}
 			change_variable = { name = tl_paper_api add = 100000000000 }
+			set_variable = { name = tl_paper_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1029 has_variable = tl_paper_ape var:tl_paper_ape >= 2000000000 var:tl_paper_ape < 24000000000 }
@@ -25906,6 +27231,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:paper level = max_subventions }
 			}
 			change_variable = { name = tl_paper_ape add = 100000000000 }
+			set_variable = { name = tl_paper_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1030 has_variable = tl_services_api var:tl_services_api >= 2000000000 var:tl_services_api < 24000000000 }
@@ -25939,6 +27265,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:services level = max_subventions }
 			}
 			change_variable = { name = tl_services_api add = 100000000000 }
+			set_variable = { name = tl_services_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1031 has_variable = tl_services_ape var:tl_services_ape >= 2000000000 var:tl_services_ape < 24000000000 }
@@ -25972,6 +27299,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:services level = max_subventions }
 			}
 			change_variable = { name = tl_services_ape add = 100000000000 }
+			set_variable = { name = tl_services_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1032 has_variable = tl_transportation_api var:tl_transportation_api >= 2000000000 var:tl_transportation_api < 24000000000 }
@@ -26005,6 +27333,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:transportation level = max_subventions }
 			}
 			change_variable = { name = tl_transportation_api add = 100000000000 }
+			set_variable = { name = tl_transportation_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1033 has_variable = tl_transportation_ape var:tl_transportation_ape >= 2000000000 var:tl_transportation_ape < 24000000000 }
@@ -26038,6 +27367,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:transportation level = max_subventions }
 			}
 			change_variable = { name = tl_transportation_ape add = 100000000000 }
+			set_variable = { name = tl_transportation_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1034 has_variable = tl_electricity_api var:tl_electricity_api >= 2000000000 var:tl_electricity_api < 24000000000 }
@@ -26071,6 +27401,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:electricity level = max_subventions }
 			}
 			change_variable = { name = tl_electricity_api add = 100000000000 }
+			set_variable = { name = tl_electricity_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1035 has_variable = tl_electricity_ape var:tl_electricity_ape >= 2000000000 var:tl_electricity_ape < 24000000000 }
@@ -26104,6 +27435,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:electricity level = max_subventions }
 			}
 			change_variable = { name = tl_electricity_ape add = 100000000000 }
+			set_variable = { name = tl_electricity_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1036 has_variable = tl_merchant_marine_api var:tl_merchant_marine_api >= 2000000000 var:tl_merchant_marine_api < 24000000000 }
@@ -26137,6 +27469,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:merchant_marine level = max_subventions }
 			}
 			change_variable = { name = tl_merchant_marine_api add = 100000000000 }
+			set_variable = { name = tl_merchant_marine_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1037 has_variable = tl_merchant_marine_ape var:tl_merchant_marine_ape >= 2000000000 var:tl_merchant_marine_ape < 24000000000 }
@@ -26170,6 +27503,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:merchant_marine level = max_subventions }
 			}
 			change_variable = { name = tl_merchant_marine_ape add = 100000000000 }
+			set_variable = { name = tl_merchant_marine_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1038 has_variable = tl_clippers_api var:tl_clippers_api >= 2000000000 var:tl_clippers_api < 24000000000 }
@@ -26203,6 +27537,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:clippers level = max_subventions }
 			}
 			change_variable = { name = tl_clippers_api add = 100000000000 }
+			set_variable = { name = tl_clippers_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1039 has_variable = tl_clippers_ape var:tl_clippers_ape >= 2000000000 var:tl_clippers_ape < 24000000000 }
@@ -26236,6 +27571,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:clippers level = max_subventions }
 			}
 			change_variable = { name = tl_clippers_ape add = 100000000000 }
+			set_variable = { name = tl_clippers_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1040 has_variable = tl_steamers_api var:tl_steamers_api >= 2000000000 var:tl_steamers_api < 24000000000 }
@@ -26269,6 +27605,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:steamers level = max_subventions }
 			}
 			change_variable = { name = tl_steamers_api add = 100000000000 }
+			set_variable = { name = tl_steamers_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1041 has_variable = tl_steamers_ape var:tl_steamers_ape >= 2000000000 var:tl_steamers_ape < 24000000000 }
@@ -26302,6 +27639,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:steamers level = max_subventions }
 			}
 			change_variable = { name = tl_steamers_ape add = 100000000000 }
+			set_variable = { name = tl_steamers_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1042 has_variable = tl_silk_api var:tl_silk_api >= 2000000000 var:tl_silk_api < 24000000000 }
@@ -26335,6 +27673,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:silk level = max_subventions }
 			}
 			change_variable = { name = tl_silk_api add = 100000000000 }
+			set_variable = { name = tl_silk_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1043 has_variable = tl_silk_ape var:tl_silk_ape >= 2000000000 var:tl_silk_ape < 24000000000 }
@@ -26368,6 +27707,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:silk level = max_subventions }
 			}
 			change_variable = { name = tl_silk_ape add = 100000000000 }
+			set_variable = { name = tl_silk_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1044 has_variable = tl_dye_api var:tl_dye_api >= 2000000000 var:tl_dye_api < 24000000000 }
@@ -26401,6 +27741,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:dye level = max_subventions }
 			}
 			change_variable = { name = tl_dye_api add = 100000000000 }
+			set_variable = { name = tl_dye_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1045 has_variable = tl_dye_ape var:tl_dye_ape >= 2000000000 var:tl_dye_ape < 24000000000 }
@@ -26434,6 +27775,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:dye level = max_subventions }
 			}
 			change_variable = { name = tl_dye_ape add = 100000000000 }
+			set_variable = { name = tl_dye_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1046 has_variable = tl_sulfur_api var:tl_sulfur_api >= 2000000000 var:tl_sulfur_api < 24000000000 }
@@ -26467,6 +27809,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:sulfur level = max_subventions }
 			}
 			change_variable = { name = tl_sulfur_api add = 100000000000 }
+			set_variable = { name = tl_sulfur_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1047 has_variable = tl_sulfur_ape var:tl_sulfur_ape >= 2000000000 var:tl_sulfur_ape < 24000000000 }
@@ -26500,6 +27843,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:sulfur level = max_subventions }
 			}
 			change_variable = { name = tl_sulfur_ape add = 100000000000 }
+			set_variable = { name = tl_sulfur_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1048 has_variable = tl_coal_api var:tl_coal_api >= 2000000000 var:tl_coal_api < 24000000000 }
@@ -26533,6 +27877,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:coal level = max_subventions }
 			}
 			change_variable = { name = tl_coal_api add = 100000000000 }
+			set_variable = { name = tl_coal_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1049 has_variable = tl_coal_ape var:tl_coal_ape >= 2000000000 var:tl_coal_ape < 24000000000 }
@@ -26566,6 +27911,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:coal level = max_subventions }
 			}
 			change_variable = { name = tl_coal_ape add = 100000000000 }
+			set_variable = { name = tl_coal_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1050 has_variable = tl_iron_api var:tl_iron_api >= 2000000000 var:tl_iron_api < 24000000000 }
@@ -26599,6 +27945,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:iron level = max_subventions }
 			}
 			change_variable = { name = tl_iron_api add = 100000000000 }
+			set_variable = { name = tl_iron_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1051 has_variable = tl_iron_ape var:tl_iron_ape >= 2000000000 var:tl_iron_ape < 24000000000 }
@@ -26632,6 +27979,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:iron level = max_subventions }
 			}
 			change_variable = { name = tl_iron_ape add = 100000000000 }
+			set_variable = { name = tl_iron_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1052 has_variable = tl_lead_api var:tl_lead_api >= 2000000000 var:tl_lead_api < 24000000000 }
@@ -26665,6 +28013,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:lead level = max_subventions }
 			}
 			change_variable = { name = tl_lead_api add = 100000000000 }
+			set_variable = { name = tl_lead_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1053 has_variable = tl_lead_ape var:tl_lead_ape >= 2000000000 var:tl_lead_ape < 24000000000 }
@@ -26698,6 +28047,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:lead level = max_subventions }
 			}
 			change_variable = { name = tl_lead_ape add = 100000000000 }
+			set_variable = { name = tl_lead_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1054 has_variable = tl_copper_api var:tl_copper_api >= 2000000000 var:tl_copper_api < 24000000000 }
@@ -26731,6 +28081,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:copper level = max_subventions }
 			}
 			change_variable = { name = tl_copper_api add = 100000000000 }
+			set_variable = { name = tl_copper_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1055 has_variable = tl_copper_ape var:tl_copper_ape >= 2000000000 var:tl_copper_ape < 24000000000 }
@@ -26764,6 +28115,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:copper level = max_subventions }
 			}
 			change_variable = { name = tl_copper_ape add = 100000000000 }
+			set_variable = { name = tl_copper_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1056 has_variable = tl_hardwood_api var:tl_hardwood_api >= 2000000000 var:tl_hardwood_api < 24000000000 }
@@ -26797,6 +28149,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:hardwood level = max_subventions }
 			}
 			change_variable = { name = tl_hardwood_api add = 100000000000 }
+			set_variable = { name = tl_hardwood_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1057 has_variable = tl_hardwood_ape var:tl_hardwood_ape >= 2000000000 var:tl_hardwood_ape < 24000000000 }
@@ -26830,6 +28183,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:hardwood level = max_subventions }
 			}
 			change_variable = { name = tl_hardwood_ape add = 100000000000 }
+			set_variable = { name = tl_hardwood_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1058 has_variable = tl_rubber_api var:tl_rubber_api >= 2000000000 var:tl_rubber_api < 24000000000 }
@@ -26863,6 +28217,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:rubber level = max_subventions }
 			}
 			change_variable = { name = tl_rubber_api add = 100000000000 }
+			set_variable = { name = tl_rubber_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1059 has_variable = tl_rubber_ape var:tl_rubber_ape >= 2000000000 var:tl_rubber_ape < 24000000000 }
@@ -26896,6 +28251,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:rubber level = max_subventions }
 			}
 			change_variable = { name = tl_rubber_ape add = 100000000000 }
+			set_variable = { name = tl_rubber_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1060 has_variable = tl_oil_api var:tl_oil_api >= 2000000000 var:tl_oil_api < 24000000000 }
@@ -26929,6 +28285,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:oil level = max_subventions }
 			}
 			change_variable = { name = tl_oil_api add = 100000000000 }
+			set_variable = { name = tl_oil_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1061 has_variable = tl_oil_ape var:tl_oil_ape >= 2000000000 var:tl_oil_ape < 24000000000 }
@@ -26962,6 +28319,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:oil level = max_subventions }
 			}
 			change_variable = { name = tl_oil_ape add = 100000000000 }
+			set_variable = { name = tl_oil_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1062 has_variable = tl_engines_api var:tl_engines_api >= 2000000000 var:tl_engines_api < 24000000000 }
@@ -26995,6 +28353,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:engines level = max_subventions }
 			}
 			change_variable = { name = tl_engines_api add = 100000000000 }
+			set_variable = { name = tl_engines_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1063 has_variable = tl_engines_ape var:tl_engines_ape >= 2000000000 var:tl_engines_ape < 24000000000 }
@@ -27028,6 +28387,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:engines level = max_subventions }
 			}
 			change_variable = { name = tl_engines_ape add = 100000000000 }
+			set_variable = { name = tl_engines_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1064 has_variable = tl_steel_api var:tl_steel_api >= 2000000000 var:tl_steel_api < 24000000000 }
@@ -27061,6 +28421,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:steel level = max_subventions }
 			}
 			change_variable = { name = tl_steel_api add = 100000000000 }
+			set_variable = { name = tl_steel_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1065 has_variable = tl_steel_ape var:tl_steel_ape >= 2000000000 var:tl_steel_ape < 24000000000 }
@@ -27094,6 +28455,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:steel level = max_subventions }
 			}
 			change_variable = { name = tl_steel_ape add = 100000000000 }
+			set_variable = { name = tl_steel_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1066 has_variable = tl_glass_api var:tl_glass_api >= 2000000000 var:tl_glass_api < 24000000000 }
@@ -27127,6 +28489,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:glass level = max_subventions }
 			}
 			change_variable = { name = tl_glass_api add = 100000000000 }
+			set_variable = { name = tl_glass_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1067 has_variable = tl_glass_ape var:tl_glass_ape >= 2000000000 var:tl_glass_ape < 24000000000 }
@@ -27160,6 +28523,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:glass level = max_subventions }
 			}
 			change_variable = { name = tl_glass_ape add = 100000000000 }
+			set_variable = { name = tl_glass_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1068 has_variable = tl_fertilizer_api var:tl_fertilizer_api >= 2000000000 var:tl_fertilizer_api < 24000000000 }
@@ -27193,6 +28557,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:fertilizer level = max_subventions }
 			}
 			change_variable = { name = tl_fertilizer_api add = 100000000000 }
+			set_variable = { name = tl_fertilizer_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1069 has_variable = tl_fertilizer_ape var:tl_fertilizer_ape >= 2000000000 var:tl_fertilizer_ape < 24000000000 }
@@ -27226,6 +28591,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:fertilizer level = max_subventions }
 			}
 			change_variable = { name = tl_fertilizer_ape add = 100000000000 }
+			set_variable = { name = tl_fertilizer_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1070 has_variable = tl_tools_api var:tl_tools_api >= 2000000000 var:tl_tools_api < 24000000000 }
@@ -27259,6 +28625,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:tools level = max_subventions }
 			}
 			change_variable = { name = tl_tools_api add = 100000000000 }
+			set_variable = { name = tl_tools_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1071 has_variable = tl_tools_ape var:tl_tools_ape >= 2000000000 var:tl_tools_ape < 24000000000 }
@@ -27292,6 +28659,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:tools level = max_subventions }
 			}
 			change_variable = { name = tl_tools_ape add = 100000000000 }
+			set_variable = { name = tl_tools_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1072 has_variable = tl_explosives_api var:tl_explosives_api >= 2000000000 var:tl_explosives_api < 24000000000 }
@@ -27325,6 +28693,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:explosives level = max_subventions }
 			}
 			change_variable = { name = tl_explosives_api add = 100000000000 }
+			set_variable = { name = tl_explosives_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1073 has_variable = tl_explosives_ape var:tl_explosives_ape >= 2000000000 var:tl_explosives_ape < 24000000000 }
@@ -27358,6 +28727,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:explosives level = max_subventions }
 			}
 			change_variable = { name = tl_explosives_ape add = 100000000000 }
+			set_variable = { name = tl_explosives_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1074 has_variable = tl_porcelain_api var:tl_porcelain_api >= 2000000000 var:tl_porcelain_api < 24000000000 }
@@ -27391,6 +28761,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:porcelain level = max_subventions }
 			}
 			change_variable = { name = tl_porcelain_api add = 100000000000 }
+			set_variable = { name = tl_porcelain_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1075 has_variable = tl_porcelain_ape var:tl_porcelain_ape >= 2000000000 var:tl_porcelain_ape < 24000000000 }
@@ -27424,6 +28795,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:porcelain level = max_subventions }
 			}
 			change_variable = { name = tl_porcelain_ape add = 100000000000 }
+			set_variable = { name = tl_porcelain_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1076 has_variable = tl_meat_api var:tl_meat_api >= 2000000000 var:tl_meat_api < 24000000000 }
@@ -27457,6 +28829,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:meat level = max_subventions }
 			}
 			change_variable = { name = tl_meat_api add = 100000000000 }
+			set_variable = { name = tl_meat_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1077 has_variable = tl_meat_ape var:tl_meat_ape >= 2000000000 var:tl_meat_ape < 24000000000 }
@@ -27490,6 +28863,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:meat level = max_subventions }
 			}
 			change_variable = { name = tl_meat_ape add = 100000000000 }
+			set_variable = { name = tl_meat_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1078 has_variable = tl_fruit_api var:tl_fruit_api >= 2000000000 var:tl_fruit_api < 24000000000 }
@@ -27523,6 +28897,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:fruit level = max_subventions }
 			}
 			change_variable = { name = tl_fruit_api add = 100000000000 }
+			set_variable = { name = tl_fruit_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1079 has_variable = tl_fruit_ape var:tl_fruit_ape >= 2000000000 var:tl_fruit_ape < 24000000000 }
@@ -27556,6 +28931,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:fruit level = max_subventions }
 			}
 			change_variable = { name = tl_fruit_ape add = 100000000000 }
+			set_variable = { name = tl_fruit_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1080 has_variable = tl_liquor_api var:tl_liquor_api >= 2000000000 var:tl_liquor_api < 24000000000 }
@@ -27589,6 +28965,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:liquor level = max_subventions }
 			}
 			change_variable = { name = tl_liquor_api add = 100000000000 }
+			set_variable = { name = tl_liquor_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1081 has_variable = tl_liquor_ape var:tl_liquor_ape >= 2000000000 var:tl_liquor_ape < 24000000000 }
@@ -27622,6 +28999,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:liquor level = max_subventions }
 			}
 			change_variable = { name = tl_liquor_ape add = 100000000000 }
+			set_variable = { name = tl_liquor_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1082 has_variable = tl_wine_api var:tl_wine_api >= 2000000000 var:tl_wine_api < 24000000000 }
@@ -27655,6 +29033,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:wine level = max_subventions }
 			}
 			change_variable = { name = tl_wine_api add = 100000000000 }
+			set_variable = { name = tl_wine_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1083 has_variable = tl_wine_ape var:tl_wine_ape >= 2000000000 var:tl_wine_ape < 24000000000 }
@@ -27688,6 +29067,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:wine level = max_subventions }
 			}
 			change_variable = { name = tl_wine_ape add = 100000000000 }
+			set_variable = { name = tl_wine_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1084 has_variable = tl_tea_api var:tl_tea_api >= 2000000000 var:tl_tea_api < 24000000000 }
@@ -27721,6 +29101,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:tea level = max_subventions }
 			}
 			change_variable = { name = tl_tea_api add = 100000000000 }
+			set_variable = { name = tl_tea_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1085 has_variable = tl_tea_ape var:tl_tea_ape >= 2000000000 var:tl_tea_ape < 24000000000 }
@@ -27754,6 +29135,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:tea level = max_subventions }
 			}
 			change_variable = { name = tl_tea_ape add = 100000000000 }
+			set_variable = { name = tl_tea_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1086 has_variable = tl_coffee_api var:tl_coffee_api >= 2000000000 var:tl_coffee_api < 24000000000 }
@@ -27787,6 +29169,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:coffee level = max_subventions }
 			}
 			change_variable = { name = tl_coffee_api add = 100000000000 }
+			set_variable = { name = tl_coffee_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1087 has_variable = tl_coffee_ape var:tl_coffee_ape >= 2000000000 var:tl_coffee_ape < 24000000000 }
@@ -27820,6 +29203,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:coffee level = max_subventions }
 			}
 			change_variable = { name = tl_coffee_ape add = 100000000000 }
+			set_variable = { name = tl_coffee_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1088 has_variable = tl_sugar_api var:tl_sugar_api >= 2000000000 var:tl_sugar_api < 24000000000 }
@@ -27853,6 +29237,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:sugar level = max_subventions }
 			}
 			change_variable = { name = tl_sugar_api add = 100000000000 }
+			set_variable = { name = tl_sugar_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1089 has_variable = tl_sugar_ape var:tl_sugar_ape >= 2000000000 var:tl_sugar_ape < 24000000000 }
@@ -27886,6 +29271,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:sugar level = max_subventions }
 			}
 			change_variable = { name = tl_sugar_ape add = 100000000000 }
+			set_variable = { name = tl_sugar_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1090 has_variable = tl_tobacco_api var:tl_tobacco_api >= 2000000000 var:tl_tobacco_api < 24000000000 }
@@ -27919,6 +29305,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:tobacco level = max_subventions }
 			}
 			change_variable = { name = tl_tobacco_api add = 100000000000 }
+			set_variable = { name = tl_tobacco_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1091 has_variable = tl_tobacco_ape var:tl_tobacco_ape >= 2000000000 var:tl_tobacco_ape < 24000000000 }
@@ -27952,6 +29339,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:tobacco level = max_subventions }
 			}
 			change_variable = { name = tl_tobacco_ape add = 100000000000 }
+			set_variable = { name = tl_tobacco_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1092 has_variable = tl_opium_api var:tl_opium_api >= 2000000000 var:tl_opium_api < 24000000000 }
@@ -27985,6 +29373,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:opium level = max_subventions }
 			}
 			change_variable = { name = tl_opium_api add = 100000000000 }
+			set_variable = { name = tl_opium_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1093 has_variable = tl_opium_ape var:tl_opium_ape >= 2000000000 var:tl_opium_ape < 24000000000 }
@@ -28018,6 +29407,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:opium level = max_subventions }
 			}
 			change_variable = { name = tl_opium_ape add = 100000000000 }
+			set_variable = { name = tl_opium_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1094 has_variable = tl_automobiles_api var:tl_automobiles_api >= 2000000000 var:tl_automobiles_api < 24000000000 }
@@ -28051,6 +29441,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:automobiles level = max_subventions }
 			}
 			change_variable = { name = tl_automobiles_api add = 100000000000 }
+			set_variable = { name = tl_automobiles_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1095 has_variable = tl_automobiles_ape var:tl_automobiles_ape >= 2000000000 var:tl_automobiles_ape < 24000000000 }
@@ -28084,6 +29475,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:automobiles level = max_subventions }
 			}
 			change_variable = { name = tl_automobiles_ape add = 100000000000 }
+			set_variable = { name = tl_automobiles_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1096 has_variable = tl_telephones_api var:tl_telephones_api >= 2000000000 var:tl_telephones_api < 24000000000 }
@@ -28117,6 +29509,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:telephones level = max_subventions }
 			}
 			change_variable = { name = tl_telephones_api add = 100000000000 }
+			set_variable = { name = tl_telephones_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1097 has_variable = tl_telephones_ape var:tl_telephones_ape >= 2000000000 var:tl_telephones_ape < 24000000000 }
@@ -28150,6 +29543,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:telephones level = max_subventions }
 			}
 			change_variable = { name = tl_telephones_ape add = 100000000000 }
+			set_variable = { name = tl_telephones_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1098 has_variable = tl_radios_api var:tl_radios_api >= 2000000000 var:tl_radios_api < 24000000000 }
@@ -28183,6 +29577,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:radios level = max_subventions }
 			}
 			change_variable = { name = tl_radios_api add = 100000000000 }
+			set_variable = { name = tl_radios_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1099 has_variable = tl_radios_ape var:tl_radios_ape >= 2000000000 var:tl_radios_ape < 24000000000 }
@@ -28216,6 +29611,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:radios level = max_subventions }
 			}
 			change_variable = { name = tl_radios_ape add = 100000000000 }
+			set_variable = { name = tl_radios_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1100 has_variable = tl_luxury_clothes_api var:tl_luxury_clothes_api >= 2000000000 var:tl_luxury_clothes_api < 24000000000 }
@@ -28249,6 +29645,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:luxury_clothes level = max_subventions }
 			}
 			change_variable = { name = tl_luxury_clothes_api add = 100000000000 }
+			set_variable = { name = tl_luxury_clothes_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1101 has_variable = tl_luxury_clothes_ape var:tl_luxury_clothes_ape >= 2000000000 var:tl_luxury_clothes_ape < 24000000000 }
@@ -28282,6 +29679,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:luxury_clothes level = max_subventions }
 			}
 			change_variable = { name = tl_luxury_clothes_ape add = 100000000000 }
+			set_variable = { name = tl_luxury_clothes_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1102 has_variable = tl_luxury_furniture_api var:tl_luxury_furniture_api >= 2000000000 var:tl_luxury_furniture_api < 24000000000 }
@@ -28315,6 +29713,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:luxury_furniture level = max_subventions }
 			}
 			change_variable = { name = tl_luxury_furniture_api add = 100000000000 }
+			set_variable = { name = tl_luxury_furniture_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1103 has_variable = tl_luxury_furniture_ape var:tl_luxury_furniture_ape >= 2000000000 var:tl_luxury_furniture_ape < 24000000000 }
@@ -28348,6 +29747,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:luxury_furniture level = max_subventions }
 			}
 			change_variable = { name = tl_luxury_furniture_ape add = 100000000000 }
+			set_variable = { name = tl_luxury_furniture_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1104 has_variable = tl_gold_api var:tl_gold_api >= 2000000000 var:tl_gold_api < 24000000000 }
@@ -28381,6 +29781,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:gold level = max_subventions }
 			}
 			change_variable = { name = tl_gold_api add = 100000000000 }
+			set_variable = { name = tl_gold_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1105 has_variable = tl_gold_ape var:tl_gold_ape >= 2000000000 var:tl_gold_ape < 24000000000 }
@@ -28414,6 +29815,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:gold level = max_subventions }
 			}
 			change_variable = { name = tl_gold_ape add = 100000000000 }
+			set_variable = { name = tl_gold_abe value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1106 has_variable = tl_fine_art_api var:tl_fine_art_api >= 2000000000 var:tl_fine_art_api < 24000000000 }
@@ -28447,6 +29849,7 @@ tl_settings_apply = {
 				set_import_tariff_level = { goods = g:fine_art level = max_subventions }
 			}
 			change_variable = { name = tl_fine_art_api add = 100000000000 }
+			set_variable = { name = tl_fine_art_abi value = var:tl_int_dir }
 		}
 		if = {
 			limit = { var:tl_int_lvl = 1107 has_variable = tl_fine_art_ape var:tl_fine_art_ape >= 2000000000 var:tl_fine_art_ape < 24000000000 }
@@ -28480,6 +29883,7 @@ tl_settings_apply = {
 				set_export_tariff_level = { goods = g:fine_art level = max_subventions }
 			}
 			change_variable = { name = tl_fine_art_ape add = 100000000000 }
+			set_variable = { name = tl_fine_art_abe value = var:tl_int_dir }
 		}
 	}
 }
