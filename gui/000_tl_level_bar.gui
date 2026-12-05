@@ -160,25 +160,25 @@ types tl_level_bar_types
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/clock.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3'))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3'))]"
 				tooltip = "tl_tt_e"
 			}
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/upgrade_arrow.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)1'))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)1'))]"
 				tooltip = "tl_tt_e"
 			}
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/trend_up.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)2'))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)2'))]"
 				tooltip = "tl_tt_e"
 			}
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)1')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)2')), Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')))))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)1')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)2')), Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')))))]"
 				tooltip = "tl_tt_e"
 			}
 		}
@@ -212,7 +212,7 @@ types tl_level_bar_types
 					alwaystransparent = yes
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)0')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
+					visible = "[And(And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)0')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
 				}
 			}
 		}
@@ -241,7 +241,7 @@ types tl_level_bar_types
 					alwaystransparent = yes
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)1')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
+					visible = "[And(And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)1')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
 				}
 			}
 		}
@@ -270,7 +270,7 @@ types tl_level_bar_types
 					alwaystransparent = yes
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)2')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
+					visible = "[And(And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)2')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
 				}
 			}
 		}
@@ -299,7 +299,7 @@ types tl_level_bar_types
 					alwaystransparent = yes
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)3')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
+					visible = "[And(And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)3')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
 				}
 			}
 		}
@@ -328,7 +328,7 @@ types tl_level_bar_types
 					alwaystransparent = yes
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)4')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
+					visible = "[And(And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)4')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
 				}
 			}
 		}
@@ -357,7 +357,7 @@ types tl_level_bar_types
 					alwaystransparent = yes
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)5')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
+					visible = "[And(And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)5')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
 				}
 			}
 		}
@@ -387,7 +387,7 @@ types tl_level_bar_types
 					alwaystransparent = yes
 					texture = "gfx/interface/backgrounds/white.dds"
 					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)6')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
+					visible = "[And(And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf19'), '(CFixedPoint)6')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetImportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
 				}
 			}
 		}
@@ -398,25 +398,25 @@ types tl_level_bar_types
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/clock.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3'))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3'))]"
 				tooltip = "tl_tt_i"
 			}
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/upgrade_arrow.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)1'))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)1'))]"
 				tooltip = "tl_tt_i"
 			}
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/trend_up.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)2'))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)2'))]"
 				tooltip = "tl_tt_i"
 			}
 			icon = {
 				size = { 14 14 }
 				texture = "gfx/interface/icons/generic_icons/checkmark.dds"
-				visible = "[And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)1')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)2')), Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')))))]"
+				visible = "[And(And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)1')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)2')), Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf29'), '(CFixedPoint)3')))))]"
 				tooltip = "tl_tt_i"
 			}
 		}

@@ -236,8 +236,18 @@ flowcontainer = {
 
 	divider_clean = {}
 
+	textbox = {
+		visible = "[And(JournalEntry.GetCountry.MakeScope.Var('tl_off').IsSet, Or(Or(Or(Not(GetVariableSystem.Exists('tl_tab')), GetVariableSystem.HasValue('tl_tab', 'try')), GetVariableSystem.HasValue('tl_tab', 'trap')), GetVariableSystem.HasValue('tl_tab', 'fine')))]"
+		minimumsize = { 488 -1 }
+		maximumsize = { 488 -1 }
+		multiline = yes
+		autoresize = yes
+		align = left|nobaseline
+		fontsize = 19
+		raw_text = "#grey Trade Lab is off. Turn it on in Settings.#!"
+	}
 	flowcontainer = {
-		visible = "[And(And(And(JournalEntry.GetCountry.MakeScope.Var('tl_adv_m').IsSet, JournalEntry.GetCountry.MakeScope.Var('tl_v2_on').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('tl_not_owner').IsSet)), Or(Or(Not(GetVariableSystem.Exists('tl_tab')), GetVariableSystem.HasValue('tl_tab', 'try')), GetVariableSystem.HasValue('tl_tab', 'trap')))]"
+		visible = "[And(And(And(And(JournalEntry.GetCountry.MakeScope.Var('tl_adv_m').IsSet, JournalEntry.GetCountry.MakeScope.Var('tl_v2_on').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('tl_not_owner').IsSet)), Not(JournalEntry.GetCountry.MakeScope.Var('tl_off').IsSet)), Or(Or(Not(GetVariableSystem.Exists('tl_tab')), GetVariableSystem.HasValue('tl_tab', 'try')), GetVariableSystem.HasValue('tl_tab', 'trap')))]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 4
@@ -41942,7 +41952,7 @@ flowcontainer = {
 		}
 	}
 	flowcontainer = {
-		visible = "[And(And(And(JournalEntry.GetCountry.MakeScope.Var('tl_adv_m').IsSet, JournalEntry.GetCountry.MakeScope.Var('tl_v2_on').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('tl_not_owner').IsSet)), GetVariableSystem.HasValue('tl_tab', 'fine'))]"
+		visible = "[And(And(And(And(JournalEntry.GetCountry.MakeScope.Var('tl_adv_m').IsSet, JournalEntry.GetCountry.MakeScope.Var('tl_v2_on').IsSet), Not(JournalEntry.GetCountry.MakeScope.Var('tl_not_owner').IsSet)), Not(JournalEntry.GetCountry.MakeScope.Var('tl_off').IsSet)), GetVariableSystem.HasValue('tl_tab', 'fine'))]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 4
@@ -68168,7 +68178,7 @@ flowcontainer = {
 			spacing = 1
 	
 		tl_row = {
-			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.9 14:20" }
+			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.10 14:35" }
 		}
 		tl_row = {
 			blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }

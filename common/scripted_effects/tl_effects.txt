@@ -25727,7 +25727,7 @@ tl_settings_apply = {
 		clear_variable_list = tl_au_klist
 	}
 	if = {
-		limit = { var:tl_int_lvl >= 1000 }
+		limit = { var:tl_int_lvl >= 1000 NOT = { has_variable = tl_off } }
 		if = {
 			limit = { var:tl_int_lvl = 1000 has_variable = tl_ammunition_api var:tl_ammunition_api >= 2000000000 var:tl_ammunition_api < 24000000000 }
 			set_variable = { name = tl_int_dir value = { value = var:tl_ammunition_api subtract = { value = var:tl_ammunition_api divide = 1000000000 floor = yes multiply = 1000000000 } modulo = 10 } }
