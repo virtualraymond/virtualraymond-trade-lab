@@ -49135,7 +49135,7 @@ flowcontainer = {
 			autoresize = yes
 			align = left|nobaseline
 			fontsize = 19
-			raw_text = "Automatic changes: [Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)64'))), 'On (at most one a week, Saves money now cards only for now). Press Off to stop.', Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)16'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32'))), 'Rehearsal (shows what it would do, changes nothing)', 'Off'))]"
+			raw_text = "Automatic changes: [Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)64'))), 'On (at most one a week, including experiments). Press Off to stop.', Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)16'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32'))), 'Rehearsal (shows what it would do, changes nothing)', 'Off'))]"
 		}
 		textbox = {
 			visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_au_killed').IsSet]"
@@ -49169,7 +49169,7 @@ flowcontainer = {
 				blockoverride "chip_font" { fontsize = 18 }
 				blockoverride "chip_size" { size = { 110 34 } }
 				blockoverride "chip_click" { onclick = "[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)9')).End)]" }
-				blockoverride "chip_tip" { raw_tooltip = "At most one change a week: an import change marked Saves money now, with Net of 0 or more, on a good not changed in the last 26 weeks. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check." }
+				blockoverride "chip_tip" { raw_tooltip = "At most one change a week: an import change marked Saves money now, or a test worth trying, with Net of 0 or more, on a good not changed in the last 26 weeks. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check." }
 				blockoverride "chip_text" { raw_text = "Live" }
 				blockoverride "chip_hl" { visible = "[And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)64')))]" }
 			}
@@ -49190,7 +49190,7 @@ flowcontainer = {
 			spacing = 1
 	
 		tl_row = {
-			blockoverride "row_text" { raw_text = "Trade Lab S3 3.12.2 19:00" }
+			blockoverride "row_text" { raw_text = "Trade Lab S3 3.12.3 19:30" }
 		}
 		tl_row = {
 			blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }
