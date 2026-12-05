@@ -287,7 +287,12 @@ def mean_or_none(xs: Sequence[Optional[float]]) -> Optional[float]:
 #  SR12 other effects evaluated at the central x* (x = 0 when n0 >= 0 or x* does not exist).
 #  SR13 no hubs at all -> unlikely.
 #  SR14 required-response candidates need x*_pess to exist for Test (also for the untraded n0 = 0 case).
-ORACLE_VERSION = "1.2"
+#  SR15 (Stage 3, v1.3) settle point: a step toward subsidy (s = +1) with best-hub revenue > 0 lets trade grow until the
+#       trader's revenue per unit is zero (the home price has moved by the whole revenue); y_s is that volume change,
+#       net_s the central net there. Hub headroom does NOT cap y_s (a full route is a queue: a better trade displaces
+#       a weaker one - Raymond, 5 Dec 2026). A required response whose central x* exceeds y_s can never be reached -> Avoid.
+#  SR16 ranking score inside one good x direction (all levels are candidates): net_s when y_s exists, else n0.
+ORACLE_VERSION = "1.3"
 ORACLE_DATE = "2026-12-04"
 
 # Integer codes (document identical copies in tl_cases.json "meta").
@@ -338,9 +343,12 @@ def price_after(P: float, P0: float, B: float, S: float, y: float, direction: st
     return P + P0 * (f1 - f0)
 
 
-def g_interval(G1: float, Gc: float, G_mid: float):
+def g_interval(G1: float, Gc: float, G_mid: float, g_con: int = 0):
     """design 2.7: G_lo = 0.9 G1, G_mid = G (S1 value), G_hi = 1.1 G1 + Gc."""
-    return (G_LO_FACTOR * G1, G_mid, G_HI_FACTOR * G1 + Gc)
+    # SR17 (Stage 3, v1.3): when the construction split is reliable (g_con = 1: scan quality q2, the government's share of construction
+    # was measured), the cautious G keeps that construction part: G_lo = 0.9 G. Before, G_lo dropped ALL construction buying, so no
+    # construction good (iron, tools, wood ...) could ever pass the pessimistic corner (Mexico 1839: iron G1 4, G 205, share 1.0).
+    return (G_LO_FACTOR * (G_mid if g_con else G1), G_mid, G_HI_FACTOR * G1 + Gc)
 
 
 # ---------------------------------------------------------------------------
@@ -354,6 +362,26 @@ def net_y(P0: float, B: float, S: float, V0: float, r0: float, r1: float, k: flo
     f0 = f_dev(B, S)
     f1 = f_dev(B, S + y) if direction == "i" else f_dev(B + y, S)
     return G * m * P0 * (f0 - f1) + k * P0 * (r1 * (V0 + y) - r0 * V0)
+
+
+def g_norm(fix: float, M: float) -> float:
+    """normalised g(M) of the moving side (the IR's gn): f = 0.75 * sgn * g, sgn +1 imports / -1 exports."""
+    if M <= 0.5 * fix:
+        return 1.0
+    if M < fix:
+        return (fix - M) / M
+    if M < 2.0 * fix:
+        return (fix - M) / fix
+    return -1.0
+
+
+def settle_volume(P0: float, B: float, S: float, direction: str, rev: float) -> float:
+    """SR15: volume change y_s >= 0 on the moving side at which the home price has moved by `rev` (trader revenue -> 0).
+    Imports add sell orders (price falls), exports add buy orders (price rises); both lower g by rev / (0.75 P0)."""
+    fix, M0 = (B, S) if direction == "i" else (S, B)
+    g1 = max(g_norm(fix, M0) - rev / (0.75 * P0), -1.0)
+    M1 = fix / (1.0 + g1) if g1 >= 0 else fix * (1.0 - g1)
+    return max(M1 - M0, 0.0)
 
 
 def n0_certain(P0: float, V0: float, r0: float, r1: float, k: float) -> float:
@@ -665,7 +693,7 @@ BASE_INPUTS = dict(
     valid=1, owner=1, muted=0, shortage=0.0, tq=7.0, share=0.0,
     production=20000.0, consumption=18000.0, sep=0.95, a=0.5, u=1.0,
     hubs=[dict(px=26.0, headroom=3000.0, full=0)],
-    rates_known=1, g_q=2, scan_weeks=0, income=400000.0, raise_on=0)
+    rates_known=1, g_q=2, scan_weeks=0, income=400000.0, raise_on=0, g_con=0)
 
 
 def mk(**over) -> Dict:
@@ -679,7 +707,7 @@ def evaluate(inp: Dict) -> Dict:
     c = mk(**inp)
     P0, B, S, V0, r0, r1, k = c["P0"], c["B"], c["S"], c["V0"], c["r0"], c["r1"], c["k"]
     s, direction = c["s"], c["direction"]
-    G_lo, G_mid, G_hi = g_interval(c["G1"], c["Gc"], c["G"])
+    G_lo, G_mid, G_hi = g_interval(c["G1"], c["Gc"], c["G"], c["g_con"])
     out: Dict = dict(G_lo=G_lo, G_hi=G_hi, k=k)
     # --- Unknown (2.9 item 1) ---
     unknown = []
@@ -696,7 +724,7 @@ def evaluate(inp: Dict) -> Dict:
     mode = "req" if (n0 < 0 or (V0 == 0 and s > 0)) else "tol"
     out["mode"] = mode
     out.update(x_c=None, x_p=None, outcome=None, worst=n0, dprice_pp=None,
-               prod_rev=None, buyer_cost=None, d1=None, rev_best=None, uncal=None)
+               prod_rev=None, buyer_cost=None, d1=None, rev_best=None, uncal=None, y_s=None, net_s=None)
     plaus = dict(plaus=PL_NA, amb=False, d1=None, rev_best=None, uncal=None)
     if not (B <= 0 or S <= 0):
         corners = [(g, m) for g in (G_lo, G_hi) for m in CORNER_M]
@@ -728,6 +756,9 @@ def evaluate(inp: Dict) -> Dict:
         out["buyer_cost"] = (c["consumption"] - G_mid) * dP
         plaus = plausibility(c, n0, mode, x_p)
         out["d1"], out["rev_best"], out["uncal"] = plaus["d1"], plaus["rev_best"], plaus["uncal"]
+        if s > 0 and plaus["rev_best"] is not None and plaus["rev_best"] > 0:      # SR15
+            out["y_s"] = settle_volume(P0, B, S, direction, plaus["rev_best"])
+            out["net_s"] = net_y(P0, B, S, V0, r0, r1, k, G_mid, 1.0, direction, out["y_s"])
     out["worst_pct_income"] = (abs(out["worst"]) / c["income"]) if c["income"] > 0 else None
     # --- Blocked (2.9 item 2) ---
     blocked = []
@@ -771,12 +802,16 @@ def evaluate(inp: Dict) -> Dict:
                 posture, reason = POSTURE_AVOID, "trade shrinks"
         else:   # mode 'req' (n0 < 0, or untraded Try with n0 = 0)
             if x_ok and pl in (PL_LIKELY, PL_POSSIBLE):
-                posture = POSTURE_TEST
+                if out["y_s"] is not None and out["x_c"] is not None and out["x_c"] > out["y_s"]:
+                    posture, reason = POSTURE_AVOID, "cannot grow enough"      # SR15
+                else:
+                    posture = POSTURE_TEST
             else:
                 posture = POSTURE_AVOID
                 reason = "never pays" if not x_ok else "implausible response"
     out.update(posture=posture, plaus=pl, code=posture * 10 + pl, reason=reason)
     out["amb"] = int(bool(plaus["amb"]))
+    out["score"] = out["net_s"] if out["y_s"] is not None else n0                  # SR16
     return out
 
 
@@ -876,12 +911,12 @@ def H(px: float, headroom: float = 3000.0, full: int = 0) -> List[Dict]:
     return [dict(px=px, headroom=headroom, full=full)]
 
 
-MONEY_KEYS = ("n0", "worst", "rev_best", "d1", "G_lo", "G_hi", "k")
-VOLUME_KEYS = ("x_c", "x_p")
+MONEY_KEYS = ("n0", "worst", "rev_best", "d1", "G_lo", "G_hi", "k", "net_s")
+VOLUME_KEYS = ("x_c", "x_p", "y_s")
 CODE_KEYS = ("code", "posture", "plaus", "mode", "outcome", "recommendable", "rev_step")
 PP_KEYS = ("dprice_pp",)
 CAND_KEYS = ["code", "posture", "plaus", "mode", "outcome", "recommendable", "rev_step",
-             "n0", "x_c", "x_p", "worst", "dprice_pp", "d1", "rev_best", "G_lo", "G_hi", "k"]
+             "n0", "x_c", "x_p", "worst", "dprice_pp", "d1", "rev_best", "G_lo", "G_hi", "k", "y_s", "net_s"]
 TOL_RULES = {"money": "max(0.5, 0.001*|expected|)", "volume": "max(0.5, 0.001*|expected|)",
              "pp": "0.01", "codes": "exact"}
 
@@ -957,6 +992,15 @@ def build_cases() -> List[Dict]:
     cand("S2-014-untraded-try", "V0 = 0 (untraded): n0 = 0, x* in absolute units, never Go (possible at best) -> Test",
          expect=dict(n0=(0.0, 0.01), mode="req", code=32),
          V0=0.0, G1=18000.0, Gc=1500.0, G=20000.0, hubs=H(24.0))
+    # Stage 3: construction goods (SR17) and the settle point (SR15). Mexico May 1839 iron: P 70 (ceiling), hub 70, G1 4, G 205.
+    IRON = dict(good="iron", P0=40.0, P=70.0, B=330.0, S=160.0, V0=75.0, r0=0.0, r1=-0.2, k=1.0, G1=4.0, Gc=201.0, G=205.0,
+                tq=5.0, production=85.0, consumption=330.0, sep=0.0, hubs=H(70.0, 1675.0))
+    cand("S3-001-construction-good-reliable", "Reliable construction split (g_con 1): the cautious G keeps construction -> Test",
+         expect=dict(posture=POSTURE_TEST), g_con=1, **IRON)
+    cand("S3-002-construction-good-unreliable", "Same good, split not reliable (g_con 0): G_lo = 0.9 G1 -> never pays -> Avoid",
+         expect=dict(posture=POSTURE_AVOID), g_con=0, **IRON)
+    cand("S3-003-cannot-grow-enough", "Central x* 354 above the settle point 157 (revenue 0.1/unit): Avoid although plausible (code 41)",
+         expect=dict(code=41), G1=14400.0, Gc=1500.0, G=16000.0, sep=0.0, hubs=H(36.65))
     cand("S2-015-untraded-never-go", "V0 = 0 Cut-type step on untraded good with n0 = 0: never Go",
          expect=dict(posture=POSTURE_TEST),
          verb=VERB_CUT, V0=0.0, r0=0.125, r1=0.0, s=1, hubs=H(18.0))   # S2 2.3: was r0 = r1 = 0, which is now 'no fiscal effect'
@@ -1329,7 +1373,7 @@ def run_v12_tests() -> int:
         # Independent cross-check of every solver number against the bisection reference.
         if cs["type"] == "candidate" and (got["x_c"] is not None or got["x_p"] is not None):
             c = mk(**cs["inputs"])
-            Gl, Gm, Gh = g_interval(c["G1"], c["Gc"], c["G"])
+            Gl, Gm, Gh = g_interval(c["G1"], c["Gc"], c["G"], c["g_con"])
             base = dict(P0=c["P0"], B=c["B"], S=c["S"], V0=c["V0"], r0=c["r0"], r1=c["r1"], k=c["k"],
                         direction=c["direction"], s=c["s"], mode=got["mode"])
             ref_c = breakeven_bisect(G=Gm, m=1.0, **base)
