@@ -77,7 +77,7 @@ flowcontainer = {
 	divider_clean = {}
 
 	tl_row = {
-		blockoverride "row_text" { raw_text = "Trade Lab S2 2.1.1 15:43" }
+		blockoverride "row_text" { raw_text = "Trade Lab S2 2.2 16:03" }
 	}
 	tl_row = {
 		blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }
@@ -108,12 +108,12 @@ flowcontainer = {
 	}
 	tl_row = {
 		blockoverride "row_visible" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_scan_share').IsSet]" }
-		blockoverride "row_tip" { raw_tooltip = "Estimated: share of construction-sector consumption attributed to government construction, from the budget total (GetConstructionGoodsExpenses) over the sampled consumption." }
+		blockoverride "row_tip" { raw_tooltip = "Government share of construction goods expenses: GetGovernmentConstructionGoodsExpenses / (government + private), bridged from the game UI. Falls back to the old estimate (GetConstructionGoodsExpenses over the sampled construction-sector consumption, capped at 100%) when the split is unavailable." }
 		blockoverride "row_text" { raw_text = "Construction share: [JournalEntry.GetCountry.MakeScope.Var('tl_scan_share').GetValue|%0]" }
 	}
 	tl_row = {
 		blockoverride "row_visible" { visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('tl_scan_share').IsSet)]" }
-		blockoverride "row_tip" { raw_tooltip = "Estimated: share of construction-sector consumption attributed to government construction, from the budget total (GetConstructionGoodsExpenses) over the sampled consumption." }
+		blockoverride "row_tip" { raw_tooltip = "Government share of construction goods expenses: GetGovernmentConstructionGoodsExpenses / (government + private), bridged from the game UI. Falls back to the old estimate (GetConstructionGoodsExpenses over the sampled construction-sector consumption, capped at 100%) when the split is unavailable." }
 		blockoverride "row_text" { raw_text = "Construction share: —" }
 	}
 	tl_row = {
