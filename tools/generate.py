@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.6 13:00"
+BUILD = "S3 3.14.7 13:30"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -43,6 +43,10 @@ SUFFIX = ["Max", "High", "Low", "None", "SubventionsLow", "SubventionsHigh", "Su
 LAWS = "law_mercantilism law_protectionism law_free_trade law_isolationism law_canton_system law_sakoku".split()
 # S3 3.12.1 (Japan bug B1): law_canton_system and law_sakoku have parent = law_isolationism, so has_law_or_variant on
 # isolationism is true for them too: test the variants first, isolationism last (indexes unchanged)
+# S3 3.14.7 (Qing error.log, every week): has_law_or_variant refuses a variant ("Given law is a variant, we expect the parent");
+# vanilla tests canton_system / sakoku with has_law, so the variants use has_law and the parents keep has_law_or_variant
+def law_trig(lw):
+    return "has_law" if lw in ("law_canton_system", "law_sakoku") else "has_law_or_variant"
 LAW_TEST = sorted(enumerate(LAWS), key=lambda t: t[1] == "law_isolationism")
 
 def gread(rel):
@@ -338,7 +342,7 @@ def owner_law_chain(w):
     w.o("scope:tl_own")
     for k, (i, lw) in enumerate(LAW_TEST):
         w.o("if" if k == 0 else "else_if")
-        w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
+        w.l("limit = { %s = law_type:%s }" % (law_trig(lw), lw))
         w.o("ROOT")
         w.l(sv("tl_law", i))
         w.l(sv("tl_rate_ok", 1))
@@ -397,7 +401,7 @@ def gen_week():
     # ---- law + base rates ----
     for k, (i, lw) in enumerate(LAW_TEST):
         w.o("if" if k == 0 else "else_if")
-        w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
+        w.l("limit = { %s = law_type:%s }" % (law_trig(lw), lw))
         w.l(sv("tl_law", i))
         w.l(sv("tl_ownlaw", i))
         w.l(sv("tl_rate_ok", 1))

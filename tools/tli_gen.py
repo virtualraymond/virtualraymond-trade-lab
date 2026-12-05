@@ -32,6 +32,10 @@ LEVELS = ["max_tariffs", "high_tariffs", "low_tariffs", "no_tariffs_or_subventio
 LAWS = "law_mercantilism law_protectionism law_free_trade law_isolationism law_canton_system law_sakoku".split()
 # S3 3.12.1 (Japan bug B1): law_canton_system and law_sakoku have parent = law_isolationism, so has_law_or_variant on
 # isolationism is true for them too: test the variants first, isolationism last (indexes unchanged)
+# S3 3.14.7 (Qing error.log, every week): has_law_or_variant refuses a variant ("Given law is a variant, we expect the parent");
+# vanilla tests canton_system / sakoku with has_law, so the variants use has_law and the parents keep has_law_or_variant
+def law_trig(lw):
+    return "has_law" if lw in ("law_canton_system", "law_sakoku") else "has_law_or_variant"
 LAW_TEST = sorted(enumerate(LAWS), key=lambda t: t[1] == "law_isolationism")
 WEEKS = 26          # tracking window (S3 3.7.0: was 13; final verdict at 26, week 13 is a "so far" read)
 CKPTS = (4, 9, 13)  # S3 3.7.0 checkpoints frozen into the slot (week 26 = the history row's end values)
@@ -222,7 +226,7 @@ def law_chain(w, scope_owner):
     """base import rates of a trade law (Trade Lab owner_law_chain): market-wide tariffs use the market OWNER's law."""
     for k, (i, lw) in enumerate(LAW_TEST):
         w.o("if" if k == 0 else "else_if")
-        w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
+        w.l("limit = { %s = law_type:%s }" % (law_trig(lw), lw))
         w.o("ROOT")
         w.l(sv("tli_law", i))
         w.l(sv("tli_bti", fnum(LAWTAB[lw].get("state_tariff_import_add", 0.0))))
