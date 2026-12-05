@@ -9842,7 +9842,7 @@ tl_week = {
 			}
 			clear_global_variable_list = tl_watch
 			clear_variable_list = tl_watch_p
-			set_variable = { name = tl_rot value = { value = var:tl_wk modulo 4 } }
+			set_variable = { name = tl_rot value = { value = var:tl_wk modulo = 4 } }
 			set_variable = { name = tl_nheavy value = 0 }
 			# ---- ammunition
 			if = {
@@ -24633,10 +24633,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.11 15:05 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.12 15:25 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.11 15:05 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.12 15:25 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0]"
 		}
 		tli_week = yes
 		if = {
@@ -24716,7 +24716,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.11 15:05"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.12 15:25"
 	tl_week = yes
 }
 

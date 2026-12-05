@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.11 15:05"
+BUILD = "S3 3.14.12 15:25"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -468,7 +468,7 @@ def gen_week():
     w.l("clear_variable_list = tl_watch_p")
     # S3 3.14.11 (owner, perf): tl_watch_p = goods READ IN DETAIL this week (HUD bridge + hub phase 2, the heavy GUI work). Every week: government goods,
     # goods the government buys, pins, short goods, goods with a card, goods with an open tracked change, goods never read; the rest in turn (index mod 4).
-    w.l("set_variable = { name = tl_rot value = { value = var:tl_wk modulo 4 } }")
+    w.l("set_variable = { name = tl_rot value = { value = var:tl_wk modulo = 4 } }")
     w.l(sv("tl_nheavy", 0))
     common_names, watched_names = [], []
     for g in ALL:
