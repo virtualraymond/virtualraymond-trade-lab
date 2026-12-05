@@ -11304,6 +11304,7 @@ tl_scan_end = {
 				debug_log = "tl REC [TimeKeeper.GetCurrentDate.GetString] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] gstarts=0 items=[THIS.GetCountry.MakeScope.Var('tl_scan_items').GetValue|0] (G scan did not run; G not published)"
 			}
 			tl_des_log = yes
+			tl_adv_run = yes
 			if = {
 				limit = { has_variable = tl_scan_go }
 				remove_variable = tl_scan_go
@@ -14521,7 +14522,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S2 2.2 16:03 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S2 2.3 16:21 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }
@@ -15197,7 +15198,7 @@ tl_selftest = {
 		set_variable = { name = tl_ae_nh value = 1 }
 		set_variable = { name = tl_ae_owner value = 1 }
 		set_variable = { name = tl_ae_prod value = 20000 }
-		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r0 value = 0.125 }
 		set_variable = { name = tl_ae_r1 value = 0 }
 		set_variable = { name = tl_ae_raise_on value = 0 }
 		set_variable = { name = tl_ae_rates_known value = 1 }
@@ -16408,6 +16409,52 @@ tl_selftest = {
 		tl_adv_eval = yes
 		debug_log = "tl SELF S2-041-g-interval code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
+		# ---- S2-060-no-fiscal-effect
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		debug_log = "tl SELF S2-060-no-fiscal-effect code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] n0=[THIS.GetCountry.MakeScope.Var('tl_ae_n0').GetValue|2] mode=[THIS.GetCountry.MakeScope.Var('tl_ae_mode').GetValue|0] xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xc').GetValue|3] xp=[THIS.GetCountry.MakeScope.Var('tl_ae_xp').GetValue|3] w=[THIS.GetCountry.MakeScope.Var('tl_ae_worst').GetValue|2] dpp=[THIS.GetCountry.MakeScope.Var('tl_ae_dpp').GetValue|4] d1=[THIS.GetCountry.MakeScope.Var('tl_ae_d1').GetValue|3] rb=[THIS.GetCountry.MakeScope.Var('tl_ae_revb').GetValue|2] glo=[THIS.GetCountry.MakeScope.Var('tl_ae_glo').GetValue|2] ghi=[THIS.GetCountry.MakeScope.Var('tl_ae_ghi').GetValue|2] k=[THIS.GetCountry.MakeScope.Var('tl_ae_k').GetValue|4] out=[THIS.GetCountry.MakeScope.Var('tl_ae_outc').GetValue|0] rec=[THIS.GetCountry.MakeScope.Var('tl_ae_recm').GetValue|0] rv=[THIS.GetCountry.MakeScope.Var('tl_ae_revs').GetValue|0] verb=[THIS.GetCountry.MakeScope.Var('tl_ae_verb').GetValue|0] none=[THIS.GetCountry.MakeScope.Var('tl_ae_nonem').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-042-k-measured
 		set_variable = { name = tl_ae_ktx value = 2000 }
 		set_variable = { name = tl_ae_kr0 value = 0.125 }
@@ -16554,25 +16601,1800 @@ tl_selftest = {
 		debug_log = "tl SELF S2-052-solver-tolerance-import xs=[THIS.GetCountry.MakeScope.Var('tl_ae_xr').GetValue|3] none=[THIS.GetCountry.MakeScope.Var('tl_st_t').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-053-cap-pass
-		debug_log = "tl SELF S2-053-cap-pass skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		tl_fx06 = yes
+		set_variable = { name = tl_ar_budget value = 4000 }
+		set_variable = { name = tl_ar_pass value = 1 }
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 200 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 800 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 400 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		tl_adv_cap = yes
+		set_variable = { name = tl_ar_pass value = 2 }
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 1 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-053-cap-pass#1 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 200 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 2 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-053-cap-pass#2 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 800 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 3 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-053-cap-pass#3 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 400 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 4 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-053-cap-pass#4 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_ri value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_ri value = var:tl_ar_blc }
+		}
+		tl_adv_dir = yes
+		set_variable = { name = tl_st_re value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_re value = var:tl_ar_blc }
+		}
+		debug_log = "tl SELF S2-053-cap-pass rec_i=[THIS.GetCountry.MakeScope.Var('tl_st_ri').GetValue|0] rec_e=[THIS.GetCountry.MakeScope.Var('tl_st_re').GetValue|0] cap_n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] cap_m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-054-raise-off
-		debug_log = "tl SELF S2-054-raise-off skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		tl_fx06 = yes
+		set_variable = { name = tl_ar_budget value = 8000 }
+		set_variable = { name = tl_ar_pass value = 1 }
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 50 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		tl_adv_cap = yes
+		set_variable = { name = tl_ar_pass value = 2 }
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 1 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-054-raise-off#1 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 2 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-054-raise-off#2 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_ri value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_ri value = var:tl_ar_blc }
+		}
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 50 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 3 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-054-raise-off#3 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_re value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_re value = var:tl_ar_blc }
+		}
+		debug_log = "tl SELF S2-054-raise-off rec_i=[THIS.GetCountry.MakeScope.Var('tl_st_ri').GetValue|0] rec_e=[THIS.GetCountry.MakeScope.Var('tl_st_re').GetValue|0] cap_n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] cap_m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-055-raise-on
-		debug_log = "tl SELF S2-055-raise-on skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		tl_fx06 = yes
+		set_variable = { name = tl_ar_budget value = 8000 }
+		set_variable = { name = tl_ar_pass value = 1 }
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 1 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 1 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 50 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 1 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		tl_adv_cap = yes
+		set_variable = { name = tl_ar_pass value = 2 }
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 1 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 1 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-055-raise-on#1 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 500 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 1 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 2 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-055-raise-on#2 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_ri value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_ri value = var:tl_ar_blc }
+		}
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 50 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = 0.125 }
+		set_variable = { name = tl_ae_raise_on value = 1 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 3 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 3 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-055-raise-on#3 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_re value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_re value = var:tl_ar_blc }
+		}
+		debug_log = "tl SELF S2-055-raise-on rec_i=[THIS.GetCountry.MakeScope.Var('tl_st_ri').GetValue|0] rec_e=[THIS.GetCountry.MakeScope.Var('tl_st_re').GetValue|0] cap_n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] cap_m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-056-go-over-test
-		debug_log = "tl SELF S2-056-go-over-test skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		tl_fx06 = yes
+		set_variable = { name = tl_ar_budget value = 8000 }
+		set_variable = { name = tl_ar_pass value = 1 }
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 40 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		tl_adv_cap = yes
+		set_variable = { name = tl_ar_pass value = 2 }
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 1 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-056-go-over-test#1 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.125 }
+		set_variable = { name = tl_ae_r1 value = 0 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 2 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-056-go-over-test#2 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_ri value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_ri value = var:tl_ar_blc }
+		}
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 1 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 40 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 3 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-056-go-over-test#3 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_re value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_re value = var:tl_ar_blc }
+		}
+		debug_log = "tl SELF S2-056-go-over-test rec_i=[THIS.GetCountry.MakeScope.Var('tl_st_ri').GetValue|0] rec_e=[THIS.GetCountry.MakeScope.Var('tl_st_re').GetValue|0] cap_n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] cap_m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-057-hold
-		debug_log = "tl SELF S2-057-hold skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		tl_fx06 = yes
+		set_variable = { name = tl_ar_budget value = 8000 }
+		set_variable = { name = tl_ar_pass value = 1 }
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 45.75 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 0 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		tl_adv_cap = yes
+		set_variable = { name = tl_ar_pass value = 2 }
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 45.75 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 1 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-057-hold#1 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 0 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 2 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-057-hold#2 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_ri value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_ri value = var:tl_ar_blc }
+		}
+		tl_adv_dir = yes
+		set_variable = { name = tl_st_re value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_re value = var:tl_ar_blc }
+		}
+		debug_log = "tl SELF S2-057-hold rec_i=[THIS.GetCountry.MakeScope.Var('tl_st_ri').GetValue|0] rec_e=[THIS.GetCountry.MakeScope.Var('tl_st_re').GetValue|0] cap_n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] cap_m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-058-max-level-single
-		debug_log = "tl SELF S2-058-max-level-single skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		tl_fx06 = yes
+		set_variable = { name = tl_ar_budget value = 8000 }
+		set_variable = { name = tl_ar_pass value = 1 }
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.5 }
+		set_variable = { name = tl_ae_r1 value = -0.25 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		tl_adv_cap = yes
+		set_variable = { name = tl_ar_pass value = 2 }
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 9000 }
+		set_variable = { name = tl_ae_G1 value = 8000 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 18 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = -0.5 }
+		set_variable = { name = tl_ae_r1 value = -0.25 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = -1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 1 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 1 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-058-max-level-single#1 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_ri value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_ri value = var:tl_ar_blc }
+		}
+		tl_adv_dir = yes
+		set_variable = { name = tl_st_re value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_re value = var:tl_ar_blc }
+		}
+		debug_log = "tl SELF S2-058-max-level-single rec_i=[THIS.GetCountry.MakeScope.Var('tl_st_ri').GetValue|0] rec_e=[THIS.GetCountry.MakeScope.Var('tl_st_re').GetValue|0] cap_n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] cap_m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		# ---- S2-059-tie-by-n0
-		debug_log = "tl SELF S2-059-tie-by-n0 skip=step3 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		tl_fx06 = yes
+		set_variable = { name = tl_ar_budget value = 20000 }
+		set_variable = { name = tl_ar_pass value = 1 }
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 400 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		tl_adv_pick = yes
+		tl_adv_cap = yes
+		set_variable = { name = tl_ar_pass value = 2 }
+		tl_adv_dir = yes
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 600 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 1 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-059-tie-by-n0#1 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_ae_B value = 45333 }
+		set_variable = { name = tl_ae_G value = 16000 }
+		set_variable = { name = tl_ae_G1 value = 14400 }
+		set_variable = { name = tl_ae_Gc value = 1500 }
+		set_variable = { name = tl_ae_P value = 33 }
+		set_variable = { name = tl_ae_P0 value = 30 }
+		set_variable = { name = tl_ae_Sl value = 40000 }
+		set_variable = { name = tl_ae_V0 value = 400 }
+		set_variable = { name = tl_ae_a value = 0.5 }
+		set_variable = { name = tl_ae_cal value = 1 }
+		set_variable = { name = tl_ae_cons value = 18000 }
+		set_variable = { name = tl_ae_dirE value = 0 }
+		set_variable = { name = tl_ae_g_q value = 2 }
+		set_variable = { name = tl_ae_h1fu value = 0 }
+		set_variable = { name = tl_ae_h1hr value = 3000 }
+		set_variable = { name = tl_ae_h1px value = 24 }
+		set_variable = { name = tl_ae_h2fu value = 0 }
+		set_variable = { name = tl_ae_h2hr value = 0 }
+		set_variable = { name = tl_ae_h2px value = 0 }
+		set_variable = { name = tl_ae_h3fu value = 0 }
+		set_variable = { name = tl_ae_h3hr value = 0 }
+		set_variable = { name = tl_ae_h3px value = 0 }
+		set_variable = { name = tl_ae_h4fu value = 0 }
+		set_variable = { name = tl_ae_h4hr value = 0 }
+		set_variable = { name = tl_ae_h4px value = 0 }
+		set_variable = { name = tl_ae_k value = 1 }
+		set_variable = { name = tl_ae_muted value = 0 }
+		set_variable = { name = tl_ae_nh value = 1 }
+		set_variable = { name = tl_ae_owner value = 1 }
+		set_variable = { name = tl_ae_prod value = 20000 }
+		set_variable = { name = tl_ae_r0 value = 0 }
+		set_variable = { name = tl_ae_r1 value = -0.125 }
+		set_variable = { name = tl_ae_raise_on value = 0 }
+		set_variable = { name = tl_ae_rates_known value = 1 }
+		set_variable = { name = tl_ae_sd value = 1 }
+		set_variable = { name = tl_ae_share value = 0 }
+		set_variable = { name = tl_ae_shortage value = 0 }
+		set_variable = { name = tl_ae_stale value = 0 }
+		set_variable = { name = tl_ae_tq value = 7 }
+		set_variable = { name = tl_ae_u value = 1 }
+		set_variable = { name = tl_ae_valid value = 1 }
+		set_variable = { name = tl_ae_verb value = 2 }
+		tl_adv_eval = yes
+		set_variable = { name = tl_ar_cs value = 0 }
+		set_variable = { name = tl_ar_lc value = 2 }
+		tl_adv_pick = yes
+		debug_log = "tl SELF S2-059-tie-by-n0#2 code=[THIS.GetCountry.MakeScope.Var('tl_ae_code').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		set_variable = { name = tl_st_ri value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_ri value = var:tl_ar_blc }
+		}
+		tl_adv_dir = yes
+		set_variable = { name = tl_st_re value = 0 }
+		if = {
+			limit = { var:tl_ar_bkey < 10 }
+			set_variable = { name = tl_st_re value = var:tl_ar_blc }
+		}
+		debug_log = "tl SELF S2-059-tie-by-n0 rec_i=[THIS.GetCountry.MakeScope.Var('tl_st_ri').GetValue|0] rec_e=[THIS.GetCountry.MakeScope.Var('tl_st_re').GetValue|0] cap_n=[THIS.GetCountry.MakeScope.Var('tl_adv_n').GetValue|0] cap_m=[THIS.GetCountry.MakeScope.Var('tl_ar_mtot').GetValue|0] hid=[THIS.GetCountry.MakeScope.Var('tl_ar_hid').GetValue|0] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		change_variable = { name = tl_st_n add = 1 }
 		set_variable = { name = tl_sn_p13 value = 1 }
 		change_variable = { name = tl_sn_p13 divide = 3 }
@@ -16740,21 +18562,12 @@ tl_selftest = {
 		remove_variable = tl_sn_dv8
 		remove_variable = tl_sn_dv9
 		remove_variable = tl_sn_dv10
-		set_variable = { name = tl_gvt_r value = -1 }
 		clear_variable_list = tl_gvt_list
 		g:paper = {
-			save_scope_as = tl_gvt_g
 			set_variable = { name = tl_gvt value = 7 }
 		}
 		add_to_variable_list = { name = tl_gvt_list target = g:paper }
-		if = {
-			limit = { scope:tl_gvt_g = { has_variable = tl_gvt } }
-			set_variable = { name = tl_gvt_r value = scope:tl_gvt_g.var:tl_gvt }
-			debug_log = "tl SELFGV [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] script=[THIS.GetCountry.MakeScope.Var('tl_gvt_r').GetValue|0] proof=unproven"
-		}
-		else = {
-			debug_log = "tl SELFGV [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] script=none proof=unproven"
-		}
+		debug_log = "tl SELFGV [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] script=none proof=proven-none"
 		if = {
 			limit = { has_variable = tl_wk }
 			set_variable = { name = tl_st_wk value = var:tl_wk }

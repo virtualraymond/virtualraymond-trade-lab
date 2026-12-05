@@ -753,6 +753,10 @@ def evaluate(inp: Dict) -> Dict:
         posture, pl, reason = POSTURE_UNKNOWN, PL_NA, "; ".join(unknown)
     elif blocked:
         posture, pl, reason = POSTURE_BLOCKED, PL_NA, "; ".join(blocked)
+    elif c["r1"] == c["r0"]:
+        # S2 2.3 rule: a step that leaves the rate unchanged (e.g. any tariff step under Free Trade) has no fiscal effect:
+        # never Go/Test, never recommendable (plausibility n/a -> code 40)
+        posture, pl, reason = POSTURE_AVOID, PL_NA, "no fiscal effect"
     else:
         pl = plaus["plaus"]
         x_ok = out["x_p"] is not None
@@ -944,10 +948,10 @@ def build_cases() -> List[Dict]:
          verb=VERB_RAISE, r0=0.0, r1=0.125, s=-1, G1=0.0, Gc=0.0, G=0.0, hubs=H(18.0))
     # 12-13. Free Trade rows
     cand("S2-012-free-trade-cut", "Free Trade: Cut from a tariff level, rates 0 -> n0 = 0, price effect only, pays always",
-         expect=dict(n0=(0.0, 0.01), outcome="pays_always", dprice_pp=(0.0, 0.01)),
+         expect=dict(code=40, n0=(0.0, 0.01), outcome="pays_always", dprice_pp=(0.0, 0.01)),   # S2 2.3: code 40 (no fiscal effect)
          verb=VERB_CUT, r0=0.0, r1=0.0, s=1, hubs=H(18.0))
     cand("S2-013-free-trade-raise", "Free Trade: Raise shows +GBP 0 (n0 = 0); any fall of volume costs (x+ = 0)",
-         expect=dict(n0=(0.0, 0.01), x_p=(0.0, 0.5), mode="tol"),
+         expect=dict(code=40, n0=(0.0, 0.01), x_p=(0.0, 0.5), mode="tol"),   # S2 2.3: code 40 (no fiscal effect)
          verb=VERB_RAISE, r0=0.0, r1=0.0, s=-1, hubs=H(18.0))
     # 14. V0 = 0
     cand("S2-014-untraded-try", "V0 = 0 (untraded): n0 = 0, x* in absolute units, never Go (possible at best) -> Test",
@@ -955,7 +959,7 @@ def build_cases() -> List[Dict]:
          V0=0.0, G1=18000.0, Gc=1500.0, G=20000.0, hubs=H(24.0))
     cand("S2-015-untraded-never-go", "V0 = 0 Cut-type step on untraded good with n0 = 0: never Go",
          expect=dict(posture=POSTURE_TEST),
-         verb=VERB_CUT, V0=0.0, r0=0.0, r1=0.0, s=1, hubs=H(18.0))
+         verb=VERB_CUT, V0=0.0, r0=0.125, r1=0.0, s=1, hubs=H(18.0))   # S2 2.3: was r0 = r1 = 0, which is now 'no fiscal effect'
     # 16. beyond the clamp
     cand("S2-016-beyond-clamp", "S >= 2B: price already at the -75 % floor, extra volume moves no price: pure cost -> never pays, Avoid",
          expect=dict(x_c=None, x_p=None, outcome="never_pays", dprice_pp=(0.0, 0.001), code=42),
@@ -1015,6 +1019,9 @@ def build_cases() -> List[Dict]:
          expect=dict(n0=(-1350.0, 0.01), k=(0.6, 0.001)), k=0.6, hubs=H(24.0))
     cand("S2-041-g-interval", "G interval: G1 8470 -> G_lo 7623, G_hi 1.1*8470 + Gc (tooltip-style numbers)",
          expect=dict(G_lo=(7623.0, 0.01), G_hi=(10817.0, 0.01)), G1=8470.0, Gc=1500.0, G=9000.0, hubs=H(24.0))
+    cand("S2-060-no-fiscal-effect", "Free Trade, import Raise: the tariff step leaves the rate at 0 (r0 = r1 = 0) -> Avoid "
+         "'no fiscal effect' (code 40), never Go/Test, not recommendable",
+         expect=dict(code=40, posture=4, n0=(0.0, 0.01)), verb=VERB_RAISE, r0=0.0, r1=0.0, s=-1, V0=500.0, hubs=H(18.0))
     # k helper
     kcase("S2-042-k-measured", "k = tx/(r0 P0 V0): tx 2000 on 0.125*30*600 = 2250 -> 0.8889",
           dict(k=(0.8889, 0.0005), flag="measured"), tx=2000.0, r0=0.125, P0=30.0, V0=600.0, last_k=None)

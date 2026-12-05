@@ -7,7 +7,7 @@ mentions tl_, trade_lab or one of our file names. Exit code 1 if any error.log l
 import glob, os, re, sys, collections
 
 DEFAULT_LOGS = r"C:\Users\virtu.RAYMONDPC\OneDrive\Documents\Paradox Interactive\Victoria 3\logs"
-TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC GROW GSTART PIN UNPIN MKT-OWNER-CHANGED SELFBEGIN SELFEND SELFNUM SELFGV SELF SCANTOT2 SPLIT HUBS HUB DES".split()
+TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC GROW GSTART PIN UNPIN MKT-OWNER-CHANGED SELFBEGIN SELFEND SELFNUM SELFGV SELF SCANTOT2 SPLIT HUBS HUB DES ADVSUM ADV".split()
 GAME_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 BENIGN_RE = re.compile(r"is set but is never used|is used but is never set|used but never set|set but never used|is never set|is never used")
 
@@ -275,6 +275,53 @@ def des_report(by):
     for l in des[-3:]:
         print("  ", l[:300])
 
+ADV_RE = re.compile(r"^tl ADV (.+?) (\S+) ([ie]) L=(-?\d+) rec=(-?\d+) m:(\S+) (\S+) (\S+) (\S+) (\S+) p:(\S+) (\S+) (\S+) (\S+) (\S+) "
+                    r"G=(\S+)/(\S+)/(\S+) Pw=(\S+) H=(\S+)/(\S+)/(\S+) cap=(\S+)/(\S+) k=(\S+) kf=(\S+) vb=(\d+) pack=(\d+)")
+POSTURE = {0: "Unknown", 1: "Blocked", 2: "Go", 3: "Test", 4: "Avoid"}
+
+def decode_pack(p):
+    """tl_<g>_ap<d>: pack = rec + 10*shown + 100*cm + 10000*cp + 1000000*verb + 10000000*mode (generate.py, Stage 2 step 3)"""
+    p = int(round(p))
+    rec, shown = p % 10, (p // 10) % 10
+    cm, cp = (p // 100) % 100, (p // 10000) % 100
+    verb, mode = (p // 1000000) % 10, (p // 10000000) % 10
+    return dict(rec=None if rec == 7 else rec, shown=None if shown == 7 else shown, cm=cm, cp=cp, verb=verb, mode=mode)
+
+def adv_report(by):
+    """S2 step 3: ADV lines. Acceptance 5.3: no recommendation may sit on a level whose IsValid bit (vb) is 0; the packed result must agree with rec=."""
+    print("\n== Advisor (S2 2.3) ==")
+    adv = by["ADV"]
+    sums = by["ADVSUM"]
+    print("  ADV lines: %d, ADVSUM lines: %d" % (len(adv), len(sums)))
+    for l in sums[-3:]:
+        print("   ", l[:200])
+    viol, recs, bad_pack, n, unparsed = [], 0, [], 0, 0
+    last = {}
+    for l in adv:
+        m = ADV_RE.match(l)
+        if not m:
+            unparsed += 1   # lines cut by the log capture (partial write)
+            continue
+        n += 1
+        date, g, d, L, rec = m.group(1), m.group(2), m.group(3), int(m.group(4)), int(m.group(5))
+        vb, pack = int(m.group(27)), int(m.group(28))
+        dec = decode_pack(pack)
+        last[(g, d)] = (date, L, rec, m.group(6), m.group(11), dec)
+        if rec >= 0:
+            recs += 1
+            if not (vb >> rec) & 1:
+                viol.append((date, g, d, L, rec, vb))
+        if (dec["rec"] if dec["rec"] is not None else -1) != rec:
+            bad_pack.append((date, g, d, rec, pack))
+    print("  parsed %d; recommendations %d; IsValid violations (rec on a level whose bit is 0): %d; pack/rec mismatches: %d; truncated lines skipped: %d" % (n, recs, len(viol), len(bad_pack), unparsed))
+    for v in viol[:20]:
+        print("   VIOLATION", v)
+    for v in bad_pack[:5]:
+        print("   PACK MISMATCH", v)
+    for (g, d), (date, L, rec, mc, pc, dec) in sorted(last.items())[:12]:
+        print("   last %-12s %s %s L=%d rec=%d m code %s p code %s  pack cm/cp %d/%d" % (g, d, date, L, rec, mc, pc, dec["cm"], dec["cp"]))
+    return len(viol) + len(bad_pack)
+
 def main(logs):
     lfiles = files_by_mtime(logs, ["tl_capture.log", "debug*.log"])  # capture survives log rotation; identical lines de-duplicated
     efiles = files_by_mtime(logs, ["error*.log"])
@@ -295,6 +342,7 @@ def main(logs):
     builds = sorted({" ".join(l.split()[3:6]) for l in weeks})
     print("  builds seen:", builds)
 
+    adv_report(by)
     print("\n== BOOT ==")
     for l in by["BOOT"]:
         print("  ", l[:200])

@@ -9,7 +9,7 @@ precision, rounding mode, range) and SELFGV (goods-scope variable).
 Usage: python tl_selfcheck.py [logs_dir] [--file LOG ...] [--cases tl_cases.json] [-q]
        python tl_selfcheck.py --selftest         (offline: feeds lines produced by the fixed-point simulator, tools/tl_eval_sim.py)
 File discovery as tl_analyze.py: <logs_dir>\\tl_capture.log first (rotation-proof copy), then debug*.log by mtime.
-Exit code 0 = every candidate/solver/k case passed (scorecard cases are skipped: step 3)."""
+Exit code 0 = every candidate/solver/k case passed (scorecards are judged from the cid#k / cid lines of step 3)."""
 import glob, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -149,6 +149,25 @@ def check_k(case, kv):
             ("flag", e["flag"], fl, 0.0 if fl == e["flag"] else float("inf"), 0.0, fl == e["flag"])]
 
 
+def check_scorecard(case, by):
+    """scorecard case: one `cid#k code=` line per candidate (list order) + one `cid rec_i= rec_e= cap_n= cap_m= hid=` line."""
+    import tl_eval_sim as SIM
+    cid = case["id"]
+    want = SIM.scorecard_expect(case)
+    rows = []
+    if cid not in by:
+        return (cid, "FAIL", [("line", None, "no SELF line in this run", float("inf"), 0, False)], None)
+    kv = kvs(by[cid])
+    for k in ("rec_i", "rec_e", "cap_n", "cap_m", "hid"):
+        g = num(kv.get(k, ""))
+        rows.append((k, want[k], g, 0.0 if g == want[k] else float("inf"), 0.0, g == want[k]))
+    for i, w in enumerate(want["codes"], 1):
+        line = by.get("%s#%d" % (cid, i))
+        g = num(kvs(line).get("code", "")) if line else None
+        rows.append(("code#%d" % i, w, g, 0.0 if g == w else float("inf"), 0.0, g == w))
+    return (cid, "PASS" if all(r[5] for r in rows) else "FAIL", rows, by[cid])
+
+
 def check_cases(cases, body):
     by = {}
     for t, rest in body:
@@ -159,8 +178,7 @@ def check_cases(cases, body):
     for c in cases:
         cid, t = c["id"], c["type"]
         if t == "scorecard":
-            ok = cid in by and "skip=step3" in by[cid]
-            results.append((cid, "SKIP" if ok else "FAIL", [] if ok else [("line", None, "missing skip line", float("inf"), 0, False)], by.get(cid)))
+            results.append(check_scorecard(c, by))
             continue
         if cid not in by:
             results.append((cid, "FAIL", [("line", None, "no SELF line in this run", float("inf"), 0, False)], None))
@@ -284,7 +302,7 @@ def report(cases, body, header, quiet=False):
                     print("      %-12s want %s got %s (err %s, tol %s)" % (k, w, g, e, t))
             if raw:
                 print("      line:", raw[:240])
-    print("\nSUMMARY: %d PASS, %d FAIL, %d skipped (scorecard, step 3) of %d cases" % (npass, nfail, nskip, len(results)))
+    print("\nSUMMARY: %d PASS, %d FAIL, %d skipped of %d cases" % (npass, nfail, nskip, len(results)))
     anchor = [r for r in results if r[0] == "S2-001-anchor"]
     if anchor and anchor[0][3]:
         kv = kvs(anchor[0][3])
@@ -370,8 +388,8 @@ def synth_lines(mode, run_id=7, corrupt=False, ladder="ok"):
     L.append("tl SELFNUM February 3, 1934 run=%d part=literals %s" % (run_id, " ".join("u%d=%d" % (i, x if x < 1e14 else 92233720368547) for i, x in enumerate(LIT))))
     L.append("tl SELFNUM February 3, 1934 run=%d part=prod pa=10000000000 pb=2500000000 pc=900000000 pd=961000000 dv7=3333333.33 dv8=33333333.33 dv9=333333333.33 dv10=3333333333.33 rexp=15" % run_id)
     L.append("tl SELFNUM February 3, 1934 run=%d part=summary prec=0.33333 range=15 negdiv=-3.50000" % run_id)
-    L.append("tl SELFGV February 3, 1934 run=%d script=7 proof=unproven" % run_id)
-    L.append("tl SELFEND February 3, 1934 run=%d n=59" % run_id)
+    L.append("tl SELFGV February 3, 1934 run=%d script=none proof=proven-none" % run_id)
+    L.append("tl SELFEND February 3, 1934 run=%d n=60" % run_id)
     return L
 
 
