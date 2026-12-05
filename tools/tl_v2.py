@@ -175,6 +175,53 @@ def forecast_v3(rev1, r1, P0, tq, B, S, fc):
     return lots, "hub full, swap allowed"
 
 
+# ---------------------------------------------------------------------------
+# S3 3.5.1 forecast v3 shrink: imports after a change that gives traders less per unit (toward tariff, or a smaller / no
+# subvention).  Same sources as forecast_v3 above, plus:
+#   keep line: a trade is kept while D >= 25, reduced below                                     (00_ai.txt:1118)
+#   each lot removed raises the trader revenue per unit: the home price rises (sell orders - tq) and the hub import price
+#   falls (world imports - tq, monopoly factor and advantage cancel as in fc_slope)
+#   8 weeks without reduction after an increase (00_ai.txt:1117): NOT modelled (only shifts the first weeks; see the report)
+# Conservative choice when a guard trips (world term unknown: min(I, E) <= tq or no hub price) or the slope is <= 0:
+#   target a tariff or None (r1 >= 0): all lots lost  -> smaller tariff income (r1 > 0) and the larger home price rise (r1 = 0)
+#   target still a subvention (r1 < 0): nothing lost  -> the smaller subsidy-bill saving (the bill is paid on what remains)
+# ---------------------------------------------------------------------------
+FC_KEEP = 25.0        # 00_ai.txt:1118 keep threshold of desirability
+
+
+def fc_shrink_slope(P0, tq, B, S, I, E, pin):
+    """Rise of the import revenue per unit when one lot (tq units) is removed. Returns (slope, world_known).
+    Home: 0.75 P0 (g(B, S') - g(B, S)), S' = max(S - tq, 1). World: pin (1 - wf(I - tq, E) / wf(I, E)) when min(I, E) > tq and pin > 0."""
+    home = BAND * P0 * (g(B, max(S - tq, 1.0)) - g(B, S))
+    if min(I, E) > tq and pin > 0:
+        wf0 = 1.0 + BAND * g(I, E)
+        wf1 = 1.0 + BAND * g(I - tq, E)
+        return home + pin * ((wf0 - wf1) / wf0), True
+    return home, False
+
+
+def shrink_v3(rev1, r1, P0, tq, B, S, V0, fc):
+    """Lots an import loses after the change. Returns (lost lots, all lost?, reason). lots now = V0 / tq (may be fractional)."""
+    tq = tq if tq and tq > 0 else 1.0
+    lots0 = V0 / tq
+    bonus = FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)
+    d1 = rev1 * tq + bonus
+    if d1 >= FC_KEEP:
+        return 0, False, "keeps: desirability %.1f >= 25" % d1
+    sl, wok = fc_shrink_slope(P0, tq, B, S, fc['I'], fc['E'], fc['pin'])
+    if r1 < 0 and (sl <= 0 or not wok):
+        return 0, False, "still subsidised, slope unknown: assume it keeps (smaller saving)"
+    if sl <= 0:
+        return lots0, True, "revenue does not recover: stops"
+    x = (FC_KEEP - d1) / tq / sl
+    if x >= lots0:
+        return lots0, True, "stops"
+    lost = math.ceil(x)
+    if lost >= lots0:
+        return lots0, True, "stops"
+    return lost, False, "shrinks"
+
+
 def ramp_share(week):
     """Expected share of the heading volume reached by a given week (growth):
     0 at week 0, 0.20 at week 1, linear to 0.50 at week 13 (held at 0.50 after)."""
@@ -273,6 +320,11 @@ def classify(inp):
         lots, why = forecast_v3(e1, r1, P0, tq, B, S, fc)
         y = float(lots * tq)
         ex['fc_lots'], ex['fc_why'] = lots, why
+    elif direction == 'i' and D < 0 and fc is not None and traded:
+        # S3 3.5.1 forecast v3 shrink: keep line 25, lots lost until D is back at 25; all lost -> row 4, none -> row 6, else row 7
+        lost, alll, why = shrink_v3(e1, r1, P0, tq, B, S, V0, fc)
+        y = -V0 if alll else -float(lost * tq)
+        ex['fc_lost'], ex['fc_all'], ex['fc_why'] = lost, alll, why
     elif traded:
         # exports, changes toward tariff, and SELFCHK lines of builds before S3 3.5.0 (no fc inputs): v2 heading volume
         y = _round_to_tq(est(B, S, D, P0), tq)
@@ -285,13 +337,14 @@ def classify(inp):
     # row 3
     if traded and e0 < 0:
         return _fmt(out("F", 3, reason="trade exists though traders seem to lose"))
-    # row 4
-    if traded and e1 <= 0:
+    # row 4 (shrink v3: all lots lost; else the old test traders lose money)
+    alive = (not ex['fc_all']) if 'fc_all' in ex else e1 > 0
+    if traded and not alive:
         return _fmt(out("B", 4, central=0.0, lo=0.0, hi=V0))
     # row 5
-    if traded and e1 > 0 and sh > 0:
+    if traded and alive and sh > 0:
         return _fmt(out("C", 5, central=V0, lo=V0, hi=V0 + max(0.5 * B - S, 0.0) + tq))
-    if traded and e1 > 0 and sh == 0:
+    if traded and alive and sh == 0:
         # row 6
         if abs(y) < tq / 2.0:
             return _fmt(out("A", 6, central=V0, lo=V0, hi=V0))
@@ -522,6 +575,13 @@ def money_candidate(c, r1, cl):
     out['reason'] = reason
     out['key'] = out['W'] if vr == V_STRATEGIC else Tc['c']
     return out
+
+
+def import_valid_mask(valid, L, raise_on):
+    """S3 3.5.1 (generate.py v2_glue mirrors it on the vl digits): with "Suggest raising tariffs" off, a tariff level (0, 1, 2) below the
+    current import level is not a candidate, so the best card is chosen among the levels the player wants to see. Display rule (b)
+    in v2_ui_import stays as a safety net and should never fire."""
+    return [v and (raise_on or l >= 3 or l >= L) for l, v in enumerate(valid)]
 
 
 def evaluate_good(inp):
@@ -875,6 +935,48 @@ def _selftest():
         for l, m in r['cands'].items():
             if inp['dir'] == 'i' and m['D'] > 0 and m['row'] in (6, 8, 10):
                 ck("v3 import growth is whole lots", abs(m['y_est'] / inp['tq'] - round(m['y_est'] / inp['tq'])) < 1e-9 and m['y_est'] >= 0)
+
+    # ---- S3 3.5.1 forecast v3 shrink ----
+    FS = dict(I=1000.0, E=1000.0, pin=40.0)
+    sv3 = lambda rev1, r1=0.25, P0=40.0, tq=5.0, B=10000.0, S=10000.0, V0=500.0, **kw: shrink_v3(rev1, r1, P0, tq, B, S, V0, dict(FS, **kw))
+    ck("shrink keep line: D1 exactly 25 holds", sv3(11.25)[:2] == (0, False))          # 56.25 - 6.25 + ... : 11.25 x 5 - 25 x 0.25 = 50 -> holds
+    ck("shrink D1 = 25 exactly", sv3(6.25)[:2] == (0, False) and sv3(6.2)[0] >= 1)      # 31.25 - 6.25 = 25 holds; 6.2 -> 24.75 shrinks
+    x = sv3(4.0)
+    sl = fc_shrink_slope(40.0, 5.0, 10000.0, 10000.0, 1000.0, 1000.0, 40.0)[0]
+    ck("shrink lots = ceil(gap / slope)", x[0] == math.ceil(((25 + 6.25) / 5 - 4.0) / sl) and not x[1], str((x, sl)))
+    ck("shrink: after the lost lots D is back at 25", ((4.0 + x[0] * sl) * 5 - 6.25) >= 25 - 1e-9 and ((4.0 + (x[0] - 1) * sl) * 5 - 6.25) < 25)
+    ck("shrink all lots -> stops", sv3(-50.0, V0=20.0)[1] is True)
+    ck("shrink fractional lots: all lost returns V0 / tq", sv3(-50.0, V0=22.5)[0] == 4.5 and sv3(-50.0, V0=22.5)[1])
+    ck("shrink zero lots", sv3(4.0, V0=0.0)[1] is True)
+    ck("shrink sell <= tq: clamp at 1, no crash", sv3(4.0, S=3.0)[1] in (True, False))
+    ck("shrink flat price zone, tariff target: slope <= 0 -> stops", sv3(4.0, B=10000.0, S=2000.0, I=1.0, E=1.0)[1] is True)
+    ck("shrink flat price zone, subsidy target: keeps (smaller saving)", sv3(-6.0, r1=-0.125, B=10000.0, S=2000.0, I=1.0, E=1.0)[:2] == (0, False))
+    ck("shrink world unknown (I <= tq), subsidy target keeps", sv3(-6.0, r1=-0.125, I=5.0)[:2] == (0, False))
+    ck("shrink world unknown (I <= tq), tariff target: home slope only", sv3(4.0, I=5.0)[0] >= sv3(4.0)[0])
+    ck("shrink slope home part", abs(fc_shrink_slope(40, 5, 10000, 9000, 0, 0, 40)[0] - 0.75 * 40 * (g(10000, 8995) - g(10000, 9000))) < 1e-12)
+    r = classify(dict(base, V0=1600.0, e0=10.0, r1=0.1, fc=dict(FC)))
+    ck("shrink classify: D1 = e1 x tq - 2.5 >= 25 -> row 6 holds", r['row'] == 6 and r['y_est'] == 0 and r['e1'] * 5 - 2.5 >= 25, str(r))
+    r = classify(dict(base, V0=1600.0, e0=3.0, r1=0.25, fc=dict(FC)))
+    ck("shrink classify: row 7 with whole lots", r['row'] == 7 and r['y_est'] < 0 and r['y_est'] % 5 == 0 and r['central'] == 1600 + r['y_est'], str(r))
+    r = classify(dict(base, V0=1600.0, e0=3.0, r1=0.5, B=10000.0, S=2000.0, fc=dict(FC, I=1.0, E=1.0)))
+    ck("shrink classify: stops -> row 4", r['row'] == 4, str(r))
+    r = classify(dict(base, V0=1600.0, e0=-1.0, r1=0.25, fc=dict(FC)))
+    ck("shrink classify: traders lose now -> row 3 as before", r['row'] == 3)
+    r = classify(dict(base, dir='e', V0=1600.0, e0=3.0, r1=0.25, fc=dict(FC)))
+    ck("shrink leaves exports alone", 'fc_all' not in r)
+
+    # ---- S3 3.5.1 UK Aug 30 1839 wood imports (tl SELFCHK): at max subvention the best record was max TARIFF (row 4); with
+    # "Suggest raising tariffs" off display rule (b) hid it and no card was shown. Tariff raises are now not candidates (import_valid_mask). ----
+    wood = dict(dir='i', P0=20.0, mp=19.90865, B=7051.07918, S=7094.05860, V0=1280.0, tq=10.0, L=6, rates=[0.5, 0.25, 0.125, 0.0, -0.125, -0.25, -0.5],
+                valid=[True] * 6 + [False], e0=2.50411, sh=0.0, G=180.0, Gc=360.0, Q=5814.0586, k=1.0, pm=0.25, tr=0.0, mat=41.71592,
+                fc=dict(I=1430.0, E=1000.0, pin=27.40454, hok=1, cap=402.0, capu=402.0, weak=17.2828))
+    r = evaluate_good(wood)
+    ck("wood 1839, raise on: best is a tariff", r['R'] == 51 and r['best']['level'] < 3, str(r['best'] and r['best']['level']))
+    ck("wood 1839: no level stops the trade any more except where all lots go", all(m['row'] in (4, 6, 7) for m in r['cands'].values()))
+    ck("mask: raise off drops tariff levels below now", import_valid_mask([True] * 7, 6, 0) == [False, False, False, True, True, True, True]
+       and import_valid_mask([True] * 7, 1, 0) == [False, True, True, True, True, True, True] and import_valid_mask([True] * 7, 6, 1) == [True] * 7)
+    r = evaluate_good(dict(wood, valid=import_valid_mask(wood['valid'], 6, 0)))
+    ck("wood 1839, raise off: a Saves card at a subsidy step-down / none", r['R'] == 51 and r['best']['level'] in (3, 4, 5) and r['best']['row'] == 7, str(r['R']))
 
     print(f"TL_V2 OK {n[0]} checks")
     return n[0]
