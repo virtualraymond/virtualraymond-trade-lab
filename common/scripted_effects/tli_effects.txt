@@ -5774,7 +5774,7 @@ tli_week = {
 					}
 				}
 				else_if = {
-					limit = { has_law_or_variant = law_type:law_canton_system }
+					limit = { has_law = law_type:law_canton_system }
 					ROOT = {
 						set_variable = { name = tli_law value = 4 }
 						set_variable = { name = tli_bti value = 0.5 }
@@ -5784,7 +5784,7 @@ tli_week = {
 					}
 				}
 				else_if = {
-					limit = { has_law_or_variant = law_type:law_sakoku }
+					limit = { has_law = law_type:law_sakoku }
 					ROOT = {
 						set_variable = { name = tli_law value = 5 }
 						set_variable = { name = tli_bti value = 0.5 }
