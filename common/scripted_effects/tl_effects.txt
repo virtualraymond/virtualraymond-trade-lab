@@ -74843,7 +74843,7 @@ tl_fx35 = {
 			}
 		}
 		if = {
-			limit = { has_variable = tl_au_kret var:tl_wk >= var:tl_au_kret }
+			limit = { has_variable = tl_au_kret }
 			remove_variable = tl_au_kret
 			if = {
 				limit = { has_variable = tl_au_killed }
@@ -82150,16 +82150,7 @@ tl_fx35 = {
 		}
 		if = {
 			limit = { var:tl_au_ks >= 2 }
-			if = {
-				limit = { var:tl_au_md >= 2 }
-				change_variable = { name = tl_set subtract = { value = var:tl_au_md subtract = 1 multiply = 16 } }
-				set_variable = { name = tl_au_md value = 1 }
-				set_variable = { name = tl_au_killed value = 1 }
-				set_variable = { name = tl_au_kret value = { value = var:tl_wk add = 13 } }
-				set_variable = { name = tl_au_ks value = 0 }
-			}
-			else = {
-			}
+			set_variable = { name = tl_au_ks value = 0 }
 		}
 		set_variable = { name = tl_au_bg value = var:tl_au_pg }
 		if = {

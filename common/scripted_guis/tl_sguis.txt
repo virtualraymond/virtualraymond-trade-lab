@@ -2928,6 +2928,9 @@ tl_bridge_good = {
 		set_variable = { name = tl_mkt_np value = scope:np }
 		if = {
 			limit = { scope:g = g:ammunition }
+		}
+		if = {
+			limit = { scope:g = g:ammunition }
 			set_variable = { name = tl_ammunition_mp value = scope:mp }
 			set_variable = { name = tl_ammunition_tx value = scope:tx }
 			set_variable = { name = tl_ammunition_bsh value = scope:bsh }
