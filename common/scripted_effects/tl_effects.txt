@@ -8492,16 +8492,6 @@ tl_week = {
 			set_variable = { name = tl_bse value = 0.5 }
 		}
 		else_if = {
-			limit = { has_law_or_variant = law_type:law_isolationism }
-			set_variable = { name = tl_law value = 3 }
-			set_variable = { name = tl_ownlaw value = 3 }
-			set_variable = { name = tl_rate_ok value = 1 }
-			set_variable = { name = tl_bti value = 0 }
-			set_variable = { name = tl_bte value = 0 }
-			set_variable = { name = tl_bsi value = 0 }
-			set_variable = { name = tl_bse value = 0 }
-		}
-		else_if = {
 			limit = { has_law_or_variant = law_type:law_canton_system }
 			set_variable = { name = tl_law value = 4 }
 			set_variable = { name = tl_ownlaw value = 4 }
@@ -8520,6 +8510,16 @@ tl_week = {
 			set_variable = { name = tl_bte value = 0.5 }
 			set_variable = { name = tl_bsi value = 0.2 }
 			set_variable = { name = tl_bse value = 0.2 }
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_isolationism }
+			set_variable = { name = tl_law value = 3 }
+			set_variable = { name = tl_ownlaw value = 3 }
+			set_variable = { name = tl_rate_ok value = 1 }
+			set_variable = { name = tl_bti value = 0 }
+			set_variable = { name = tl_bte value = 0 }
+			set_variable = { name = tl_bsi value = 0 }
+			set_variable = { name = tl_bse value = 0 }
 		}
 		else = {
 			set_variable = { name = tl_law value = 6 }
@@ -8571,17 +8571,6 @@ tl_week = {
 						}
 					}
 					else_if = {
-						limit = { has_law_or_variant = law_type:law_isolationism }
-						ROOT = {
-							set_variable = { name = tl_law value = 3 }
-							set_variable = { name = tl_rate_ok value = 1 }
-							set_variable = { name = tl_bti value = 0 }
-							set_variable = { name = tl_bte value = 0 }
-							set_variable = { name = tl_bsi value = 0 }
-							set_variable = { name = tl_bse value = 0 }
-						}
-					}
-					else_if = {
 						limit = { has_law_or_variant = law_type:law_canton_system }
 						ROOT = {
 							set_variable = { name = tl_law value = 4 }
@@ -8601,6 +8590,17 @@ tl_week = {
 							set_variable = { name = tl_bte value = 0.5 }
 							set_variable = { name = tl_bsi value = 0.2 }
 							set_variable = { name = tl_bse value = 0.2 }
+						}
+					}
+					else_if = {
+						limit = { has_law_or_variant = law_type:law_isolationism }
+						ROOT = {
+							set_variable = { name = tl_law value = 3 }
+							set_variable = { name = tl_rate_ok value = 1 }
+							set_variable = { name = tl_bti value = 0 }
+							set_variable = { name = tl_bte value = 0 }
+							set_variable = { name = tl_bsi value = 0 }
+							set_variable = { name = tl_bse value = 0 }
 						}
 					}
 					else = {

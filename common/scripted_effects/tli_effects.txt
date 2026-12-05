@@ -5078,16 +5078,6 @@ tli_week = {
 					}
 				}
 				else_if = {
-					limit = { has_law_or_variant = law_type:law_isolationism }
-					ROOT = {
-						set_variable = { name = tli_law value = 3 }
-						set_variable = { name = tli_bti value = 0 }
-						set_variable = { name = tli_bsi value = 0 }
-						set_variable = { name = tli_bte value = 0 }
-						set_variable = { name = tli_bse value = 0 }
-					}
-				}
-				else_if = {
 					limit = { has_law_or_variant = law_type:law_canton_system }
 					ROOT = {
 						set_variable = { name = tli_law value = 4 }
@@ -5105,6 +5095,16 @@ tli_week = {
 						set_variable = { name = tli_bsi value = 0.2 }
 						set_variable = { name = tli_bte value = 0.5 }
 						set_variable = { name = tli_bse value = 0.2 }
+					}
+				}
+				else_if = {
+					limit = { has_law_or_variant = law_type:law_isolationism }
+					ROOT = {
+						set_variable = { name = tli_law value = 3 }
+						set_variable = { name = tli_bti value = 0 }
+						set_variable = { name = tli_bsi value = 0 }
+						set_variable = { name = tli_bte value = 0 }
+						set_variable = { name = tli_bse value = 0 }
 					}
 				}
 				else = {
