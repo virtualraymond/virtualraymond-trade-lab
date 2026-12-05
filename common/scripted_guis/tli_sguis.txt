@@ -1,0 +1,2363 @@
+﻿tli_boot = {
+	scope = country
+	is_shown = { NOT = { has_variable = tli_booted } }
+	effect = {
+		tli_boot = yes
+	}
+}
+
+tli_scan_begin = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = tli_scan_due }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = tli_scan_run }
+						var:tli_scan_run != var:tli_scan_due
+					}
+				}
+				set_variable = { name = tli_scan_run value = var:tli_scan_due }
+				set_variable = { name = tli_scan_gstarts value = 0 }
+				set_variable = { name = tli_scan_items value = 0 }
+				if = {
+					limit = { has_variable = tli_ammunition_ga }
+					remove_variable = tli_ammunition_ga
+				}
+				if = {
+					limit = { has_variable = tli_ammunition_ca }
+					remove_variable = tli_ammunition_ca
+				}
+				if = {
+					limit = { has_variable = tli_small_arms_ga }
+					remove_variable = tli_small_arms_ga
+				}
+				if = {
+					limit = { has_variable = tli_small_arms_ca }
+					remove_variable = tli_small_arms_ca
+				}
+				if = {
+					limit = { has_variable = tli_artillery_ga }
+					remove_variable = tli_artillery_ga
+				}
+				if = {
+					limit = { has_variable = tli_artillery_ca }
+					remove_variable = tli_artillery_ca
+				}
+				if = {
+					limit = { has_variable = tli_tanks_ga }
+					remove_variable = tli_tanks_ga
+				}
+				if = {
+					limit = { has_variable = tli_tanks_ca }
+					remove_variable = tli_tanks_ca
+				}
+				if = {
+					limit = { has_variable = tli_aeroplanes_ga }
+					remove_variable = tli_aeroplanes_ga
+				}
+				if = {
+					limit = { has_variable = tli_aeroplanes_ca }
+					remove_variable = tli_aeroplanes_ca
+				}
+				if = {
+					limit = { has_variable = tli_manowars_ga }
+					remove_variable = tli_manowars_ga
+				}
+				if = {
+					limit = { has_variable = tli_manowars_ca }
+					remove_variable = tli_manowars_ca
+				}
+				if = {
+					limit = { has_variable = tli_ironclads_ga }
+					remove_variable = tli_ironclads_ga
+				}
+				if = {
+					limit = { has_variable = tli_ironclads_ca }
+					remove_variable = tli_ironclads_ca
+				}
+				if = {
+					limit = { has_variable = tli_grain_ga }
+					remove_variable = tli_grain_ga
+				}
+				if = {
+					limit = { has_variable = tli_grain_ca }
+					remove_variable = tli_grain_ca
+				}
+				if = {
+					limit = { has_variable = tli_fish_ga }
+					remove_variable = tli_fish_ga
+				}
+				if = {
+					limit = { has_variable = tli_fish_ca }
+					remove_variable = tli_fish_ca
+				}
+				if = {
+					limit = { has_variable = tli_fabric_ga }
+					remove_variable = tli_fabric_ga
+				}
+				if = {
+					limit = { has_variable = tli_fabric_ca }
+					remove_variable = tli_fabric_ca
+				}
+				if = {
+					limit = { has_variable = tli_wood_ga }
+					remove_variable = tli_wood_ga
+				}
+				if = {
+					limit = { has_variable = tli_wood_ca }
+					remove_variable = tli_wood_ca
+				}
+				if = {
+					limit = { has_variable = tli_groceries_ga }
+					remove_variable = tli_groceries_ga
+				}
+				if = {
+					limit = { has_variable = tli_groceries_ca }
+					remove_variable = tli_groceries_ca
+				}
+				if = {
+					limit = { has_variable = tli_clothes_ga }
+					remove_variable = tli_clothes_ga
+				}
+				if = {
+					limit = { has_variable = tli_clothes_ca }
+					remove_variable = tli_clothes_ca
+				}
+				if = {
+					limit = { has_variable = tli_furniture_ga }
+					remove_variable = tli_furniture_ga
+				}
+				if = {
+					limit = { has_variable = tli_furniture_ca }
+					remove_variable = tli_furniture_ca
+				}
+				if = {
+					limit = { has_variable = tli_paper_ga }
+					remove_variable = tli_paper_ga
+				}
+				if = {
+					limit = { has_variable = tli_paper_ca }
+					remove_variable = tli_paper_ca
+				}
+				if = {
+					limit = { has_variable = tli_merchant_marine_ga }
+					remove_variable = tli_merchant_marine_ga
+				}
+				if = {
+					limit = { has_variable = tli_merchant_marine_ca }
+					remove_variable = tli_merchant_marine_ca
+				}
+				if = {
+					limit = { has_variable = tli_clippers_ga }
+					remove_variable = tli_clippers_ga
+				}
+				if = {
+					limit = { has_variable = tli_clippers_ca }
+					remove_variable = tli_clippers_ca
+				}
+				if = {
+					limit = { has_variable = tli_steamers_ga }
+					remove_variable = tli_steamers_ga
+				}
+				if = {
+					limit = { has_variable = tli_steamers_ca }
+					remove_variable = tli_steamers_ca
+				}
+				if = {
+					limit = { has_variable = tli_silk_ga }
+					remove_variable = tli_silk_ga
+				}
+				if = {
+					limit = { has_variable = tli_silk_ca }
+					remove_variable = tli_silk_ca
+				}
+				if = {
+					limit = { has_variable = tli_dye_ga }
+					remove_variable = tli_dye_ga
+				}
+				if = {
+					limit = { has_variable = tli_dye_ca }
+					remove_variable = tli_dye_ca
+				}
+				if = {
+					limit = { has_variable = tli_sulfur_ga }
+					remove_variable = tli_sulfur_ga
+				}
+				if = {
+					limit = { has_variable = tli_sulfur_ca }
+					remove_variable = tli_sulfur_ca
+				}
+				if = {
+					limit = { has_variable = tli_coal_ga }
+					remove_variable = tli_coal_ga
+				}
+				if = {
+					limit = { has_variable = tli_coal_ca }
+					remove_variable = tli_coal_ca
+				}
+				if = {
+					limit = { has_variable = tli_iron_ga }
+					remove_variable = tli_iron_ga
+				}
+				if = {
+					limit = { has_variable = tli_iron_ca }
+					remove_variable = tli_iron_ca
+				}
+				if = {
+					limit = { has_variable = tli_lead_ga }
+					remove_variable = tli_lead_ga
+				}
+				if = {
+					limit = { has_variable = tli_lead_ca }
+					remove_variable = tli_lead_ca
+				}
+				if = {
+					limit = { has_variable = tli_copper_ga }
+					remove_variable = tli_copper_ga
+				}
+				if = {
+					limit = { has_variable = tli_copper_ca }
+					remove_variable = tli_copper_ca
+				}
+				if = {
+					limit = { has_variable = tli_hardwood_ga }
+					remove_variable = tli_hardwood_ga
+				}
+				if = {
+					limit = { has_variable = tli_hardwood_ca }
+					remove_variable = tli_hardwood_ca
+				}
+				if = {
+					limit = { has_variable = tli_rubber_ga }
+					remove_variable = tli_rubber_ga
+				}
+				if = {
+					limit = { has_variable = tli_rubber_ca }
+					remove_variable = tli_rubber_ca
+				}
+				if = {
+					limit = { has_variable = tli_oil_ga }
+					remove_variable = tli_oil_ga
+				}
+				if = {
+					limit = { has_variable = tli_oil_ca }
+					remove_variable = tli_oil_ca
+				}
+				if = {
+					limit = { has_variable = tli_engines_ga }
+					remove_variable = tli_engines_ga
+				}
+				if = {
+					limit = { has_variable = tli_engines_ca }
+					remove_variable = tli_engines_ca
+				}
+				if = {
+					limit = { has_variable = tli_steel_ga }
+					remove_variable = tli_steel_ga
+				}
+				if = {
+					limit = { has_variable = tli_steel_ca }
+					remove_variable = tli_steel_ca
+				}
+				if = {
+					limit = { has_variable = tli_glass_ga }
+					remove_variable = tli_glass_ga
+				}
+				if = {
+					limit = { has_variable = tli_glass_ca }
+					remove_variable = tli_glass_ca
+				}
+				if = {
+					limit = { has_variable = tli_fertilizer_ga }
+					remove_variable = tli_fertilizer_ga
+				}
+				if = {
+					limit = { has_variable = tli_fertilizer_ca }
+					remove_variable = tli_fertilizer_ca
+				}
+				if = {
+					limit = { has_variable = tli_tools_ga }
+					remove_variable = tli_tools_ga
+				}
+				if = {
+					limit = { has_variable = tli_tools_ca }
+					remove_variable = tli_tools_ca
+				}
+				if = {
+					limit = { has_variable = tli_explosives_ga }
+					remove_variable = tli_explosives_ga
+				}
+				if = {
+					limit = { has_variable = tli_explosives_ca }
+					remove_variable = tli_explosives_ca
+				}
+				if = {
+					limit = { has_variable = tli_porcelain_ga }
+					remove_variable = tli_porcelain_ga
+				}
+				if = {
+					limit = { has_variable = tli_porcelain_ca }
+					remove_variable = tli_porcelain_ca
+				}
+				if = {
+					limit = { has_variable = tli_meat_ga }
+					remove_variable = tli_meat_ga
+				}
+				if = {
+					limit = { has_variable = tli_meat_ca }
+					remove_variable = tli_meat_ca
+				}
+				if = {
+					limit = { has_variable = tli_fruit_ga }
+					remove_variable = tli_fruit_ga
+				}
+				if = {
+					limit = { has_variable = tli_fruit_ca }
+					remove_variable = tli_fruit_ca
+				}
+				if = {
+					limit = { has_variable = tli_liquor_ga }
+					remove_variable = tli_liquor_ga
+				}
+				if = {
+					limit = { has_variable = tli_liquor_ca }
+					remove_variable = tli_liquor_ca
+				}
+				if = {
+					limit = { has_variable = tli_wine_ga }
+					remove_variable = tli_wine_ga
+				}
+				if = {
+					limit = { has_variable = tli_wine_ca }
+					remove_variable = tli_wine_ca
+				}
+				if = {
+					limit = { has_variable = tli_tea_ga }
+					remove_variable = tli_tea_ga
+				}
+				if = {
+					limit = { has_variable = tli_tea_ca }
+					remove_variable = tli_tea_ca
+				}
+				if = {
+					limit = { has_variable = tli_coffee_ga }
+					remove_variable = tli_coffee_ga
+				}
+				if = {
+					limit = { has_variable = tli_coffee_ca }
+					remove_variable = tli_coffee_ca
+				}
+				if = {
+					limit = { has_variable = tli_sugar_ga }
+					remove_variable = tli_sugar_ga
+				}
+				if = {
+					limit = { has_variable = tli_sugar_ca }
+					remove_variable = tli_sugar_ca
+				}
+				if = {
+					limit = { has_variable = tli_tobacco_ga }
+					remove_variable = tli_tobacco_ga
+				}
+				if = {
+					limit = { has_variable = tli_tobacco_ca }
+					remove_variable = tli_tobacco_ca
+				}
+				if = {
+					limit = { has_variable = tli_opium_ga }
+					remove_variable = tli_opium_ga
+				}
+				if = {
+					limit = { has_variable = tli_opium_ca }
+					remove_variable = tli_opium_ca
+				}
+				if = {
+					limit = { has_variable = tli_automobiles_ga }
+					remove_variable = tli_automobiles_ga
+				}
+				if = {
+					limit = { has_variable = tli_automobiles_ca }
+					remove_variable = tli_automobiles_ca
+				}
+				if = {
+					limit = { has_variable = tli_telephones_ga }
+					remove_variable = tli_telephones_ga
+				}
+				if = {
+					limit = { has_variable = tli_telephones_ca }
+					remove_variable = tli_telephones_ca
+				}
+				if = {
+					limit = { has_variable = tli_radios_ga }
+					remove_variable = tli_radios_ga
+				}
+				if = {
+					limit = { has_variable = tli_radios_ca }
+					remove_variable = tli_radios_ca
+				}
+				if = {
+					limit = { has_variable = tli_luxury_clothes_ga }
+					remove_variable = tli_luxury_clothes_ga
+				}
+				if = {
+					limit = { has_variable = tli_luxury_clothes_ca }
+					remove_variable = tli_luxury_clothes_ca
+				}
+				if = {
+					limit = { has_variable = tli_luxury_furniture_ga }
+					remove_variable = tli_luxury_furniture_ga
+				}
+				if = {
+					limit = { has_variable = tli_luxury_furniture_ca }
+					remove_variable = tli_luxury_furniture_ca
+				}
+				if = {
+					limit = { has_variable = tli_fine_art_ga }
+					remove_variable = tli_fine_art_ga
+				}
+				if = {
+					limit = { has_variable = tli_fine_art_ca }
+					remove_variable = tli_fine_art_ca
+				}
+			}
+			set_variable = { name = tli_scan_go value = var:tli_scan_run }
+		}
+	}
+}
+
+tli_scan_gstart = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = tli_scan_go has_variable = tli_scan_due var:tli_scan_go = var:tli_scan_due }
+			change_variable = { name = tli_scan_gstarts add = 1 }
+		}
+	}
+}
+
+tli_g_add = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = tli_scan_go has_variable = tli_scan_due var:tli_scan_go = var:tli_scan_due }
+			if = {
+				limit = {
+					scope:b = {
+						OR = {
+							is_building_type = building_angkor_wat
+							is_building_type = building_army_logistics_center
+							is_building_type = building_barrack
+							is_building_type = building_big_ben
+							is_building_type = building_conscription_center
+							is_building_type = building_cristo_redentor
+							is_building_type = building_eiffel_tower
+							is_building_type = building_estacion_de_madrid_atocha
+							is_building_type = building_forbidden_city
+							is_building_type = building_government_administration
+							is_building_type = building_gran_teatro_de_la_habana
+							is_building_type = building_hagia_sophia
+							is_building_type = building_kaiserforum_1
+							is_building_type = building_kaiserforum_2
+							is_building_type = building_kaiserforum_3
+							is_building_type = building_kaiserforum_4
+							is_building_type = building_kiel_canal
+							is_building_type = building_manila_cathedral_monument
+							is_building_type = building_mosque_of_djenne
+							is_building_type = building_naval_administration
+							is_building_type = building_naval_fortification
+							is_building_type = building_naval_logistics_center
+							is_building_type = building_panama_canal
+							is_building_type = building_pena_palace
+							is_building_type = building_power_bloc_statue
+							is_building_type = building_sagrada_familia_cathedral_1
+							is_building_type = building_sagrada_familia_cathedral_2
+							is_building_type = building_sagrada_familia_cathedral_3
+							is_building_type = building_saint_basils_cathedral
+							is_building_type = building_skyscraper
+							is_building_type = building_statue_of_liberty
+							is_building_type = building_suez_canal
+							is_building_type = building_taj_mahal
+							is_building_type = building_university
+							is_building_type = building_vatican_city
+							is_building_type = building_victoria_terminus
+							is_building_type = building_white_house
+						}
+					}
+				}
+				set_variable = { name = tli_cls value = 1 }
+			}
+			else_if = {
+				limit = { scope:b = { is_building_type = building_construction_sector } }
+				set_variable = { name = tli_cls value = 2 }
+			}
+			else = {
+				set_variable = { name = tli_cls value = 3 }
+			}
+			if = {
+				limit = { var:tli_cls < 3 }
+				if = {
+					limit = { scope:g = g:ammunition }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_ammunition_ga }
+							change_variable = { name = tli_ammunition_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_ammunition_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_ammunition_ca }
+							change_variable = { name = tli_ammunition_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_ammunition_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:small_arms }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_small_arms_ga }
+							change_variable = { name = tli_small_arms_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_small_arms_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_small_arms_ca }
+							change_variable = { name = tli_small_arms_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_small_arms_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:artillery }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_artillery_ga }
+							change_variable = { name = tli_artillery_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_artillery_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_artillery_ca }
+							change_variable = { name = tli_artillery_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_artillery_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:tanks }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_tanks_ga }
+							change_variable = { name = tli_tanks_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tanks_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_tanks_ca }
+							change_variable = { name = tli_tanks_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tanks_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:aeroplanes }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_aeroplanes_ga }
+							change_variable = { name = tli_aeroplanes_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_aeroplanes_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_aeroplanes_ca }
+							change_variable = { name = tli_aeroplanes_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_aeroplanes_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:manowars }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_manowars_ga }
+							change_variable = { name = tli_manowars_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_manowars_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_manowars_ca }
+							change_variable = { name = tli_manowars_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_manowars_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:ironclads }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_ironclads_ga }
+							change_variable = { name = tli_ironclads_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_ironclads_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_ironclads_ca }
+							change_variable = { name = tli_ironclads_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_ironclads_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:grain }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_grain_ga }
+							change_variable = { name = tli_grain_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_grain_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_grain_ca }
+							change_variable = { name = tli_grain_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_grain_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:fish }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_fish_ga }
+							change_variable = { name = tli_fish_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fish_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_fish_ca }
+							change_variable = { name = tli_fish_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fish_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:fabric }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_fabric_ga }
+							change_variable = { name = tli_fabric_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fabric_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_fabric_ca }
+							change_variable = { name = tli_fabric_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fabric_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:wood }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_wood_ga }
+							change_variable = { name = tli_wood_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_wood_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_wood_ca }
+							change_variable = { name = tli_wood_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_wood_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:groceries }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_groceries_ga }
+							change_variable = { name = tli_groceries_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_groceries_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_groceries_ca }
+							change_variable = { name = tli_groceries_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_groceries_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:clothes }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_clothes_ga }
+							change_variable = { name = tli_clothes_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_clothes_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_clothes_ca }
+							change_variable = { name = tli_clothes_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_clothes_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:furniture }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_furniture_ga }
+							change_variable = { name = tli_furniture_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_furniture_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_furniture_ca }
+							change_variable = { name = tli_furniture_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_furniture_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:paper }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_paper_ga }
+							change_variable = { name = tli_paper_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_paper_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_paper_ca }
+							change_variable = { name = tli_paper_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_paper_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:merchant_marine }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_merchant_marine_ga }
+							change_variable = { name = tli_merchant_marine_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_merchant_marine_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_merchant_marine_ca }
+							change_variable = { name = tli_merchant_marine_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_merchant_marine_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:clippers }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_clippers_ga }
+							change_variable = { name = tli_clippers_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_clippers_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_clippers_ca }
+							change_variable = { name = tli_clippers_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_clippers_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:steamers }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_steamers_ga }
+							change_variable = { name = tli_steamers_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_steamers_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_steamers_ca }
+							change_variable = { name = tli_steamers_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_steamers_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:silk }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_silk_ga }
+							change_variable = { name = tli_silk_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_silk_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_silk_ca }
+							change_variable = { name = tli_silk_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_silk_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:dye }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_dye_ga }
+							change_variable = { name = tli_dye_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_dye_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_dye_ca }
+							change_variable = { name = tli_dye_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_dye_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:sulfur }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_sulfur_ga }
+							change_variable = { name = tli_sulfur_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_sulfur_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_sulfur_ca }
+							change_variable = { name = tli_sulfur_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_sulfur_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:coal }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_coal_ga }
+							change_variable = { name = tli_coal_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_coal_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_coal_ca }
+							change_variable = { name = tli_coal_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_coal_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:iron }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_iron_ga }
+							change_variable = { name = tli_iron_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_iron_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_iron_ca }
+							change_variable = { name = tli_iron_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_iron_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:lead }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_lead_ga }
+							change_variable = { name = tli_lead_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_lead_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_lead_ca }
+							change_variable = { name = tli_lead_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_lead_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:copper }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_copper_ga }
+							change_variable = { name = tli_copper_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_copper_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_copper_ca }
+							change_variable = { name = tli_copper_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_copper_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:hardwood }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_hardwood_ga }
+							change_variable = { name = tli_hardwood_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_hardwood_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_hardwood_ca }
+							change_variable = { name = tli_hardwood_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_hardwood_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:rubber }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_rubber_ga }
+							change_variable = { name = tli_rubber_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_rubber_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_rubber_ca }
+							change_variable = { name = tli_rubber_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_rubber_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:oil }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_oil_ga }
+							change_variable = { name = tli_oil_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_oil_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_oil_ca }
+							change_variable = { name = tli_oil_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_oil_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:engines }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_engines_ga }
+							change_variable = { name = tli_engines_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_engines_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_engines_ca }
+							change_variable = { name = tli_engines_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_engines_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:steel }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_steel_ga }
+							change_variable = { name = tli_steel_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_steel_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_steel_ca }
+							change_variable = { name = tli_steel_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_steel_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:glass }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_glass_ga }
+							change_variable = { name = tli_glass_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_glass_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_glass_ca }
+							change_variable = { name = tli_glass_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_glass_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:fertilizer }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_fertilizer_ga }
+							change_variable = { name = tli_fertilizer_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fertilizer_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_fertilizer_ca }
+							change_variable = { name = tli_fertilizer_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fertilizer_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:tools }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_tools_ga }
+							change_variable = { name = tli_tools_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tools_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_tools_ca }
+							change_variable = { name = tli_tools_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tools_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:explosives }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_explosives_ga }
+							change_variable = { name = tli_explosives_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_explosives_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_explosives_ca }
+							change_variable = { name = tli_explosives_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_explosives_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:porcelain }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_porcelain_ga }
+							change_variable = { name = tli_porcelain_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_porcelain_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_porcelain_ca }
+							change_variable = { name = tli_porcelain_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_porcelain_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:meat }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_meat_ga }
+							change_variable = { name = tli_meat_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_meat_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_meat_ca }
+							change_variable = { name = tli_meat_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_meat_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:fruit }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_fruit_ga }
+							change_variable = { name = tli_fruit_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fruit_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_fruit_ca }
+							change_variable = { name = tli_fruit_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fruit_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:liquor }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_liquor_ga }
+							change_variable = { name = tli_liquor_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_liquor_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_liquor_ca }
+							change_variable = { name = tli_liquor_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_liquor_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:wine }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_wine_ga }
+							change_variable = { name = tli_wine_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_wine_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_wine_ca }
+							change_variable = { name = tli_wine_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_wine_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:tea }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_tea_ga }
+							change_variable = { name = tli_tea_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tea_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_tea_ca }
+							change_variable = { name = tli_tea_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tea_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:coffee }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_coffee_ga }
+							change_variable = { name = tli_coffee_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_coffee_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_coffee_ca }
+							change_variable = { name = tli_coffee_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_coffee_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:sugar }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_sugar_ga }
+							change_variable = { name = tli_sugar_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_sugar_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_sugar_ca }
+							change_variable = { name = tli_sugar_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_sugar_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:tobacco }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_tobacco_ga }
+							change_variable = { name = tli_tobacco_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tobacco_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_tobacco_ca }
+							change_variable = { name = tli_tobacco_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_tobacco_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:opium }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_opium_ga }
+							change_variable = { name = tli_opium_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_opium_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_opium_ca }
+							change_variable = { name = tli_opium_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_opium_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:automobiles }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_automobiles_ga }
+							change_variable = { name = tli_automobiles_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_automobiles_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_automobiles_ca }
+							change_variable = { name = tli_automobiles_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_automobiles_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:telephones }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_telephones_ga }
+							change_variable = { name = tli_telephones_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_telephones_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_telephones_ca }
+							change_variable = { name = tli_telephones_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_telephones_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:radios }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_radios_ga }
+							change_variable = { name = tli_radios_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_radios_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_radios_ca }
+							change_variable = { name = tli_radios_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_radios_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:luxury_clothes }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_luxury_clothes_ga }
+							change_variable = { name = tli_luxury_clothes_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_luxury_clothes_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_luxury_clothes_ca }
+							change_variable = { name = tli_luxury_clothes_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_luxury_clothes_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:luxury_furniture }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_luxury_furniture_ga }
+							change_variable = { name = tli_luxury_furniture_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_luxury_furniture_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_luxury_furniture_ca }
+							change_variable = { name = tli_luxury_furniture_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_luxury_furniture_ca value = scope:v }
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:g = g:fine_art }
+					if = {
+						limit = { var:tli_cls = 1 }
+						if = {
+							limit = { has_variable = tli_fine_art_ga }
+							change_variable = { name = tli_fine_art_ga add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fine_art_ga value = scope:v }
+						}
+					}
+					if = {
+						limit = { var:tli_cls = 2 }
+						if = {
+							limit = { has_variable = tli_fine_art_ca }
+							change_variable = { name = tli_fine_art_ca add = scope:v }
+						}
+						else = {
+							set_variable = { name = tli_fine_art_ca value = scope:v }
+						}
+					}
+				}
+			}
+			change_variable = { name = tli_scan_items add = 1 }
+		}
+	}
+}
+
+tli_bridge_tot2 = {
+	scope = country
+	effect = {
+		set_variable = { name = tli_bt_gcon value = scope:gcon }
+		set_variable = { name = tli_bt_pcon value = scope:pcon }
+	}
+}
+
+tli_scan_end = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = tli_scan_due has_variable = tli_scan_run var:tli_scan_run = var:tli_scan_due }
+			if = {
+				limit = { var:tli_scan_gstarts > 0 }
+				set_variable = { name = tli_share value = 0 }
+				set_variable = { name = tli_gtot value = 0 }
+				if = {
+					limit = { has_variable = tli_bt_gcon has_variable = tli_bt_pcon }
+					change_variable = { name = tli_gtot add = var:tli_bt_gcon }
+					change_variable = { name = tli_gtot add = var:tli_bt_pcon }
+					if = {
+						limit = { var:tli_gtot > 0 }
+						change_variable = { name = tli_share add = { value = var:tli_bt_gcon divide = var:tli_gtot } }
+					}
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_ammunition_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_ammunition_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_ammunition_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_ammunition_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_ammunition_G } }
+					set_variable = { name = tli_ammunition_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_small_arms_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_small_arms_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_small_arms_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_small_arms_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_small_arms_G } }
+					set_variable = { name = tli_small_arms_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_artillery_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_artillery_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_artillery_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_artillery_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_artillery_G } }
+					set_variable = { name = tli_artillery_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_tanks_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_tanks_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_tanks_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_tanks_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_tanks_G } }
+					set_variable = { name = tli_tanks_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_aeroplanes_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_aeroplanes_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_aeroplanes_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_aeroplanes_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_aeroplanes_G } }
+					set_variable = { name = tli_aeroplanes_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_manowars_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_manowars_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_manowars_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_manowars_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_manowars_G } }
+					set_variable = { name = tli_manowars_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_ironclads_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_ironclads_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_ironclads_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_ironclads_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_ironclads_G } }
+					set_variable = { name = tli_ironclads_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_grain_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_grain_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_grain_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_grain_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_grain_G } }
+					set_variable = { name = tli_grain_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_fish_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_fish_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_fish_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_fish_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_fish_G } }
+					set_variable = { name = tli_fish_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_fabric_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_fabric_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_fabric_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_fabric_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_fabric_G } }
+					set_variable = { name = tli_fabric_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_wood_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_wood_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_wood_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_wood_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_wood_G } }
+					set_variable = { name = tli_wood_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_groceries_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_groceries_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_groceries_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_groceries_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_groceries_G } }
+					set_variable = { name = tli_groceries_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_clothes_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_clothes_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_clothes_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_clothes_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_clothes_G } }
+					set_variable = { name = tli_clothes_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_furniture_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_furniture_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_furniture_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_furniture_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_furniture_G } }
+					set_variable = { name = tli_furniture_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_paper_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_paper_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_paper_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_paper_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_paper_G } }
+					set_variable = { name = tli_paper_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_merchant_marine_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_merchant_marine_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_merchant_marine_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_merchant_marine_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_merchant_marine_G } }
+					set_variable = { name = tli_merchant_marine_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_clippers_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_clippers_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_clippers_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_clippers_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_clippers_G } }
+					set_variable = { name = tli_clippers_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_steamers_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_steamers_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_steamers_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_steamers_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_steamers_G } }
+					set_variable = { name = tli_steamers_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_silk_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_silk_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_silk_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_silk_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_silk_G } }
+					set_variable = { name = tli_silk_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_dye_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_dye_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_dye_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_dye_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_dye_G } }
+					set_variable = { name = tli_dye_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_sulfur_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_sulfur_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_sulfur_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_sulfur_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_sulfur_G } }
+					set_variable = { name = tli_sulfur_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_coal_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_coal_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_coal_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_coal_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_coal_G } }
+					set_variable = { name = tli_coal_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_iron_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_iron_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_iron_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_iron_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_iron_G } }
+					set_variable = { name = tli_iron_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_lead_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_lead_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_lead_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_lead_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_lead_G } }
+					set_variable = { name = tli_lead_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_copper_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_copper_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_copper_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_copper_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_copper_G } }
+					set_variable = { name = tli_copper_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_hardwood_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_hardwood_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_hardwood_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_hardwood_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_hardwood_G } }
+					set_variable = { name = tli_hardwood_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_rubber_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_rubber_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_rubber_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_rubber_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_rubber_G } }
+					set_variable = { name = tli_rubber_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_oil_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_oil_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_oil_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_oil_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_oil_G } }
+					set_variable = { name = tli_oil_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_engines_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_engines_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_engines_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_engines_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_engines_G } }
+					set_variable = { name = tli_engines_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_steel_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_steel_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_steel_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_steel_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_steel_G } }
+					set_variable = { name = tli_steel_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_glass_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_glass_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_glass_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_glass_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_glass_G } }
+					set_variable = { name = tli_glass_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_fertilizer_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_fertilizer_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_fertilizer_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_fertilizer_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_fertilizer_G } }
+					set_variable = { name = tli_fertilizer_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_tools_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_tools_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_tools_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_tools_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_tools_G } }
+					set_variable = { name = tli_tools_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_explosives_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_explosives_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_explosives_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_explosives_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_explosives_G } }
+					set_variable = { name = tli_explosives_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_porcelain_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_porcelain_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_porcelain_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_porcelain_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_porcelain_G } }
+					set_variable = { name = tli_porcelain_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_meat_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_meat_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_meat_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_meat_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_meat_G } }
+					set_variable = { name = tli_meat_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_fruit_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_fruit_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_fruit_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_fruit_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_fruit_G } }
+					set_variable = { name = tli_fruit_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_liquor_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_liquor_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_liquor_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_liquor_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_liquor_G } }
+					set_variable = { name = tli_liquor_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_wine_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_wine_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_wine_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_wine_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_wine_G } }
+					set_variable = { name = tli_wine_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_tea_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_tea_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_tea_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_tea_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_tea_G } }
+					set_variable = { name = tli_tea_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_coffee_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_coffee_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_coffee_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_coffee_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_coffee_G } }
+					set_variable = { name = tli_coffee_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_sugar_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_sugar_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_sugar_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_sugar_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_sugar_G } }
+					set_variable = { name = tli_sugar_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_tobacco_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_tobacco_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_tobacco_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_tobacco_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_tobacco_G } }
+					set_variable = { name = tli_tobacco_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_opium_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_opium_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_opium_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_opium_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_opium_G } }
+					set_variable = { name = tli_opium_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_automobiles_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_automobiles_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_automobiles_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_automobiles_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_automobiles_G } }
+					set_variable = { name = tli_automobiles_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_telephones_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_telephones_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_telephones_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_telephones_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_telephones_G } }
+					set_variable = { name = tli_telephones_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_radios_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_radios_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_radios_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_radios_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_radios_G } }
+					set_variable = { name = tli_radios_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_luxury_clothes_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_luxury_clothes_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_clothes_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_luxury_clothes_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_luxury_clothes_G } }
+					set_variable = { name = tli_luxury_clothes_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_luxury_furniture_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_luxury_furniture_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_furniture_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_luxury_furniture_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_luxury_furniture_G } }
+					set_variable = { name = tli_luxury_furniture_G value = var:tli_pg }
+				}
+				set_variable = { name = tli_pg value = 0 }
+				if = {
+					limit = { has_variable = tli_fine_art_ga }
+					change_variable = { name = tli_pg add = { value = var:tli_fine_art_ga divide = var:tli_scan_gstarts } }
+				}
+				if = {
+					limit = { has_variable = tli_fine_art_ca var:tli_share > 0 }
+					change_variable = { name = tli_pg add = { value = var:tli_fine_art_ca divide = var:tli_scan_gstarts multiply = var:tli_share } }
+				}
+				if = {
+					limit = { OR = { var:tli_pg > 0 has_variable = tli_fine_art_G } }
+					set_variable = { name = tli_fine_art_G value = var:tli_pg }
+				}
+			}
+			else = {
+			}
+			if = {
+				limit = { has_variable = tli_scan_go }
+				remove_variable = tli_scan_go
+			}
+			remove_variable = tli_scan_due
+		}
+		else_if = {
+			limit = { has_variable = tli_scan_due }
+			if = {
+				limit = { has_variable = tli_scan_go }
+				remove_variable = tli_scan_go
+			}
+			remove_variable = tli_scan_due
+			set_variable = { name = tli_scan_rearm value = 1 }
+		}
+	}
+}
+
+tli_scan_rearm = {
+	scope = country
+	effect = {
+		if = {
+			limit = { has_variable = tli_scan_rearm }
+			remove_variable = tli_scan_rearm
+			set_variable = { name = tli_scan_due value = var:tli_scan_gen }
+		}
+	}
+}
+

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.5.2 00:50"
+BUILD = "S3 3.6.1 00:05"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -459,6 +459,7 @@ def gen_week():
     w.o("else")
     w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
     w.c()
+    w.l("tli_week = yes")   # S3 3.6.0: decision impact tracker (tools/tli_gen.py); its own journal entry is gone
     w.c()  # if is_player
     w.c()  # tl_week
     return w.text(), common_names, watched_names
@@ -3141,7 +3142,8 @@ for _c in _mut_c[1:]: _any_mut = OR(_any_mut, _c)
 # journal entry reason text) and four tabs. Tabs use the GUI variable system (GetVariableSystem.Set / HasValue: gui/diplomatic_overview.gui:900-913);
 # unset = first tab. Not saved with the game.
 _TV = "GetVariableSystem.HasValue('tl_tab', '%s')"
-TAB = {"try": OR(OR(NOT("GetVariableSystem.Exists('tl_tab')"), _TV % "try"), _TV % "trap"), "trap": _TV % "trap", "fine": _TV % "fine", "set": _TV % "set"}
+TAB = {"try": OR(OR(NOT("GetVariableSystem.Exists('tl_tab')"), _TV % "try"), _TV % "trap"), "trap": _TV % "trap", "fine": _TV % "fine", "set": _TV % "set",
+       "chg": _TV % "chg"}   # S3 3.6.0: "Your changes" (decision impact tracker, tools/tli_gen.py)
 def section(cond, items):
     return (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % cond, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 4", ""]
             + ["\t" + l for l in items] + ["\t}"])
@@ -3156,10 +3158,11 @@ _adv += tb("Advice on exports is paused for now. Only imports get advice.", ind=
 _adv += tb("Trade Lab was updated. The new advice appears after the next weekly check.", AND(_SCANNED, NOT(V2ON)), ind="\t")
 _LIST = AND(AND(_SCANNED, V2ON), NOT(isset("tl_not_owner")))
 _tabs = ["\tflowcontainer = {", "\t\tspacing = 3"]
-for _key, _lab, _tip in (("try", "Worth trying ([%s|0])" % _NTRY, "Changes worth trying this week."),
-                         ("fine", "Fine", "Goods where no change is worth making."),
-                         ("set", "Settings", "Limits and options, and the detailed numbers.")):
-    _tabs += chip(165, 0, _lab, _tip, TAB[_key], h=30, fs=16, click="GetVariableSystem.Set('tl_tab', '%s')" % _key)
+for _key, _lab, _tip, _w in (("try", "Worth trying ([%s|0])" % _NTRY, "Changes worth trying this week.", 150),
+                             ("fine", "Fine", "Goods where no change is worth making.", 90),
+                             ("chg", "Your changes ([%s|0])" % val("tli_open_n"), "What your tariff and subsidy changes really did, next to what Trade Lab predicted.", 150),
+                             ("set", "Settings", "Limits and options, and the detailed numbers.", 105)):   # S3 3.6.0: four tabs, 495 + 3 x 3 spacing = 504
+    _tabs += chip(_w, 0, _lab, _tip, TAB[_key], h=30, fs=16, click="GetVariableSystem.Set('tl_tab', '%s')" % _key)
 _tabs += ["\t}"]
 _s_try = []
 _s_try += tb("Nothing worth trying this week.", AND(_LIST, lt(_NTRY, "0.5")), ind="\t")
@@ -3191,12 +3194,14 @@ _s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show de
 _details = (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % _DET, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 1", ""]
             + _lines + [""] + _cols.splitlines() + [""] + _rows.splitlines() + _st_tail.splitlines() + ["\t}"])
 _s_set += _details
-_hdr = "\n".join(_adv + _tabs + ["", "\tdivider_clean = {}", ""] + section(AND(_LIST, TAB["try"]), _s_try)
-                 + section(AND(_LIST, TAB["fine"]), _s_fine) + section(TAB["set"], _s_set))
+import tli_gen   # S3 3.6.0 decision impact tracker: its panel is the "Your changes" tab
+TLI_TAB = tli_gen.TAB_GUI.splitlines()
+_hdr = "\n".join(_adv + _tabs +["", "\tdivider_clean = {}", ""] + section(AND(_LIST, TAB["try"]), _s_try)
+                 + section(AND(_LIST, TAB["fine"]), _s_fine) + section(TAB["chg"], TLI_TAB) + section(TAB["set"], _s_set))
 
 files["gui/tl_widgets.gui"] = (
 "# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273; generated)\n"
-"@tl_widget_width = 504\n\n"
+"@tl_widget_width = 504\n@tli_widget_width = 504\n\n"
 "types tl_widget_types\n{\n"
 "\ttype tl_row = widget {\n\t\tsize = { @tl_widget_width 18 }\n\t\tblock \"row_visible\" {}\n\t\tblock \"row_tip\" {}\n\n"
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 13\n\t\t\tblock \"row_text\" {}\n\t\t}\n\t}\n\n"
@@ -3258,6 +3263,13 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - error.log is rewritten on every hot reload (compare timestamps, not size). Ignore jomini "set but never used / used but never set" lint.
 - Commit messages: write a BOM-free UTF-8 file and `git commit -F` (PowerShell `Set-Content` adds a BOM).
 - Workflow that worked: grep + read line ranges of generate.py (≈160 KB), patch it with a small Python script (`newline=''`), run the generator, check error.log after the reload, commit main + prod build + prod commit + push in one go.
+
+## Decision impact tracker ("Your changes", merged S3 3.6.0; was the standalone mod trade_lab_impact)
+- Source: `tools/tli_gen.py`, imported by generate.py (which writes its files). Every name keeps the `tli_` prefix and the journal entry key stays `je_tli_changes`, so saves from the standalone mod load unchanged. Never run the standalone mod together with Trade Lab (same names).
+- Screen: the "Your changes" tab of the Trade Lab entry (`TAB_GUI`, tab key `chg`); `tli_week` runs from `tl_week`. The old entry `je_tli_changes` stays defined only so old saves load; a hidden invalid outcome removes it.
+- It measures every import/export level change for 13 weeks against a 4-scan baseline; HUD host is vanilla `topbar_rank` (Trade Lab owns tick_of_day_icon, SCSAB owns pause_border). Reserved stubs for restart-free bodies: effects `tli_fx01..20`, values `tli_svx02..10` (svx01 = exports reader), triggers `tli_trx01..10`.
+- Prediction: at a detected import change `tli_pred` freezes Trade Lab's card for that good (pack `tl_<g>_api` code -> target level, `ani` treasury/week, `vwi` net/week, `vyi` 13-week import change) into slot fields pk/pt/pw/py (pk 0 no card, 1 Go, 2 Test, 3 card said another level). Keep `tli_gen.CODE_LVL` equal to `V2_CODE_LVL` (asserted).
+- Logs: `tli DEC / W / HIST / WEEK / SCAN` (tl_capture.py captures them). Checks: `python tools/tli_check.py <log>` (script vs offline math, 0 mismatches), `python tools/tli_score.py <log>` (predicted vs measured), oracle `python tools/tl_track.py --impact`.
 """
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"
@@ -4311,6 +4323,8 @@ def gen_v2_effects():
 #   (a) "Saves money now" is shown only if W >= -materiality; otherwise it becomes a trap card ("Treasury gains for a while, but your industry loses more.").
 #   (b) a pure tariff raise (target below the current level and below "no tariff") that saves money is hidden while "Suggest raising tariffs" is off (counted in tl_adv_hid).
 #   (c) experiments (verdict 4) are shown only when the v2 admission walk (tl_fx21) admits them (budget); tl_fx24 promotes them after the walk.
+#   (e) S3 3.6.1: no recommendation of any kind (Go, experiment, strategic) is shown when its Net W is below 0; (a) and (d) used minus materiality before.
+#       A hidden experiment still used its place in the admission budget (the walk is engine logic shared with tools/tl_v2.py and is not changed).
 V2_HOLD = 1000999977          # rec 7, shown 7, cm 99, cp 99, code 1 (hold / fine)
 V2_MUTED = 99000999977        # same, code 99
 V2_STALE = 101000999977       # hold + stale digit (changed this week, v2 reason 38)
@@ -4383,14 +4397,24 @@ def gen_v2_ui_effects():
     out += w.text() + "\n"
     w = Out()
     w.l("# tl_fx24 (S3 3.4.0): promote an admitted experiment card (import) after the admission walk. in tl_v2_wid (1 + 2 x good index), tl_v2_wl (target level).")
+    w.l("# S3 3.6.1 rule (e) (owner Dec 5 2026: \"fix the recommended giving net negative\"): an experiment whose Net (tl_<g>_vwi, v2 W) is below 0 is not shown (tl_v2_hid).")
     w.o("tl_fx24")
     w.l(sv("tl_v2_wL", -1))
+    w.l(sv("tl_v2_wt", -1))
     for gi, g in enumerate(ALL):
         w.o("if" if gi == 0 else "else_if")
         w.l("limit = { var:tl_v2_wid = %d has_variable = tl_%s_il }" % (1 + 2 * gi, g))
         w.l(sv("tl_v2_wL", "var:tl_%s_il" % g))
+        w.o("if")
+        w.l("limit = { has_variable = tl_%s_vwi }" % g)
+        w.l(sv("tl_v2_wt", "var:tl_%s_vwi" % g))
+        w.c()
         w.c()
     w.o("if")
+    w.l("limit = { var:tl_v2_wL >= 0 var:tl_v2_wt < 0 }")
+    w.l(cv("tl_v2_hid", 1))
+    w.c()
+    w.o("else_if")
     w.l("limit = { var:tl_v2_wL >= 0 }")
     w.l(sv("tl_v2_wk", 2))
     w.l(sv("tl_v2_wF", 0))
@@ -4451,7 +4475,7 @@ def v2_ui_import(w, g, P):
     w.o("else_if")
     w.l("limit = { var:tl_ae_v2_R = 51 }")
     w.o("if")
-    w.l("limit = { var:tl_v2_sW < var:tl_v2_nmat }")   # rule (a)
+    w.l("limit = { var:tl_v2_sW < 0 }")   # rule (a); S3 3.6.1: any negative Net (was: below minus materiality)
     w.l(sv("tl_v2_wk", 3))
     w.l("change_variable = { name = tl_v2_wF add = 1 }")
     w.l("tl_fx29 = yes")
@@ -4476,7 +4500,7 @@ def v2_ui_import(w, g, P):
     w.o("else_if")
     w.l("limit = { var:tl_ae_v2_R = 53 }")
     w.o("if")   # rule (d), S3 3.5.2 (owner Dec 5 2026: "net is negative surprised that it is recommending"): a strategic card whose country line W is clearly negative is not shown
-    w.l("limit = { var:tl_v2_sW < var:tl_v2_nmat }")
+    w.l("limit = { var:tl_v2_sW < 0 }")   # S3 3.6.1: any negative Net (was: below minus materiality)
     w.l(cv("tl_v2_hid", 1))
     w.c()
     w.o("else")
@@ -4986,6 +5010,13 @@ def finish(rel, text):
     if PROD and rel.endswith((".txt", ".gui")):
         text = "".join(l for l in text.splitlines(True) if "debug_log" not in l)
     return text
+
+# ---------------- S3 3.6.0: decision impact tracker "Your changes" (was the standalone mod Trade Lab Impact, tools/tli_gen.py) ----------------
+import tli_gen
+assert tli_gen.CODE_LVL == V2_CODE_LVL, "tli_pred decodes Trade Lab card codes: keep tli_gen.CODE_LVL in step with V2_CODE_LVL"
+for _rel, _txt in tli_gen.files.items():
+    assert _rel not in files, _rel
+    files[_rel] = _txt
 
 nvars_note = None
 for rel in sorted(files):

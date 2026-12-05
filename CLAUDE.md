@@ -20,3 +20,10 @@
 - error.log is rewritten on every hot reload (compare timestamps, not size). Ignore jomini "set but never used / used but never set" lint.
 - Commit messages: write a BOM-free UTF-8 file and `git commit -F` (PowerShell `Set-Content` adds a BOM).
 - Workflow that worked: grep + read line ranges of generate.py (≈160 KB), patch it with a small Python script (`newline=''`), run the generator, check error.log after the reload, commit main + prod build + prod commit + push in one go.
+
+## Decision impact tracker ("Your changes", merged S3 3.6.0; was the standalone mod trade_lab_impact)
+- Source: `tools/tli_gen.py`, imported by generate.py (which writes its files). Every name keeps the `tli_` prefix and the journal entry key stays `je_tli_changes`, so saves from the standalone mod load unchanged. Never run the standalone mod together with Trade Lab (same names).
+- Screen: the "Your changes" tab of the Trade Lab entry (`TAB_GUI`, tab key `chg`); `tli_week` runs from `tl_week`. The old entry `je_tli_changes` stays defined only so old saves load; a hidden invalid outcome removes it.
+- It measures every import/export level change for 13 weeks against a 4-scan baseline; HUD host is vanilla `topbar_rank` (Trade Lab owns tick_of_day_icon, SCSAB owns pause_border). Reserved stubs for restart-free bodies: effects `tli_fx01..20`, values `tli_svx02..10` (svx01 = exports reader), triggers `tli_trx01..10`.
+- Prediction: at a detected import change `tli_pred` freezes Trade Lab's card for that good (pack `tl_<g>_api` code -> target level, `ani` treasury/week, `vwi` net/week, `vyi` 13-week import change) into slot fields pk/pt/pw/py (pk 0 no card, 1 Go, 2 Test, 3 card said another level). Keep `tli_gen.CODE_LVL` equal to `V2_CODE_LVL` (asserted).
+- Logs: `tli DEC / W / HIST / WEEK / SCAN` (tl_capture.py captures them). Checks: `python tools/tli_check.py <log>` (script vs offline math, 0 mismatches), `python tools/tli_score.py <log>` (predicted vs measured), oracle `python tools/tl_track.py --impact`.

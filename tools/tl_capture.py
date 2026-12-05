@@ -9,8 +9,8 @@ LOGS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     os.path.expanduser("~"), "OneDrive", "Documents", "Paradox Interactive", "Victoria 3", "logs")
 OUT = os.path.join(LOGS, "tl_capture.log")
 LOCK = os.path.join(LOGS, "tl_capture.lock")
-TL = re.compile(r": tl [A-Z]")
-ERR_OURS = re.compile(r"tl_|trade_lab")
+TL = re.compile(r": tli? [A-Z]")   # S3 3.6.0: also the tracker lines (tli DEC / W / HIST / WEEK / SCAN)
+ERR_OURS = re.compile(r"tli?_|trade_lab")
 TS = re.compile(r"^\[(\d\d:\d\d:\d\d)\]")
 WARN = re.compile(r"is (used|set) but is never (set|used)")
 

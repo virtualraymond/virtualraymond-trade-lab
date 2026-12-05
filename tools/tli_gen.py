@@ -1,0 +1,1238 @@
+#!/usr/bin/env python3
+"""Decision impact tracker ("Your changes"): part of Trade Lab since S3 3.6.0 (was the standalone mod Trade Lab Impact, I 0.2.1).
+Imported by tools/generate.py, which merges `files` into its own output and writes everything (--prod strips debug_log lines).
+Every name keeps the tli_ prefix and the journal entry key stays je_tli_changes, so saves made with the standalone mod load unchanged.
+S3 3.6.0: at a detected import change the tracker also freezes Trade Lab's card prediction for that change (tli_pred, fields pk/pt/pw/py).
+
+Measures what really happened after each IMPORT tariff/subvention level change: every week for 13 weeks,
+treasury (import tariff line + cheaper government buying), industry (buyers + home producers) and net.
+Same math as the offline checker `tools/tl_track.py --impact` in the Trade Lab repo (the oracle).
+Game readers are copied from Trade Lab (tools/generate.py there): market-goods script values, import level
+triggers, law base rates, market owner law, and the government-use building scan (GUI bridge).
+
+Do not run this file: run tools/generate.py.
+"""
+import os, re, sys
+
+BUILD = "I 0.3.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
+GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
+
+BOM = "\ufeff"
+D = "[TimeKeeper.GetCurrentDate.GetString]"
+LEVELS = ["max_tariffs", "high_tariffs", "low_tariffs", "no_tariffs_or_subventions",
+          "low_subventions", "high_subventions", "max_subventions"]
+LAWS = "law_mercantilism law_protectionism law_free_trade law_isolationism law_canton_system law_sakoku".split()
+WEEKS = 13          # tracking window
+BASE_WEEKS = 4      # baseline ring
+NS = 12             # open slots
+NH = 24             # history rows
+PRICE_RANGE = 0.75  # common/defines/00_defines.txt PRICE_RANGE
+
+def gread(rel):
+    return open(os.path.join(GAME, rel), encoding="utf-8-sig").read()
+
+# ---- goods: base price (cost) and traded_quantity from GAME common/goods/00_goods.txt ----
+PRICE, TQ, _cur = {}, {}, None
+for _l in gread("common/goods/00_goods.txt").splitlines():
+    _m = re.match(r"^([a-z_]+) = \{", _l)
+    if _m:
+        _cur = _m.group(1)
+    _m = re.match(r"^\s*cost = ([0-9.]+)", _l)
+    if _m and _cur not in PRICE:
+        PRICE[_cur] = _m.group(1)
+    _m = re.match(r"^\s*traded_quantity = ([0-9.]+)", _l)
+    if _m and _cur not in TQ:
+        TQ[_cur] = _m.group(1)
+ALL = list(PRICE)
+assert len(ALL) == 54, len(ALL)
+GOODS = [g for g in ALL if g in TQ]          # tradeable goods (services, transportation, electricity, gold have no traded_quantity)
+assert len(GOODS) == 50, len(GOODS)
+GI = {g: i + 1 for i, g in enumerate(GOODS)}  # good index 1..50 stored in slot/history variables
+
+# ---- law base rates (copied from Trade Lab parse_laws / defines) ----
+def parse_laws():
+    out, cur = {}, None
+    for l in gread("common/laws/01_trade_policy.txt").splitlines():
+        m = re.match(r"^(law_\w+) = \{", l)
+        if m:
+            cur = m.group(1)
+            out[cur] = {}
+        m = re.match(r"^\t\t(state_(?:tariff|subvention)_(?:import|export)_add) = ([0-9.]+)", l)
+        if m and cur:
+            out[cur][m.group(1)] = float(m.group(2))
+    return out
+LAWTAB = parse_laws()
+for _lw in LAWS:
+    assert _lw in LAWTAB, _lw
+assert LAWTAB["law_protectionism"]["state_subvention_import_add"] == 0.5
+DEF = {}
+for _l in gread("common/defines/00_defines.txt").splitlines():
+    _m = re.match(r"^\s*((?:TARIFF|SUBVENTION)_LEVEL_EFFECT_(?:LOW|HIGH|MAXIMUM)) = ([0-9.]+)", _l)
+    if _m:
+        DEF[_m.group(1)] = float(_m.group(2))
+    _m = re.match(r"^\s*PRICE_RANGE = ([0-9.]+)", _l)
+    if _m:
+        assert float(_m.group(1)) == PRICE_RANGE, _l
+assert len(DEF) == 6, DEF
+FR_T = [DEF["TARIFF_LEVEL_EFFECT_MAXIMUM"], DEF["TARIFF_LEVEL_EFFECT_HIGH"], DEF["TARIFF_LEVEL_EFFECT_LOW"]]
+FR_S = [DEF["SUBVENTION_LEVEL_EFFECT_LOW"], DEF["SUBVENTION_LEVEL_EFFECT_HIGH"], DEF["SUBVENTION_LEVEL_EFFECT_MAXIMUM"]]
+
+def fnum(x):
+    return ("%.6f" % x).rstrip("0").rstrip(".")
+
+def V(name, fmt="|2"):
+    return "[THIS.GetCountry.MakeScope.Var('%s').GetValue%s]" % (name, fmt)
+
+def sv(name, value):
+    return "set_variable = { name = %s value = %s }" % (name, value)
+
+def cv(name, add):
+    return "change_variable = { name = %s add = %s }" % (name, add)
+
+class Out:
+    def __init__(self):
+        self.s, self.d = [], 0
+    def l(self, t):
+        self.s.append("\t" * self.d + t)
+    def o(self, t):
+        self.l(t + " = {")
+        self.d += 1
+    def c(self):
+        self.d -= 1
+        self.l("}")
+    def iff(self, cond):
+        self.o("if")
+        self.l("limit = { %s }" % cond)
+    def text(self):
+        assert self.d == 0, self.d
+        return "\n".join(self.s) + "\n"
+
+files = {}
+
+# ---------------- journal entry (keys copied from Trade Lab je_tl_lab, which cites vanilla sources) ----------------
+files["common/journal_entries/tli_journal.txt"] = """je_tli_changes = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	group = je_group_internal_affairs
+	transferable = no
+	can_revolution_inherit = no
+	activation_description = {
+		always = yes
+	}
+	possible = {
+		always = yes
+	}
+	weight = 100
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			always = yes
+		}
+	}
+}
+"""
+# S3 3.6.0: "Your changes" is a tab of the Trade Lab entry (Raymond 2026-12-05 "okay"). The key je_tli_changes stays defined so saves made with
+# the standalone mod load; its hidden invalid outcome (vanilla pattern: common/journal_entries/00_abolish_monarchy.txt, flags = { hidden invalid_outcome })
+# removes the old entry quietly. tli_week now runs from Trade Lab's weekly pulse (tl_week), so it never runs twice in a week.
+
+# ---------------- script values: market-goods readers over the saved scope scope:tli_mg (Trade Lab tl_v_*, probe-proven) ----------------
+VALS = [("imports", "market_goods_imports"), ("buy_orders", "market_goods_buy_orders"),
+        ("sell_orders", "market_goods_sell_orders"), ("pricier", "market_goods_pricier"),
+        ("consumption", "market_goods_consumption"), ("production", "market_goods_production")]
+files["common/script_values/tli_values.txt"] = (
+    "# Trade Lab Impact readers (generated by tools/generate.py). Same pattern as Trade Lab tl_v_*.\n" +
+    "".join("tli_v_%s = {\n\tvalue = 0\n\tscope:tli_mg = { add = %s }\n}\n" % (k, t) for k, t in VALS))
+
+# ---------------- weekly effect ----------------
+SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr",
+         "wT", "wGv", "wB", "wPr", "imp", "pd", "ca", "lim", "dq1", "dq2", "dq3", "tag",
+         "st", "si", "sn", "wt", "wi", "wn", "pb", "pn", "d",   # display: since / this week treasury, industry, net; price before / now
+         "pk", "pt", "pw", "py",   # S3 3.6.0 Trade Lab prediction frozen at the change (see tli_pred)
+         "at", "an"]               # S3 3.6.0 treasury / net per week since the change (st / wk, sn / wk) for the comparison
+HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an"]
+MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
+MIG_H = ("pk", "pt", "pw", "py", "an")
+PREDF = ("pk", "pt", "pw", "py")
+# pk: 0 Trade Lab had no card for this good (or exports, or the card is a trap / hold / muted / blocked), 1 Go card for exactly this level,
+#     2 Test card ("~" estimate) for exactly this level, 3 the card pointed to a different level (no prediction for what was done).
+# pt: card Treasury per week (tl_<g>_ani, v2 Sett, settled week), pw: card Net per week (tl_<g>_vwi, v2 W),
+# py: card import change in units over 13 weeks (tl_<g>_vyi, v2 yc). All 0 unless pk is 1 or 2.
+# d = direction: 0 imports, 1 exports (I 0.2.0). "i0" / "imp" hold the traded volume of that direction (names kept for saves).
+# Per good and direction (prefix tli_<good>_): level il / el, slot pointer slot / eslot, ring count rn / ern,
+# volume ring q / x, tariff line ring t / u; the price ring p is shared (counted by rn, and ern <= rn always).
+DIRS = [
+    dict(d=0, tok="imp", trig="import_tariff_level", lv="tli_lv", il="il", slot="slot", rn="rn", q="q", t="t",
+         val="tli_v_imports", vol="tli_imp", rate="tli_ir", line="tli_li", bt="tli_bti", bs="tli_bsi"),
+    dict(d=1, tok="exp", trig="export_tariff_level", lv="tli_elv", il="el", slot="eslot", rn="ern", q="x", t="u",
+         val="tli_svx01", vol="tli_exp", rate="tli_er", line="tli_le", bt="tli_bte", bs="tli_bse"),
+]
+# tag codes: 0 too early, 1 no effect, 2 good (so far), 3 costs money, 4 cannot attribute, 5 no baseline
+# history end codes: 0 full 13 weeks, 1 imports level changed again, 2 cut short (all slots busy)
+
+def eff_rate(w, lv_var="tli_lv", out="tli_ir", bt="tli_bti", bs="tli_bsi"):
+    """in var:<lv_var> (0..6), out var:<out> (signed share of the base price: tariff +, subvention -). Needs the law base rates."""
+    w.l(sv(out, 0))
+    for lv in (0, 1, 2):
+        w.iff("var:%s = %d" % (lv_var, lv))
+        w.l("change_variable = { name = %s add = { value = var:%s multiply = %s } }" % (out, bt, fnum(FR_T[lv])))
+        w.c()
+    for lv in (4, 5, 6):
+        w.iff("var:%s = %d" % (lv_var, lv))
+        w.l("change_variable = { name = %s add = { value = var:%s multiply = -%s } }" % (out, bs, fnum(FR_S[lv - 4])))
+        w.c()
+
+def law_chain(w, scope_owner):
+    """base import rates of a trade law (Trade Lab owner_law_chain): market-wide tariffs use the market OWNER's law."""
+    for i, lw in enumerate(LAWS):
+        w.o("if" if i == 0 else "else_if")
+        w.l("limit = { has_law_or_variant = law_type:%s }" % lw)
+        w.o("ROOT")
+        w.l(sv("tli_law", i))
+        w.l(sv("tli_bti", fnum(LAWTAB[lw].get("state_tariff_import_add", 0.0))))
+        w.l(sv("tli_bsi", fnum(LAWTAB[lw].get("state_subvention_import_add", 0.0))))
+        w.l(sv("tli_bte", fnum(LAWTAB[lw].get("state_tariff_export_add", 0.0))))
+        w.l(sv("tli_bse", fnum(LAWTAB[lw].get("state_subvention_export_add", 0.0))))
+        w.c()
+        w.c()
+    w.o("else")
+    w.o("ROOT")
+    w.l(sv("tli_law", 6))
+    w.l(sv("tli_bti", 0))
+    w.l(sv("tli_bsi", 0))
+    w.l(sv("tli_bte", 0))
+    w.l(sv("tli_bse", 0))
+    w.c()
+    w.c()
+
+def offset(w, out, b, s):
+    """var:out = 0.75 x clamp((b - s) / min(b, s), -1, 1); b and s are variable names, both >= 1 (caller guarantees)."""
+    w.l(sv("tli_mn", "var:%s" % b))
+    w.iff("var:%s < var:%s" % (s, b))
+    w.l(sv("tli_mn", "var:%s" % s))
+    w.c()
+    w.l(sv(out, "var:%s" % b))
+    w.l("change_variable = { name = %s subtract = var:%s }" % (out, s))
+    w.l("change_variable = { name = %s divide = var:tli_mn }" % out)
+    w.iff("var:%s > 1" % out)
+    w.l(sv(out, 1))
+    w.c()
+    w.iff("var:%s < -1" % out)
+    w.l(sv(out, -1))
+    w.c()
+    w.l("change_variable = { name = %s multiply = %s }" % (out, fnum(PRICE_RANGE)))
+
+def eff_calc():
+    """tli_calc: one week of one open slot, on scratch variables.
+    in: tli_x_* (slot, loaded; tli_x_d = direction), tli_vol tli_bo tli_so tli_cons tli_prod tli_G tli_ln tli_pd tli_base tli_tq
+    out: tli_x_* updated (week count, sums, this-week values, flags, tag)."""
+    w = Out()
+    w.o("tli_calc")
+    w.l(cv("tli_x_wk", 1))
+    w.l(sv("tli_x_imp", "var:tli_vol"))
+    w.l(sv("tli_x_pd", "var:tli_pd"))
+    for f in ("wT", "wGv", "wB", "wPr"):
+        w.l(sv("tli_x_" + f, 0))
+    w.l(sv("tli_dP", 0))
+    w.l(sv("tli_att", 0))
+    w.iff("var:tli_x_nb = 0")
+    # volume change and the tariff line of this direction
+    w.l(sv("tli_dimp", "var:tli_vol"))
+    w.l("change_variable = { name = tli_dimp subtract = var:tli_x_i0 }")
+    w.l(sv("tli_x_wT", "var:tli_ln"))
+    w.l("change_variable = { name = tli_x_wT subtract = var:tli_x_l0 }")
+    # last three dImp (newest first) for the no-effect test
+    w.l(sv("tli_x_dq3", "var:tli_x_dq2"))
+    w.l(sv("tli_x_dq2", "var:tli_x_dq1"))
+    w.l(sv("tli_x_dq1", "var:tli_dimp"))
+    # price effect
+    w.o("if")
+    w.l("limit = { var:tli_bo >= 1 var:tli_so >= 1 }")
+    w.l(sv("tli_att", 1))
+    offset(w, "tli_on", "tli_bo", "tli_so")
+    w.o("if")
+    w.l("limit = { var:tli_x_d = 1 }")
+    # exports: without the change the buy orders would differ by the export change
+    w.l(sv("tli_scf", "var:tli_bo"))
+    w.l("change_variable = { name = tli_scf subtract = var:tli_dimp }")
+    w.o("if")
+    w.l("limit = { var:tli_scf < 1 }")
+    w.l(sv("tli_oc", "-" + fnum(PRICE_RANGE)))
+    w.c()
+    w.o("else")
+    offset(w, "tli_oc", "tli_scf", "tli_so")
+    w.c()
+    w.c()
+    w.o("else")
+    # imports: without the change the sell orders would differ by the import change
+    w.l(sv("tli_scf", "var:tli_so"))
+    w.l("change_variable = { name = tli_scf subtract = var:tli_dimp }")
+    w.o("if")
+    w.l("limit = { var:tli_scf < 1 }")
+    w.l(sv("tli_oc", fnum(PRICE_RANGE)))
+    w.c()
+    w.o("else")
+    offset(w, "tli_oc", "tli_bo", "tli_scf")
+    w.c()
+    w.c()
+    w.l(sv("tli_dP", "var:tli_on"))
+    w.l("change_variable = { name = tli_dP subtract = var:tli_oc }")
+    w.l("change_variable = { name = tli_dP multiply = var:tli_base }")
+    # at the limit: |offset| >= 0.7499
+    w.o("if")
+    w.o("limit")
+    w.o("OR")
+    for v in ("tli_on", "tli_oc"):
+        w.l("var:%s >= 0.7499" % v)
+        w.l("var:%s <= -0.7499" % v)
+    w.c()
+    w.c()
+    w.l(cv("tli_x_lim", 1))
+    w.c()
+    # Gv = -dP x G ; B = -dP x max(cons - G, 0) ; Pr = dP x prod
+    w.l(sv("tli_x_wGv", "var:tli_dP"))
+    w.l("change_variable = { name = tli_x_wGv multiply = var:tli_G }")
+    w.l("change_variable = { name = tli_x_wGv multiply = -1 }")
+    w.l(sv("tli_cb", "var:tli_cons"))
+    w.l("change_variable = { name = tli_cb subtract = var:tli_G }")
+    w.iff("var:tli_cb < 0")
+    w.l(sv("tli_cb", 0))
+    w.c()
+    w.l(sv("tli_x_wB", "var:tli_dP"))
+    w.l("change_variable = { name = tli_x_wB multiply = var:tli_cb }")
+    w.l("change_variable = { name = tli_x_wB multiply = -1 }")
+    w.l(sv("tli_x_wPr", "var:tli_dP"))
+    w.l("change_variable = { name = tli_x_wPr multiply = var:tli_prod }")
+    w.c()
+    w.o("else")
+    w.l(cv("tli_x_ca", 1))
+    w.c()
+    for f in ("T", "Gv", "B", "Pr"):
+        w.l(cv("tli_x_" + f, "var:tli_x_w" + f))
+    w.c()  # if baseline
+    # ---- display values ----
+    w.l(sv("tli_x_st", "var:tli_x_T"))
+    w.l(cv("tli_x_st", "var:tli_x_Gv"))
+    w.l(sv("tli_x_si", "var:tli_x_B"))
+    w.l(cv("tli_x_si", "var:tli_x_Pr"))
+    w.l(sv("tli_x_sn", "var:tli_x_st"))
+    w.l(cv("tli_x_sn", "var:tli_x_si"))
+    w.l(sv("tli_x_wt", "var:tli_x_wT"))
+    w.l(cv("tli_x_wt", "var:tli_x_wGv"))
+    w.l(sv("tli_x_wi", "var:tli_x_wB"))
+    w.l(cv("tli_x_wi", "var:tli_x_wPr"))
+    w.l(sv("tli_x_wn", "var:tli_x_wt"))
+    w.l(cv("tli_x_wn", "var:tli_x_wi"))
+    for f, src in (("at", "tli_x_st"), ("an", "tli_x_sn")):
+        w.l(sv("tli_x_" + f, "var:" + src))
+        w.l("change_variable = { name = tli_x_%s divide = var:tli_x_wk }" % f)   # wk >= 1 here (incremented at the top)
+    for f, src in (("pb", "tli_x_p0"), ("pn", "tli_pd")):
+        w.l(sv("tli_x_" + f, "var:" + src))
+        w.l(cv("tli_x_" + f, 1))
+        w.l("change_variable = { name = tli_x_%s multiply = var:tli_base }" % f)
+    # ---- tag ----
+    w.o("if")
+    w.l("limit = { var:tli_x_nb = 1 }")
+    w.l(sv("tli_x_tag", 5))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_x_wk < 4 }")
+    w.l(sv("tli_x_tag", 0))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_t2", "var:tli_x_ca"))
+    w.l("change_variable = { name = tli_t2 multiply = 2 }")
+    w.o("if")
+    w.l("limit = { var:tli_t2 > var:tli_x_wk }")
+    w.l(sv("tli_x_tag", 4))
+    w.c()
+    w.o("else")
+    # mean of the last min(3, wk) dImp (wk >= 4 here, so always the last 3)
+    w.l(sv("tli_md", "var:tli_x_dq1"))
+    w.l(cv("tli_md", "var:tli_x_dq2"))
+    w.l(cv("tli_md", "var:tli_x_dq3"))
+    w.l("change_variable = { name = tli_md divide = 3 }")
+    w.iff("var:tli_md < 0")
+    w.l("change_variable = { name = tli_md multiply = -1 }")
+    w.c()
+    w.l(sv("tli_mt", "var:tli_x_T"))
+    w.iff("var:tli_mt < 0")
+    w.l("change_variable = { name = tli_mt multiply = -1 }")
+    w.c()
+    w.l("change_variable = { name = tli_mt divide = var:tli_x_wk }")
+    w.l(sv("tli_net", "var:tli_x_T"))
+    for f in ("Gv", "B", "Pr"):
+        w.l(cv("tli_net", "var:tli_x_" + f))
+    w.o("if")
+    w.l("limit = { var:tli_md < var:tli_tq var:tli_mt < 1 }")
+    w.l(sv("tli_x_tag", 1))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_net > 0 }")
+    w.l(sv("tli_x_tag", 2))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_tag", 3))
+    w.c()
+    w.c()
+    w.c()
+    w.c()  # tli_calc
+    return w.text()
+
+def eff_slot_io():
+    w = Out()
+    for name, frm, to in (("tli_slot_load", "tli_s{k}_{f}", "tli_x_{f}"), ("tli_slot_store", "tli_x_{f}", "tli_s{k}_{f}")):
+        w.l("# %s: var:tli_k = slot 1..%d" % (name, NS))
+        w.o(name)
+        for k in range(1, NS + 1):
+            w.o("if" if k == 1 else "else_if")
+            w.l("limit = { var:tli_k = %d }" % k)
+            for f in SLOTF:
+                w.l(sv(to.format(k=k, f=f), "var:" + frm.format(k=k, f=f)))
+            w.c()
+        w.c()
+    return w.text()
+
+def eff_hist_push():
+    """tli_hist_push: in tli_x_* (a loaded slot) and var:tli_end; shift history down one row, write row 0, free the slot (var:tli_k)."""
+    w = Out()
+    w.o("tli_hist_push")
+    for h in range(NH - 1, 0, -1):
+        w.iff("has_variable = tli_h%d_g" % (h - 1))
+        for f in HISTF:
+            w.l(sv("tli_h%d_%s" % (h, f), "var:tli_h%d_%s" % (h - 1, f)))
+        w.c()
+    for f in ("g", "o", "n", "wk", "tag", "i0", "imp", "pb", "pn", "d") + PREDF:
+        w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
+    w.l(sv("tli_h0_tre", "var:tli_x_T"))
+    w.l(cv("tli_h0_tre", "var:tli_x_Gv"))
+    w.l(sv("tli_h0_ind", "var:tli_x_B"))
+    w.l(cv("tli_h0_ind", "var:tli_x_Pr"))
+    w.l(sv("tli_h0_net", "var:tli_h0_tre"))
+    w.l(cv("tli_h0_net", "var:tli_h0_ind"))
+    w.l(sv("tli_h0_an", "var:tli_x_an"))
+    w.l(sv("tli_h0_end", "var:tli_end"))
+    # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
+    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s"' % (
+        D, V("tli_h0_d", "|0"), V("tli_h0_g", "|0"), V("tli_h0_o", "|0"), V("tli_h0_n", "|0"), V("tli_h0_wk", "|0"),
+        V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
+        V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1")))
+    # free the slot and the good's pointer
+    w.l(sv("tli_cg", "var:tli_x_g"))
+    w.l(sv("tli_cd", "var:tli_x_d"))
+    w.l("tli_clear_ptr = yes")
+    w.l(sv("tli_x_g", 0))
+    w.l("tli_slot_store = yes")
+    w.c()
+    w.o("tli_clear_ptr")
+    for g in GOODS:
+        w.iff("var:tli_cg = %d" % GI[g])
+        w.o("if")
+        w.l("limit = { var:tli_cd = 1 }")
+        w.l(sv("tli_%s_eslot" % g, 0))
+        w.c()
+        w.o("else")
+        w.l(sv("tli_%s_slot" % g, 0))
+        w.c()
+        w.c()
+    w.c()
+    return w.text()
+
+def eff_open():
+    """tli_open: in var:tli_gi (good index of the new decision), tli_dd direction, tli_o/tli_n levels, baseline scratch tli_b_*; picks a slot into var:tli_k."""
+    w = Out()
+    w.o("tli_open")
+    w.l(sv("tli_k", 0))
+    for k in range(1, NS + 1):
+        w.o("if")
+        w.o("limit")
+        w.l("var:tli_k = 0")
+        w.o("OR")
+        w.l("NOT = { has_variable = tli_s%d_g }" % k)
+        w.l("var:tli_s%d_g = 0" % k)
+        w.c()
+        w.c()
+        w.l(sv("tli_k", k))
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tli_k = 0 }")
+    # all busy: cut short the slot tracked longest (ties: lowest slot number)
+    w.l(sv("tli_best", -1))
+    for k in range(1, NS + 1):
+        w.iff("var:tli_s%d_wk > var:tli_best" % k)
+        w.l(sv("tli_best", "var:tli_s%d_wk" % k))
+        w.l(sv("tli_k", k))
+        w.c()
+    w.l(sv("tli_kn", "var:tli_k"))
+    w.l("tli_slot_load = yes")
+    w.l(sv("tli_end", 2))
+    w.l("tli_hist_push = yes")
+    w.l(sv("tli_k", "var:tli_kn"))
+    w.c()
+    for f in SLOTF:
+        w.l(sv("tli_x_" + f, 0))
+    w.l(sv("tli_x_g", "var:tli_gi"))
+    w.l(sv("tli_x_o", "var:tli_o"))
+    w.l(sv("tli_x_n", "var:tli_n"))
+    w.l(sv("tli_x_law", "var:tli_lawchg"))
+    w.l(sv("tli_x_nb", "var:tli_b_nb"))
+    w.l(sv("tli_x_d", "var:tli_dd"))
+    for f in ("i0", "l0", "p0") + PREDF:
+        w.l(sv("tli_x_" + f, "var:tli_b_" + f))
+    w.l("tli_slot_store = yes")
+    w.c()
+    return w.text()
+
+def read_level(w, g, X):
+    """var:<X lv> = this good's import or export level 0..6 at the capital (Trade Lab level_block), -1 if unreadable."""
+    w.l(sv(X["lv"], -1))
+    w.o("capital")
+    w.o("sg:%s" % g)
+    for i, lv in enumerate(LEVELS):
+        w.o("if" if i == 0 else "else_if")
+        w.l("limit = { %s = %s }" % (X["trig"], lv))
+        w.l("ROOT = { %s }" % sv(X["lv"], i))
+        w.c()
+    w.c()
+    w.c()
+
+def pred_copy(w, g, X):
+    """S3 3.6.0: copy Trade Lab's card for this good into scratch (tli_pa pack, tli_pT / tli_pW / tli_pY numbers) and run tli_pred.
+    Trade Lab rewrites its cards in the weekly scan, which runs from the HUD after both weekly pulses, so at detection the card on
+    the player is the one shown before the change. Imports only: Trade Lab gives no export advice (exports always pk 0)."""
+    w.l(sv("tli_pa", -1))
+    for f in ("pT", "pW", "pY"):
+        w.l(sv("tli_" + f, 0))
+    if X["d"] == 0:
+        P = "tl_%s_" % g
+        w.iff("has_variable = tl_v2_on has_variable = %sapi" % P)
+        w.l(sv("tli_pa", "var:%sapi" % P))
+        w.c()
+        for f, n in (("pT", "ani"), ("pW", "vwi"), ("pY", "vyi")):
+            w.iff("has_variable = %s%s" % (P, n))
+            w.l(sv("tli_" + f, "var:%s%s" % (P, n)))
+            w.c()
+    w.l("tli_pred = yes")
+
+# Trade Lab card code (digits 1e9.. of tl_<g>_api, generate.py V2_CODE_LVL) -> target level; even = Go, odd = Test
+CODE_LVL = {2: 0, 3: 0, 4: 1, 5: 1, 6: 2, 7: 2, 12: 3, 13: 3, 18: 4, 19: 4, 20: 5, 21: 5, 22: 6, 23: 6}
+
+def eff_pred():
+    """tli_pred: in tli_pa (card pack, -1 none), tli_pT tli_pW tli_pY, tli_n (new level). out tli_b_pk tli_b_pt tli_b_pw tli_b_py, tli_pc (card code, log)."""
+    w = Out()
+    w.o("tli_pred")
+    for f in PREDF:
+        w.l(sv("tli_b_" + f, 0))
+    w.l(sv("tli_pc", 0))
+    w.l(sv("tli_pl", -1))
+    w.o("if")
+    w.l("limit = { var:tli_pa > 0 }")
+    # pack / 1e9 <= ~125 (stale digit 1e11 included), so floor and modulo stay far below 2^31 (Trade Lab S2 2.6 note)
+    w.l("set_variable = { name = tli_pc value = { value = var:tli_pa divide = 1000000000 floor = yes modulo = 100 } }")
+    for i, (c, lv) in enumerate(sorted(CODE_LVL.items())):
+        w.o("if" if i == 0 else "else_if")
+        w.l("limit = { var:tli_pc = %d }" % c)
+        w.l(sv("tli_pl", lv))
+        w.c()
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tli_pl >= 0 }")
+    w.o("if")
+    w.l("limit = { var:tli_pl = var:tli_n }")
+    w.l("set_variable = { name = tli_b_pk value = { value = var:tli_pc modulo = 2 add = 1 } }")
+    w.l(sv("tli_b_pt", "var:tli_pT"))
+    w.l(sv("tli_b_pw", "var:tli_pW"))
+    w.l(sv("tli_b_py", "var:tli_pY"))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_b_pk", 3))
+    w.c()
+    w.c()
+    w.c()
+    return w.text()
+
+def dir_block(w, g, X):
+    """decision detection and weekly update of one direction of one good (before this week enters the rings)."""
+    P = "tli_%s_" % g
+    SL, RN = P + X["slot"], P + X["rn"]
+    # ---- decision: the level differs from last week's (market owner only; level readable both weeks)
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = %s%s" % (P, X["il"]))
+    w.l("var:%s >= 0" % X["lv"])
+    w.l("var:%s%s >= 0" % (P, X["il"]))
+    w.l("var:%s%s != var:%s" % (P, X["il"], X["lv"]))
+    w.l("NOT = { has_variable = tli_not_owner }")
+    w.c()
+    # a running slot on this good and direction closes first (end 1: changed again)
+    w.o("if")
+    w.l("limit = { var:%s > 0 }" % SL)
+    w.l(sv("tli_k", "var:%s" % SL))
+    w.l("tli_slot_load = yes")
+    w.l(sv("tli_end", 1))
+    w.l("tli_hist_push = yes")
+    w.c()
+    # baseline = mean of the ring (the scans before this one), before this week is pushed
+    w.l(sv("tli_b_nb", 0))
+    for f in ("i0", "l0", "p0"):
+        w.l(sv("tli_b_" + f, 0))
+    w.o("if")
+    w.l("limit = { var:%s = 0 }" % RN)
+    w.l(sv("tli_b_nb", 1))
+    w.c()
+    w.o("else")
+    for f, r in (("i0", X["q"]), ("l0", X["t"]), ("p0", "p")):
+        for i in range(BASE_WEEKS):
+            if i == 0:
+                w.l("change_variable = { name = tli_b_%s add = { value = var:%s%s0 divide = var:%s } }" % (f, P, r, RN))
+            else:
+                w.iff("var:%s >= %d" % (RN, i + 1))
+                w.l("change_variable = { name = tli_b_%s add = { value = var:%s%s%d divide = var:%s } }" % (f, P, r, i, RN))
+                w.c()
+    w.c()
+    w.l(sv("tli_gi", GI[g]))
+    w.l(sv("tli_dd", X["d"]))
+    w.l(sv("tli_o", "var:%s%s" % (P, X["il"])))
+    w.l(sv("tli_n", "var:%s" % X["lv"]))
+    pred_copy(w, g, X)
+    w.l("tli_open = yes")
+    w.l(sv(SL, "var:tli_k"))
+    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s"' % (
+        D, g, X["tok"], V("tli_o", "|0"), V("tli_n", "|0"), V("tli_k", "|0"), V(RN, "|0"),
+        V("tli_b_i0", "|3"), V("tli_b_l0", "|3"), V("tli_b_p0", "|5"), V("tli_lawchg", "|0"),
+        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1")))
+    w.c()
+    # ---- weekly update of this good's open slot in this direction
+    w.o("if")
+    w.l("limit = { var:%s > 0 }" % SL)
+    w.l(sv("tli_k", "var:%s" % SL))
+    w.l("tli_slot_load = yes")
+    w.l(sv("tli_vol", "var:" + X["vol"]))
+    w.l(sv("tli_ln", "var:" + X["line"]))
+    w.l(sv("tli_rt", "var:" + X["rate"]))
+    w.l("tli_calc = yes")
+    w.l('debug_log = "tli W %s %s d=%s slot=%s k=%s v=%s bo=%s so=%s cons=%s prod=%s G=%s r=%s li=%s pd=%s att=%s dP=%s T=%s Gv=%s B=%s Pr=%s sT=%s sGv=%s sB=%s sPr=%s ca=%s lim=%s tag=%s"' % (
+        D, g, X["d"], V("tli_k", "|0"), V("tli_x_wk", "|0"), V("tli_vol", "|2"), V("tli_bo", "|2"), V("tli_so", "|2"),
+        V("tli_cons", "|2"), V("tli_prod", "|2"), V("tli_G", "|2"), V("tli_rt", "|4"), V("tli_ln", "|2"), V("tli_pd", "|5"),
+        V("tli_att", "|0"), V("tli_dP", "|5"), V("tli_x_wT", "|2"), V("tli_x_wGv", "|2"), V("tli_x_wB", "|2"), V("tli_x_wPr", "|2"),
+        V("tli_x_T", "|2"), V("tli_x_Gv", "|2"), V("tli_x_B", "|2"), V("tli_x_Pr", "|2"),
+        V("tli_x_ca", "|0"), V("tli_x_lim", "|0"), V("tli_x_tag", "|0")))
+    w.o("if")
+    w.l("limit = { var:tli_x_wk >= %d }" % WEEKS)
+    w.l(sv("tli_end", 0))
+    w.l("tli_hist_push = yes")
+    w.c()
+    w.o("else")
+    w.l("tli_slot_store = yes")
+    w.c()
+    w.c()
+
+def good_block(w, g):
+    P = "tli_%s_" % g
+    base, tq = PRICE[g], TQ[g]
+    w.l("# ---- %s (base %s, traded quantity %s)" % (g, base, tq))
+    w.o("if")
+    w.l("limit = { scope:tli_m = { exists = mg:%s } }" % g)
+    w.l("scope:tli_m = { mg:%s = { save_scope_as = tli_mg } }" % g)
+    for X in DIRS:
+        read_level(w, g, X)
+    for nm, val in (("imp", "tli_v_imports"), ("exp", "tli_svx01"), ("bo", "tli_v_buy_orders"), ("so", "tli_v_sell_orders"),
+                    ("cons", "tli_v_consumption"), ("prod", "tli_v_production"), ("pd", "tli_v_pricier")):
+        w.l(sv("tli_" + nm, val))
+    w.l(sv("tli_base", base))
+    w.l(sv("tli_tq", tq))
+    w.l(sv("tli_G", 0))
+    w.iff("has_variable = %sG" % P)
+    w.l(sv("tli_G", "var:%sG" % P))
+    w.c()
+    for X in DIRS:
+        # tariff line of this direction = signed rate x base price x volume
+        eff_rate(w, X["lv"], X["rate"], X["bt"], X["bs"])
+        w.l(sv(X["line"], "var:" + X["rate"]))
+        w.l("change_variable = { name = %s multiply = %s }" % (X["line"], base))
+        w.l("change_variable = { name = %s multiply = var:%s }" % (X["line"], X["vol"]))
+        for f in (X["rn"], X["slot"]):
+            w.iff("NOT = { has_variable = %s%s }" % (P, f))
+            w.l(sv(P + f, 0))
+            w.c()
+    for X in DIRS:
+        dir_block(w, g, X)
+    # ---- push this week into the baseline rings (newest = 0); the price ring p rides with the import count rn
+    for X in DIRS:
+        RN = P + X["rn"]
+        rings = (X["q"], X["t"]) + (("p",) if X["d"] == 0 else ())
+        for hold, src in ((3, 2), (2, 1), (1, 0)):
+            w.iff("var:%s >= %d" % (RN, hold))
+            for r in rings:
+                w.l(sv("%s%s%d" % (P, r, src + 1), "var:%s%s%d" % (P, r, src)))
+            w.c()
+        w.l(sv(P + X["q"] + "0", "var:" + X["vol"]))
+        w.l(sv(P + X["t"] + "0", "var:" + X["line"]))
+        if X["d"] == 0:
+            w.l(sv(P + "p0", "var:tli_pd"))
+        w.iff("var:%s < %d" % (RN, BASE_WEEKS))
+        w.l(cv(RN, 1))
+        w.c()
+        w.l(sv(P + X["il"], "var:" + X["lv"]))
+    w.c()  # exists mg
+
+def eff_week():
+    w = Out()
+    w.o("tli_week")
+    w.o("if")
+    w.l("limit = { is_player = yes }")
+    w.iff("NOT = { has_variable = tli_wk }")
+    w.l(sv("tli_wk", 0))
+    w.c()
+    w.l(cv("tli_wk", 1))
+    # slots and history rows written before S3 3.6.0 have no prediction: pk 0 (none)
+    for k in range(1, NS + 1):
+        w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_pk }" % (k, k))
+        for f in MIG_S:
+            w.l(sv("tli_s%d_%s" % (k, f), 0))
+        w.c()
+    for h in range(NH):
+        w.iff("has_variable = tli_h%d_g NOT = { has_variable = tli_h%d_pk }" % (h, h))
+        for f in MIG_H:
+            w.l(sv("tli_h%d_%s" % (h, f), 0))
+        w.c()
+    # slots and history rows written before I 0.2.0 have no direction: they are imports
+    for k in range(1, NS + 1):
+        w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_d }" % (k, k))
+        w.l(sv("tli_s%d_d" % k, 0))
+        w.c()
+    for h in range(NH):
+        w.iff("has_variable = tli_h%d_g NOT = { has_variable = tli_h%d_d }" % (h, h))
+        w.l(sv("tli_h%d_d" % h, 0))
+        w.c()
+    w.l(sv("tli_lawprev", -1))
+    w.iff("has_variable = tli_law")
+    w.l(sv("tli_lawprev", "var:tli_law"))
+    w.c()
+    w.o("if")
+    w.l("limit = { exists = market }")
+    w.o("market")
+    w.l("save_scope_as = tli_m")
+    w.o("owner")
+    w.l("save_scope_as = tli_own")
+    w.c()
+    w.c()
+    w.o("scope:tli_own")
+    law_chain(w, True)
+    w.c()
+    w.l(sv("tli_lawchg", 0))
+    w.o("if")
+    w.l("limit = { var:tli_lawprev >= 0 var:tli_lawprev != var:tli_law }")
+    w.l(sv("tli_lawchg", 1))
+    w.c()
+    w.l(sv("tli_ownf", 0))
+    w.o("if")
+    w.l("limit = { scope:tli_own = THIS }")
+    w.l(sv("tli_ownf", 1))
+    w.iff("has_variable = tli_not_owner")
+    w.l("remove_variable = tli_not_owner")
+    w.c()
+    w.c()
+    w.o("else")
+    w.l(sv("tli_not_owner", 1))
+    w.c()
+    for g in GOODS:
+        good_block(w, g)
+    w.c()  # exists market
+    w.l(sv("tli_open_n", 0))
+    for k in range(1, NS + 1):
+        w.iff("has_variable = tli_s%d_g var:tli_s%d_g > 0" % (k, k))
+        w.l(cv("tli_open_n", 1))
+        w.c()
+    w.l('debug_log = "tli WEEK %s %s wk=%s law=%s lawchg=%s owner=%s open=%s"' % (
+        D, BUILD, V("tli_wk", "|0"), V("tli_law", "|0"), V("tli_lawchg", "|0"),
+        V("tli_ownf", "|0"), V("tli_open_n", "|0")))
+    # government-use scan request (consumed by the HUD workers)
+    w.iff("NOT = { has_variable = tli_scan_gen }")
+    w.l(sv("tli_scan_gen", 0))
+    w.c()
+    w.l(cv("tli_scan_gen", 1))
+    w.l(sv("tli_scan_due", "var:tli_scan_gen"))
+    w.c()
+    w.c()
+    return w.text()
+
+def eff_boot():
+    w = Out()
+    w.o("tli_boot")
+    w.l(sv("tli_booted", 1))
+    w.l('debug_log = "tli BOOT %s %s"' % (D, BUILD))
+    w.c()
+    return w.text()
+
+# reserved names (registered at the first game start, so later bodies hot-reload without a restart)
+RESERVED_FX = ["tli_fx%02d" % i for i in range(1, 21)]
+RESERVED_SV = ["tli_svx%02d" % i for i in range(1, 11)]
+RESERVED_TR = ["tli_trx%02d" % i for i in range(1, 11)]
+
+files["common/scripted_effects/tli_effects.txt"] = (
+    "# Trade Lab Impact effects (generated by tools/generate.py - do not edit by hand). root = player country.\n\n" +
+    eff_week() + "\n" + eff_calc() + "\n" + eff_slot_io() + "\n" + eff_hist_push() + "\n" + eff_open() + "\n" + eff_boot() + "\n" + eff_pred() +
+    "\n# reserved\n" + "".join("%s = {\n}\n" % n for n in RESERVED_FX))
+# tli_svx01 = exports reader (reserved name reused so the new body hot-reloads without a restart)
+SV_BODY = {"tli_svx01": "\tvalue = 0\n\tscope:tli_mg = { add = market_goods_exports }\n"}
+files["common/script_values/tli_values.txt"] += "\n# reserved\n" + "".join("%s = {\n%s}\n" % (n, SV_BODY.get(n, "\tvalue = 0\n")) for n in RESERVED_SV)
+files["common/scripted_triggers/tli_triggers.txt"] = "# reserved\n" + "".join("%s = {\n\talways = no\n}\n" % n for n in RESERVED_TR)
+
+# ---------------- government-use scan (copied from Trade Lab: begin / gstart / g_add / tot2 / end + publish) ----------------
+# Class 1 = buildings whose building_group resolves to is_government_funded = yes, minus construction (class 2).
+def building_groups_map():
+    import glob
+    out = {}
+    for f in sorted(glob.glob(os.path.join(GAME, "common", "buildings", "*.txt"))):
+        t = open(f, encoding="utf-8-sig").read()
+        ms = list(re.finditer(r"^(building_\w+) = \{", t, re.M))
+        for i, m in enumerate(ms):
+            seg = t[m.end():(ms[i + 1].start() if i + 1 < len(ms) else len(t))]
+            g = re.search(r"^\tbuilding_group = (\w+)", seg, re.M)
+            if g:
+                out[m.group(1)] = g.group(1)
+    return out
+
+def group_funding():
+    import glob
+    par, own = {}, {}
+    for f in sorted(glob.glob(os.path.join(GAME, "common", "building_groups", "*.txt"))):
+        t = open(f, encoding="utf-8-sig").read()
+        ms = list(re.finditer(r"^(bg_\w+) = \{", t, re.M))
+        for i, m in enumerate(ms):
+            seg = t[m.end():(ms[i + 1].start() if i + 1 < len(ms) else len(t))]
+            p = re.search(r"^\s*parent_group = (\w+)", seg, re.M)
+            v = re.search(r"^\s*is_government_funded = (yes|no)", seg, re.M)
+            if p: par[m.group(1)] = p.group(1)
+            if v: own[m.group(1)] = (v.group(1) == "yes")
+    def funded(g, depth=0):
+        if g in own: return own[g]
+        if g in par and depth < 20: return funded(par[g], depth + 1)
+        return False
+    return funded
+
+BGMAP = building_groups_map()
+FUNDED = group_funding()
+CLASS1 = sorted(b for b, g in BGMAP.items() if FUNDED(g) and b != "building_construction_sector")
+for _b in ("building_government_administration", "building_university", "building_barrack"):
+    assert _b in CLASS1, _b
+for _b in ("building_railway", "building_port", "building_trade_center"):
+    assert _b not in CLASS1, _b
+
+def sgui(name, body):
+    w = Out()
+    w.o(name)
+    w.l("scope = country")
+    w.o("effect")
+    body(w)
+    w.c()
+    w.c()
+    return w.text()
+
+def _boot_g(w):
+    w.l("tli_boot = yes")
+
+def _begin(w):
+    w.o("if")
+    w.l("limit = { has_variable = tli_scan_due }")
+    w.o("if")
+    w.o("limit")
+    w.o("OR")
+    w.l("NOT = { has_variable = tli_scan_run }")
+    w.l("var:tli_scan_run != var:tli_scan_due")
+    w.c()
+    w.c()
+    w.l(sv("tli_scan_run", "var:tli_scan_due"))
+    w.l(sv("tli_scan_gstarts", 0))
+    w.l(sv("tli_scan_items", 0))
+    for g in GOODS:
+        for a in ("ga", "ca"):
+            w.iff("has_variable = tli_%s_%s" % (g, a))
+            w.l("remove_variable = tli_%s_%s" % (g, a))
+            w.c()
+    w.c()
+    w.l(sv("tli_scan_go", "var:tli_scan_run"))
+    w.c()
+
+def _gstart(w):
+    w.o("if")
+    w.l("limit = { has_variable = tli_scan_go has_variable = tli_scan_due var:tli_scan_go = var:tli_scan_due }")
+    w.l(cv("tli_scan_gstarts", 1))
+    w.c()
+
+def _g_add(w):
+    # in: scope:g (goods), scope:v (units/week), scope:b (building)
+    w.o("if")
+    w.l("limit = { has_variable = tli_scan_go has_variable = tli_scan_due var:tli_scan_go = var:tli_scan_due }")
+    w.o("if")
+    w.o("limit")
+    w.o("scope:b")
+    w.o("OR")
+    for b in CLASS1:
+        w.l("is_building_type = %s" % b)
+    w.c()
+    w.c()
+    w.c()
+    w.l(sv("tli_cls", 1))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { scope:b = { is_building_type = building_construction_sector } }")
+    w.l(sv("tli_cls", 2))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_cls", 3))
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tli_cls < 3 }")
+    for i, g in enumerate(GOODS):
+        P = "tli_%s_" % g
+        w.o("if" if i == 0 else "else_if")
+        w.l("limit = { scope:g = g:%s }" % g)
+        for k, acc in ((1, "ga"), (2, "ca")):
+            w.o("if")
+            w.l("limit = { var:tli_cls = %d }" % k)
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, acc))
+            w.l("change_variable = { name = %s%s add = scope:v }" % (P, acc))
+            w.c()
+            w.o("else")
+            w.l(sv(P + acc, "scope:v"))
+            w.c()
+            w.c()
+        w.c()
+    w.c()
+    w.l(cv("tli_scan_items", 1))
+    w.c()
+
+def _tot2(w):
+    w.l(sv("tli_bt_gcon", "scope:gcon"))
+    w.l(sv("tli_bt_pcon", "scope:pcon"))
+
+def _end(w):
+    w.o("if")
+    w.l("limit = { has_variable = tli_scan_due has_variable = tli_scan_run var:tli_scan_run = var:tli_scan_due }")
+    w.o("if")
+    w.l("limit = { var:tli_scan_gstarts > 0 }")
+    # government share of construction goods expenses (vanilla split gov / (gov + private)), as Trade Lab S2 2.2
+    w.l(sv("tli_share", 0))
+    w.l(sv("tli_gtot", 0))
+    w.o("if")
+    w.l("limit = { has_variable = tli_bt_gcon has_variable = tli_bt_pcon }")
+    w.l(cv("tli_gtot", "var:tli_bt_gcon"))
+    w.l(cv("tli_gtot", "var:tli_bt_pcon"))
+    w.iff("var:tli_gtot > 0")
+    w.l("change_variable = { name = tli_share add = { value = var:tli_bt_gcon divide = var:tli_gtot } }")
+    w.c()
+    w.c()
+    for g in GOODS:
+        P = "tli_%s_" % g
+        w.l(sv("tli_pg", 0))
+        w.iff("has_variable = %sga" % P)
+        w.l("change_variable = { name = tli_pg add = { value = var:%sga divide = var:tli_scan_gstarts } }" % P)
+        w.c()
+        w.iff("has_variable = %sca var:tli_share > 0" % P)
+        w.l("change_variable = { name = tli_pg add = { value = var:%sca divide = var:tli_scan_gstarts multiply = var:tli_share } }" % P)
+        w.c()
+        w.o("if")
+        w.l("limit = { OR = { var:tli_pg > 0 has_variable = %sG } }" % P)
+        w.l(sv(P + "G", "var:tli_pg"))
+        w.c()
+    w.l('debug_log = "tli SCAN %s gen=%s gstarts=%s items=%s share=%s"' % (
+        D, V("tli_scan_run", "|0"), V("tli_scan_gstarts", "|0"), V("tli_scan_items", "|0"), V("tli_share", "|4")))
+    w.c()
+    w.o("else")
+    w.l('debug_log = "tli SCAN %s gen=%s gstarts=0 (government use not published)"' % (D, V("tli_scan_run", "|0")))
+    w.c()
+    w.iff("has_variable = tli_scan_go")
+    w.l("remove_variable = tli_scan_go")
+    w.c()
+    w.l("remove_variable = tli_scan_due")
+    w.c()
+    w.o("else_if")
+    w.l("limit = { has_variable = tli_scan_due }")
+    w.l('debug_log = "tli SCANSTALE %s"' % D)
+    w.iff("has_variable = tli_scan_go")
+    w.l("remove_variable = tli_scan_go")
+    w.c()
+    w.l("remove_variable = tli_scan_due")
+    w.l(sv("tli_scan_rearm", 1))
+    w.c()
+
+def _rearm(w):
+    w.o("if")
+    w.l("limit = { has_variable = tli_scan_rearm }")
+    w.l("remove_variable = tli_scan_rearm")
+    w.l(sv("tli_scan_due", "var:tli_scan_gen"))
+    w.c()
+
+s = ("tli_boot = {\n\tscope = country\n\tis_shown = { NOT = { has_variable = tli_booted } }\n\teffect = {\n\t\ttli_boot = yes\n\t}\n}\n\n")
+for nm, fn in (("tli_scan_begin", _begin), ("tli_scan_gstart", _gstart), ("tli_g_add", _g_add), ("tli_bridge_tot2", _tot2),
+               ("tli_scan_end", _end), ("tli_scan_rearm", _rearm)):
+    s += sgui(nm, fn) + "\n"
+files["common/scripted_guis/tli_sguis.txt"] = s
+
+# ---------------- HUD host: vanilla topbar_rank (gui/topbar.gui:672-688, 1.15.3, one instance in gui/ingame_hud.gui:270) + workers ----------------
+# Trade Lab uses tick_of_day_icon and SCSAB uses pause_border; no enabled mod redefines topbar_rank (checked 2026-12-05).
+_tb = gread("gui/topbar.gui").splitlines()
+_i0 = next(i for i, l in enumerate(_tb) if l.strip().startswith("type topbar_rank = button"))
+_i1 = next(i for i in range(_i0 + 1, len(_tb)) if _tb[i] == "\t}")
+rank_body = _tb[_i0:_i1]           # without the closing brace
+assert any("rank_badge" in l for l in rank_body), rank_body
+
+def _sel(cond):
+    return "[DataModelRepeatedItem(Select_int32(%s, '(int32)1', '(int32)0'))]" % cond
+def _ex(name, scope_expr):
+    return "[GetScriptedGui('%s').Execute(%s)]" % (name, scope_expr)
+_ROOT = "GuiScope.SetRoot(GetPlayer.MakeScope)"
+SCAN = "GetPlayer.MakeScope.Var('tli_scan_due').IsSet"
+GO = "GetPlayer.MakeScope.Var('tli_scan_go').IsSet"
+boot_call = _ex("tli_boot", _ROOT + ".End")
+begin_call = _ex("tli_scan_begin", _ROOT + ".End")
+tot2_call = _ex("tli_bridge_tot2", _ROOT +
+    ".AddScope('gcon', MakeScopeValue(GetPlayer.GetGovernmentConstructionGoodsExpenses))"
+    ".AddScope('pcon', MakeScopeValue(GetPlayer.GetPrivateConstructionGoodsExpenses)).End")
+gstart_call = _ex("tli_scan_gstart", _ROOT + ".End")
+gadd_call = _ex("tli_g_add", _ROOT + ".AddScope('g', Goods.MakeScope)"
+    ".AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self)))"
+    ".AddScope('b', Building.MakeScope).End")
+end_call = _ex("tli_scan_end", _ROOT + ".End")
+rearm_call = _ex("tli_scan_rearm", _ROOT + ".End")
+
+def worker(name, call, dur=None):
+    if dur is None:
+        return ("widget = {\n size = { 1 1 }\n alpha = 0\n alwaystransparent = yes\n"
+                " state = {\n  name = %s\n  trigger_on_create = yes\n  on_start = \"%s\"\n }\n}" % (name, call))
+    return ("widget = {\n size = { 1 1 }\n alpha = 0\n alwaystransparent = yes\n"
+            " state = {\n  name = %s\n  trigger_on_create = yes\n  duration = %s\n  on_finish = \"%s\"\n }\n}" % (name, dur, call))
+
+def fc(datamodel, item):
+    return "flowcontainer = {\n datamodel = \"%s\"\n item = {\n%s\n }\n}" % (datamodel, item)
+
+def indent(t, n):
+    return "\n".join("\t" * n + l if l else l for l in t.splitlines())
+
+WORKERS = [
+    "# boot: add the journal entry once",
+    fc(_sel("Not(GetPlayer.MakeScope.Var('tli_booted').IsSet)"), worker("tli_boot_a", boot_call)),
+    "# scan begin + construction split while a scan is due",
+    fc(_sel(SCAN), "flowcontainer = {\n" + worker("tli_begin_a", begin_call) + "\n" + worker("tli_tot2_a", tot2_call) + "\n}"),
+    "# government-use scan (route proven in Trade Lab: AccessPlayer.AccessStates -> State.GetBuildingsWithGovernmentExpenses -> Building.AccessConsumedGoods)",
+    fc(_sel("And(%s, %s)" % (SCAN, GO)),
+       "widget = {\n size = { 1 1 }\n alpha = 0\n alwaystransparent = yes\n"
+       " state = {\n  name = tli_gstart_a\n  trigger_on_create = yes\n  on_start = \"%s\"\n }\n" % gstart_call +
+       indent(fc("[AccessPlayer.AccessStates]",
+                 fc("[State.GetBuildingsWithGovernmentExpenses]",
+                    fc("[Building.AccessConsumedGoods]", worker("tli_gadd_a", gadd_call)))), 0) + "\n}"),
+    "# scan close 0.2 s after the scan opened",
+    fc(_sel("And(%s, %s)" % (SCAN, GO)), worker("tli_close_a", end_call, "0.2")),
+    "# rearm after a stale close",
+    fc(_sel("And(Not(%s), GetPlayer.MakeScope.Var('tli_scan_rearm').IsSet)" % SCAN), worker("tli_rearm_a", rearm_call)),
+]
+files["gui/0000_tli_hud.gui"] = (
+    "# Trade Lab Impact HUD hook (generated): copy of vanilla topbar_rank (gui/topbar.gui, 1.15.3) + invisible workers.\n"
+    "# GUI types are first-loaded-wins and this file sorts before topbar.gui, so this copy replaces the vanilla one.\n"
+    "types tli_hud_types\n{\n" + "\n".join(rank_body) + "\n\n" + indent("\n".join(WORKERS), 2) + "\n\t}\n}\n")
+
+# ---------------- journal panel (mock-up shown to Raymond 2026-12-05; not loaded until he says yes) ----------------
+LVL_NAMES = ["Max tariff", "High tariff", "Low tariff", "None", "Low subvention", "High subvention", "Max subvention"]
+LOC = {}
+def JV(n): return "GetPlayer.MakeScope.Var('%s').GetValue" % n
+def EQ(n, k): return "EqualTo_CFixedPoint(%s, '(CFixedPoint)%s')" % (JV(n), k)
+def GT(n, k): return "GreaterThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (JV(n), k)
+def LTq(n, k): return "LessThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (JV(n), k)
+def NOT(a): return "Not(%s)" % a
+def OR(a, b): return "Or(%s, %s)" % (a, b)
+def AND(a, b): return "And(%s, %s)" % (a, b)
+def chain(var, keys, default):
+    e = "'%s'" % default
+    for i in range(len(keys) - 1, -1, -1):
+        e = "SelectLocalization(%s, '%s', %s)" % (EQ(var, keys[i][0]), keys[i][1], e)
+    return "[%s]" % e
+for i, nm in enumerate(LVL_NAMES):
+    LOC["tli_lv%d" % i] = nm
+LOC["tli_q"] = "?"
+def name_of(var):   # vanilla goods loc keys (localization/english/goods_l_english.yml)
+    return chain(var, [(GI[g], g) for g in GOODS], "tli_q")
+def lvl_of(var):
+    return chain(var, [(i, "tli_lv%d" % i) for i in range(7)], "tli_q")
+# Trade Lab design language (Raymond 2026-12-05: "use the same design language as the other mod"; mock-up approved with
+# "import/export, tariff/subvention should have its own color ... make sure the text size matches too"):
+# cards = flowcontainer + background entry_bg_simple, margin { 8 5 }, spacing 2, width @tli_widget_width 504 (inner 488);
+# all text fontsize 19; header "#b Good#! <direction>" with the verdict top right (@green_checkmark! / @red_cross!);
+# money "Label @arrow_up! #P @money![x|D]#!" / "@arrow_down! #N ..." / "#grey 0#!" in a 230 + 258 grid, rows 26 high;
+# colors as Trade Lab tooltips: #blue import, #purple export, #gold tariff, #cyan subvention.
+FS = 19
+TAGS = {0: "#grey TOO EARLY#!", 1: "#grey NO EFFECT#!", 2: "@green_checkmark! #P GOOD SO FAR#!", 3: "@red_cross! #N COSTS MONEY#!",
+        4: "#grey CANNOT TELL#!", 5: "#grey NO HISTORY#!"}
+HTAGS = {0: "#grey TOO SHORT#!", 1: "#grey NO EFFECT#!", 2: "@green_checkmark! #P GOOD#!", 3: "@red_cross! #N COSTS MONEY#!",
+         4: "#grey CANNOT TELL#!", 5: "#grey NO HISTORY#!"}
+for k, t in TAGS.items():
+    LOC["tli_tag%d" % k] = t
+for k, t in HTAGS.items():
+    LOC["tli_htag%d" % k] = t
+LVL_COL = ["#gold Max tariff#!", "#gold High tariff#!", "#gold Low tariff#!", "None",
+           "#cyan Low subvention#!", "#cyan High subvention#!", "#cyan Max subvention#!"]
+for i, nm in enumerate(LVL_COL):
+    LOC["tli_lvc%d" % i] = nm
+def lvl_col(var):
+    return chain(var, [(i, "tli_lvc%d" % i) for i in range(7)], "tli_q")
+
+def money(key, var, label):
+    """'<label> @arrow_up! #P @money![x|D]#!' / arrow_down red / '#grey 0#!' (Trade Lab money line)."""
+    neg = "Multiply_CFixedPoint(%s, '(CFixedPoint)-1')" % JV(var)
+    LOC[key + "_p"] = "%s @arrow_up! #P @money![%s|D]#!" % (label, JV(var))
+    LOC[key + "_n"] = "%s @arrow_down! #N @money![%s|D]#!" % (label, neg)
+    LOC[key + "_z"] = "%s #grey 0#!" % label
+    LOC[key] = "[SelectLocalization(%s, '%s_p', SelectLocalization(%s, '%s_n', '%s_z'))]" % (
+        GT(var, "0.5"), key, LTq(var, "-0.5"), key, key)
+    return key
+
+def tb(text, size="488 -1", fs=FS, align=None, pos=None, vis=None, tip=None, anchor=None):
+    o = "textbox = {\n"
+    if pos: o += "\tposition = { %s }\n" % pos
+    if anchor: o += "\tparentanchor = %s\n" % anchor
+    if size == "auto":
+        o += "\tautoresize = yes\n"
+    elif "-1" in size:
+        o += "\tminimumsize = { %s }\n\tmaximumsize = { %s }\n\tautoresize = yes\n\tmultiline = yes\n" % (size, size)
+    else:
+        o += "\tsize = { %s }\n" % size
+    o += "\tfontsize = %d\n" % fs
+    o += "\talign = %s\n" % (align or "left|nobaseline")
+    if vis: o += "\tvisible = \"[%s]\"\n" % vis
+    if tip: o += "\ttooltip = \"%s\"\n" % tip
+    o += "\ttext = \"%s\"\n}" % text
+    return o
+
+def ind(t, n=1):
+    return "\n".join("\t" * n + l if l else l for l in t.splitlines())
+
+def dirword(var, style=""):
+    """direction 0 / 1 as text. style "": imports / exports; "c": Imports / Exports; "col": #blue imports / #purple exports."""
+    return "[SelectLocalization(%s, 'tli_wexp%s', 'tli_wimp%s')]" % (EQ(var, 1), style, style)
+LOC["tli_wimp"] = "imports"
+LOC["tli_wexp"] = "exports"
+LOC["tli_wimpc"] = "Imports"
+LOC["tli_wexpc"] = "Exports"
+LOC["tli_wimpcol"] = "#blue imports#!"
+LOC["tli_wexpcol"] = "#purple exports#!"
+
+def card(vis, body, tip=None):
+    return ("flowcontainer = {\n\tvisible = \"[%s]\"\n" % vis + ("\ttooltip = \"%s\"\n" % tip if tip else "") +
+            "\tdirection = vertical\n\tignoreinvisible = yes\n\tspacing = 2\n\tmargin = { 8 5 }\n"
+            "\tminimumsize = { @tli_widget_width -1 }\n\tbackground = {\n\t\tusing = entry_bg_simple\n\t}\n" +
+            ind(body) + "\n}")
+
+def header(P, tagkey):
+    LOC[P + "head"] = "#b %s#! %s" % (name_of(P + "g"), dirword(P + "d", "col"))
+    return ("widget = {\n\tsize = { 488 26 }\n" + ind(tb(P + "head", "auto")) + "\n" +
+            ind(tb(tagkey, "auto", align="right|nobaseline", anchor="right")) + "\n}")
+
+def cell(text, w, tip=None):
+    return "widget = {\n\tsize = { %d 26 }\n" % w + ("\ttooltip = \"%s\"\n" % tip if tip else "") + ind(tb(text, "100% 100%")) + "\n}"
+
+def slot_block(k):
+    P = "tli_s%d_" % k
+    LOC[P + "tag"] = chain(P + "tag", [(t, "tli_tag%d" % t) for t in range(6)], "tli_q")
+    LOC[P + "lvl"] = "%s → #b %s#! #grey · week [%s|0] of %d#![SelectLocalization(%s, 'tli_law_note', 'tli_empty')]" % (
+        lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), WEEKS, EQ(P + "law", 1))
+    LOC[P + "facts"] = "#grey Price [%s|1] → [%s|1], %s [%s|0] → [%s|0]#!" % (
+        JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp"))
+    LOC[P + "tip_tre"] = ("Money on this good since the change:\\nTariff or subsidy: [%s|0+]\\nCheaper government buying: [%s|0+]" % (JV(P + "T"), JV(P + "Gv")))
+    LOC[P + "tip_ind"] = ("Since the change:\\nBuyers (factories and others) save: [%s|0+]\\nYour own producers earn: [%s|0+]" % (JV(P + "B"), JV(P + "Pr")))
+    LOC[P + "tip_net"] = "Treasury plus industry: the whole country."
+    LOC[P + "tip_wk"] = "This week alone: treasury [%s|0+], industry [%s|0+]." % (JV(P + "wt"), JV(P + "wi"))
+    LOC[P + "flat"] = "#grey %s did not move, so it cost nothing.#!" % dirword(P + "d", "c")
+    LOC[P + "nohist"] = "#grey There was no history before this change, so it cannot be measured.#!"
+    LOC[P + "wkl"] = "#grey this week#!"
+    full = NOT(OR(EQ(P + "tag", 1), EQ(P + "tag", 5)))
+    grid = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % full +
+            ind("flowcontainer = {\n" + ind(cell(money(P + "st_k", P + "st", "Treasury"), 230, P + "tip_tre")) + "\n" +
+                ind(cell(money(P + "si_k", P + "si", "Industry"), 258, P + "tip_ind")) + "\n}") + "\n" +
+            ind("flowcontainer = {\n" + ind(cell(money(P + "sn_k", P + "sn", "#b Net#!"), 230, P + "tip_net")) + "\n" +
+                ind(cell(money(P + "wn_k", P + "wn", "#grey this week#!"), 258, P + "tip_wk")) + "\n}") + "\n" +
+            ind(tb(P + "facts")) + "\n}")
+    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), grid,
+                      tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), pred_block(P)])
+    return card(GT(P + "g", "0.5"), body)
+
+# ---- S3 3.6.0: Trade Lab's prediction next to what really happened (mock-up approved by Raymond before loading) ----
+def HASPRED(P):
+    return OR(EQ(P + "pk", 1), EQ(P + "pk", 2))
+LOC["tli_tilde"] = "~ "
+def tilde(P):
+    return "[SelectLocalization(%s, 'tli_tilde', 'tli_empty')]" % EQ(P + "pk", 2)
+def money_in(key, var):
+    """inline money: '@arrow_up! #P @money![x|D]#!' / arrow_down red / grey 0 (same as money(), no label)"""
+    neg = "Multiply_CFixedPoint(%s, '(CFixedPoint)-1')" % JV(var)
+    LOC[key + "_p"] = "@arrow_up! #P @money![%s|D]#!" % JV(var)
+    LOC[key + "_n"] = "@arrow_down! #N @money![%s|D]#!" % neg
+    LOC[key + "_z"] = "#grey 0#!"
+    return "[SelectLocalization(%s, '%s_p', SelectLocalization(%s, '%s_n', '%s_z'))]" % (GT(var, "0.5"), key, LTq(var, "-0.5"), key, key)
+LOC["tli_said"] = "#grey Trade Lab said#!"
+LOC["tli_said_rough"] = "#grey Trade Lab said (rough)#!"
+LOC["tli_real"] = "#grey Real so far#!"
+LOC["tli_row_tre"] = "Treasury"
+LOC["tli_row_net"] = "#b Net#!"
+LOC["tli_row_imp"] = "Imports"
+LOC["tli_np_exp"] = "#grey Trade Lab gives no advice on exports, so there is no prediction to compare.#!"
+LOC["tli_np_other"] = "#grey Trade Lab suggested a different level, so there is no prediction to compare.#!"
+LOC["tli_np_none"] = "#grey Trade Lab had no advice for this good when you changed it, so there is no prediction to compare.#!"
+PW = (100, 198, 190)   # label, Trade Lab said, real so far (sum 488 = card text width)
+def pred_block(P):
+    LOC[P + "ph"] = "[SelectLocalization(%s, 'tli_said_rough', 'tli_said')]" % EQ(P + "pk", 2)
+    LOC[P + "pt_c"] = "%s%s a week" % (tilde(P), money_in(P + "pt_m", P + "pt"))
+    LOC[P + "at_c"] = "%s a week" % money_in(P + "at_m", P + "at")
+    LOC[P + "pw_c"] = "%s%s a week" % (tilde(P), money_in(P + "pw_m", P + "pw"))
+    LOC[P + "an_c"] = "%s a week" % money_in(P + "an_m", P + "an")
+    LOC[P + "py_c"] = "%s[%s|0+] in 13 weeks" % (tilde(P), JV(P + "py"))
+    LOC[P + "ry_c"] = "[Subtract_CFixedPoint(%s, %s)|0+] in [%s|0] weeks" % (JV(P + "imp"), JV(P + "i0"), JV(P + "wk"))
+    LOC[P + "np"] = "[SelectLocalization(%s, 'tli_np_exp', SelectLocalization(%s, 'tli_np_other', 'tli_np_none'))]" % (
+        EQ(P + "d", 1), EQ(P + "pk", 3))
+    def row(a, b, c):
+        return "flowcontainer = {\n" + "\n".join(ind(cell(x, wd)) for x, wd in zip((a, b, c), PW)) + "\n}"
+    table = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % HASPRED(P) +
+             "\n".join(ind(r) for r in (row("tli_empty", P + "ph", "tli_real"), row("tli_row_tre", P + "pt_c", P + "at_c"),
+                                         row("tli_row_net", P + "pw_c", P + "an_c"), row("tli_row_imp", P + "py_c", P + "ry_c"))) + "\n}")
+    return "\n".join([table, tb(P + "np", vis=NOT(HASPRED(P)))])
+
+def hist_block(h):
+    P = "tli_h%d_" % h
+    LOC[P + "tag"] = chain(P + "tag", [(t, "tli_htag%d" % t) for t in range(6)], "tli_q")
+    LOC[P + "end"] = "[SelectLocalization(%s, 'tli_end1', SelectLocalization(%s, 'tli_end2', 'tli_empty'))]" % (EQ(P + "end", 1), EQ(P + "end", 2))
+    LOC[P + "lvl"] = "%s → #b %s#! #grey · [%s|0] weeks%s#!" % (lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), LOC[P + "end"])
+    LOC[P + "tip"] = ("After [%s|0] weeks. Treasury [%s|0+], industry [%s|0+].\\nPrice [%s|1] → [%s|1], %s [%s|0] → [%s|0]." % (
+        JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
+    LOC[P + "pline"] = "#grey Net a week: Trade Lab said#! %s%s #grey · real#! %s" % (
+        tilde(P), money_in(P + "pw_m", P + "pw"), money_in(P + "an_m", P + "an"))
+    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), cell(money(P + "net_k", P + "net", "#b Net#!"), 488),
+                      tb(P + "pline", vis=HASPRED(P))])
+    return card(GT(P + "g", "0.5"), body, P + "tip")
+
+LOC["tli_empty"] = ""
+LOC["tli_law_note"] = "#grey . A law change reset this level.#!"
+LOC["tli_end1"] = ", changed again"
+LOC["tli_end2"] = ", cut short"
+LOC["tli_intro"] = "What really happened after each import or export change, next to what Trade Lab predicted. Checked every week for %d weeks. Hover a card for details." % WEEKS
+LOC["tli_none"] = "#grey No changes yet. Change an import or export tariff or subsidy and it shows up here the next week.#!"
+LOC["tli_hist_title"] = "#b Finished#!"
+_open_any = GT("tli_open_n", "0.5")
+_hist_any = GT("tli_h0_g", "0.5")
+# S3 3.6.0: the panel body is the "Your changes" tab of Trade Lab (generate.py puts TAB_GUI in a tab section of gui/tl_widgets.gui,
+# which also defines @tli_widget_width). Card look unchanged from the standalone I 0.2.1.
+TAB_GUI = (
+    ind(tb("tli_intro")) + "\n" +
+    ind(tb("tli_none", vis=AND(NOT(_open_any), NOT(_hist_any)))) + "\n" +
+    "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n" +
+    "\n".join(ind(slot_block(k), 2) for k in range(1, NS + 1)) + "\n\t}\n" +
+    "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n\t\tvisible = \"[%s]\"\n\t\tdivider_clean = {}\n" % _hist_any +
+    ind(tb("tli_hist_title"), 2) + "\n" +
+    "\n".join(ind(hist_block(h), 2) for h in range(NH)) + "\n\t}\n")
+
+files["localization/english/tli_l_english.yml"] = "\n".join([
+    "l_english:",
+    ' je_tli_changes:0 "Your trade changes"',
+    ' je_tli_changes_reason:0 "Measures what each import or export tariff or subsidy change really did to your treasury and industry. Build %s."' % BUILD,
+] + [' %s:0 "%s"' % (k, v.replace('"', '\\"')) for k, v in LOC.items()]) + "\n"

@@ -1,0 +1,31 @@
+﻿# reserved
+tli_trx01 = {
+	always = no
+}
+tli_trx02 = {
+	always = no
+}
+tli_trx03 = {
+	always = no
+}
+tli_trx04 = {
+	always = no
+}
+tli_trx05 = {
+	always = no
+}
+tli_trx06 = {
+	always = no
+}
+tli_trx07 = {
+	always = no
+}
+tli_trx08 = {
+	always = no
+}
+tli_trx09 = {
+	always = no
+}
+tli_trx10 = {
+	always = no
+}
