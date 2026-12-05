@@ -20001,10 +20001,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.7.4 18:14 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.0.1 18:34 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.7.4 18:14 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.0.1 18:34 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 	}
 }
@@ -20078,7 +20078,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S2 2.7.4 18:14"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.0.1 18:34"
 	tl_week = yes
 }
 
@@ -42225,10 +42225,6 @@ tl_adv_good = {
 		}
 		if = {
 			limit = { var:tl_ar_rec >= 0 var:tl_ar_blc < var:tl_ar_L var:tl_ar_m_n0 > -1 var:tl_ar_m_n0 < 1 var:tl_ar_m_w > -1 var:tl_ar_m_w < 1 }
-			set_variable = { name = tl_ar_rec value = -1 }
-		}
-		if = {
-			limit = { var:tl_ar_rec >= 0 var:tl_ar_blc > var:tl_ar_L var:tl_ar_p_n0 > -1 var:tl_ar_p_n0 < 1 var:tl_ar_p_w > -1 var:tl_ar_p_w < 1 }
 			set_variable = { name = tl_ar_rec value = -1 }
 		}
 		set_variable = { name = tl_ar_opack value = 7 }
