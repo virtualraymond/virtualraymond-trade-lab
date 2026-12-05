@@ -4,6 +4,7 @@ compare what really happened with what the advisor forecast.
 
 Usage:
   python tools/tl_track.py [LOG] [--run N | --all] [--good NAME] [--json]
+  python tools/tl_track.py [LOG] --impact [--run N | --all] [--good NAME] [--weeks] [--json]
   python tools/tl_track.py --selftest
 
 Offline only. Reads the log (streamed, line by line) and writes nothing.
@@ -39,7 +40,7 @@ BAND_LO, BAND_HI = 0.5, 1.5
 LEVEL_NAMES = {0: 'max tariff', 1: 'high tariff', 2: 'low tariff', 3: 'no tariff',
                4: 'low subvention', 5: 'high subvention', 6: 'max subvention'}
 
-LINE = re.compile(r'^\[\d\d:\d\d:\d\d\].*?: tl (ROW|DES|LVL|WEEK|WORLD|FCAST) '
+LINE = re.compile(r'^\[\d\d:\d\d:\d\d\].*?: tl (ROW|DES|LVL|WEEK|WORLD|FCAST|APPLY) '
                   r'([A-Z][a-z]+ \d+, \d+) (.*)$')
 KV = re.compile(r'(\w+)=(\S*)')
 
@@ -74,6 +75,8 @@ class Run:
         self.n = n
         self.weeks = []       # dict(date, rows, des, world)
         self.events = []      # dict(date, good, dir, old, new, fc)
+        self.lvls = []        # impact mode: dict(date, good, dir, old, new, scan)
+        self.applies = []     # impact mode: dict(date, good, dir, lvl)
 
     def span(self):
         return self.weeks[0]['date'], self.weeks[-1]['date']
@@ -87,6 +90,7 @@ def parse_log(lines):
     rows, des, world = {}, {}, {}
     pend = []          # LVL events waiting for the next WEEK to know their run
     pend_fc = []
+    pend_lvl, pend_apply = [], []   # impact mode: attach to the run of the next WEEK
     for line in lines:
         if ' tl ' not in line:
             continue
@@ -117,6 +121,12 @@ def parse_log(lines):
             if mm:
                 pend.append(dict(date=d, good=mm.group(1), dir=mm.group(2),
                                  old=int(mm.group(3)), new=int(mm.group(4)), fc=None))
+                pend_lvl.append(dict(date=d, good=mm.group(1), dir=mm.group(2),
+                                     old=int(mm.group(3)), new=int(mm.group(4))))
+        elif kind == 'APPLY':
+            mm = re.match(r'(\S+) (i|e) lvl=(-?\d+)', rest)
+            if mm:
+                pend_apply.append(dict(date=d, good=mm.group(1), dir=mm.group(2), lvl=int(mm.group(3))))
         elif kind == 'FCAST':
             p = rest.split(None, 2)
             if len(p) == 3 and p[1] in ('imp', 'exp'):
@@ -138,8 +148,18 @@ def parse_log(lines):
             pend = []
             attach(cur, pend_fc)
             pend_fc = []
+            for e in pend_lvl:
+                e['scan'] = len(cur.weeks)
+                cur.lvls.append(e)
+            for e in pend_apply:
+                cur.applies.append(e)
+            pend_lvl, pend_apply = [], []
+            mlaw = re.search(r'\blaw=(-?[\d.]+)', rest)
+            mown = re.search(r'\bowner=(\w+)', rest)
             cur.weeks.append(dict(date=d, rows=compact_rows(rows), des=compact_des(des),
-                                  world={g: v.get('wp') for g, v in world.items()}))
+                                  world={g: v.get('wp') for g, v in world.items()},
+                                  law=num(mlaw.group(1)) if mlaw else None,
+                                  owner=mown.group(1) if mown else None))
             rows, des, world = {}, {}, {}
             prev = d
     if cur is not None and pend:
@@ -161,10 +181,13 @@ def attach(run, fcs, only_cur=False):
                 break
 
 
+ROW_KEYS = ('imp', 'exp', 'pd', 'tx', 'sh', 'bo', 'so', 'cons', 'prod', 'G', 'ir', 'il')
+
+
 def compact_rows(rows):
     out = {}
     for g, kv in rows.items():
-        out[g] = {k: kv.get(k) for k in ('imp', 'exp', 'pd', 'tx', 'sh')}
+        out[g] = {k: kv.get(k) for k in ROW_KEYS}
     return out
 
 
@@ -177,7 +200,8 @@ def compact_des(des):
             rev = sum((x.get('rev') or 0) * (x.get('vol') or 0) for x in lst) / vol
         else:
             rev = sum((x.get('rev') or 0) for x in lst) / len(lst)
-        out[key] = dict(rev=rev, vol=vol,
+        p0s = [x.get('p0') for x in lst if x.get('p0') is not None]
+        out[key] = dict(rev=rev, vol=vol, p0=(p0s[0] if p0s else None),
                         tq=max((x.get('tq') or 0) for x in lst),
                         cap=max((x.get('cap') or 0) for x in lst) if any(x.get('cap') is not None for x in lst) else None,
                         capu=max((x.get('capu') or 0) for x in lst) if any(x.get('capu') is not None for x in lst) else None)
@@ -425,6 +449,380 @@ def render(tracked, runs_info):
     return out
 
 
+# ---------------------------------------------------------------- impact mode
+
+IMPACT_WEEKS = 13
+IMPACT_CHECKPOINTS = (4, 8, 13)
+LIMIT_TOL = 0.7499
+
+
+def _world_model():
+    import tl_world_model
+    return tl_world_model
+
+
+def dstr(d):
+    return '%d %s %d' % (d.day, d.strftime('%B'), d.year)
+
+
+def sg(x):
+    """signed, thousands separators, no currency symbol"""
+    if x is None:
+        return 'n/a'
+    x = round(x)
+    if x == 0:
+        x = 0
+    return '{:+,.0f}'.format(x)
+
+
+def un(x, f='{:,.0f}'):
+    return 'n/a' if x is None else f.format(x)
+
+
+def impact_decision(run, runs, ev, cost, tqs):
+    """Measure one import level change. No forecast involved."""
+    wm = _world_model()
+    g = ev['good']
+    s = ev['scan']
+    W = run.weeks
+    D = ev['date']
+    scan = W[s]
+    prev = W[s - 1] if s > 0 else None
+    dec = dict(run=run.n, good=g, old=ev['old'], new=ev['new'], old_name=lvl(ev['old']),
+               new_name=lvl(ev['new']), detect_date=str(D), notes=[], flags=[], weeks=[],
+               checkpoints=[], baseline=None, base_price=None, closed=None)
+    # source and decision date
+    ap = [a for a in run.applies if a['good'] == g and a['dir'] == 'i' and a['lvl'] == ev['new']
+          and a['date'] <= D and (prev is None or a['date'] > prev['date'])]
+    if ap:
+        dd = min(a['date'] for a in ap)
+        dec['source'] = 'Trade Lab button'
+    elif prev is not None and scan.get('law') is not None and prev.get('law') is not None \
+            and scan['law'] != prev['law']:
+        dd = D
+        dec['source'] = 'law change'
+    else:
+        dd = D
+        dec['source'] = 'changed outside Trade Lab'
+        dec['notes'].append('happened during the week before')
+    dec['date'] = str(dd)
+    dec['date_obj'] = dd
+    # baseline
+    bw = [w for w in W[:s] if w['date'] < dd and w['rows'].get(g) is not None][-BASE_WEEKS:]
+    base = cost.get(g)
+    if base is None:
+        p0s = [(w['des'].get((g, 'i')) or {}).get('p0') for w in bw]
+        base = mean(p0s)
+    dec['base_price'] = base
+    b = None
+    if bw:
+        b = dict(weeks=len(bw), dates=[str(w['date']) for w in bw],
+                 imp0=mean([w['rows'][g].get('imp') for w in bw]),
+                 tx0=mean([w['rows'][g].get('tx') for w in bw]) or 0.0,
+                 li0=mean([(w['rows'][g].get('ir') or 0.0) * (base or 0.0) * (w['rows'][g].get('imp') or 0.0) for w in bw]) or 0.0,
+                 pd0=mean([w['rows'][g].get('pd') for w in bw]))
+        if b['imp0'] is None:
+            b['imp0'] = 0.0
+        dec['baseline'] = b
+        if len(bw) < BASE_WEEKS:
+            dec['flags'].append('short baseline (%d weeks)' % len(bw))
+    # window
+    nxt = [e for e in run.lvls if e['good'] == g and e['dir'] == 'imp' and e['scan'] > s]
+    s2 = min(e['scan'] for e in nxt) if nxt else None
+    ends = [(s + IMPACT_WEEKS - 1, 0), (len(W) - 1, 2)]
+    if s2 is not None:
+        ends.append((s2 - 1, 1))
+    end, why = min(ends)
+    if end == s + IMPACT_WEEKS - 1:
+        pass            # full window, no closing note
+    elif why == 1:
+        e2 = [e for e in nxt if e['scan'] == s2][0]
+        dec['closed'] = 'closed: imports level changed again on %s (%s -> %s)' % (
+            e2['date'], lvl(e2['old']), lvl(e2['new']))
+    else:
+        reloaded = any(r.n > run.n for r in runs)
+        dec['closed'] = 'closed: save reloaded' if reloaded else 'log ends'
+    k_end = end - s + 1
+    dec['k_end'] = k_end
+    for e in run.lvls:
+        if e['good'] == g and e['dir'] == 'exp' and s <= e['scan'] <= end:
+            dec['notes'].append('export level of this good also changed on %s' % e['date'])
+    # weeks
+    facts_only = b is None or base is None
+    if b is None:
+        dec['tag_reason'] = 'NO BASELINE'
+    elif base is None:
+        dec['tag_reason'] = 'NO BASE PRICE'
+    missing = 0
+    mism = 0
+    for j in range(s, end + 1):
+        k = j - s + 1
+        row = W[j]['rows'].get(g)
+        if row is None or row.get('imp') is None:
+            missing += 1
+            continue
+        w = dict(k=k, date=str(W[j]['date']), imp=row.get('imp'), tx=row.get('tx'), il=row.get('il'),
+                 ir=row.get('ir'), pd=row.get('pd'), bo=row.get('bo'), so=row.get('so'),
+                 cons=row.get('cons'), prod=row.get('prod'), G=row.get('G'), flags=[],
+                 attributed=False)
+        if facts_only:
+            dec['weeks'].append(w)
+            continue
+        tx = row.get('tx')
+        if tx is None:
+            tx = 0.0
+            w['flags'].append('tariff balance missing')
+        dimp = w['imp'] - b['imp0']
+        # Treasury line of the IMPORT side only: rate x base price x imports (proven exact on logs).
+        # The game's tx (GetMarketTariffsSubventionsBalance) also contains the export side of the good, so it is a fact, not the line.
+        if row.get('ir') is None:
+            w['flags'].append('import rate unknown')
+        txc = (row.get('ir') or 0.0) * base * w['imp']
+        w['tx_calc'] = txc
+        T = txc - b['li0']
+        w.update(dImp=dimp, T=T)
+        if (row.get('exp') or 0) == 0 and abs(tx - txc) > max(1.0, 0.01 * abs(txc)):
+            mism += 1
+            w['flags'].append('game tariff balance differs from rate x base x imports with no exports')
+        bo, so = row.get('bo'), row.get('so')
+        Gk = row.get('G')
+        if Gk is None:
+            Gk = 0.0
+            w['flags'].append('government use unknown')
+        cons = row.get('cons')
+        prod = row.get('prod')
+        if cons is None or prod is None:
+            w['flags'].append('consumption or production missing')
+            cons = cons or 0.0
+            prod = prod or 0.0
+        w.update(dP=None, Gv=None, B=None, Pr=None, off_now=None, off_cf=None, s_cf=None)
+        if bo is None or so is None or bo < 1 or so < 1:
+            w['flags'].append('cannot attribute')
+        else:
+            s_cf = so - dimp
+            off_now = wm.market_offset(bo, so)
+            off_cf = 0.75 if s_cf < 1 else wm.market_offset(bo, s_cf)
+            dP = base * (off_now - off_cf)
+            w.update(attributed=True, s_cf=s_cf, off_now=off_now, off_cf=off_cf, dP=dP,
+                     Gv=-dP * Gk, B=-dP * max(cons - Gk, 0.0), Pr=dP * prod)
+            if abs(off_now) >= LIMIT_TOL or abs(off_cf) >= LIMIT_TOL:
+                w['flags'].append('price at its limit')
+        w['treasury'] = T + (w['Gv'] or 0.0)
+        w['industry'] = (w['B'] or 0.0) + (w['Pr'] or 0.0)
+        w['net'] = w['treasury'] + w['industry']
+        dec['weeks'].append(w)
+    dec['missing_weeks'] = missing
+    dec['tx_mismatch_weeks'] = mism
+    cps = [c for c in IMPACT_CHECKPOINTS if c <= k_end]
+    if k_end < IMPACT_WEEKS and k_end not in cps:
+        cps.append(k_end)
+    for c in cps:
+        dec['checkpoints'].append(impact_checkpoint(dec, c, tqs.get(g, 10.0)))
+    dec['final_tag'] = dec['checkpoints'][-1]['tag'] if dec['checkpoints'] else None
+    return dec
+
+
+def impact_checkpoint(dec, k, tq):
+    ws = [w for w in dec['weeks'] if w['k'] <= k]
+    n = len(ws)
+    b = dec['baseline']
+    cp = dict(week=k, tracked=n, date=ws[-1]['date'] if ws else None, tag=None, sums=None,
+              this_week=None, facts=None)
+    if ws:
+        last = ws[-1]
+        cp['facts'] = dict(
+            price_before=(dec['base_price'] * (1 + b['pd0'])
+                          if b and dec['base_price'] is not None and b['pd0'] is not None else None),
+            price_now=(dec['base_price'] * (1 + last['pd'])
+                       if dec['base_price'] is not None and last.get('pd') is not None else None),
+            imports_before=b['imp0'] if b else None, imports_now=last['imp'])
+    if b is None:
+        cp['tag'] = 'NO BASELINE'
+        return cp
+    if dec['base_price'] is None:
+        cp['tag'] = 'NO BASE PRICE'
+        return cp
+    cur = [w for w in ws if w['k'] == k]
+    if cur:
+        w = cur[0]
+        cp['this_week'] = dict(treasury=w['treasury'], industry=w['industry'], net=w['net'])
+    sm = dict(T=0.0, Gv=0.0, B=0.0, Pr=0.0)
+    cannot = 0
+    for w in ws:
+        sm['T'] += w['T']
+        if w['attributed']:
+            sm['Gv'] += w['Gv']
+            sm['B'] += w['B']
+            sm['Pr'] += w['Pr']
+        else:
+            cannot += 1
+    sm['treasury'] = sm['T'] + sm['Gv']
+    sm['industry'] = sm['B'] + sm['Pr']
+    sm['net'] = sm['treasury'] + sm['industry']
+    sm['cannot_attribute_weeks'] = cannot
+    cp['sums'] = sm
+    if n < 4:
+        tag = 'TOO EARLY'
+    elif cannot * 2 > n:
+        tag = 'CANNOT ATTRIBUTE'
+    else:
+        tail = ws[-min(3, n):]
+        md = sum(w['dImp'] for w in tail) / len(tail)
+        if abs(md) < tq and abs(sm['T']) / n < 1.0:
+            tag = 'NO EFFECT'
+        elif sm['net'] > 0:
+            tag = 'GOOD' if k == IMPACT_WEEKS else 'GOOD SO FAR'
+        else:
+            tag = 'COSTS MONEY'
+    cp['tag'] = tag
+    return cp
+
+
+def impact_analyse(lines, args):
+    runs = parse_log(lines)
+    cost, tqs = _world_model().goods_table()
+    decisions, parked = [], []
+    skipped = 0
+    for r in choose(runs, args):
+        for ev in r.lvls:
+            if args.good and ev['good'] != args.good:
+                continue
+            if ev['dir'] == 'exp':
+                parked.append(dict(run=r.n, good=ev['good'], date=str(ev['date']),
+                                   old=ev['old'], new=ev['new']))
+                continue
+            if r.weeks[ev['scan']].get('owner') == 'no':
+                skipped += 1
+                continue
+            decisions.append(impact_decision(r, runs, ev, cost, tqs))
+    return runs, decisions, parked, skipped
+
+
+def impact_summary(decs):
+    tags = {}
+    tot = dict(treasury=0.0, industry=0.0, net=0.0)
+    for d in decs:
+        tags[d['final_tag']] = tags.get(d['final_tag'], 0) + 1
+        cps = [c for c in d['checkpoints'] if c.get('sums')]
+        if cps:
+            s = cps[-1]['sums']
+            for k in tot:
+                tot[k] += s[k]
+    return dict(decisions=len(decs), by_tag=tags, totals=tot)
+
+
+def impact_render(decs, parked, skipped, weeks=False):
+    out = []
+    for d in sorted(decs, key=lambda d: (d['date_obj'], d['run']), reverse=True):
+        out.append('%s imports: %s -> %s, %s (%s), run %d' % (
+            d['good'].capitalize(), d['old_name'], d['new_name'], dstr(d['date_obj']), d['source'], d['run']))
+        b = d['baseline']
+        if b:
+            out.append('  before (%d weeks): imports %s, tariff balance %s a week' % (
+                b['weeks'], un(b['imp0']), sg(b['tx0'])))
+        else:
+            out.append('  before: no baseline (NO BASELINE)')
+        for cp in d['checkpoints']:
+            if cp['sums'] is None:
+                f = cp['facts']
+                out.append('  week %d: %s%s' % (cp['week'], cp['tag'],
+                           (' | facts: imports now %s' % un(f['imports_now'])) if f else ''))
+                continue
+            sm = cp['sums']
+            tw = cp['this_week']
+            head = '  week %d:  ' % cp['week']
+            if tw:
+                head += 'this week  treasury %s  industry %s  net %s | ' % (
+                    sg(tw['treasury']), sg(tw['industry']), sg(tw['net']))
+            out.append(head + 'since change  treasury %s (tariff line %s, government purchases %s)  '
+                       'industry %s (buyers %s, producers %s)  net %s  %s' % (
+                           sg(sm['treasury']), sg(sm['T']), sg(sm['Gv']), sg(sm['industry']),
+                           sg(sm['B']), sg(sm['Pr']), sg(sm['net']), cp['tag']))
+            f = cp['facts']
+            if f:
+                out.append('           facts: price %s -> %s, imports %s -> %s' % (
+                    un(f['price_before'], '{:,.1f}'), un(f['price_now'], '{:,.1f}'),
+                    un(f['imports_before']), un(f['imports_now'])))
+        notes = list(d['flags'])
+        lim = sum(1 for w in d['weeks'] if 'price at its limit' in w['flags'])
+        if lim:
+            notes.append('price at its limit in %d weeks' % lim)
+        ca = sum(1 for w in d['weeks'] if 'cannot attribute' in w['flags'])
+        if ca:
+            notes.append('price effect could not be attributed in %d weeks' % ca)
+        gu = sum(1 for w in d['weeks'] if 'government use unknown' in w['flags'])
+        if gu:
+            notes.append('government use unknown in %d weeks' % gu)
+        if d.get('tx_mismatch_weeks'):
+            notes.append('game tariff balance differs from rate x base x imports in %d weeks with no exports (the game books it late)'
+                         % d['tx_mismatch_weeks'])
+        if d.get('missing_weeks'):
+            notes.append('missing weeks: %d' % d['missing_weeks'])
+        if d.get('base_price') is None and d['baseline']:
+            notes.append('no base price')
+        notes += d['notes']
+        if d['closed']:
+            notes.append(d['closed'])
+        if notes:
+            out.append('  notes: ' + '; '.join(notes))
+        if weeks:
+            out.append('  week-by-week:')
+            for w in d['weeks']:
+                if 'dImp' not in w:
+                    out.append('    %2d %s imports %s tariff balance %s' % (
+                        w['k'], w['date'], un(w['imp']), sg(w['tx'])))
+                    continue
+                out.append('    %2d %s imports %s dImp %s T %s dP %s Gv %s B %s Pr %s net %s %s' % (
+                    w['k'], w['date'], un(w['imp']), sg(w['dImp']), sg(w['T']),
+                    un(w['dP'], '{:+,.3f}'), sg(w['Gv']), sg(w['B']), sg(w['Pr']), sg(w['net']),
+                    '[' + ', '.join(w['flags']) + ']' if w['flags'] else ''))
+        out.append('')
+    if parked:
+        out.append('Export level changes: exports are not tracked yet (parked)')
+        for p in parked:
+            out.append('  %s exports: %s -> %s, %s, run %d' % (
+                p['good'], lvl(p['old']), lvl(p['new']), p['date'], p['run']))
+        out.append('')
+    if skipped:
+        out.append('%d import decision(s) skipped: the player did not own the country at the time (owner=no)' % skipped)
+    sm = impact_summary(decs)
+    out.append('SUMMARY: %d import decisions' % sm['decisions'])
+    for t, c in sorted(sm['by_tag'].items(), key=lambda x: -x[1]):
+        out.append('  %-17s %d' % (t, c))
+    out.append('  total at last tracked week: treasury %s, industry %s, net %s' % (
+        sg(sm['totals']['treasury']), sg(sm['totals']['industry']), sg(sm['totals']['net'])))
+    return out
+
+
+def impact_json(decs, parked, skipped):
+    clean = []
+    for d in decs:
+        c = {k: v for k, v in d.items() if k != 'date_obj'}
+        clean.append(c)
+    return dict(decisions=clean, parked_exports=parked, skipped_not_owner=skipped,
+                summary=impact_summary(decs))
+
+
+def impact_main(args):
+    if not os.path.isfile(args.log):
+        print('log not found: %s' % args.log, file=sys.stderr)
+        return 1
+    with open(args.log, 'r', encoding='utf-8', errors='replace') as fh:
+        runs, decs, parked, skipped = impact_analyse(fh, args)
+    if args.json:
+        print(json.dumps(impact_json(decs, parked, skipped), indent=1, default=str))
+        return 0
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+    sel = choose(runs, args)
+    print('Decision impact tracker. Showing %s.' % ('; '.join('run %d (%s to %s)' % (
+        r.n, r.span()[0], r.span()[1]) for r in sel) or 'nothing'))
+    print('\n'.join(impact_render(decs, parked, skipped, args.weeks)))
+    return 0
+
+
 # ---------------------------------------------------------------- main
 
 def choose(runs, args):
@@ -458,10 +856,17 @@ def main(argv=None):
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--good')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--impact', action='store_true')
+    ap.add_argument('--weeks', action='store_true')
     ap.add_argument('--selftest', action='store_true')
     args = ap.parse_args(argv)
     if args.selftest:
-        return selftest()
+        r1 = selftest()
+        r2 = impact_selftest()
+        print('ALL SELFTESTS %s' % ('PASSED' if r1 == 0 and r2 == 0 else 'FAILED'))
+        return 0 if r1 == 0 and r2 == 0 else 1
+    if args.impact:
+        return impact_main(args)
     if not os.path.isfile(args.log):
         print('log not found: %s' % args.log, file=sys.stderr)
         return 1
@@ -594,6 +999,202 @@ def selftest():
     text = '\n'.join(render(tr, runs))
     check('render', 'ahead' in text and '\u2014' not in text)
     print('SELFTEST %s' % ('PASSED' if all(ok) else 'FAILED'))
+    return 0 if all(ok) else 1
+
+
+def impact_selftest():
+    wm = _world_model()
+    cost, tqs = wm.goods_table()
+    good = 'iron'
+    base = cost[good]
+    tq = tqs[good]
+    ok = []
+
+    def check(name, cond):
+        ok.append(bool(cond))
+        print('%-22s %s' % (name, 'ok' if cond else 'FAIL'))
+
+    def close(a, b):
+        return a is not None and abs(a - b) < 1e-6
+
+    def ds(d):
+        return d.strftime('%B %d, %Y').replace(' 0', ' ')
+
+    def line(kind, d, rest):
+        return '[00:00:00][x.cpp:1]: f.txt:1: tl %s %s %s' % (kind, ds(d), rest)
+
+    def row(g, **kw):
+        v = dict(il=3, el=3, ir=0.0, er=0.0, imp=0, imp_m=0, exp=0, pd=0.0, pd_m=0.0, bo=1000,
+                 so=1000, cons=1000, prod=900, sh=0.0, tx=0.0, G=100)
+        v.update(kw)
+        return '%s ' % g + ' '.join('%s=%s' % (k, x) for k, x in v.items())
+
+    T0 = datetime.date(1836, 1, 6)
+
+    def mk(scans):
+        """scans: list of dict(rows={good: kw}, lvl=[(good,dir,old,new)], apply=[(date,good,lvl)],
+        law, owner, date). Dates step 7 days unless given."""
+        L = []
+        d = T0
+        for i, sc in enumerate(scans):
+            d = sc.get('date', d + datetime.timedelta(days=7) if i else T0)
+            for (ad, g, lv) in sc.get('apply', []):
+                L.append(line('APPLY', ad(d) if callable(ad) else ad, '%s i lvl=%d' % (g, lv)))
+            for g, kw in sc.get('rows', {}).items():
+                L.append(line('ROW', d, row(g, **kw)))
+            for (g, dr, o, n) in sc.get('lvl', []):
+                L.append(line('LVL', d, '%s %s %d -> %d' % (g, dr, o, n)))
+            extra = ''
+            if sc.get('law') is not None:
+                extra += ' law=%d ownlaw=1' % sc['law']
+            if sc.get('owner'):
+                extra += ' owner=%s' % sc['owner']
+            L.append(line('WEEK', d, 'S3 3.4.0 00:00 wk=%d%s watched=1 age=1' % (i + 1, extra)))
+        return L
+
+    A = argparse.Namespace(run=None, all=True, good=None)
+
+    def ana(scans):
+        _, dec, parked, skipped = impact_analyse(mk(scans), A)
+        return dec, parked, skipped
+
+    def pre(n=4, **kw):
+        r = dict(imp=100, ir=-0.25, tx=-0.25 * base * 100)
+        r.update(kw)
+        return [dict(rows={good: dict(r)}) for _ in range(n)]
+
+    def post(n, **kw):
+        r = dict(imp=200, so=1100, ir=-0.25, tx=-0.25 * base * 200)
+        r.update(kw)
+        return [dict(rows={good: dict(r)}) for _ in range(n)]
+
+    # 1 hand computed
+    sc = pre(4) + post(13)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    dec, _, _ = ana(sc)
+    d = dec[0]
+    w = d['weeks']
+    c1 = len(dec) == 1 and len(w) == 13 and d['baseline']['weeks'] == 4
+    for x in w:
+        c1 = c1 and close(x['dImp'], 100) and close(x['off_now'], -0.075) and close(x['off_cf'], 0.0) \
+            and close(x['dP'], -0.075 * base) and close(x['Gv'], 0.075 * base * 100) \
+            and close(x['B'], 0.075 * base * 900) and close(x['Pr'], -0.075 * base * 900) \
+            and close(x['T'], -0.25 * base * 100) and 'cannot attribute' not in x['flags'] \
+            and not [f for f in x['flags'] if 'tariff balance' in f]
+    check('1 hand computed', c1)
+    last = d['checkpoints'][-1]
+    check('1 tag', [c['week'] for c in d['checkpoints']] == [4, 8, 13] and last['tag'] == 'COSTS MONEY'
+          and close(last['sums']['net'], 13 * (-0.25 * base * 100 + 0.075 * base * 100)))
+
+    # 2 apply
+    sc = pre(4) + post(13)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    ap_date = T0 + datetime.timedelta(days=7 * 3 + 3)
+    sc[4]['apply'] = [(ap_date, good, 4), (T0 + datetime.timedelta(days=7 * 4 - 1), good, 4)]
+    d = ana(sc)[0][0]
+    check('2 apply', d['source'] == 'Trade Lab button' and d['date'] == str(ap_date)
+          and d['weeks'][0]['date'] == str(T0 + datetime.timedelta(days=28)) and d['baseline']['weeks'] == 4
+          and d['baseline']['dates'][-1] == str(T0 + datetime.timedelta(days=21)))
+
+    # 3 second import change closes the first
+    sc = pre(4) + post(16)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    sc[9]['lvl'] = [(good, 'imp', 4, 5)]
+    dec, _, _ = ana(sc)
+    d1 = [x for x in dec if x['old'] == 3][0]
+    d2 = [x for x in dec if x['old'] == 4][0]
+    check('3 closes', d1['k_end'] == 5 and len(d1['weeks']) == 5 and d1['checkpoints'][-1]['week'] == 5
+          and any(n.startswith('closed: imports level changed again on') for n in [d1['closed']])
+          and d2['baseline']['weeks'] == 4 and d2['baseline']['dates'][0] == str(T0 + datetime.timedelta(days=7 * 5)))
+
+    # 4 export inside window
+    sc = pre(4) + post(13)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    sc[7]['lvl'] = [(good, 'exp', 3, 2)]
+    dec, parked, _ = ana(sc)
+    check('4 export note', len(dec) == 1 and len(dec[0]['weeks']) == 13 and dec[0]['closed'] is None
+          and any('export level of this good also changed' in n for n in dec[0]['notes']) and len(parked) == 1)
+
+    # 5 short baseline / no baseline
+    sc = pre(1) + post(13)
+    sc[1]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('5 short baseline', d['baseline']['weeks'] == 1 and 'short baseline (1 weeks)' in d['flags'])
+    sc = post(13)
+    sc[0]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('5 no baseline', d['baseline'] is None and d['checkpoints'][-1]['tag'] == 'NO BASELINE'
+          and 'dP' not in d['weeks'][0])
+
+    # 6 untraded
+    sc = pre(4, imp=0, tx=0.0, ir=0.0) + post(13, imp=0, so=1000, tx=0.0, ir=0.0)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('6 no effect', d['checkpoints'][-1]['tag'] == 'NO EFFECT')
+
+    # 6b export-side money in the game's tariff balance must not count as an import effect
+    sc = pre(4, imp=0, exp=100, tx=270.0, ir=0.0) + post(13, imp=0, exp=150, so=1000, tx=500.0, ir=-0.25)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('6b export tx ignored', d['checkpoints'][-1]['tag'] == 'NO EFFECT' and close(d['weeks'][0]['T'], 0.0))
+
+    # 7 bo = 0
+    sc = pre(4) + post(13, bo=0)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('7 cannot attribute', d['checkpoints'][-1]['tag'] == 'CANNOT ATTRIBUTE'
+          and d['weeks'][0]['dP'] is None and close(d['weeks'][0]['T'], -0.25 * base * 100))
+
+    # 8 s_cf < 1
+    sc = pre(4, imp=0, tx=0.0, ir=0.0) + post(13, imp=100, so=100, ir=0.0, tx=0.0)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    x = d['weeks'][0]
+    check('8 supply vanishes', close(x['off_cf'], 0.75) and 'price at its limit' in x['flags'])
+
+    # 9 reload
+    sc = pre(4) + post(3)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    sc2 = sc + [dict(rows={good: dict(imp=1)}, date=datetime.date(1830, 1, 6)),
+                dict(rows={good: dict(imp=1)})]
+    d = ana(sc2)[0][0]
+    c = d['checkpoints'][-1]
+    check('9 reload', d['closed'] == 'closed: save reloaded' and c['week'] == 3 and c['tag'] == 'TOO EARLY')
+    d = ana(sc)[0][0]
+    check('9 log ends', d['closed'] == 'log ends')
+
+    # 10 law change
+    sc = [dict(s, law=1) for s in pre(4)] + [dict(s, law=2) for s in post(13)]
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('10 law change', d['source'] == 'law change')
+    sc = [dict(s, law=1) for s in pre(4) + post(13)]
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('10 outside', d['source'] == 'changed outside Trade Lab' and 'happened during the week before' in d['notes'])
+
+    # 11 export alone
+    sc = pre(6)
+    sc[3]['lvl'] = [(good, 'exp', 3, 2)]
+    dec, parked, _ = ana(sc)
+    text = '\n'.join(impact_render(dec, parked, 0))
+    check('11 parked', not dec and len(parked) == 1 and 'exports are not tracked yet (parked)' in text)
+
+    # owner = no
+    sc = pre(4) + post(13)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    sc[4]['owner'] = 'no'
+    dec, _, skipped = ana(sc)
+    check('owner no skipped', not dec and skipped == 1)
+
+    # render / json smoke
+    sc = pre(4) + post(13)
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    dec, parked, skipped = ana(sc)
+    txt = '\n'.join(impact_render(dec, parked, skipped, True))
+    js = json.dumps(impact_json(dec, parked, skipped), default=str)
+    check('render/json', 'week 13' in txt and 'SUMMARY' in txt and 'dImp' in js)
+    print('IMPACT SELFTEST %s' % ('PASSED' if all(ok) else 'FAILED'))
     return 0 if all(ok) else 1
 
 
