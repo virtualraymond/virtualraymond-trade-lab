@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.9 14:20"
+BUILD = "S3 3.14.10 14:35"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2267,7 +2267,7 @@ def GE(slot, k): return "GreaterThanOrEqualTo_CFixedPoint(%s, '(CFixedPoint)%s')
 def AND(a, b): return "And(%s, %s)" % (a, b)
 def OR(a, b): return "Or(%s, %s)" % (a, b)
 def NOT(a): return "Not(%s)" % a
-WATCHED = "GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0')"
+WATCHED = "And(Not(GetPlayer.MakeScope.Var('tl_off').IsSet), GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'))"   # S3 3.14.10: no tariff-bar marks while Trade Lab is off
 
 def _sv_reader(slot, per_good, default=0, comment=""):
     """per_good(g) -> list of body lines run inside every_country (is_player) for goods g, or None for a goods-independent reader."""
@@ -2433,7 +2433,7 @@ _w.c()
 # common/journal_entries/00_trade_route_event_missions.txt:79-81). Then adds the stale digit so the card disappears until the next weekly check.
 _LVKEY = ["max_tariffs", "high_tariffs", "low_tariffs", "no_tariffs_or_subventions", "low_subventions", "high_subventions", "max_subventions"]
 _w.o("if")
-_w.l("limit = { var:tl_int_lvl >= 1000 }")
+_w.l("limit = { var:tl_int_lvl >= 1000 NOT = { has_variable = tl_off } }")   # S3 3.14.10: Apply does nothing while Trade Lab is off
 for _gi, _g in enumerate(ALL):
     for _dv, _dc, _eff in ((0, "i", "set_import_tariff_level"), (1, "e", "set_export_tariff_level")):
         _n = "tl_%s_ap%s" % (_g, _dc)
@@ -3465,8 +3465,9 @@ TLI_TAB = tli_gen.TAB_GUI.splitlines()
 _n_intro = len(tli_gen.TAB_GUI_INTRO.splitlines())
 AU_GUI = ["\ttextbox = {", "\t\tvisible = \"[GetPlayer.MakeScope.Var('tl_au_why').IsSet]\"", "\t\tminimumsize = { 488 -1 }", "\t\tmaximumsize = { 488 -1 }",
           "\t\tmultiline = yes", "\t\tautoresize = yes", "\t\talign = left|nobaseline", "\t\tfontsize = 19", "\t\ttext = \"tl_au_line\"", "\t}"]
-_hdr = "\n".join(_adv + _tabs +["", "\tdivider_clean = {}", ""] + section(AND(_LIST, TAB["try"]), _s_try)
-                 + section(AND(_LIST, TAB["fine"]), _s_fine) + section(TAB["chg"], TLI_TAB[:_n_intro] + AU_GUI + tli_gen.TAB_GUI_SCORE.splitlines() + TLI_TAB[_n_intro:]) + section(TAB["set"], _s_set))
+_hdr = "\n".join(_adv + _tabs +["", "\tdivider_clean = {}", ""] + tb("#grey Trade Lab is off. Turn it on in Settings.#!", AND(isset("tl_off"), OR(TAB["try"], TAB["fine"])), ind="	")   # S3 3.14.10
+                 + section(AND(AND(_LIST, NOT(isset("tl_off"))), TAB["try"]), _s_try)
+                 + section(AND(AND(_LIST, NOT(isset("tl_off"))), TAB["fine"]), _s_fine) + section(TAB["chg"], TLI_TAB[:_n_intro] + AU_GUI + tli_gen.TAB_GUI_SCORE.splitlines() + TLI_TAB[_n_intro:]) + section(TAB["set"], _s_set))
 
 files["gui/tl_widgets.gui"] = (
 "# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273; generated)\n"
