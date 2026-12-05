@@ -116,7 +116,7 @@ flowcontainer = {
 	divider_clean = {}
 
 	tl_row = {
-		blockoverride "row_text" { raw_text = "Trade Lab S2 2.5.1 16:58" }
+		blockoverride "row_text" { raw_text = "Trade Lab S2 2.6 17:20" }
 	}
 	tl_row = {
 		blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }
