@@ -68135,6 +68135,14 @@ flowcontainer = {
 				blockoverride "chip_text" { raw_text = "Live" }
 				blockoverride "chip_hl" { visible = "[And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)64')))]" }
 			}
+			tl_chipbtn = {
+				blockoverride "chip_font" { fontsize = 15 }
+				blockoverride "chip_size" { size = { 108 34 } }
+				blockoverride "chip_click" { onclick = "[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)11')).End)]" }
+				blockoverride "chip_tip" { raw_tooltip = "Off: Trade Lab stops all weekly work (checks, cards, automatic changes, tracking) and costs no speed. Your saved data and tariff levels stay. Turning it back on starts fresh: changes still being measured end as cannot judge, and automatic changes wait one week. Applies at the next weekly check." }
+				blockoverride "chip_text" { raw_text = "[Select_CString(JournalEntry.GetCountry.MakeScope.Var('tl_off').IsSet, 'Trade Lab: off', 'Trade Lab: on')]" }
+				blockoverride "chip_hl" { visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('tl_off').IsSet)]" }
+			}
 		}
 			tl_chipbtn = {
 				blockoverride "chip_font" { fontsize = 18 }
@@ -68145,6 +68153,14 @@ flowcontainer = {
 				blockoverride "chip_text" { raw_text = "[Select_CString(GetVariableSystem.Exists('tl_details'), 'Hide detailed numbers', 'Show detailed numbers')]" }
 				blockoverride "chip_hl" { visible = "[GetVariableSystem.Exists('tl_details')]" }
 			}
+			tl_chipbtn = {
+				blockoverride "chip_font" { fontsize = 18 }
+				blockoverride "chip_size" { size = { 300 34 } }
+				blockoverride "chip_click" { onclick = "[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)12')).End)]" }
+				blockoverride "chip_tip" { raw_tooltip = "On: every tradeable good gets a card or a reason line. Off: only government goods, goods the government buys and pinned goods (faster). Changes being measured keep being measured. Applies at the next weekly check." }
+				blockoverride "chip_text" { raw_text = "[Select_CString(JournalEntry.GetCountry.MakeScope.Var('tl_wall_off').IsSet, 'Watch all goods: off', 'Watch all goods: on')]" }
+				blockoverride "chip_hl" { visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('tl_wall_off').IsSet)]" }
+			}
 		flowcontainer = {
 			visible = "[GetVariableSystem.Exists('tl_details')]"
 			direction = vertical
@@ -68152,7 +68168,7 @@ flowcontainer = {
 			spacing = 1
 	
 		tl_row = {
-			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.8 13:50" }
+			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.9 14:20" }
 		}
 		tl_row = {
 			blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }
