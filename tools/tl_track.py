@@ -508,7 +508,8 @@ def impact_decision(run, runs, ev, cost, tqs):
     dec['date'] = str(dd)
     dec['date_obj'] = dd
     # baseline
-    bw = [w for w in W[:s] if w['date'] < dd and w['rows'].get(g) is not None][-BASE_WEEKS:]
+    # baseline = the 4 scans before the detection scan (all of them still had the old level; same rule as the in-game tracker)
+    bw = [w for w in W[:s] if w['rows'].get(g) is not None][-BASE_WEEKS:]
     base = cost.get(g)
     if base is None:
         p0s = [(w['des'].get((g, 'i')) or {}).get('p0') for w in bw]
