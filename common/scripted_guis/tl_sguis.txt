@@ -763,6 +763,18 @@ tl_scan_begin = {
 					remove_variable = tl_ammunition_sa
 				}
 				if = {
+					limit = { has_variable = tl_ammunition_spu }
+					remove_variable = tl_ammunition_spu
+				}
+				if = {
+					limit = { has_variable = tl_ammunition_spx }
+					remove_variable = tl_ammunition_spx
+				}
+				if = {
+					limit = { has_variable = tl_ammunition_spn }
+					remove_variable = tl_ammunition_spn
+				}
+				if = {
 					limit = {
 						OR = {
 							is_target_in_variable_list = { name = tl_watch_p target = g:ammunition }
@@ -785,18 +797,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_ammunition_bxe }
 						remove_variable = tl_ammunition_bxe
 					}
-					if = {
-						limit = { has_variable = tl_ammunition_spu }
-						remove_variable = tl_ammunition_spu
-					}
-					if = {
-						limit = { has_variable = tl_ammunition_spx }
-						remove_variable = tl_ammunition_spx
-					}
-					if = {
-						limit = { has_variable = tl_ammunition_spn }
-						remove_variable = tl_ammunition_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_small_arms_ga }
@@ -809,6 +809,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_small_arms_sa }
 					remove_variable = tl_small_arms_sa
+				}
+				if = {
+					limit = { has_variable = tl_small_arms_spu }
+					remove_variable = tl_small_arms_spu
+				}
+				if = {
+					limit = { has_variable = tl_small_arms_spx }
+					remove_variable = tl_small_arms_spx
+				}
+				if = {
+					limit = { has_variable = tl_small_arms_spn }
+					remove_variable = tl_small_arms_spn
 				}
 				if = {
 					limit = {
@@ -833,18 +845,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_small_arms_bxe }
 						remove_variable = tl_small_arms_bxe
 					}
-					if = {
-						limit = { has_variable = tl_small_arms_spu }
-						remove_variable = tl_small_arms_spu
-					}
-					if = {
-						limit = { has_variable = tl_small_arms_spx }
-						remove_variable = tl_small_arms_spx
-					}
-					if = {
-						limit = { has_variable = tl_small_arms_spn }
-						remove_variable = tl_small_arms_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_artillery_ga }
@@ -857,6 +857,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_artillery_sa }
 					remove_variable = tl_artillery_sa
+				}
+				if = {
+					limit = { has_variable = tl_artillery_spu }
+					remove_variable = tl_artillery_spu
+				}
+				if = {
+					limit = { has_variable = tl_artillery_spx }
+					remove_variable = tl_artillery_spx
+				}
+				if = {
+					limit = { has_variable = tl_artillery_spn }
+					remove_variable = tl_artillery_spn
 				}
 				if = {
 					limit = {
@@ -881,18 +893,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_artillery_bxe }
 						remove_variable = tl_artillery_bxe
 					}
-					if = {
-						limit = { has_variable = tl_artillery_spu }
-						remove_variable = tl_artillery_spu
-					}
-					if = {
-						limit = { has_variable = tl_artillery_spx }
-						remove_variable = tl_artillery_spx
-					}
-					if = {
-						limit = { has_variable = tl_artillery_spn }
-						remove_variable = tl_artillery_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_tanks_ga }
@@ -905,6 +905,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_tanks_sa }
 					remove_variable = tl_tanks_sa
+				}
+				if = {
+					limit = { has_variable = tl_tanks_spu }
+					remove_variable = tl_tanks_spu
+				}
+				if = {
+					limit = { has_variable = tl_tanks_spx }
+					remove_variable = tl_tanks_spx
+				}
+				if = {
+					limit = { has_variable = tl_tanks_spn }
+					remove_variable = tl_tanks_spn
 				}
 				if = {
 					limit = {
@@ -929,18 +941,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_tanks_bxe }
 						remove_variable = tl_tanks_bxe
 					}
-					if = {
-						limit = { has_variable = tl_tanks_spu }
-						remove_variable = tl_tanks_spu
-					}
-					if = {
-						limit = { has_variable = tl_tanks_spx }
-						remove_variable = tl_tanks_spx
-					}
-					if = {
-						limit = { has_variable = tl_tanks_spn }
-						remove_variable = tl_tanks_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_aeroplanes_ga }
@@ -953,6 +953,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_aeroplanes_sa }
 					remove_variable = tl_aeroplanes_sa
+				}
+				if = {
+					limit = { has_variable = tl_aeroplanes_spu }
+					remove_variable = tl_aeroplanes_spu
+				}
+				if = {
+					limit = { has_variable = tl_aeroplanes_spx }
+					remove_variable = tl_aeroplanes_spx
+				}
+				if = {
+					limit = { has_variable = tl_aeroplanes_spn }
+					remove_variable = tl_aeroplanes_spn
 				}
 				if = {
 					limit = {
@@ -977,18 +989,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_aeroplanes_bxe }
 						remove_variable = tl_aeroplanes_bxe
 					}
-					if = {
-						limit = { has_variable = tl_aeroplanes_spu }
-						remove_variable = tl_aeroplanes_spu
-					}
-					if = {
-						limit = { has_variable = tl_aeroplanes_spx }
-						remove_variable = tl_aeroplanes_spx
-					}
-					if = {
-						limit = { has_variable = tl_aeroplanes_spn }
-						remove_variable = tl_aeroplanes_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_manowars_ga }
@@ -1001,6 +1001,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_manowars_sa }
 					remove_variable = tl_manowars_sa
+				}
+				if = {
+					limit = { has_variable = tl_manowars_spu }
+					remove_variable = tl_manowars_spu
+				}
+				if = {
+					limit = { has_variable = tl_manowars_spx }
+					remove_variable = tl_manowars_spx
+				}
+				if = {
+					limit = { has_variable = tl_manowars_spn }
+					remove_variable = tl_manowars_spn
 				}
 				if = {
 					limit = {
@@ -1025,18 +1037,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_manowars_bxe }
 						remove_variable = tl_manowars_bxe
 					}
-					if = {
-						limit = { has_variable = tl_manowars_spu }
-						remove_variable = tl_manowars_spu
-					}
-					if = {
-						limit = { has_variable = tl_manowars_spx }
-						remove_variable = tl_manowars_spx
-					}
-					if = {
-						limit = { has_variable = tl_manowars_spn }
-						remove_variable = tl_manowars_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_ironclads_ga }
@@ -1049,6 +1049,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_ironclads_sa }
 					remove_variable = tl_ironclads_sa
+				}
+				if = {
+					limit = { has_variable = tl_ironclads_spu }
+					remove_variable = tl_ironclads_spu
+				}
+				if = {
+					limit = { has_variable = tl_ironclads_spx }
+					remove_variable = tl_ironclads_spx
+				}
+				if = {
+					limit = { has_variable = tl_ironclads_spn }
+					remove_variable = tl_ironclads_spn
 				}
 				if = {
 					limit = {
@@ -1073,18 +1085,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_ironclads_bxe }
 						remove_variable = tl_ironclads_bxe
 					}
-					if = {
-						limit = { has_variable = tl_ironclads_spu }
-						remove_variable = tl_ironclads_spu
-					}
-					if = {
-						limit = { has_variable = tl_ironclads_spx }
-						remove_variable = tl_ironclads_spx
-					}
-					if = {
-						limit = { has_variable = tl_ironclads_spn }
-						remove_variable = tl_ironclads_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_grain_ga }
@@ -1097,6 +1097,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_grain_sa }
 					remove_variable = tl_grain_sa
+				}
+				if = {
+					limit = { has_variable = tl_grain_spu }
+					remove_variable = tl_grain_spu
+				}
+				if = {
+					limit = { has_variable = tl_grain_spx }
+					remove_variable = tl_grain_spx
+				}
+				if = {
+					limit = { has_variable = tl_grain_spn }
+					remove_variable = tl_grain_spn
 				}
 				if = {
 					limit = {
@@ -1121,18 +1133,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_grain_bxe }
 						remove_variable = tl_grain_bxe
 					}
-					if = {
-						limit = { has_variable = tl_grain_spu }
-						remove_variable = tl_grain_spu
-					}
-					if = {
-						limit = { has_variable = tl_grain_spx }
-						remove_variable = tl_grain_spx
-					}
-					if = {
-						limit = { has_variable = tl_grain_spn }
-						remove_variable = tl_grain_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_fish_ga }
@@ -1145,6 +1145,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_fish_sa }
 					remove_variable = tl_fish_sa
+				}
+				if = {
+					limit = { has_variable = tl_fish_spu }
+					remove_variable = tl_fish_spu
+				}
+				if = {
+					limit = { has_variable = tl_fish_spx }
+					remove_variable = tl_fish_spx
+				}
+				if = {
+					limit = { has_variable = tl_fish_spn }
+					remove_variable = tl_fish_spn
 				}
 				if = {
 					limit = {
@@ -1169,18 +1181,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_fish_bxe }
 						remove_variable = tl_fish_bxe
 					}
-					if = {
-						limit = { has_variable = tl_fish_spu }
-						remove_variable = tl_fish_spu
-					}
-					if = {
-						limit = { has_variable = tl_fish_spx }
-						remove_variable = tl_fish_spx
-					}
-					if = {
-						limit = { has_variable = tl_fish_spn }
-						remove_variable = tl_fish_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_fabric_ga }
@@ -1193,6 +1193,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_fabric_sa }
 					remove_variable = tl_fabric_sa
+				}
+				if = {
+					limit = { has_variable = tl_fabric_spu }
+					remove_variable = tl_fabric_spu
+				}
+				if = {
+					limit = { has_variable = tl_fabric_spx }
+					remove_variable = tl_fabric_spx
+				}
+				if = {
+					limit = { has_variable = tl_fabric_spn }
+					remove_variable = tl_fabric_spn
 				}
 				if = {
 					limit = {
@@ -1217,18 +1229,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_fabric_bxe }
 						remove_variable = tl_fabric_bxe
 					}
-					if = {
-						limit = { has_variable = tl_fabric_spu }
-						remove_variable = tl_fabric_spu
-					}
-					if = {
-						limit = { has_variable = tl_fabric_spx }
-						remove_variable = tl_fabric_spx
-					}
-					if = {
-						limit = { has_variable = tl_fabric_spn }
-						remove_variable = tl_fabric_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_wood_ga }
@@ -1241,6 +1241,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_wood_sa }
 					remove_variable = tl_wood_sa
+				}
+				if = {
+					limit = { has_variable = tl_wood_spu }
+					remove_variable = tl_wood_spu
+				}
+				if = {
+					limit = { has_variable = tl_wood_spx }
+					remove_variable = tl_wood_spx
+				}
+				if = {
+					limit = { has_variable = tl_wood_spn }
+					remove_variable = tl_wood_spn
 				}
 				if = {
 					limit = {
@@ -1265,18 +1277,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_wood_bxe }
 						remove_variable = tl_wood_bxe
 					}
-					if = {
-						limit = { has_variable = tl_wood_spu }
-						remove_variable = tl_wood_spu
-					}
-					if = {
-						limit = { has_variable = tl_wood_spx }
-						remove_variable = tl_wood_spx
-					}
-					if = {
-						limit = { has_variable = tl_wood_spn }
-						remove_variable = tl_wood_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_groceries_ga }
@@ -1289,6 +1289,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_groceries_sa }
 					remove_variable = tl_groceries_sa
+				}
+				if = {
+					limit = { has_variable = tl_groceries_spu }
+					remove_variable = tl_groceries_spu
+				}
+				if = {
+					limit = { has_variable = tl_groceries_spx }
+					remove_variable = tl_groceries_spx
+				}
+				if = {
+					limit = { has_variable = tl_groceries_spn }
+					remove_variable = tl_groceries_spn
 				}
 				if = {
 					limit = {
@@ -1313,18 +1325,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_groceries_bxe }
 						remove_variable = tl_groceries_bxe
 					}
-					if = {
-						limit = { has_variable = tl_groceries_spu }
-						remove_variable = tl_groceries_spu
-					}
-					if = {
-						limit = { has_variable = tl_groceries_spx }
-						remove_variable = tl_groceries_spx
-					}
-					if = {
-						limit = { has_variable = tl_groceries_spn }
-						remove_variable = tl_groceries_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_clothes_ga }
@@ -1337,6 +1337,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_clothes_sa }
 					remove_variable = tl_clothes_sa
+				}
+				if = {
+					limit = { has_variable = tl_clothes_spu }
+					remove_variable = tl_clothes_spu
+				}
+				if = {
+					limit = { has_variable = tl_clothes_spx }
+					remove_variable = tl_clothes_spx
+				}
+				if = {
+					limit = { has_variable = tl_clothes_spn }
+					remove_variable = tl_clothes_spn
 				}
 				if = {
 					limit = {
@@ -1361,18 +1373,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_clothes_bxe }
 						remove_variable = tl_clothes_bxe
 					}
-					if = {
-						limit = { has_variable = tl_clothes_spu }
-						remove_variable = tl_clothes_spu
-					}
-					if = {
-						limit = { has_variable = tl_clothes_spx }
-						remove_variable = tl_clothes_spx
-					}
-					if = {
-						limit = { has_variable = tl_clothes_spn }
-						remove_variable = tl_clothes_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_furniture_ga }
@@ -1385,6 +1385,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_furniture_sa }
 					remove_variable = tl_furniture_sa
+				}
+				if = {
+					limit = { has_variable = tl_furniture_spu }
+					remove_variable = tl_furniture_spu
+				}
+				if = {
+					limit = { has_variable = tl_furniture_spx }
+					remove_variable = tl_furniture_spx
+				}
+				if = {
+					limit = { has_variable = tl_furniture_spn }
+					remove_variable = tl_furniture_spn
 				}
 				if = {
 					limit = {
@@ -1409,18 +1421,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_furniture_bxe }
 						remove_variable = tl_furniture_bxe
 					}
-					if = {
-						limit = { has_variable = tl_furniture_spu }
-						remove_variable = tl_furniture_spu
-					}
-					if = {
-						limit = { has_variable = tl_furniture_spx }
-						remove_variable = tl_furniture_spx
-					}
-					if = {
-						limit = { has_variable = tl_furniture_spn }
-						remove_variable = tl_furniture_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_paper_ga }
@@ -1433,6 +1433,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_paper_sa }
 					remove_variable = tl_paper_sa
+				}
+				if = {
+					limit = { has_variable = tl_paper_spu }
+					remove_variable = tl_paper_spu
+				}
+				if = {
+					limit = { has_variable = tl_paper_spx }
+					remove_variable = tl_paper_spx
+				}
+				if = {
+					limit = { has_variable = tl_paper_spn }
+					remove_variable = tl_paper_spn
 				}
 				if = {
 					limit = {
@@ -1457,18 +1469,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_paper_bxe }
 						remove_variable = tl_paper_bxe
 					}
-					if = {
-						limit = { has_variable = tl_paper_spu }
-						remove_variable = tl_paper_spu
-					}
-					if = {
-						limit = { has_variable = tl_paper_spx }
-						remove_variable = tl_paper_spx
-					}
-					if = {
-						limit = { has_variable = tl_paper_spn }
-						remove_variable = tl_paper_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_services_ga }
@@ -1481,6 +1481,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_services_sa }
 					remove_variable = tl_services_sa
+				}
+				if = {
+					limit = { has_variable = tl_services_spu }
+					remove_variable = tl_services_spu
+				}
+				if = {
+					limit = { has_variable = tl_services_spx }
+					remove_variable = tl_services_spx
+				}
+				if = {
+					limit = { has_variable = tl_services_spn }
+					remove_variable = tl_services_spn
 				}
 				if = {
 					limit = {
@@ -1505,18 +1517,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_services_bxe }
 						remove_variable = tl_services_bxe
 					}
-					if = {
-						limit = { has_variable = tl_services_spu }
-						remove_variable = tl_services_spu
-					}
-					if = {
-						limit = { has_variable = tl_services_spx }
-						remove_variable = tl_services_spx
-					}
-					if = {
-						limit = { has_variable = tl_services_spn }
-						remove_variable = tl_services_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_transportation_ga }
@@ -1529,6 +1529,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_transportation_sa }
 					remove_variable = tl_transportation_sa
+				}
+				if = {
+					limit = { has_variable = tl_transportation_spu }
+					remove_variable = tl_transportation_spu
+				}
+				if = {
+					limit = { has_variable = tl_transportation_spx }
+					remove_variable = tl_transportation_spx
+				}
+				if = {
+					limit = { has_variable = tl_transportation_spn }
+					remove_variable = tl_transportation_spn
 				}
 				if = {
 					limit = {
@@ -1553,18 +1565,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_transportation_bxe }
 						remove_variable = tl_transportation_bxe
 					}
-					if = {
-						limit = { has_variable = tl_transportation_spu }
-						remove_variable = tl_transportation_spu
-					}
-					if = {
-						limit = { has_variable = tl_transportation_spx }
-						remove_variable = tl_transportation_spx
-					}
-					if = {
-						limit = { has_variable = tl_transportation_spn }
-						remove_variable = tl_transportation_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_electricity_ga }
@@ -1577,6 +1577,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_electricity_sa }
 					remove_variable = tl_electricity_sa
+				}
+				if = {
+					limit = { has_variable = tl_electricity_spu }
+					remove_variable = tl_electricity_spu
+				}
+				if = {
+					limit = { has_variable = tl_electricity_spx }
+					remove_variable = tl_electricity_spx
+				}
+				if = {
+					limit = { has_variable = tl_electricity_spn }
+					remove_variable = tl_electricity_spn
 				}
 				if = {
 					limit = {
@@ -1601,18 +1613,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_electricity_bxe }
 						remove_variable = tl_electricity_bxe
 					}
-					if = {
-						limit = { has_variable = tl_electricity_spu }
-						remove_variable = tl_electricity_spu
-					}
-					if = {
-						limit = { has_variable = tl_electricity_spx }
-						remove_variable = tl_electricity_spx
-					}
-					if = {
-						limit = { has_variable = tl_electricity_spn }
-						remove_variable = tl_electricity_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_merchant_marine_ga }
@@ -1625,6 +1625,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_merchant_marine_sa }
 					remove_variable = tl_merchant_marine_sa
+				}
+				if = {
+					limit = { has_variable = tl_merchant_marine_spu }
+					remove_variable = tl_merchant_marine_spu
+				}
+				if = {
+					limit = { has_variable = tl_merchant_marine_spx }
+					remove_variable = tl_merchant_marine_spx
+				}
+				if = {
+					limit = { has_variable = tl_merchant_marine_spn }
+					remove_variable = tl_merchant_marine_spn
 				}
 				if = {
 					limit = {
@@ -1649,18 +1661,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_merchant_marine_bxe }
 						remove_variable = tl_merchant_marine_bxe
 					}
-					if = {
-						limit = { has_variable = tl_merchant_marine_spu }
-						remove_variable = tl_merchant_marine_spu
-					}
-					if = {
-						limit = { has_variable = tl_merchant_marine_spx }
-						remove_variable = tl_merchant_marine_spx
-					}
-					if = {
-						limit = { has_variable = tl_merchant_marine_spn }
-						remove_variable = tl_merchant_marine_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_clippers_ga }
@@ -1673,6 +1673,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_clippers_sa }
 					remove_variable = tl_clippers_sa
+				}
+				if = {
+					limit = { has_variable = tl_clippers_spu }
+					remove_variable = tl_clippers_spu
+				}
+				if = {
+					limit = { has_variable = tl_clippers_spx }
+					remove_variable = tl_clippers_spx
+				}
+				if = {
+					limit = { has_variable = tl_clippers_spn }
+					remove_variable = tl_clippers_spn
 				}
 				if = {
 					limit = {
@@ -1697,18 +1709,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_clippers_bxe }
 						remove_variable = tl_clippers_bxe
 					}
-					if = {
-						limit = { has_variable = tl_clippers_spu }
-						remove_variable = tl_clippers_spu
-					}
-					if = {
-						limit = { has_variable = tl_clippers_spx }
-						remove_variable = tl_clippers_spx
-					}
-					if = {
-						limit = { has_variable = tl_clippers_spn }
-						remove_variable = tl_clippers_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_steamers_ga }
@@ -1721,6 +1721,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_steamers_sa }
 					remove_variable = tl_steamers_sa
+				}
+				if = {
+					limit = { has_variable = tl_steamers_spu }
+					remove_variable = tl_steamers_spu
+				}
+				if = {
+					limit = { has_variable = tl_steamers_spx }
+					remove_variable = tl_steamers_spx
+				}
+				if = {
+					limit = { has_variable = tl_steamers_spn }
+					remove_variable = tl_steamers_spn
 				}
 				if = {
 					limit = {
@@ -1745,18 +1757,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_steamers_bxe }
 						remove_variable = tl_steamers_bxe
 					}
-					if = {
-						limit = { has_variable = tl_steamers_spu }
-						remove_variable = tl_steamers_spu
-					}
-					if = {
-						limit = { has_variable = tl_steamers_spx }
-						remove_variable = tl_steamers_spx
-					}
-					if = {
-						limit = { has_variable = tl_steamers_spn }
-						remove_variable = tl_steamers_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_silk_ga }
@@ -1769,6 +1769,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_silk_sa }
 					remove_variable = tl_silk_sa
+				}
+				if = {
+					limit = { has_variable = tl_silk_spu }
+					remove_variable = tl_silk_spu
+				}
+				if = {
+					limit = { has_variable = tl_silk_spx }
+					remove_variable = tl_silk_spx
+				}
+				if = {
+					limit = { has_variable = tl_silk_spn }
+					remove_variable = tl_silk_spn
 				}
 				if = {
 					limit = {
@@ -1793,18 +1805,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_silk_bxe }
 						remove_variable = tl_silk_bxe
 					}
-					if = {
-						limit = { has_variable = tl_silk_spu }
-						remove_variable = tl_silk_spu
-					}
-					if = {
-						limit = { has_variable = tl_silk_spx }
-						remove_variable = tl_silk_spx
-					}
-					if = {
-						limit = { has_variable = tl_silk_spn }
-						remove_variable = tl_silk_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_dye_ga }
@@ -1817,6 +1817,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_dye_sa }
 					remove_variable = tl_dye_sa
+				}
+				if = {
+					limit = { has_variable = tl_dye_spu }
+					remove_variable = tl_dye_spu
+				}
+				if = {
+					limit = { has_variable = tl_dye_spx }
+					remove_variable = tl_dye_spx
+				}
+				if = {
+					limit = { has_variable = tl_dye_spn }
+					remove_variable = tl_dye_spn
 				}
 				if = {
 					limit = {
@@ -1841,18 +1853,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_dye_bxe }
 						remove_variable = tl_dye_bxe
 					}
-					if = {
-						limit = { has_variable = tl_dye_spu }
-						remove_variable = tl_dye_spu
-					}
-					if = {
-						limit = { has_variable = tl_dye_spx }
-						remove_variable = tl_dye_spx
-					}
-					if = {
-						limit = { has_variable = tl_dye_spn }
-						remove_variable = tl_dye_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_sulfur_ga }
@@ -1865,6 +1865,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_sulfur_sa }
 					remove_variable = tl_sulfur_sa
+				}
+				if = {
+					limit = { has_variable = tl_sulfur_spu }
+					remove_variable = tl_sulfur_spu
+				}
+				if = {
+					limit = { has_variable = tl_sulfur_spx }
+					remove_variable = tl_sulfur_spx
+				}
+				if = {
+					limit = { has_variable = tl_sulfur_spn }
+					remove_variable = tl_sulfur_spn
 				}
 				if = {
 					limit = {
@@ -1889,18 +1901,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_sulfur_bxe }
 						remove_variable = tl_sulfur_bxe
 					}
-					if = {
-						limit = { has_variable = tl_sulfur_spu }
-						remove_variable = tl_sulfur_spu
-					}
-					if = {
-						limit = { has_variable = tl_sulfur_spx }
-						remove_variable = tl_sulfur_spx
-					}
-					if = {
-						limit = { has_variable = tl_sulfur_spn }
-						remove_variable = tl_sulfur_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_coal_ga }
@@ -1913,6 +1913,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_coal_sa }
 					remove_variable = tl_coal_sa
+				}
+				if = {
+					limit = { has_variable = tl_coal_spu }
+					remove_variable = tl_coal_spu
+				}
+				if = {
+					limit = { has_variable = tl_coal_spx }
+					remove_variable = tl_coal_spx
+				}
+				if = {
+					limit = { has_variable = tl_coal_spn }
+					remove_variable = tl_coal_spn
 				}
 				if = {
 					limit = {
@@ -1937,18 +1949,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_coal_bxe }
 						remove_variable = tl_coal_bxe
 					}
-					if = {
-						limit = { has_variable = tl_coal_spu }
-						remove_variable = tl_coal_spu
-					}
-					if = {
-						limit = { has_variable = tl_coal_spx }
-						remove_variable = tl_coal_spx
-					}
-					if = {
-						limit = { has_variable = tl_coal_spn }
-						remove_variable = tl_coal_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_iron_ga }
@@ -1961,6 +1961,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_iron_sa }
 					remove_variable = tl_iron_sa
+				}
+				if = {
+					limit = { has_variable = tl_iron_spu }
+					remove_variable = tl_iron_spu
+				}
+				if = {
+					limit = { has_variable = tl_iron_spx }
+					remove_variable = tl_iron_spx
+				}
+				if = {
+					limit = { has_variable = tl_iron_spn }
+					remove_variable = tl_iron_spn
 				}
 				if = {
 					limit = {
@@ -1985,18 +1997,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_iron_bxe }
 						remove_variable = tl_iron_bxe
 					}
-					if = {
-						limit = { has_variable = tl_iron_spu }
-						remove_variable = tl_iron_spu
-					}
-					if = {
-						limit = { has_variable = tl_iron_spx }
-						remove_variable = tl_iron_spx
-					}
-					if = {
-						limit = { has_variable = tl_iron_spn }
-						remove_variable = tl_iron_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_lead_ga }
@@ -2009,6 +2009,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_lead_sa }
 					remove_variable = tl_lead_sa
+				}
+				if = {
+					limit = { has_variable = tl_lead_spu }
+					remove_variable = tl_lead_spu
+				}
+				if = {
+					limit = { has_variable = tl_lead_spx }
+					remove_variable = tl_lead_spx
+				}
+				if = {
+					limit = { has_variable = tl_lead_spn }
+					remove_variable = tl_lead_spn
 				}
 				if = {
 					limit = {
@@ -2033,18 +2045,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_lead_bxe }
 						remove_variable = tl_lead_bxe
 					}
-					if = {
-						limit = { has_variable = tl_lead_spu }
-						remove_variable = tl_lead_spu
-					}
-					if = {
-						limit = { has_variable = tl_lead_spx }
-						remove_variable = tl_lead_spx
-					}
-					if = {
-						limit = { has_variable = tl_lead_spn }
-						remove_variable = tl_lead_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_copper_ga }
@@ -2057,6 +2057,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_copper_sa }
 					remove_variable = tl_copper_sa
+				}
+				if = {
+					limit = { has_variable = tl_copper_spu }
+					remove_variable = tl_copper_spu
+				}
+				if = {
+					limit = { has_variable = tl_copper_spx }
+					remove_variable = tl_copper_spx
+				}
+				if = {
+					limit = { has_variable = tl_copper_spn }
+					remove_variable = tl_copper_spn
 				}
 				if = {
 					limit = {
@@ -2081,18 +2093,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_copper_bxe }
 						remove_variable = tl_copper_bxe
 					}
-					if = {
-						limit = { has_variable = tl_copper_spu }
-						remove_variable = tl_copper_spu
-					}
-					if = {
-						limit = { has_variable = tl_copper_spx }
-						remove_variable = tl_copper_spx
-					}
-					if = {
-						limit = { has_variable = tl_copper_spn }
-						remove_variable = tl_copper_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_hardwood_ga }
@@ -2105,6 +2105,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_hardwood_sa }
 					remove_variable = tl_hardwood_sa
+				}
+				if = {
+					limit = { has_variable = tl_hardwood_spu }
+					remove_variable = tl_hardwood_spu
+				}
+				if = {
+					limit = { has_variable = tl_hardwood_spx }
+					remove_variable = tl_hardwood_spx
+				}
+				if = {
+					limit = { has_variable = tl_hardwood_spn }
+					remove_variable = tl_hardwood_spn
 				}
 				if = {
 					limit = {
@@ -2129,18 +2141,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_hardwood_bxe }
 						remove_variable = tl_hardwood_bxe
 					}
-					if = {
-						limit = { has_variable = tl_hardwood_spu }
-						remove_variable = tl_hardwood_spu
-					}
-					if = {
-						limit = { has_variable = tl_hardwood_spx }
-						remove_variable = tl_hardwood_spx
-					}
-					if = {
-						limit = { has_variable = tl_hardwood_spn }
-						remove_variable = tl_hardwood_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_rubber_ga }
@@ -2153,6 +2153,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_rubber_sa }
 					remove_variable = tl_rubber_sa
+				}
+				if = {
+					limit = { has_variable = tl_rubber_spu }
+					remove_variable = tl_rubber_spu
+				}
+				if = {
+					limit = { has_variable = tl_rubber_spx }
+					remove_variable = tl_rubber_spx
+				}
+				if = {
+					limit = { has_variable = tl_rubber_spn }
+					remove_variable = tl_rubber_spn
 				}
 				if = {
 					limit = {
@@ -2177,18 +2189,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_rubber_bxe }
 						remove_variable = tl_rubber_bxe
 					}
-					if = {
-						limit = { has_variable = tl_rubber_spu }
-						remove_variable = tl_rubber_spu
-					}
-					if = {
-						limit = { has_variable = tl_rubber_spx }
-						remove_variable = tl_rubber_spx
-					}
-					if = {
-						limit = { has_variable = tl_rubber_spn }
-						remove_variable = tl_rubber_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_oil_ga }
@@ -2201,6 +2201,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_oil_sa }
 					remove_variable = tl_oil_sa
+				}
+				if = {
+					limit = { has_variable = tl_oil_spu }
+					remove_variable = tl_oil_spu
+				}
+				if = {
+					limit = { has_variable = tl_oil_spx }
+					remove_variable = tl_oil_spx
+				}
+				if = {
+					limit = { has_variable = tl_oil_spn }
+					remove_variable = tl_oil_spn
 				}
 				if = {
 					limit = {
@@ -2225,18 +2237,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_oil_bxe }
 						remove_variable = tl_oil_bxe
 					}
-					if = {
-						limit = { has_variable = tl_oil_spu }
-						remove_variable = tl_oil_spu
-					}
-					if = {
-						limit = { has_variable = tl_oil_spx }
-						remove_variable = tl_oil_spx
-					}
-					if = {
-						limit = { has_variable = tl_oil_spn }
-						remove_variable = tl_oil_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_engines_ga }
@@ -2249,6 +2249,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_engines_sa }
 					remove_variable = tl_engines_sa
+				}
+				if = {
+					limit = { has_variable = tl_engines_spu }
+					remove_variable = tl_engines_spu
+				}
+				if = {
+					limit = { has_variable = tl_engines_spx }
+					remove_variable = tl_engines_spx
+				}
+				if = {
+					limit = { has_variable = tl_engines_spn }
+					remove_variable = tl_engines_spn
 				}
 				if = {
 					limit = {
@@ -2273,18 +2285,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_engines_bxe }
 						remove_variable = tl_engines_bxe
 					}
-					if = {
-						limit = { has_variable = tl_engines_spu }
-						remove_variable = tl_engines_spu
-					}
-					if = {
-						limit = { has_variable = tl_engines_spx }
-						remove_variable = tl_engines_spx
-					}
-					if = {
-						limit = { has_variable = tl_engines_spn }
-						remove_variable = tl_engines_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_steel_ga }
@@ -2297,6 +2297,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_steel_sa }
 					remove_variable = tl_steel_sa
+				}
+				if = {
+					limit = { has_variable = tl_steel_spu }
+					remove_variable = tl_steel_spu
+				}
+				if = {
+					limit = { has_variable = tl_steel_spx }
+					remove_variable = tl_steel_spx
+				}
+				if = {
+					limit = { has_variable = tl_steel_spn }
+					remove_variable = tl_steel_spn
 				}
 				if = {
 					limit = {
@@ -2321,18 +2333,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_steel_bxe }
 						remove_variable = tl_steel_bxe
 					}
-					if = {
-						limit = { has_variable = tl_steel_spu }
-						remove_variable = tl_steel_spu
-					}
-					if = {
-						limit = { has_variable = tl_steel_spx }
-						remove_variable = tl_steel_spx
-					}
-					if = {
-						limit = { has_variable = tl_steel_spn }
-						remove_variable = tl_steel_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_glass_ga }
@@ -2345,6 +2345,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_glass_sa }
 					remove_variable = tl_glass_sa
+				}
+				if = {
+					limit = { has_variable = tl_glass_spu }
+					remove_variable = tl_glass_spu
+				}
+				if = {
+					limit = { has_variable = tl_glass_spx }
+					remove_variable = tl_glass_spx
+				}
+				if = {
+					limit = { has_variable = tl_glass_spn }
+					remove_variable = tl_glass_spn
 				}
 				if = {
 					limit = {
@@ -2369,18 +2381,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_glass_bxe }
 						remove_variable = tl_glass_bxe
 					}
-					if = {
-						limit = { has_variable = tl_glass_spu }
-						remove_variable = tl_glass_spu
-					}
-					if = {
-						limit = { has_variable = tl_glass_spx }
-						remove_variable = tl_glass_spx
-					}
-					if = {
-						limit = { has_variable = tl_glass_spn }
-						remove_variable = tl_glass_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_fertilizer_ga }
@@ -2393,6 +2393,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_fertilizer_sa }
 					remove_variable = tl_fertilizer_sa
+				}
+				if = {
+					limit = { has_variable = tl_fertilizer_spu }
+					remove_variable = tl_fertilizer_spu
+				}
+				if = {
+					limit = { has_variable = tl_fertilizer_spx }
+					remove_variable = tl_fertilizer_spx
+				}
+				if = {
+					limit = { has_variable = tl_fertilizer_spn }
+					remove_variable = tl_fertilizer_spn
 				}
 				if = {
 					limit = {
@@ -2417,18 +2429,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_fertilizer_bxe }
 						remove_variable = tl_fertilizer_bxe
 					}
-					if = {
-						limit = { has_variable = tl_fertilizer_spu }
-						remove_variable = tl_fertilizer_spu
-					}
-					if = {
-						limit = { has_variable = tl_fertilizer_spx }
-						remove_variable = tl_fertilizer_spx
-					}
-					if = {
-						limit = { has_variable = tl_fertilizer_spn }
-						remove_variable = tl_fertilizer_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_tools_ga }
@@ -2441,6 +2441,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_tools_sa }
 					remove_variable = tl_tools_sa
+				}
+				if = {
+					limit = { has_variable = tl_tools_spu }
+					remove_variable = tl_tools_spu
+				}
+				if = {
+					limit = { has_variable = tl_tools_spx }
+					remove_variable = tl_tools_spx
+				}
+				if = {
+					limit = { has_variable = tl_tools_spn }
+					remove_variable = tl_tools_spn
 				}
 				if = {
 					limit = {
@@ -2465,18 +2477,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_tools_bxe }
 						remove_variable = tl_tools_bxe
 					}
-					if = {
-						limit = { has_variable = tl_tools_spu }
-						remove_variable = tl_tools_spu
-					}
-					if = {
-						limit = { has_variable = tl_tools_spx }
-						remove_variable = tl_tools_spx
-					}
-					if = {
-						limit = { has_variable = tl_tools_spn }
-						remove_variable = tl_tools_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_explosives_ga }
@@ -2489,6 +2489,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_explosives_sa }
 					remove_variable = tl_explosives_sa
+				}
+				if = {
+					limit = { has_variable = tl_explosives_spu }
+					remove_variable = tl_explosives_spu
+				}
+				if = {
+					limit = { has_variable = tl_explosives_spx }
+					remove_variable = tl_explosives_spx
+				}
+				if = {
+					limit = { has_variable = tl_explosives_spn }
+					remove_variable = tl_explosives_spn
 				}
 				if = {
 					limit = {
@@ -2513,18 +2525,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_explosives_bxe }
 						remove_variable = tl_explosives_bxe
 					}
-					if = {
-						limit = { has_variable = tl_explosives_spu }
-						remove_variable = tl_explosives_spu
-					}
-					if = {
-						limit = { has_variable = tl_explosives_spx }
-						remove_variable = tl_explosives_spx
-					}
-					if = {
-						limit = { has_variable = tl_explosives_spn }
-						remove_variable = tl_explosives_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_porcelain_ga }
@@ -2537,6 +2537,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_porcelain_sa }
 					remove_variable = tl_porcelain_sa
+				}
+				if = {
+					limit = { has_variable = tl_porcelain_spu }
+					remove_variable = tl_porcelain_spu
+				}
+				if = {
+					limit = { has_variable = tl_porcelain_spx }
+					remove_variable = tl_porcelain_spx
+				}
+				if = {
+					limit = { has_variable = tl_porcelain_spn }
+					remove_variable = tl_porcelain_spn
 				}
 				if = {
 					limit = {
@@ -2561,18 +2573,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_porcelain_bxe }
 						remove_variable = tl_porcelain_bxe
 					}
-					if = {
-						limit = { has_variable = tl_porcelain_spu }
-						remove_variable = tl_porcelain_spu
-					}
-					if = {
-						limit = { has_variable = tl_porcelain_spx }
-						remove_variable = tl_porcelain_spx
-					}
-					if = {
-						limit = { has_variable = tl_porcelain_spn }
-						remove_variable = tl_porcelain_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_meat_ga }
@@ -2585,6 +2585,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_meat_sa }
 					remove_variable = tl_meat_sa
+				}
+				if = {
+					limit = { has_variable = tl_meat_spu }
+					remove_variable = tl_meat_spu
+				}
+				if = {
+					limit = { has_variable = tl_meat_spx }
+					remove_variable = tl_meat_spx
+				}
+				if = {
+					limit = { has_variable = tl_meat_spn }
+					remove_variable = tl_meat_spn
 				}
 				if = {
 					limit = {
@@ -2609,18 +2621,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_meat_bxe }
 						remove_variable = tl_meat_bxe
 					}
-					if = {
-						limit = { has_variable = tl_meat_spu }
-						remove_variable = tl_meat_spu
-					}
-					if = {
-						limit = { has_variable = tl_meat_spx }
-						remove_variable = tl_meat_spx
-					}
-					if = {
-						limit = { has_variable = tl_meat_spn }
-						remove_variable = tl_meat_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_fruit_ga }
@@ -2633,6 +2633,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_fruit_sa }
 					remove_variable = tl_fruit_sa
+				}
+				if = {
+					limit = { has_variable = tl_fruit_spu }
+					remove_variable = tl_fruit_spu
+				}
+				if = {
+					limit = { has_variable = tl_fruit_spx }
+					remove_variable = tl_fruit_spx
+				}
+				if = {
+					limit = { has_variable = tl_fruit_spn }
+					remove_variable = tl_fruit_spn
 				}
 				if = {
 					limit = {
@@ -2657,18 +2669,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_fruit_bxe }
 						remove_variable = tl_fruit_bxe
 					}
-					if = {
-						limit = { has_variable = tl_fruit_spu }
-						remove_variable = tl_fruit_spu
-					}
-					if = {
-						limit = { has_variable = tl_fruit_spx }
-						remove_variable = tl_fruit_spx
-					}
-					if = {
-						limit = { has_variable = tl_fruit_spn }
-						remove_variable = tl_fruit_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_liquor_ga }
@@ -2681,6 +2681,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_liquor_sa }
 					remove_variable = tl_liquor_sa
+				}
+				if = {
+					limit = { has_variable = tl_liquor_spu }
+					remove_variable = tl_liquor_spu
+				}
+				if = {
+					limit = { has_variable = tl_liquor_spx }
+					remove_variable = tl_liquor_spx
+				}
+				if = {
+					limit = { has_variable = tl_liquor_spn }
+					remove_variable = tl_liquor_spn
 				}
 				if = {
 					limit = {
@@ -2705,18 +2717,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_liquor_bxe }
 						remove_variable = tl_liquor_bxe
 					}
-					if = {
-						limit = { has_variable = tl_liquor_spu }
-						remove_variable = tl_liquor_spu
-					}
-					if = {
-						limit = { has_variable = tl_liquor_spx }
-						remove_variable = tl_liquor_spx
-					}
-					if = {
-						limit = { has_variable = tl_liquor_spn }
-						remove_variable = tl_liquor_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_wine_ga }
@@ -2729,6 +2729,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_wine_sa }
 					remove_variable = tl_wine_sa
+				}
+				if = {
+					limit = { has_variable = tl_wine_spu }
+					remove_variable = tl_wine_spu
+				}
+				if = {
+					limit = { has_variable = tl_wine_spx }
+					remove_variable = tl_wine_spx
+				}
+				if = {
+					limit = { has_variable = tl_wine_spn }
+					remove_variable = tl_wine_spn
 				}
 				if = {
 					limit = {
@@ -2753,18 +2765,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_wine_bxe }
 						remove_variable = tl_wine_bxe
 					}
-					if = {
-						limit = { has_variable = tl_wine_spu }
-						remove_variable = tl_wine_spu
-					}
-					if = {
-						limit = { has_variable = tl_wine_spx }
-						remove_variable = tl_wine_spx
-					}
-					if = {
-						limit = { has_variable = tl_wine_spn }
-						remove_variable = tl_wine_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_tea_ga }
@@ -2777,6 +2777,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_tea_sa }
 					remove_variable = tl_tea_sa
+				}
+				if = {
+					limit = { has_variable = tl_tea_spu }
+					remove_variable = tl_tea_spu
+				}
+				if = {
+					limit = { has_variable = tl_tea_spx }
+					remove_variable = tl_tea_spx
+				}
+				if = {
+					limit = { has_variable = tl_tea_spn }
+					remove_variable = tl_tea_spn
 				}
 				if = {
 					limit = {
@@ -2801,18 +2813,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_tea_bxe }
 						remove_variable = tl_tea_bxe
 					}
-					if = {
-						limit = { has_variable = tl_tea_spu }
-						remove_variable = tl_tea_spu
-					}
-					if = {
-						limit = { has_variable = tl_tea_spx }
-						remove_variable = tl_tea_spx
-					}
-					if = {
-						limit = { has_variable = tl_tea_spn }
-						remove_variable = tl_tea_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_coffee_ga }
@@ -2825,6 +2825,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_coffee_sa }
 					remove_variable = tl_coffee_sa
+				}
+				if = {
+					limit = { has_variable = tl_coffee_spu }
+					remove_variable = tl_coffee_spu
+				}
+				if = {
+					limit = { has_variable = tl_coffee_spx }
+					remove_variable = tl_coffee_spx
+				}
+				if = {
+					limit = { has_variable = tl_coffee_spn }
+					remove_variable = tl_coffee_spn
 				}
 				if = {
 					limit = {
@@ -2849,18 +2861,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_coffee_bxe }
 						remove_variable = tl_coffee_bxe
 					}
-					if = {
-						limit = { has_variable = tl_coffee_spu }
-						remove_variable = tl_coffee_spu
-					}
-					if = {
-						limit = { has_variable = tl_coffee_spx }
-						remove_variable = tl_coffee_spx
-					}
-					if = {
-						limit = { has_variable = tl_coffee_spn }
-						remove_variable = tl_coffee_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_sugar_ga }
@@ -2873,6 +2873,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_sugar_sa }
 					remove_variable = tl_sugar_sa
+				}
+				if = {
+					limit = { has_variable = tl_sugar_spu }
+					remove_variable = tl_sugar_spu
+				}
+				if = {
+					limit = { has_variable = tl_sugar_spx }
+					remove_variable = tl_sugar_spx
+				}
+				if = {
+					limit = { has_variable = tl_sugar_spn }
+					remove_variable = tl_sugar_spn
 				}
 				if = {
 					limit = {
@@ -2897,18 +2909,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_sugar_bxe }
 						remove_variable = tl_sugar_bxe
 					}
-					if = {
-						limit = { has_variable = tl_sugar_spu }
-						remove_variable = tl_sugar_spu
-					}
-					if = {
-						limit = { has_variable = tl_sugar_spx }
-						remove_variable = tl_sugar_spx
-					}
-					if = {
-						limit = { has_variable = tl_sugar_spn }
-						remove_variable = tl_sugar_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_tobacco_ga }
@@ -2921,6 +2921,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_tobacco_sa }
 					remove_variable = tl_tobacco_sa
+				}
+				if = {
+					limit = { has_variable = tl_tobacco_spu }
+					remove_variable = tl_tobacco_spu
+				}
+				if = {
+					limit = { has_variable = tl_tobacco_spx }
+					remove_variable = tl_tobacco_spx
+				}
+				if = {
+					limit = { has_variable = tl_tobacco_spn }
+					remove_variable = tl_tobacco_spn
 				}
 				if = {
 					limit = {
@@ -2945,18 +2957,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_tobacco_bxe }
 						remove_variable = tl_tobacco_bxe
 					}
-					if = {
-						limit = { has_variable = tl_tobacco_spu }
-						remove_variable = tl_tobacco_spu
-					}
-					if = {
-						limit = { has_variable = tl_tobacco_spx }
-						remove_variable = tl_tobacco_spx
-					}
-					if = {
-						limit = { has_variable = tl_tobacco_spn }
-						remove_variable = tl_tobacco_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_opium_ga }
@@ -2969,6 +2969,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_opium_sa }
 					remove_variable = tl_opium_sa
+				}
+				if = {
+					limit = { has_variable = tl_opium_spu }
+					remove_variable = tl_opium_spu
+				}
+				if = {
+					limit = { has_variable = tl_opium_spx }
+					remove_variable = tl_opium_spx
+				}
+				if = {
+					limit = { has_variable = tl_opium_spn }
+					remove_variable = tl_opium_spn
 				}
 				if = {
 					limit = {
@@ -2993,18 +3005,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_opium_bxe }
 						remove_variable = tl_opium_bxe
 					}
-					if = {
-						limit = { has_variable = tl_opium_spu }
-						remove_variable = tl_opium_spu
-					}
-					if = {
-						limit = { has_variable = tl_opium_spx }
-						remove_variable = tl_opium_spx
-					}
-					if = {
-						limit = { has_variable = tl_opium_spn }
-						remove_variable = tl_opium_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_automobiles_ga }
@@ -3017,6 +3017,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_automobiles_sa }
 					remove_variable = tl_automobiles_sa
+				}
+				if = {
+					limit = { has_variable = tl_automobiles_spu }
+					remove_variable = tl_automobiles_spu
+				}
+				if = {
+					limit = { has_variable = tl_automobiles_spx }
+					remove_variable = tl_automobiles_spx
+				}
+				if = {
+					limit = { has_variable = tl_automobiles_spn }
+					remove_variable = tl_automobiles_spn
 				}
 				if = {
 					limit = {
@@ -3041,18 +3053,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_automobiles_bxe }
 						remove_variable = tl_automobiles_bxe
 					}
-					if = {
-						limit = { has_variable = tl_automobiles_spu }
-						remove_variable = tl_automobiles_spu
-					}
-					if = {
-						limit = { has_variable = tl_automobiles_spx }
-						remove_variable = tl_automobiles_spx
-					}
-					if = {
-						limit = { has_variable = tl_automobiles_spn }
-						remove_variable = tl_automobiles_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_telephones_ga }
@@ -3065,6 +3065,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_telephones_sa }
 					remove_variable = tl_telephones_sa
+				}
+				if = {
+					limit = { has_variable = tl_telephones_spu }
+					remove_variable = tl_telephones_spu
+				}
+				if = {
+					limit = { has_variable = tl_telephones_spx }
+					remove_variable = tl_telephones_spx
+				}
+				if = {
+					limit = { has_variable = tl_telephones_spn }
+					remove_variable = tl_telephones_spn
 				}
 				if = {
 					limit = {
@@ -3089,18 +3101,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_telephones_bxe }
 						remove_variable = tl_telephones_bxe
 					}
-					if = {
-						limit = { has_variable = tl_telephones_spu }
-						remove_variable = tl_telephones_spu
-					}
-					if = {
-						limit = { has_variable = tl_telephones_spx }
-						remove_variable = tl_telephones_spx
-					}
-					if = {
-						limit = { has_variable = tl_telephones_spn }
-						remove_variable = tl_telephones_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_radios_ga }
@@ -3113,6 +3113,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_radios_sa }
 					remove_variable = tl_radios_sa
+				}
+				if = {
+					limit = { has_variable = tl_radios_spu }
+					remove_variable = tl_radios_spu
+				}
+				if = {
+					limit = { has_variable = tl_radios_spx }
+					remove_variable = tl_radios_spx
+				}
+				if = {
+					limit = { has_variable = tl_radios_spn }
+					remove_variable = tl_radios_spn
 				}
 				if = {
 					limit = {
@@ -3137,18 +3149,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_radios_bxe }
 						remove_variable = tl_radios_bxe
 					}
-					if = {
-						limit = { has_variable = tl_radios_spu }
-						remove_variable = tl_radios_spu
-					}
-					if = {
-						limit = { has_variable = tl_radios_spx }
-						remove_variable = tl_radios_spx
-					}
-					if = {
-						limit = { has_variable = tl_radios_spn }
-						remove_variable = tl_radios_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_luxury_clothes_ga }
@@ -3161,6 +3161,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_luxury_clothes_sa }
 					remove_variable = tl_luxury_clothes_sa
+				}
+				if = {
+					limit = { has_variable = tl_luxury_clothes_spu }
+					remove_variable = tl_luxury_clothes_spu
+				}
+				if = {
+					limit = { has_variable = tl_luxury_clothes_spx }
+					remove_variable = tl_luxury_clothes_spx
+				}
+				if = {
+					limit = { has_variable = tl_luxury_clothes_spn }
+					remove_variable = tl_luxury_clothes_spn
 				}
 				if = {
 					limit = {
@@ -3185,18 +3197,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_luxury_clothes_bxe }
 						remove_variable = tl_luxury_clothes_bxe
 					}
-					if = {
-						limit = { has_variable = tl_luxury_clothes_spu }
-						remove_variable = tl_luxury_clothes_spu
-					}
-					if = {
-						limit = { has_variable = tl_luxury_clothes_spx }
-						remove_variable = tl_luxury_clothes_spx
-					}
-					if = {
-						limit = { has_variable = tl_luxury_clothes_spn }
-						remove_variable = tl_luxury_clothes_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_luxury_furniture_ga }
@@ -3209,6 +3209,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_luxury_furniture_sa }
 					remove_variable = tl_luxury_furniture_sa
+				}
+				if = {
+					limit = { has_variable = tl_luxury_furniture_spu }
+					remove_variable = tl_luxury_furniture_spu
+				}
+				if = {
+					limit = { has_variable = tl_luxury_furniture_spx }
+					remove_variable = tl_luxury_furniture_spx
+				}
+				if = {
+					limit = { has_variable = tl_luxury_furniture_spn }
+					remove_variable = tl_luxury_furniture_spn
 				}
 				if = {
 					limit = {
@@ -3233,18 +3245,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_luxury_furniture_bxe }
 						remove_variable = tl_luxury_furniture_bxe
 					}
-					if = {
-						limit = { has_variable = tl_luxury_furniture_spu }
-						remove_variable = tl_luxury_furniture_spu
-					}
-					if = {
-						limit = { has_variable = tl_luxury_furniture_spx }
-						remove_variable = tl_luxury_furniture_spx
-					}
-					if = {
-						limit = { has_variable = tl_luxury_furniture_spn }
-						remove_variable = tl_luxury_furniture_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_gold_ga }
@@ -3257,6 +3257,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_gold_sa }
 					remove_variable = tl_gold_sa
+				}
+				if = {
+					limit = { has_variable = tl_gold_spu }
+					remove_variable = tl_gold_spu
+				}
+				if = {
+					limit = { has_variable = tl_gold_spx }
+					remove_variable = tl_gold_spx
+				}
+				if = {
+					limit = { has_variable = tl_gold_spn }
+					remove_variable = tl_gold_spn
 				}
 				if = {
 					limit = {
@@ -3281,18 +3293,6 @@ tl_scan_begin = {
 						limit = { has_variable = tl_gold_bxe }
 						remove_variable = tl_gold_bxe
 					}
-					if = {
-						limit = { has_variable = tl_gold_spu }
-						remove_variable = tl_gold_spu
-					}
-					if = {
-						limit = { has_variable = tl_gold_spx }
-						remove_variable = tl_gold_spx
-					}
-					if = {
-						limit = { has_variable = tl_gold_spn }
-						remove_variable = tl_gold_spn
-					}
 				}
 				if = {
 					limit = { has_variable = tl_fine_art_ga }
@@ -3305,6 +3305,18 @@ tl_scan_begin = {
 				if = {
 					limit = { has_variable = tl_fine_art_sa }
 					remove_variable = tl_fine_art_sa
+				}
+				if = {
+					limit = { has_variable = tl_fine_art_spu }
+					remove_variable = tl_fine_art_spu
+				}
+				if = {
+					limit = { has_variable = tl_fine_art_spx }
+					remove_variable = tl_fine_art_spx
+				}
+				if = {
+					limit = { has_variable = tl_fine_art_spn }
+					remove_variable = tl_fine_art_spn
 				}
 				if = {
 					limit = {
@@ -3328,18 +3340,6 @@ tl_scan_begin = {
 					if = {
 						limit = { has_variable = tl_fine_art_bxe }
 						remove_variable = tl_fine_art_bxe
-					}
-					if = {
-						limit = { has_variable = tl_fine_art_spu }
-						remove_variable = tl_fine_art_spu
-					}
-					if = {
-						limit = { has_variable = tl_fine_art_spx }
-						remove_variable = tl_fine_art_spx
-					}
-					if = {
-						limit = { has_variable = tl_fine_art_spn }
-						remove_variable = tl_fine_art_spn
 					}
 				}
 				set_variable = { name = tl_hub_nh value = 0 }

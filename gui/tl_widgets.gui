@@ -69798,7 +69798,7 @@ flowcontainer = {
 			spacing = 1
 	
 		tl_row = {
-			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.12 15:25" }
+			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.13 15:50" }
 		}
 		tl_row = {
 			blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }

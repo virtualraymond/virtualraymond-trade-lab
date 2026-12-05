@@ -33740,7 +33740,7 @@ tl_fx03 = {
 tl_fx04 = {
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:ammunition }
+			is_target_in_variable_list = { name = tl_watch_p target = g:ammunition }
 			has_variable = tl_ammunition_il
 			has_variable = tl_ammunition_el
 			has_variable = tl_ammunition_vi
@@ -34257,6 +34257,23 @@ tl_fx04 = {
 			set_variable = { name = tl_ammunition_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:ammunition }
+			has_variable = tl_ammunition_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_ammunition_api }
+			if = {
+				limit = { var:tl_ammunition_api >= 2000000000 var:tl_ammunition_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_ammunition_api >= 25000000000 var:tl_ammunition_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -34308,7 +34325,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:small_arms }
+			is_target_in_variable_list = { name = tl_watch_p target = g:small_arms }
 			has_variable = tl_small_arms_il
 			has_variable = tl_small_arms_el
 			has_variable = tl_small_arms_vi
@@ -34825,6 +34842,23 @@ tl_fx04 = {
 			set_variable = { name = tl_small_arms_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:small_arms }
+			has_variable = tl_small_arms_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_small_arms_api }
+			if = {
+				limit = { var:tl_small_arms_api >= 2000000000 var:tl_small_arms_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_small_arms_api >= 25000000000 var:tl_small_arms_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -34876,7 +34910,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:artillery }
+			is_target_in_variable_list = { name = tl_watch_p target = g:artillery }
 			has_variable = tl_artillery_il
 			has_variable = tl_artillery_el
 			has_variable = tl_artillery_vi
@@ -35393,6 +35427,23 @@ tl_fx04 = {
 			set_variable = { name = tl_artillery_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:artillery }
+			has_variable = tl_artillery_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_artillery_api }
+			if = {
+				limit = { var:tl_artillery_api >= 2000000000 var:tl_artillery_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_artillery_api >= 25000000000 var:tl_artillery_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -35444,7 +35495,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:tanks }
+			is_target_in_variable_list = { name = tl_watch_p target = g:tanks }
 			has_variable = tl_tanks_il
 			has_variable = tl_tanks_el
 			has_variable = tl_tanks_vi
@@ -35961,6 +36012,23 @@ tl_fx04 = {
 			set_variable = { name = tl_tanks_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:tanks }
+			has_variable = tl_tanks_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_tanks_api }
+			if = {
+				limit = { var:tl_tanks_api >= 2000000000 var:tl_tanks_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_tanks_api >= 25000000000 var:tl_tanks_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -36012,7 +36080,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:aeroplanes }
+			is_target_in_variable_list = { name = tl_watch_p target = g:aeroplanes }
 			has_variable = tl_aeroplanes_il
 			has_variable = tl_aeroplanes_el
 			has_variable = tl_aeroplanes_vi
@@ -36529,6 +36597,23 @@ tl_fx04 = {
 			set_variable = { name = tl_aeroplanes_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:aeroplanes }
+			has_variable = tl_aeroplanes_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_aeroplanes_api }
+			if = {
+				limit = { var:tl_aeroplanes_api >= 2000000000 var:tl_aeroplanes_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_aeroplanes_api >= 25000000000 var:tl_aeroplanes_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -36580,7 +36665,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:manowars }
+			is_target_in_variable_list = { name = tl_watch_p target = g:manowars }
 			has_variable = tl_manowars_il
 			has_variable = tl_manowars_el
 			has_variable = tl_manowars_vi
@@ -37097,6 +37182,23 @@ tl_fx04 = {
 			set_variable = { name = tl_manowars_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:manowars }
+			has_variable = tl_manowars_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_manowars_api }
+			if = {
+				limit = { var:tl_manowars_api >= 2000000000 var:tl_manowars_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_manowars_api >= 25000000000 var:tl_manowars_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -37148,7 +37250,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:ironclads }
+			is_target_in_variable_list = { name = tl_watch_p target = g:ironclads }
 			has_variable = tl_ironclads_il
 			has_variable = tl_ironclads_el
 			has_variable = tl_ironclads_vi
@@ -37665,6 +37767,23 @@ tl_fx04 = {
 			set_variable = { name = tl_ironclads_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:ironclads }
+			has_variable = tl_ironclads_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_ironclads_api }
+			if = {
+				limit = { var:tl_ironclads_api >= 2000000000 var:tl_ironclads_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_ironclads_api >= 25000000000 var:tl_ironclads_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -37716,7 +37835,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:grain }
+			is_target_in_variable_list = { name = tl_watch_p target = g:grain }
 			has_variable = tl_grain_il
 			has_variable = tl_grain_el
 			has_variable = tl_grain_vi
@@ -38233,6 +38352,23 @@ tl_fx04 = {
 			set_variable = { name = tl_grain_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:grain }
+			has_variable = tl_grain_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_grain_api }
+			if = {
+				limit = { var:tl_grain_api >= 2000000000 var:tl_grain_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_grain_api >= 25000000000 var:tl_grain_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -38284,7 +38420,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:fish }
+			is_target_in_variable_list = { name = tl_watch_p target = g:fish }
 			has_variable = tl_fish_il
 			has_variable = tl_fish_el
 			has_variable = tl_fish_vi
@@ -38801,6 +38937,23 @@ tl_fx04 = {
 			set_variable = { name = tl_fish_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:fish }
+			has_variable = tl_fish_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_fish_api }
+			if = {
+				limit = { var:tl_fish_api >= 2000000000 var:tl_fish_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_fish_api >= 25000000000 var:tl_fish_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -38852,7 +39005,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:fabric }
+			is_target_in_variable_list = { name = tl_watch_p target = g:fabric }
 			has_variable = tl_fabric_il
 			has_variable = tl_fabric_el
 			has_variable = tl_fabric_vi
@@ -39369,6 +39522,23 @@ tl_fx04 = {
 			set_variable = { name = tl_fabric_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:fabric }
+			has_variable = tl_fabric_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_fabric_api }
+			if = {
+				limit = { var:tl_fabric_api >= 2000000000 var:tl_fabric_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_fabric_api >= 25000000000 var:tl_fabric_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -39420,7 +39590,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:wood }
+			is_target_in_variable_list = { name = tl_watch_p target = g:wood }
 			has_variable = tl_wood_il
 			has_variable = tl_wood_el
 			has_variable = tl_wood_vi
@@ -39937,6 +40107,23 @@ tl_fx04 = {
 			set_variable = { name = tl_wood_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:wood }
+			has_variable = tl_wood_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_wood_api }
+			if = {
+				limit = { var:tl_wood_api >= 2000000000 var:tl_wood_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_wood_api >= 25000000000 var:tl_wood_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -39988,7 +40175,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:groceries }
+			is_target_in_variable_list = { name = tl_watch_p target = g:groceries }
 			has_variable = tl_groceries_il
 			has_variable = tl_groceries_el
 			has_variable = tl_groceries_vi
@@ -40505,6 +40692,23 @@ tl_fx04 = {
 			set_variable = { name = tl_groceries_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:groceries }
+			has_variable = tl_groceries_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_groceries_api }
+			if = {
+				limit = { var:tl_groceries_api >= 2000000000 var:tl_groceries_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_groceries_api >= 25000000000 var:tl_groceries_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -40556,7 +40760,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:clothes }
+			is_target_in_variable_list = { name = tl_watch_p target = g:clothes }
 			has_variable = tl_clothes_il
 			has_variable = tl_clothes_el
 			has_variable = tl_clothes_vi
@@ -41073,6 +41277,23 @@ tl_fx04 = {
 			set_variable = { name = tl_clothes_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:clothes }
+			has_variable = tl_clothes_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_clothes_api }
+			if = {
+				limit = { var:tl_clothes_api >= 2000000000 var:tl_clothes_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_clothes_api >= 25000000000 var:tl_clothes_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -41124,7 +41345,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:furniture }
+			is_target_in_variable_list = { name = tl_watch_p target = g:furniture }
 			has_variable = tl_furniture_il
 			has_variable = tl_furniture_el
 			has_variable = tl_furniture_vi
@@ -41641,6 +41862,23 @@ tl_fx04 = {
 			set_variable = { name = tl_furniture_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:furniture }
+			has_variable = tl_furniture_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_furniture_api }
+			if = {
+				limit = { var:tl_furniture_api >= 2000000000 var:tl_furniture_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_furniture_api >= 25000000000 var:tl_furniture_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -41692,7 +41930,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:paper }
+			is_target_in_variable_list = { name = tl_watch_p target = g:paper }
 			has_variable = tl_paper_il
 			has_variable = tl_paper_el
 			has_variable = tl_paper_vi
@@ -42209,6 +42447,23 @@ tl_fx04 = {
 			set_variable = { name = tl_paper_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:paper }
+			has_variable = tl_paper_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_paper_api }
+			if = {
+				limit = { var:tl_paper_api >= 2000000000 var:tl_paper_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_paper_api >= 25000000000 var:tl_paper_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -42260,7 +42515,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:services }
+			is_target_in_variable_list = { name = tl_watch_p target = g:services }
 			has_variable = tl_services_il
 			has_variable = tl_services_el
 			has_variable = tl_services_vi
@@ -42777,6 +43032,23 @@ tl_fx04 = {
 			set_variable = { name = tl_services_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:services }
+			has_variable = tl_services_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_services_api }
+			if = {
+				limit = { var:tl_services_api >= 2000000000 var:tl_services_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_services_api >= 25000000000 var:tl_services_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -42828,7 +43100,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:transportation }
+			is_target_in_variable_list = { name = tl_watch_p target = g:transportation }
 			has_variable = tl_transportation_il
 			has_variable = tl_transportation_el
 			has_variable = tl_transportation_vi
@@ -43345,6 +43617,23 @@ tl_fx04 = {
 			set_variable = { name = tl_transportation_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:transportation }
+			has_variable = tl_transportation_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_transportation_api }
+			if = {
+				limit = { var:tl_transportation_api >= 2000000000 var:tl_transportation_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_transportation_api >= 25000000000 var:tl_transportation_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -43396,7 +43685,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:electricity }
+			is_target_in_variable_list = { name = tl_watch_p target = g:electricity }
 			has_variable = tl_electricity_il
 			has_variable = tl_electricity_el
 			has_variable = tl_electricity_vi
@@ -43913,6 +44202,23 @@ tl_fx04 = {
 			set_variable = { name = tl_electricity_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:electricity }
+			has_variable = tl_electricity_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_electricity_api }
+			if = {
+				limit = { var:tl_electricity_api >= 2000000000 var:tl_electricity_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_electricity_api >= 25000000000 var:tl_electricity_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -43964,7 +44270,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:merchant_marine }
+			is_target_in_variable_list = { name = tl_watch_p target = g:merchant_marine }
 			has_variable = tl_merchant_marine_il
 			has_variable = tl_merchant_marine_el
 			has_variable = tl_merchant_marine_vi
@@ -44481,6 +44787,23 @@ tl_fx04 = {
 			set_variable = { name = tl_merchant_marine_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:merchant_marine }
+			has_variable = tl_merchant_marine_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_merchant_marine_api }
+			if = {
+				limit = { var:tl_merchant_marine_api >= 2000000000 var:tl_merchant_marine_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_merchant_marine_api >= 25000000000 var:tl_merchant_marine_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -44532,7 +44855,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:clippers }
+			is_target_in_variable_list = { name = tl_watch_p target = g:clippers }
 			has_variable = tl_clippers_il
 			has_variable = tl_clippers_el
 			has_variable = tl_clippers_vi
@@ -45049,6 +45372,23 @@ tl_fx04 = {
 			set_variable = { name = tl_clippers_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:clippers }
+			has_variable = tl_clippers_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_clippers_api }
+			if = {
+				limit = { var:tl_clippers_api >= 2000000000 var:tl_clippers_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_clippers_api >= 25000000000 var:tl_clippers_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -45100,7 +45440,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:steamers }
+			is_target_in_variable_list = { name = tl_watch_p target = g:steamers }
 			has_variable = tl_steamers_il
 			has_variable = tl_steamers_el
 			has_variable = tl_steamers_vi
@@ -45617,6 +45957,23 @@ tl_fx04 = {
 			set_variable = { name = tl_steamers_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:steamers }
+			has_variable = tl_steamers_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_steamers_api }
+			if = {
+				limit = { var:tl_steamers_api >= 2000000000 var:tl_steamers_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_steamers_api >= 25000000000 var:tl_steamers_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -45668,7 +46025,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:silk }
+			is_target_in_variable_list = { name = tl_watch_p target = g:silk }
 			has_variable = tl_silk_il
 			has_variable = tl_silk_el
 			has_variable = tl_silk_vi
@@ -46185,6 +46542,23 @@ tl_fx04 = {
 			set_variable = { name = tl_silk_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:silk }
+			has_variable = tl_silk_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_silk_api }
+			if = {
+				limit = { var:tl_silk_api >= 2000000000 var:tl_silk_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_silk_api >= 25000000000 var:tl_silk_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -46236,7 +46610,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:dye }
+			is_target_in_variable_list = { name = tl_watch_p target = g:dye }
 			has_variable = tl_dye_il
 			has_variable = tl_dye_el
 			has_variable = tl_dye_vi
@@ -46753,6 +47127,23 @@ tl_fx04 = {
 			set_variable = { name = tl_dye_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:dye }
+			has_variable = tl_dye_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_dye_api }
+			if = {
+				limit = { var:tl_dye_api >= 2000000000 var:tl_dye_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_dye_api >= 25000000000 var:tl_dye_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -46804,7 +47195,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:sulfur }
+			is_target_in_variable_list = { name = tl_watch_p target = g:sulfur }
 			has_variable = tl_sulfur_il
 			has_variable = tl_sulfur_el
 			has_variable = tl_sulfur_vi
@@ -47321,6 +47712,23 @@ tl_fx04 = {
 			set_variable = { name = tl_sulfur_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:sulfur }
+			has_variable = tl_sulfur_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_sulfur_api }
+			if = {
+				limit = { var:tl_sulfur_api >= 2000000000 var:tl_sulfur_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_sulfur_api >= 25000000000 var:tl_sulfur_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -47372,7 +47780,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:coal }
+			is_target_in_variable_list = { name = tl_watch_p target = g:coal }
 			has_variable = tl_coal_il
 			has_variable = tl_coal_el
 			has_variable = tl_coal_vi
@@ -47889,6 +48297,23 @@ tl_fx04 = {
 			set_variable = { name = tl_coal_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:coal }
+			has_variable = tl_coal_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_coal_api }
+			if = {
+				limit = { var:tl_coal_api >= 2000000000 var:tl_coal_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_coal_api >= 25000000000 var:tl_coal_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -47940,7 +48365,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:iron }
+			is_target_in_variable_list = { name = tl_watch_p target = g:iron }
 			has_variable = tl_iron_il
 			has_variable = tl_iron_el
 			has_variable = tl_iron_vi
@@ -48457,6 +48882,23 @@ tl_fx04 = {
 			set_variable = { name = tl_iron_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:iron }
+			has_variable = tl_iron_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_iron_api }
+			if = {
+				limit = { var:tl_iron_api >= 2000000000 var:tl_iron_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_iron_api >= 25000000000 var:tl_iron_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -48508,7 +48950,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:lead }
+			is_target_in_variable_list = { name = tl_watch_p target = g:lead }
 			has_variable = tl_lead_il
 			has_variable = tl_lead_el
 			has_variable = tl_lead_vi
@@ -49025,6 +49467,23 @@ tl_fx04 = {
 			set_variable = { name = tl_lead_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:lead }
+			has_variable = tl_lead_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_lead_api }
+			if = {
+				limit = { var:tl_lead_api >= 2000000000 var:tl_lead_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_lead_api >= 25000000000 var:tl_lead_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -49076,7 +49535,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:copper }
+			is_target_in_variable_list = { name = tl_watch_p target = g:copper }
 			has_variable = tl_copper_il
 			has_variable = tl_copper_el
 			has_variable = tl_copper_vi
@@ -49593,6 +50052,23 @@ tl_fx04 = {
 			set_variable = { name = tl_copper_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:copper }
+			has_variable = tl_copper_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_copper_api }
+			if = {
+				limit = { var:tl_copper_api >= 2000000000 var:tl_copper_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_copper_api >= 25000000000 var:tl_copper_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -49644,7 +50120,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:hardwood }
+			is_target_in_variable_list = { name = tl_watch_p target = g:hardwood }
 			has_variable = tl_hardwood_il
 			has_variable = tl_hardwood_el
 			has_variable = tl_hardwood_vi
@@ -50161,6 +50637,23 @@ tl_fx04 = {
 			set_variable = { name = tl_hardwood_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:hardwood }
+			has_variable = tl_hardwood_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_hardwood_api }
+			if = {
+				limit = { var:tl_hardwood_api >= 2000000000 var:tl_hardwood_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_hardwood_api >= 25000000000 var:tl_hardwood_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -50212,7 +50705,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:rubber }
+			is_target_in_variable_list = { name = tl_watch_p target = g:rubber }
 			has_variable = tl_rubber_il
 			has_variable = tl_rubber_el
 			has_variable = tl_rubber_vi
@@ -50729,6 +51222,23 @@ tl_fx04 = {
 			set_variable = { name = tl_rubber_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:rubber }
+			has_variable = tl_rubber_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_rubber_api }
+			if = {
+				limit = { var:tl_rubber_api >= 2000000000 var:tl_rubber_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_rubber_api >= 25000000000 var:tl_rubber_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -50780,7 +51290,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:oil }
+			is_target_in_variable_list = { name = tl_watch_p target = g:oil }
 			has_variable = tl_oil_il
 			has_variable = tl_oil_el
 			has_variable = tl_oil_vi
@@ -51297,6 +51807,23 @@ tl_fx04 = {
 			set_variable = { name = tl_oil_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:oil }
+			has_variable = tl_oil_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_oil_api }
+			if = {
+				limit = { var:tl_oil_api >= 2000000000 var:tl_oil_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_oil_api >= 25000000000 var:tl_oil_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -51348,7 +51875,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:engines }
+			is_target_in_variable_list = { name = tl_watch_p target = g:engines }
 			has_variable = tl_engines_il
 			has_variable = tl_engines_el
 			has_variable = tl_engines_vi
@@ -51865,6 +52392,23 @@ tl_fx04 = {
 			set_variable = { name = tl_engines_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:engines }
+			has_variable = tl_engines_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_engines_api }
+			if = {
+				limit = { var:tl_engines_api >= 2000000000 var:tl_engines_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_engines_api >= 25000000000 var:tl_engines_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -51916,7 +52460,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:steel }
+			is_target_in_variable_list = { name = tl_watch_p target = g:steel }
 			has_variable = tl_steel_il
 			has_variable = tl_steel_el
 			has_variable = tl_steel_vi
@@ -52433,6 +52977,23 @@ tl_fx04 = {
 			set_variable = { name = tl_steel_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:steel }
+			has_variable = tl_steel_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_steel_api }
+			if = {
+				limit = { var:tl_steel_api >= 2000000000 var:tl_steel_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_steel_api >= 25000000000 var:tl_steel_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -52484,7 +53045,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:glass }
+			is_target_in_variable_list = { name = tl_watch_p target = g:glass }
 			has_variable = tl_glass_il
 			has_variable = tl_glass_el
 			has_variable = tl_glass_vi
@@ -53001,6 +53562,23 @@ tl_fx04 = {
 			set_variable = { name = tl_glass_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:glass }
+			has_variable = tl_glass_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_glass_api }
+			if = {
+				limit = { var:tl_glass_api >= 2000000000 var:tl_glass_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_glass_api >= 25000000000 var:tl_glass_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -53052,7 +53630,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:fertilizer }
+			is_target_in_variable_list = { name = tl_watch_p target = g:fertilizer }
 			has_variable = tl_fertilizer_il
 			has_variable = tl_fertilizer_el
 			has_variable = tl_fertilizer_vi
@@ -53569,6 +54147,23 @@ tl_fx04 = {
 			set_variable = { name = tl_fertilizer_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:fertilizer }
+			has_variable = tl_fertilizer_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_fertilizer_api }
+			if = {
+				limit = { var:tl_fertilizer_api >= 2000000000 var:tl_fertilizer_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_fertilizer_api >= 25000000000 var:tl_fertilizer_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -53620,7 +54215,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:tools }
+			is_target_in_variable_list = { name = tl_watch_p target = g:tools }
 			has_variable = tl_tools_il
 			has_variable = tl_tools_el
 			has_variable = tl_tools_vi
@@ -54137,6 +54732,23 @@ tl_fx04 = {
 			set_variable = { name = tl_tools_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:tools }
+			has_variable = tl_tools_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_tools_api }
+			if = {
+				limit = { var:tl_tools_api >= 2000000000 var:tl_tools_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_tools_api >= 25000000000 var:tl_tools_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -54188,7 +54800,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:explosives }
+			is_target_in_variable_list = { name = tl_watch_p target = g:explosives }
 			has_variable = tl_explosives_il
 			has_variable = tl_explosives_el
 			has_variable = tl_explosives_vi
@@ -54705,6 +55317,23 @@ tl_fx04 = {
 			set_variable = { name = tl_explosives_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:explosives }
+			has_variable = tl_explosives_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_explosives_api }
+			if = {
+				limit = { var:tl_explosives_api >= 2000000000 var:tl_explosives_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_explosives_api >= 25000000000 var:tl_explosives_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -54756,7 +55385,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:porcelain }
+			is_target_in_variable_list = { name = tl_watch_p target = g:porcelain }
 			has_variable = tl_porcelain_il
 			has_variable = tl_porcelain_el
 			has_variable = tl_porcelain_vi
@@ -55273,6 +55902,23 @@ tl_fx04 = {
 			set_variable = { name = tl_porcelain_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:porcelain }
+			has_variable = tl_porcelain_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_porcelain_api }
+			if = {
+				limit = { var:tl_porcelain_api >= 2000000000 var:tl_porcelain_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_porcelain_api >= 25000000000 var:tl_porcelain_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -55324,7 +55970,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:meat }
+			is_target_in_variable_list = { name = tl_watch_p target = g:meat }
 			has_variable = tl_meat_il
 			has_variable = tl_meat_el
 			has_variable = tl_meat_vi
@@ -55841,6 +56487,23 @@ tl_fx04 = {
 			set_variable = { name = tl_meat_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:meat }
+			has_variable = tl_meat_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_meat_api }
+			if = {
+				limit = { var:tl_meat_api >= 2000000000 var:tl_meat_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_meat_api >= 25000000000 var:tl_meat_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -55892,7 +56555,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:fruit }
+			is_target_in_variable_list = { name = tl_watch_p target = g:fruit }
 			has_variable = tl_fruit_il
 			has_variable = tl_fruit_el
 			has_variable = tl_fruit_vi
@@ -56409,6 +57072,23 @@ tl_fx04 = {
 			set_variable = { name = tl_fruit_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:fruit }
+			has_variable = tl_fruit_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_fruit_api }
+			if = {
+				limit = { var:tl_fruit_api >= 2000000000 var:tl_fruit_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_fruit_api >= 25000000000 var:tl_fruit_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -56460,7 +57140,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:liquor }
+			is_target_in_variable_list = { name = tl_watch_p target = g:liquor }
 			has_variable = tl_liquor_il
 			has_variable = tl_liquor_el
 			has_variable = tl_liquor_vi
@@ -56977,6 +57657,23 @@ tl_fx04 = {
 			set_variable = { name = tl_liquor_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:liquor }
+			has_variable = tl_liquor_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_liquor_api }
+			if = {
+				limit = { var:tl_liquor_api >= 2000000000 var:tl_liquor_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_liquor_api >= 25000000000 var:tl_liquor_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -57028,7 +57725,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:wine }
+			is_target_in_variable_list = { name = tl_watch_p target = g:wine }
 			has_variable = tl_wine_il
 			has_variable = tl_wine_el
 			has_variable = tl_wine_vi
@@ -57545,6 +58242,23 @@ tl_fx04 = {
 			set_variable = { name = tl_wine_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:wine }
+			has_variable = tl_wine_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_wine_api }
+			if = {
+				limit = { var:tl_wine_api >= 2000000000 var:tl_wine_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_wine_api >= 25000000000 var:tl_wine_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -57596,7 +58310,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:tea }
+			is_target_in_variable_list = { name = tl_watch_p target = g:tea }
 			has_variable = tl_tea_il
 			has_variable = tl_tea_el
 			has_variable = tl_tea_vi
@@ -58113,6 +58827,23 @@ tl_fx04 = {
 			set_variable = { name = tl_tea_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:tea }
+			has_variable = tl_tea_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_tea_api }
+			if = {
+				limit = { var:tl_tea_api >= 2000000000 var:tl_tea_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_tea_api >= 25000000000 var:tl_tea_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -58164,7 +58895,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:coffee }
+			is_target_in_variable_list = { name = tl_watch_p target = g:coffee }
 			has_variable = tl_coffee_il
 			has_variable = tl_coffee_el
 			has_variable = tl_coffee_vi
@@ -58681,6 +59412,23 @@ tl_fx04 = {
 			set_variable = { name = tl_coffee_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:coffee }
+			has_variable = tl_coffee_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_coffee_api }
+			if = {
+				limit = { var:tl_coffee_api >= 2000000000 var:tl_coffee_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_coffee_api >= 25000000000 var:tl_coffee_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -58732,7 +59480,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:sugar }
+			is_target_in_variable_list = { name = tl_watch_p target = g:sugar }
 			has_variable = tl_sugar_il
 			has_variable = tl_sugar_el
 			has_variable = tl_sugar_vi
@@ -59249,6 +59997,23 @@ tl_fx04 = {
 			set_variable = { name = tl_sugar_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:sugar }
+			has_variable = tl_sugar_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_sugar_api }
+			if = {
+				limit = { var:tl_sugar_api >= 2000000000 var:tl_sugar_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_sugar_api >= 25000000000 var:tl_sugar_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -59300,7 +60065,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:tobacco }
+			is_target_in_variable_list = { name = tl_watch_p target = g:tobacco }
 			has_variable = tl_tobacco_il
 			has_variable = tl_tobacco_el
 			has_variable = tl_tobacco_vi
@@ -59817,6 +60582,23 @@ tl_fx04 = {
 			set_variable = { name = tl_tobacco_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:tobacco }
+			has_variable = tl_tobacco_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_tobacco_api }
+			if = {
+				limit = { var:tl_tobacco_api >= 2000000000 var:tl_tobacco_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_tobacco_api >= 25000000000 var:tl_tobacco_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -59868,7 +60650,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:opium }
+			is_target_in_variable_list = { name = tl_watch_p target = g:opium }
 			has_variable = tl_opium_il
 			has_variable = tl_opium_el
 			has_variable = tl_opium_vi
@@ -60385,6 +61167,23 @@ tl_fx04 = {
 			set_variable = { name = tl_opium_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:opium }
+			has_variable = tl_opium_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_opium_api }
+			if = {
+				limit = { var:tl_opium_api >= 2000000000 var:tl_opium_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_opium_api >= 25000000000 var:tl_opium_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -60436,7 +61235,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:automobiles }
+			is_target_in_variable_list = { name = tl_watch_p target = g:automobiles }
 			has_variable = tl_automobiles_il
 			has_variable = tl_automobiles_el
 			has_variable = tl_automobiles_vi
@@ -60953,6 +61752,23 @@ tl_fx04 = {
 			set_variable = { name = tl_automobiles_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:automobiles }
+			has_variable = tl_automobiles_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_automobiles_api }
+			if = {
+				limit = { var:tl_automobiles_api >= 2000000000 var:tl_automobiles_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_automobiles_api >= 25000000000 var:tl_automobiles_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -61004,7 +61820,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:telephones }
+			is_target_in_variable_list = { name = tl_watch_p target = g:telephones }
 			has_variable = tl_telephones_il
 			has_variable = tl_telephones_el
 			has_variable = tl_telephones_vi
@@ -61521,6 +62337,23 @@ tl_fx04 = {
 			set_variable = { name = tl_telephones_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:telephones }
+			has_variable = tl_telephones_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_telephones_api }
+			if = {
+				limit = { var:tl_telephones_api >= 2000000000 var:tl_telephones_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_telephones_api >= 25000000000 var:tl_telephones_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -61572,7 +62405,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:radios }
+			is_target_in_variable_list = { name = tl_watch_p target = g:radios }
 			has_variable = tl_radios_il
 			has_variable = tl_radios_el
 			has_variable = tl_radios_vi
@@ -62089,6 +62922,23 @@ tl_fx04 = {
 			set_variable = { name = tl_radios_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:radios }
+			has_variable = tl_radios_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_radios_api }
+			if = {
+				limit = { var:tl_radios_api >= 2000000000 var:tl_radios_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_radios_api >= 25000000000 var:tl_radios_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -62140,7 +62990,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:luxury_clothes }
+			is_target_in_variable_list = { name = tl_watch_p target = g:luxury_clothes }
 			has_variable = tl_luxury_clothes_il
 			has_variable = tl_luxury_clothes_el
 			has_variable = tl_luxury_clothes_vi
@@ -62657,6 +63507,23 @@ tl_fx04 = {
 			set_variable = { name = tl_luxury_clothes_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:luxury_clothes }
+			has_variable = tl_luxury_clothes_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_luxury_clothes_api }
+			if = {
+				limit = { var:tl_luxury_clothes_api >= 2000000000 var:tl_luxury_clothes_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_luxury_clothes_api >= 25000000000 var:tl_luxury_clothes_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -62708,7 +63575,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:luxury_furniture }
+			is_target_in_variable_list = { name = tl_watch_p target = g:luxury_furniture }
 			has_variable = tl_luxury_furniture_il
 			has_variable = tl_luxury_furniture_el
 			has_variable = tl_luxury_furniture_vi
@@ -63225,6 +64092,23 @@ tl_fx04 = {
 			set_variable = { name = tl_luxury_furniture_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:luxury_furniture }
+			has_variable = tl_luxury_furniture_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_luxury_furniture_api }
+			if = {
+				limit = { var:tl_luxury_furniture_api >= 2000000000 var:tl_luxury_furniture_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_luxury_furniture_api >= 25000000000 var:tl_luxury_furniture_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -63276,7 +64160,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:gold }
+			is_target_in_variable_list = { name = tl_watch_p target = g:gold }
 			has_variable = tl_gold_il
 			has_variable = tl_gold_el
 			has_variable = tl_gold_vi
@@ -63793,6 +64677,23 @@ tl_fx04 = {
 			set_variable = { name = tl_gold_ape value = 999977 }
 		}
 	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:gold }
+			has_variable = tl_gold_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_gold_api }
+			if = {
+				limit = { var:tl_gold_api >= 2000000000 var:tl_gold_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_gold_api >= 25000000000 var:tl_gold_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
+		}
+	}
 	else = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
@@ -63844,7 +64745,7 @@ tl_fx04 = {
 	}
 	if = {
 		limit = {
-			is_target_in_global_variable_list = { name = tl_watch target = g:fine_art }
+			is_target_in_variable_list = { name = tl_watch_p target = g:fine_art }
 			has_variable = tl_fine_art_il
 			has_variable = tl_fine_art_el
 			has_variable = tl_fine_art_vi
@@ -64359,6 +65260,23 @@ tl_fx04 = {
 		if = {
 			limit = { var:tl_ar_pass = 2 }
 			set_variable = { name = tl_fine_art_ape value = 999977 }
+		}
+	}
+	else_if = {
+		limit = {
+			is_target_in_global_variable_list = { name = tl_watch target = g:fine_art }
+			has_variable = tl_fine_art_rd
+		}
+		if = {
+			limit = { var:tl_ar_pass = 2 has_variable = tl_fine_art_api }
+			if = {
+				limit = { var:tl_fine_art_api >= 2000000000 var:tl_fine_art_api < 24000000000 }
+				change_variable = { name = tl_v2_ny add = 1 }
+			}
+			else_if = {
+				limit = { var:tl_fine_art_api >= 25000000000 var:tl_fine_art_api < 26000000000 }
+				change_variable = { name = tl_v2_nx add = 1 }
+			}
 		}
 	}
 	else = {
