@@ -129,6 +129,32 @@ def fc_slope(P0, tq, B, S, I, E, pin):
     return home + pin * ((wf1 - wf0) / wf0)
 
 
+def fc_fall(P0, tq, B, S, I, E, pin, j):
+    """review H04: fall of the import revenue per unit after j MORE lots (j x tq units) are imported, from the exact piecewise
+    price curves: home price falls (sell orders + j tq) plus the hub import price rises (world imports + j tq, k and advantage fixed).
+    Non-decreasing in j. fc_slope is its value at j = 1."""
+    y = j * tq
+    home = -dP(B, S, P0, y, 'i')
+    world = dP(I, E, pin / (1.0 + BAND * g(I, E)), y, 'e') if pin > 0 else 0.0
+    return home + world
+
+
+def fc_room(d, P0, tq, B, S, I, E, pin, n):
+    """review H04: lots taken, at most n. Lot j + 1 is taken while the desirability of that lot, d - tq R(j), is still >= 50, R(j) = fc_fall
+    after j lots (the price curves are re-evaluated per lot count, not extrapolated from the first lot's slope: a flat first step no longer
+    means a flat curve). R(j) never falls, so this is the first j (1..n) where d - tq R(j) < 50 (n when none), found by integer bisection."""
+    if n < 1:
+        return 0
+    lo, hi = 0, n                       # lot lo is taken (the d >= 50 gate), hi is the sentinel (not taken or the cap)
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if d - tq * fc_fall(P0, tq, B, S, I, E, pin, mid) >= FC_GROW:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
 def fc_hub_table(trades):
     """trades: list of (id, hub, D) of the watched trades with volume > 0 (D = revenue x tq at the trade's best hub).
     Returns {hub: [lowest D, id of lowest, second lowest D, count]} built in list order (strict < keeps the first)."""
@@ -206,20 +232,20 @@ def forecast_v3(rev1, r1, P0, tq, B, S, fc):
         return 0, "desirability under 50"
     if not fc.get('hok'):
         return 0, "hub unknown"
-    sl = fc_slope(P0, tq, B, S, fc['I'], fc['E'], fc['pin'])
-    if sl > 0:
-        room = min(math.floor((d - FC_GROW) / tq / sl) + 1, FC_ROOM_MAX)
-    else:
-        room = FC_ROOM_MAX
     speed = math.floor(fc['cap'] / 10.0 * FC_WEEKS)
-    lots = min(room, speed)
+    cap = min(FC_ROOM_MAX, speed)
     free = fc['cap'] - fc['capu']
     if free >= 1:
-        return min(lots, math.floor(free)), "free capacity"
-    w = fc.get('weak')
-    if w is None or d < FC_STICKY * max(w, 0.0):
-        return 0, "hub full"
-    return min(lots, fc_swap_cap(fc)), "hub full, swap allowed"
+        why = "free capacity"
+        cap = min(cap, math.floor(free))
+    else:
+        w = fc.get('weak')
+        if w is None or d < FC_STICKY * max(w, 0.0):
+            return 0, "hub full"
+        why = "hub full, swap allowed"
+        cap = min(cap, fc_swap_cap(fc))
+    # review H04: the room comes from the price curves lot by lot (was floor((d - 50) / tq / slope of the first lot) + 1)
+    return fc_room(d, P0, tq, B, S, fc['I'], fc['E'], fc['pin'], cap), why
 
 
 # ---------------------------------------------------------------------------
@@ -247,8 +273,22 @@ def fc_shrink_slope(P0, tq, B, S, I, E, pin):
     return home, False
 
 
+def fc_rise(P0, tq, B, S, I, E, pin, j, wok):
+    """review H04: rise of the import revenue per unit after j lots (j x tq units) are removed, from the exact piecewise curves: home price rises
+    (sell orders - j tq, clamped at 1 as in fc_shrink_slope), hub import price falls (world imports - j tq, floor 0; only when wok).
+    Non-decreasing in j. fc_shrink_slope is its value at j = 1."""
+    home = BAND * P0 * (g(B, max(S - j * tq, 1.0)) - g(B, S))
+    if not wok:
+        return home
+    wf0 = 1.0 + BAND * g(I, E)
+    wf1 = 1.0 + BAND * g(max(I - j * tq, 0.0), E)
+    return home + pin * ((wf0 - wf1) / wf0)
+
+
 def shrink_v3(rev1, r1, P0, tq, B, S, V0, fc):
-    """Lots an import loses after the change. Returns (lost lots, all lost?, reason). lots now = V0 / tq (may be fractional)."""
+    """Lots an import loses after the change. Returns (lost lots, all lost?, reason). lots now = V0 / tq (may be fractional).
+    review H04: lots lost = the first j (1 .. lots now) where the desirability of the trade, d1 + tq x rise(j), is back at 25, found by integer
+    bisection on the exact price curves (was ceil(gap / tq / slope of the first lot): a flat first step read as 'revenue never recovers')."""
     tq = tq if tq and tq > 0 else 1.0
     lots0 = V0 / tq
     bonus = FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0) - FC_OPP * max(fc.get('osh', 0.0) or 0.0, 0.0)   # S3 3.13.1 E3
@@ -256,18 +296,24 @@ def shrink_v3(rev1, r1, P0, tq, B, S, V0, fc):
     d1 = rev1 * tq + bonus
     if d1 >= FC_KEEP:
         return 0, False, "keeps: desirability %.1f >= 25" % d1
-    sl, wok = fc_shrink_slope(P0, tq, B, S, fc['I'], fc['E'], fc['pin'])
-    if r1 < 0 and (sl <= 0 or not wok):
+    I, E, pin = fc['I'], fc['E'], fc['pin']
+    wok = min(I, E) > tq and pin > 0
+    m = math.floor(lots0)                      # whole lots that can be removed
+    rm = fc_rise(P0, tq, B, S, I, E, pin, max(m, 1), wok)     # the whole recovery within the lots at stake: 0 = revenue never recovers
+    if r1 < 0 and (rm <= 0 or not wok):
         return 0, False, "still subsidised, slope unknown: assume it keeps (smaller saving)"
-    if sl <= 0:
+    if rm <= 0:
         return lots0, True, "revenue does not recover: stops"
-    x = (FC_KEEP - d1) / tq / sl
-    if x >= lots0:
+    lo, hi = 0, m + 1                          # lo: not back at 25 (d1 < 25), hi: sentinel (back at 25 or more lots than there are)
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if d1 + tq * fc_rise(P0, tq, B, S, I, E, pin, mid, wok) >= FC_KEEP:
+            hi = mid
+        else:
+            lo = mid
+    if hi >= lots0:
         return lots0, True, "stops"
-    lost = math.ceil(x)
-    if lost >= lots0:
-        return lots0, True, "stops"
-    return lost, False, "shrinks"
+    return hi, False, "shrinks"
 
 
 def ramp_share(week):
@@ -1007,6 +1053,9 @@ def _selftest():
     ck("v3 slope flat -> speed limit", f3(300.0, B=100.0, S=10.0, I=10.0, E=0.0, cap=30.0, capu=0.0) == 30)
     ck("v3 tiny tq", f3(5e6, tq=0.00001, r1=0.0) >= 0)
     ck("v3 pin near the advantage pole", f3(300.0, pin=40.0 / (1 + 0.25 * -3.9)) >= 1)
+    # review H04: the review's example (zero first slope: the next lot sits on a plateau, later lots leave it) takes 14 lots, not 100
+    ck("v3 H04 review example: 14 lots", forecast_v3(10.0, -0.25, 40.0, 5.0, 1000.0, 2010.0, dict(I=480.0, E=1000.0, pin=10.0, hok=1, cap=100.0, capu=0.0, weak=None))[0] == 14)
+    ck("v3 H04 fc_fall(1) = the one-lot slope", abs(fc_fall(40, 5, 10000, 10000, 1000, 1000, 40, 1) - fc_slope(40, 5, 10000, 10000, 1000, 1000, 40)) < 1e-9)
     ck("v3 slope value", abs(fc_slope(40, 5, 10000, 10000, 1000, 1000, 40) - (0.75 * 40 * (0 - g(10000, 10005)) + 40 * 0.75 * g(1005, 1000))) < 1e-9)
     # room arithmetic against a step-by-step walk of the revenue
     for _ in range(3000):
@@ -1019,9 +1068,14 @@ def _selftest():
         bonus = 100 * max(-r1, 0) - 25 * max(r1, 0)
         if rev1 * tq + bonus < 50:
             ck("v3 walk zero", lots == 0)
-        elif sl > 0 and lots < FC_ROOM_MAX:
-            # the last lot still sees D >= 50, the next one would not
-            ck("v3 walk last lot", (rev1 - (lots - 1) * sl) * tq + bonus >= 50 - 1e-6 and (rev1 - lots * sl) * tq + bonus < 50 + 1e-6, str((rev1, sl, lots)))
+        elif lots < FC_ROOM_MAX:
+            # review H04: the room is read from the price curves lot by lot (the old walk used the first lot's slope for every lot, which
+            # the knees of g break): the last lot still sees D >= 50 after lots - 1 more lots, the next one would not
+            d_ = rev1 * tq + bonus
+            fl = lambda j: d_ - tq * fc_fall(P0, tq, B, S, I, E, pin, j)
+            ck("v3 walk last lot", fl(lots - 1) >= FC_GROW and fl(lots) < FC_GROW, str((rev1, sl, lots)))
+            if lots <= 300:
+                ck("v3 walk every lot before it is taken", all(fl(j) >= FC_GROW for j in range(lots)), str((rev1, lots)))
     # hub table: lowest D of the other trades = brute force
     for _ in range(2000):
         trades = [(rng.randrange(1, 30), rng.randrange(1, 4), rng.choice([rng.uniform(-50, 300), 50.0])) for _ in range(rng.randrange(0, 8))]
@@ -1066,8 +1120,22 @@ def _selftest():
     ck("shrink D1 = 25 exactly", sv3(6.25)[:2] == (0, False) and sv3(6.2)[0] >= 1)      # 31.25 - 6.25 = 25 holds; 6.2 -> 24.75 shrinks
     x = sv3(4.0)
     sl = fc_shrink_slope(40.0, 5.0, 10000.0, 10000.0, 1000.0, 1000.0, 40.0)[0]
-    ck("shrink lots = ceil(gap / slope)", x[0] == math.ceil(((25 + 6.25) / 5 - 4.0) / sl) and not x[1], str((x, sl)))
-    ck("shrink: after the lost lots D is back at 25", ((4.0 + x[0] * sl) * 5 - 6.25) >= 25 - 1e-9 and ((4.0 + (x[0] - 1) * sl) * 5 - 6.25) < 25)
+    # review H04: the lots lost come from the price curves lot by lot (this case sits on the knee S = B: the curve is not a line, so
+    # ceil(gap / slope of the first lot) would be wrong); x[0] = the first j where the desirability is back at 25
+    dr = lambda j: (4.0 + fc_rise(40.0, 5.0, 10000.0, 10000.0, 1000.0, 1000.0, 40.0, j, True)) * 5 - 6.25
+    ck("shrink lots = first j back at 25 (curves per lot)", x[0] >= 1 and not x[1] and dr(x[0]) >= 25 and dr(x[0] - 1) < 25 and all(dr(j) < 25 for j in range(x[0])), str((x, sl)))
+    ck("shrink: the one-lot slope is the first step of the curve", abs(fc_rise(40.0, 5.0, 10000.0, 10000.0, 1000.0, 1000.0, 40.0, 1, True) - sl) < 1e-12)
+    # on a straight stretch (S well inside B..2B) the lots are still ceil(gap / slope)
+    x2 = sv3(4.0, S=14000.0, V0=5000.0, I=1000.0, E=3000.0)
+    sl3 = fc_shrink_slope(40.0, 5.0, 10000.0, 14000.0, 1000.0, 3000.0, 40.0)[0]
+    ck("shrink straight stretch: lots = ceil(gap / slope)", x2[0] == math.ceil(((25 + 6.25) / 5 - 4.0) / sl3) and not x2[1], str((x2, sl3)))
+    # review H04 mirror: a flat first step (home sell orders far above 2 x buy orders, world imports below exports) is not a complete stop
+    FSF = dict(I=480.0, E=1000.0, pin=10.0)
+    ck("shrink H04: flat first step, tariff target shrinks (6 of 20 lots), not a stop", shrink_v3(4.4, 0.0, 40.0, 5.0, 1000.0, 2010.0, 100.0, FSF)[:2] == (6, False)
+       and fc_shrink_slope(40.0, 5.0, 1000.0, 2010.0, 480.0, 1000.0, 10.0)[0] == 0.0)
+    ck("shrink H04: flat first step, subsidy target shrinks too (was: holds)", shrink_v3(1.0, -0.125, 40.0, 5.0, 1000.0, 2010.0, 100.0, FSF)[:2] == (12, False))
+    ck("shrink H04: flat throughout stays 'stops' (tariff) / 'holds' (subsidy)", shrink_v3(1.0, 0.0, 40.0, 5.0, 10000.0, 400.0, 100.0, dict(I=10000.0, E=100.0, pin=10.0))[:2] == (20.0, True)
+       and shrink_v3(1.0, -0.125, 40.0, 5.0, 10000.0, 400.0, 100.0, dict(I=10000.0, E=100.0, pin=10.0))[:2] == (0, False))
     ck("shrink all lots -> stops", sv3(-50.0, V0=20.0)[1] is True)
     ck("shrink fractional lots: all lost returns V0 / tq", sv3(-50.0, V0=22.5)[0] == 4.5 and sv3(-50.0, V0=22.5)[1])
     ck("shrink zero lots", sv3(4.0, V0=0.0)[1] is True)

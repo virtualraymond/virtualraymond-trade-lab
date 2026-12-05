@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""S3 3.12.0: acceptance cases of the external code review of b0b017d (S3 3.6.2), critical findings C01-C06.
+"""S3 3.12.0: acceptance cases of the external code review of b0b017d (S3 3.6.2), critical findings C01-C06 (+ the high finding H04).
 
 The review's fixture script asserted the BAD behaviour; here every case asserts the intended result, on the reference model
 (tl_v2.evaluate_good) AND the in-game fixed-point script (tl_v2_ir.run_sim), plus the forecast pack decoding of the generated script (C02).
@@ -162,6 +162,69 @@ check("E3 share 0.33: no import start forecast (reference)", r3['best'] is None 
 check("E3 share 0.33: script agrees", rs3['R'] == r3['R'], (rs3['R'], r3['R']))
 gen2 = (ROOT / "tools/generate.py").read_text(encoding="utf-8")
 check("auto skips shortage cards (flag 3)", "tl_au_f" in gen2 and "var:tl_au_f != 3" in gen2)
+
+# ---- review H04: lots from the price curves lot by lot, not from the first lot's slope (growth and the shrink mirror) ----
+from tl_eval_ir import PROCS
+
+
+def fc_script(kind, e1, r1, P0, tq, B, S, V0, fc):
+    """forecast v3 on the script: 'grow' -> lots (v2_fl), 'shrink' -> (all lost?, lots lost)"""
+    sim = ir._fc_sim(P0, tq, B, S, V0, fc)
+    sim.run(PROCS[ir.FX["fcpre"]]["body"])
+    sim.setv("v2_e1", e1)
+    sim.setv("v2_r1", r1)
+    if kind == "grow":
+        sim.run(PROCS[ir.FX["fccand"]]["body"])
+        return int(round(sim.getf("v2_fl")))
+    sim.run(PROCS[ir.FX["fcshr"]]["body"])
+    return int(round(sim.getf("v2_sall"))), -sim.getf("v2_y") / tq
+
+
+h4 = dict(I=480.0, E=1000.0, pin=10.0, hok=1, cap=100.0, capu=0.0, hx=1, myid=1, trades=[], osh=0.0)
+h4o = dict(h4, weak=None)
+lots_ref, why = v.forecast_v3(10.0, -.25, 40.0, 5.0, 1000.0, 2010.0, h4o)
+check("H04 review example: 14 lots on the reference model (shipped before: 100)", lots_ref == 14, (lots_ref, why))
+check("H04 review example: 14 lots on the script", fc_script("grow", 10.0, -.25, 40.0, 5.0, 1000.0, 2010.0, 0.0, h4) == 14)
+
+
+def d_after(n):
+    """the review's own numbers: the mod's A1 / A4 / A6 prices re-evaluated after n lots"""
+    pn = 40 * (1 + .75 * v.g(1000.0, 2010.0 + 5 * n))
+    pin_n = 10.0 * (1 + .75 * v.g(480.0 + 5 * n, 1000.0)) / (1 + .75 * v.g(480.0, 1000.0))
+    return (10.0 + (pn - 10.0) - (pin_n - 10.0)) * 5 + 25.0
+
+
+check("H04 review example: score 50.23 after 13 lots, 47.73 after 14 (the 14th lot is the last)", abs(d_after(13) - 50.23) < 0.01 and abs(d_after(14) - 47.73) < 0.01 and d_after(13) >= 50 > d_after(14),
+      (d_after(13), d_after(14)))
+a = sample(B=1000, S=2010, V=0, G=700, L=3, e0=0, allowed=(5,), worlds=(480, 1000), hub=(100, 0))
+r = v.evaluate_good(a)
+s = ir.run_sim(a)
+check("H04 review example as a card candidate: 14 lots = 70 units (reference and script)", r["cands"][5]["yc"] == 70 and abs(s.getf("v2_c_yc") - 70) < 1e-4, (r["cands"][5]["yc"], s.getf("v2_c_yc")))
+# a zero first slope with the curve bending later: the old rule gave the cap, the stepwise one a few lots; more such cases around every knee
+for (Bx, Sx, Ix, Ex) in ((1000.0, 2010.0, 480.0, 1000.0), (1000.0, 600.0, 1000.0, 1000.0), (1000.0, 1000.0, 600.0, 1000.0), (1000.0, 499.0, 520.0, 1000.0), (1000.0, 1995.0, 495.0, 1000.0)):
+    f = dict(h4, I=Ix, E=Ex)
+    lo = v.forecast_v3(10.0, -.25, 40.0, 5.0, Bx, Sx, dict(f, weak=None))[0]
+    check("H04 knee B %d S %d I %d E %d: reference %d = script" % (Bx, Sx, Ix, Ex, lo), fc_script("grow", 10.0, -.25, 40.0, 5.0, Bx, Sx, 0.0, f) == lo)
+# shrink mirror: a flat first step (home price flat, world price flat for the first lot) must not be a complete stop
+fs = dict(h4, capu=20.0)
+lost, alll, why = v.shrink_v3(22.0 / 5.0, 0.0, 40.0, 5.0, 1000.0, 2010.0, 100.0, dict(fs, weak=None))
+check("H04 shrink mirror (reference): 6 of 20 lots lost, not 'stops' (shipped before: all 20)", not alll and lost == 6, (lost, alll, why))
+sa, sl = fc_script("shrink", 22.0 / 5.0, 0.0, 40.0, 5.0, 1000.0, 2010.0, 100.0, fs)
+check("H04 shrink mirror (script): 6 lots lost, not 'stops'", sa == 0 and sl == 6, (sa, sl))
+a = sample(B=1000, S=2010, V=100, G=700, L=3, e0=15.65, allowed=(1,), worlds=(480, 1000), hub=(100, 20))
+r = v.evaluate_good(a)
+s = ir.run_sim(a)
+check("H04 shrink mirror as a card candidate: row 7 (shrinks), not row 4 (stops); -30 units on both", r["cands"][1]["row"] == 7 and int(round(s.getf("v2_c_row"))) == 7
+      and r["cands"][1]["yc"] == -30 and abs(s.getf("v2_c_yc") + 30) < 1e-4, (r["cands"][1]["row"], int(round(s.getf("v2_c_row"))), r["cands"][1]["yc"], s.getf("v2_c_yc")))
+# a flat price curve throughout is still a stop (tariff target) / a hold (subsidy target)
+ff = dict(h4, I=10000.0, E=100.0, capu=20.0)
+check("H04 flat throughout: tariff target stops, subsidy target holds (reference and script)",
+      v.shrink_v3(1.0, 0.0, 40.0, 5.0, 10000.0, 400.0, 100.0, dict(ff, weak=None))[1] is True and fc_script("shrink", 1.0, 0.0, 40.0, 5.0, 10000.0, 400.0, 100.0, ff)[0] == 1
+      and v.shrink_v3(1.0, -.125, 40.0, 5.0, 10000.0, 400.0, 100.0, dict(ff, weak=None))[:2] == (0, False) and fc_script("shrink", 1.0, -.125, 40.0, 5.0, 10000.0, 400.0, 100.0, ff) == (0, 0))
+# the bisection stays within its bounds: the speed / free capacity cap still binds, and a 10,000-lot room needs no more than 14 steps
+fcap = dict(h4, I=10000.0, E=100.0, cap=20.0)
+check("H04 cap still binds on a flat curve (free capacity 20)", v.forecast_v3(10.0, -.25, 40.0, 5.0, 10000.0, 400.0, dict(fcap, weak=None))[0] == 20 == fc_script("grow", 10.0, -.25, 40.0, 5.0, 10000.0, 400.0, 0.0, fcap))
+check("H04 bisection steps: 14 cover the room cap (2^14 > 10,000), 22 the shrink (2^22 > 2e6 lots)", 2 ** ir.FC_GROW_ITERS > v.FC_ROOM_MAX and 2 ** ir.FC_SHR_ITERS > v.SIZE_MAX)
 
 print("TL_REVIEW_CASES %s (%d failed)" % ("PASSED" if not fails else "FAILED", len(fails)))
 sys.exit(1 if fails else 0)

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.13.2 21:00"
+BUILD = "S3 3.14.0 21:30"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -3496,7 +3496,7 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Tracker slot / history fields `og` (origin: 0 unknown, 1 Auto, 2 Apply, 3 by hand as advised, 4 other level than the card, 5 no card), `cl` / `cn` (card level and predicted Net per week at the change). Apply marker: `tl_<g>_ab<i|e>` (level set by Apply, until the next level check) -> `tl_<g>_ad<i|e>` (seen this week, read by tli DEC).
 - Advice left unused: per good streak `tli_<g>_ms` / target `tli_<g>_mt` (Go card, same target, nothing done); from week 2 the card's Net per week goes to `tli_ms_h` (auto live) or `tli_ms_n`; log `tli MISS`.
 - Scorecard: finished totals `tli_scf*` (added at every history push; seeded once from the history rows, `tli SCOREINIT`), weekly `tli_sc*` with the open evaluations (`tli SCORE`). Checker: `python tools/tli_score.py --judgement <logs>` (0 mismatches), `--selftest`.
-- `tl_fx34` is used by the v2 IR (tools/tl_v2_ir.py): grep the generated tl_effects.txt, not only generate.py, before taking a stub. Free: tl_fx36..40.
+- `tl_fx34` is used by the v2 IR (tools/tl_v2_ir.py): grep the generated tl_effects.txt, not only generate.py, before taking a stub. `tl_fx36` = v2 downside inside the range (S3 3.12.0), `tl_fx37` = v2 price probe for the stepwise lots (S3 3.14.0, review H04). Free: tl_fx38..40.
 """
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"

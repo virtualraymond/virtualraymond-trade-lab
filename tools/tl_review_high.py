@@ -253,13 +253,17 @@ def h03():
 # H04  one-lot slope extrapolated through price-band knees
 # ===================================================================================================================================
 def h04():
+    """H04 FIXED (S3 3.13.x, review H04): forecast_v3 reads the lots from the price curves lot by lot (bisection; tl_v2.fc_room / fc_fall) and
+    shrink_v3 the lots lost the same way (tl_v2.fc_rise); the script does the same with tl_fx37. Every case below asserts the intended behaviour
+    on the reference model and, for the review's example, on the script. stepwise_lots / stepwise_shrink are independent implementations."""
+    fixed = "FIXED (H04, bisection on the price curves)"
     fc = dict(I=480.0, E=1000.0, pin=10.0, hok=1, cap=100, capu=0, hx=1, myid=1, weak=None, trades=[])
     P0, tq, B, S = 40.0, 5.0, 1000.0, 2010.0
     want = stepwise_lots(10.0, -.25, P0, tq, B, S, fc, cap_lots=100)
     lots, why = ref_lots(10.0, -.25, P0, tq, B, S, fc)
     lots_ir, _ = ir_lots(10.0, -.25, P0, tq, B, S, fc)
-    case("H04 review example: stepwise 14 lots (reference)", lots == want == 14, "shipped %d lots (%s), stepwise rule %d lots" % (lots, why, want))
-    case("H04 review example: stepwise 14 lots (script)", lots_ir == want, "script %d lots" % lots_ir)
+    case("H04 review example: stepwise 14 lots (reference)", lots == want == 14, "reference %d lots (%s), stepwise rule %d lots (was 100)" % (lots, why, want), fixed=fixed)
+    case("H04 review example: stepwise 14 lots (script)", lots_ir == want, "script %d lots (was 100)" % lots_ir, fixed=fixed)
     # both ends of both price bands, crossing balance, zero slope throughout
     bad = []
     rng = [(1000.0, 2010.0, 480.0, 1000.0), (1000.0, 600.0, 1000.0, 1000.0), (1000.0, 1000.0, 600.0, 1000.0), (1000.0, 499.0, 520.0, 1000.0),
@@ -268,12 +272,13 @@ def h04():
         f = dict(fc, I=Ix, E=Ex)
         got = ref_lots(10.0, -.25, P0, tq, Bx, Sx, f)[0]
         exp = stepwise_lots(10.0, -.25, P0, tq, Bx, Sx, f, cap_lots=100)
-        if got != exp:
-            bad.append("B%d S%d I%d E%d: shipped %d stepwise %d" % (Bx, Sx, Ix, Ex, got, exp))
-    case("H04 band ends / knees: shipped = stepwise", not bad, "; ".join(bad) if bad else "all agree")
+        got_ir = ir_lots(10.0, -.25, P0, tq, Bx, Sx, f)[0]
+        if got != exp or abs(got_ir - exp) > 0:
+            bad.append("B%d S%d I%d E%d: reference %d script %d stepwise %d" % (Bx, Sx, Ix, Ex, got, got_ir, exp))
+    case("H04 band ends / knees: reference = script = stepwise", not bad, "; ".join(bad) if bad else "all agree (were 100 / 12 / 34 against 14 / 13 / 10)", fixed=fixed)
     flat = dict(fc, I=10000.0, E=100.0)       # zero slope throughout (home price flat for 100 lots, world price flat): both agree on the cap
     a_, b_ = ref_lots(10.0, -.25, P0, tq, 10000.0, 400.0, flat)[0], stepwise_lots(10.0, -.25, P0, tq, 10000.0, 400.0, flat, cap_lots=100)
-    case("H04 zero slope throughout: shipped = stepwise (control)", a_ == b_, "flat world and home price: %d vs %d" % (a_, b_))
+    case("H04 zero slope throughout: reference = stepwise (control)", a_ == b_, "flat world and home price: %d vs %d" % (a_, b_), fixed=fixed)
     # shrink mirror: a flat first step must not declare a complete stop
     fcs = dict(I=480.0, E=1000.0, pin=10.0, hok=1, cap=100, capu=20, hx=1, myid=1, weak=None, trades=[])
     V0 = 100.0
@@ -281,7 +286,16 @@ def h04():
     lost, alll, why = v.shrink_v3(e1, 0.0, P0, tq, B, S, V0, fcs)
     s_lost, s_all = stepwise_shrink(e1, 0.0, P0, tq, B, S, V0, fcs)
     case("H04 shrink mirror: flat first step is not a full stop", alll == s_all and abs(lost - s_lost) <= 1,
-         "shipped %s (%d of %d lots lost, '%s'); stepwise %s (%d lots lost)" % ("STOP" if alll else "shrinks", lost, V0 / tq, why, "STOP" if s_all else "shrinks", s_lost))
+         "reference %s (%d of %d lots lost, '%s'); stepwise %s (%d lots lost); was STOP (20 of 20)" % ("STOP" if alll else "shrinks", lost, V0 / tq, why,
+                                                                                               "STOP" if s_all else "shrinks", s_lost), fixed=fixed)
+    # the same on the script
+    simr = ir._fc_sim(P0, tq, B, S, V0, fcs)
+    simr.run(PROCS[ir.FX['fcpre']]['body'])
+    simr.setv('v2_e1', e1)
+    simr.setv('v2_r1', 0.0)
+    simr.run(PROCS[ir.FX['fcshr']]['body'])
+    case("H04 shrink mirror (script): six lots, not a stop", int(round(simr.getf('v2_sall'))) == 0 and abs(simr.getf('v2_y') + s_lost * tq) < 1e-4,
+         "script sall %d, y %.2f (stepwise %d lots = %.1f)" % (simr.getf('v2_sall'), simr.getf('v2_y'), s_lost, -s_lost * tq), fixed=fixed)
 
 
 # ===================================================================================================================================
@@ -598,7 +612,7 @@ def fc_stepwise(rev1, r1, P0, tq, B, S, fc):
     elif w is None or d < v.FC_STICKY * max(w, 0.0):
         return 0, "hub full"
     else:
-        cap_lots = speed
+        cap_lots = min(speed, v.fc_swap_cap(fc))     # H03 (fixed): a swap frees at most the capacity less the candidate's own lots
     return stepwise_lots(rev1, r1, P0, tq, B, S, fc, cap_lots=cap_lots), "stepwise"
 
 
@@ -706,7 +720,7 @@ def log_impact(path, out):
     P("  H03: cards that grow through a FULL hub (free < 1, swap branch): %d; of those the forecast exceeds capacity less own slots: %d" % (swap, over))
     P("  H03 fix replayed (swap branch capped at cap - own lots):")
     variant("H03 swap cap", forecast_v3=fc_swapcap(v.forecast_v3))
-    P("  H04 fix replayed (stepwise price re-evaluation per lot):")
+    P("  H04 (fixed): independent stepwise implementation against the shipped forecast, must change nothing:")
     variant("H04 stepwise lots", forecast_v3=fc_stepwise)
     P("  H03 + H04 together:")
     variant("H03 + H04", forecast_v3=fc_swapcap(fc_stepwise))
