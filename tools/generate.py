@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.2 10:30"
+BUILD = "S3 3.14.3 11:15"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -3205,9 +3205,12 @@ def _gcell(w, label, x, est, suffix="", even=None, wm=False):
     cells = ((p, big), (n, small), (z, AND(NOT(big), NOT(small))))
     if even:   # S3 3.5.1: "about even" replaces the number
         cells = tuple((t, AND(c, NOT(even))) for t, c in cells) + ((CWD["g_even"], even),)
+    # S3 3.14.3: "(whole market)" is a second textbox under its own visibility. 3.13.2 put a Select_CString into raw_text,
+    # which the game does not render: Buyers and Producers disappeared from every card.
     for txt, c in cells:
-        o += ["\t\t\t\ttextbox = {", "\t\t\t\t\tvisible = \"[%s]\"" % c, "\t\t\t\t\tsize = { 100% 100% }", "\t\t\t\t\talign = left|nobaseline",
-              "\t\t\t\t\tfontsize = 19", "\t\t\t\t\traw_text = \"%s %s%s%s\"" % (label, txt, suffix, ("[Select_CString(%s, '%s', '')]" % (_multi_mkt(), WHOLE_MKT)) if wm else ""), "\t\t\t\t}"]
+        for vc, sfx in (((AND(c, _multi_mkt()), WHOLE_MKT), (AND(c, NOT(_multi_mkt())), "")) if wm else ((c, ""),)):
+            o += ["\t\t\t\ttextbox = {", "\t\t\t\t\tvisible = \"[%s]\"" % vc, "\t\t\t\t\tsize = { 100% 100% }", "\t\t\t\t\talign = left|nobaseline",
+                  "\t\t\t\t\tfontsize = 19", "\t\t\t\t\traw_text = \"%s %s%s%s\"" % (label, txt, suffix, sfx), "\t\t\t\t}"]
     return o + ["\t\t\t}"]
 def _ltx(a, b): return "LessThan_CFixedPoint(%s, %s)" % (a, b)
 def _grid(P, est):
