@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.7.1 17:48"
+BUILD = "S2 2.7.2 18:00"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1907,6 +1907,28 @@ for _k, _dv, _b in ((5, 4, 4), (6, 8, 8)):
     _w.l("change_variable = { name = tl_set add = %d }" % _b)
     _w.c()
     _w.c()
+# S2 2.7.2 Apply (Raymond, Dec 4 2026: "buttons next to each worth a try to let me implement their advice"). Chip k = 1000 + 2 x (index in ALL) + (0 import,
+# 1 export). Applies the persisted recommendation (pack rec digit) only while the pack is a live Try (cell code 2..23, not stale), with the game's own effect
+# set_import_tariff_level / set_export_tariff_level = { goods = g:x level = <key> } (common/treaty_articles/21_no_tariffs.txt:96-104; level keys
+# common/journal_entries/00_trade_route_event_missions.txt:79-81). Then adds the stale digit so the card disappears until the next weekly check.
+_LVKEY = ["max_tariffs", "high_tariffs", "low_tariffs", "no_tariffs_or_subventions", "low_subventions", "high_subventions", "max_subventions"]
+_w.o("if")
+_w.l("limit = { var:tl_int_lvl >= 1000 }")
+for _gi, _g in enumerate(ALL):
+    for _dv, _dc, _eff in ((0, "i", "set_import_tariff_level"), (1, "e", "set_export_tariff_level")):
+        _n = "tl_%s_ap%s" % (_g, _dc)
+        _w.o("if")
+        _w.l("limit = { var:tl_int_lvl = %d has_variable = %s var:%s >= 2000000000 var:%s < 24000000000 }" % (1000 + 2 * _gi + _dv, _n, _n, _n))
+        _w.l("set_variable = { name = tl_int_dir value = { value = var:%s subtract = { value = var:%s divide = 1000000000 floor = yes multiply = 1000000000 } modulo = 10 } }" % (_n, _n))
+        for _lv in range(7):
+            _w.o("if" if _lv == 0 else "else_if")
+            _w.l("limit = { var:tl_int_dir = %d }" % _lv)
+            _w.l("%s = { goods = g:%s level = %s }" % (_eff, _g, _LVKEY[_lv]))
+            _w.c()
+        _w.l("change_variable = { name = %s add = 100000000000 }" % _n)
+        _w.l('debug_log = "tl APPLY %s %s %s lvl=%s"' % (D, _g, _dc, V("tl_int_dir", "|0")))
+        _w.c()
+_w.c()
 _w.l('debug_log = "tl SET %s chip=%s set=%s"' % (D, V("tl_int_lvl", "|0"), V("tl_set", "|0")))
 _w.c()
 files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
@@ -2382,7 +2404,7 @@ def code_in(P, d, lo, hi):
     return AND(NOT(EXP_OFF), e) if d == "e" else e
 def is_stale(P, d): return AND(AND(isset(P + "ap" + d), _SEEN(P)), gt(val(P + "ap" + d), "99999999999"))
 CW = 488   # text width inside a card (504 - 2 x 8 margin)
-def tb(text, cond=None, w=CW, ind="\t\t", fs=17):
+def tb(text, cond=None, w=CW, ind="\t\t", fs=19):   # S2 2.7.2: 19 (Raymond: "slightly bigger")
     o = [ind + "textbox = {"]
     if cond:
         o.append(ind + "\tvisible = \"[%s]\"" % cond)
@@ -2417,6 +2439,8 @@ for _d in "ie":
         _body += tb("Do: change from [%s] to [%s]." % (eli_lvl(_P + ("il" if _d == "i" else "el")), _ptree(_pk, _IV_TGT, 0, len(_IV_TGT))))
         _body += why_lines(_P, _d)
         _body += tb("[%s]" % _ptree(_pk, _IV_SURE, 0, len(_IV_SURE)))
+        _body += ["\t\t" + l for l in chip(200, 1000 + 2 * ALL.index(_g) + (0 if _d == "i" else 1), "Apply this change",
+                  "Sets this level for you now, the same as clicking it on the tariff bar. You can change it back on the tariff bar.", "GetVariableSystem.Exists('tl_never')", h=34, fs=18)]
         _tries += card(code_in(_P, _d, 2, 24), _body)
         _L = val(_P + ("il" if _d == "i" else "el"))
         _head = SEL(eq(_L, 3), Q("do not add a tariff"), SEL(lt(_L, 3), Q("do not raise the tariff"), Q("do not cut the subsidy")))
@@ -2486,14 +2510,14 @@ _s_set = []
 _s_set += tb("The most a suggested change may cost the treasury each week, as a share of your weekly income:", ind="\t")
 _s_set += ["\tflowcontainer = {", "\t\tspacing = 3"]
 for _lab, _c, _k in (("0.5%", 1, 1), ("1%", 0, 2), ("2%", 2, 3), ("5%", 3, 4)):
-    _s_set += chip(70, _k, _lab, "At most %s of weekly income. Applies at the next weekly check." % _lab, cap_is(_c), h=30, fs=16)
+    _s_set += chip(70, _k, _lab, "At most %s of weekly income. Applies at the next weekly check." % _lab, cap_is(_c), h=34, fs=18)
 _s_set += ["\t}"]
 _s_set += chip(300, 5, "[%s]" % SEL(RAISE_ON, Q("Suggest raising tariffs: on"), Q("Suggest raising tariffs: off")),
-               "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=30, fs=16)
+               "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=34, fs=18)
 _s_set += chip(300, 6, "[%s]" % SEL(EXP_OFF, Q("Advice on exports: off"), Q("Advice on exports: on")),
-               "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=30, fs=16)
+               "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=34, fs=18)
 _s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show detailed numbers")),
-               "The numbers behind the advice, for checking it. Not needed to use Trade Lab.", _DET, h=30, fs=16, click="GetVariableSystem.Toggle('tl_details')")
+               "The numbers behind the advice, for checking it. Not needed to use Trade Lab.", _DET, h=34, fs=18, click="GetVariableSystem.Toggle('tl_details')")
 _details = (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % _DET, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 1", ""]
             + _lines + [""] + _cols.splitlines() + [""] + _rows.splitlines() + _st_tail.splitlines() + ["\t}"])
 _s_set += _details
@@ -2527,7 +2551,7 @@ files["gui/tl_widgets.gui"] = (
 files["localization/english/tl_l_english.yml"] = (
     "l_english:\n"
     " je_tl_lab:0 \"Trade Lab\"\n"
-    " je_tl_lab_reason:0 \"Advice only: Trade Lab never changes your tariffs or subsidies itself. Build %s.\"\n" % BUILD + TT_LOC)
+    " je_tl_lab_reason:0 \"Trade Lab only changes a tariff or subsidy when you press Apply. Build %s.\"\n" % BUILD + TT_LOC)
 
 # ---------------- repo docs ----------------
 files["README.md"] = """# Trade Lab
