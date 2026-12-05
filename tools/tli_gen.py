@@ -14,7 +14,7 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
-BUILD = "I 0.3.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.4.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -23,7 +23,9 @@ D = "[TimeKeeper.GetCurrentDate.GetString]"
 LEVELS = ["max_tariffs", "high_tariffs", "low_tariffs", "no_tariffs_or_subventions",
           "low_subventions", "high_subventions", "max_subventions"]
 LAWS = "law_mercantilism law_protectionism law_free_trade law_isolationism law_canton_system law_sakoku".split()
-WEEKS = 13          # tracking window
+WEEKS = 26          # tracking window (S3 3.7.0: was 13; final verdict at 26, week 13 is a "so far" read)
+CKPTS = (4, 9, 13)  # S3 3.7.0 checkpoints frozen into the slot (week 26 = the history row's end values)
+CKF = ["c%d%s" % (X, f) for X in CKPTS for f in "dtn"]   # c<X>d volume change vs baseline, c<X>t treasury / week, c<X>n net / week
 BASE_WEEKS = 4      # baseline ring
 NS = 12             # open slots
 NH = 24             # history rows
@@ -150,8 +152,11 @@ SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr
          "wT", "wGv", "wB", "wPr", "imp", "pd", "ca", "lim", "dq1", "dq2", "dq3", "tag",
          "st", "si", "sn", "wt", "wi", "wn", "pb", "pn", "d",   # display: since / this week treasury, industry, net; price before / now
          "pk", "pt", "pw", "py",   # S3 3.6.0 Trade Lab prediction frozen at the change (see tli_pred)
-         "at", "an"]               # S3 3.6.0 treasury / net per week since the change (st / wk, sn / wk) for the comparison
-HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an"]
+         "at", "an"] + CKF + [      # S3 3.6.0 treasury / net per week since the change (st / wk, sn / wk) for the comparison
+         "sw", "oc", "cf"]         # S3 3.7.0 settled weeks, other changes while open, pre-3.7 marker (weeks tracked before 3.7.0, 0 = new)
+HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
+         "at"] + CKF + ["sw", "oc", "cf"]   # S3 3.7.0; history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
+EXTF = CKF + ["sw", "oc", "cf"]   # S3 3.7.0 fields copied slot -> history
 MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
 MIG_H = ("pk", "pt", "pw", "py", "an")
 PREDF = ("pk", "pt", "pw", "py")
@@ -168,8 +173,12 @@ DIRS = [
     dict(d=1, tok="exp", trig="export_tariff_level", lv="tli_elv", il="el", slot="eslot", rn="ern", q="x", t="u",
          val="tli_svx01", vol="tli_exp", rate="tli_er", line="tli_le", bt="tli_bte", bs="tli_bse"),
 ]
-# tag codes: 0 too early, 1 no effect, 2 good (so far), 3 costs money, 4 cannot attribute, 5 no baseline
-# history end codes: 0 full 13 weeks, 1 imports level changed again, 2 cut short (all slots busy)
+# tag codes: 0 too early, 1 no effect, 2 good (so far), 3 costs money, 4 cannot attribute, 5 no baseline, 6 cannot judge (S3 3.7.0, history only)
+# history end codes: 0 full window (26 weeks; 13 before S3 3.7.0), 1 level changed again, 2 cut short (all slots busy),
+#   S3 3.7.0: 3 cannot judge - the market owner's trade law changed, 4 cannot judge - the market owner changed (tag 6; checkpoints kept)
+# S3 3.7.0 settled: sw = weeks since the traded volume of the slot's good and direction last changed (|change| < 0.01 counts as none).
+# S3 3.7.0 other changes: oc = other level changes (any good / direction) detected while the slot was open; a new slot starts with the
+#   decisions already detected earlier in the same scan (tli_decn), so changes in one scan count both ways.
 
 def eff_rate(w, lv_var="tli_lv", out="tli_ir", bt="tli_bti", bs="tli_bsi"):
     """in var:<lv_var> (0..6), out var:<out> (signed share of the base price: tariff +, subvention -). Needs the law base rates."""
@@ -229,6 +238,25 @@ def eff_calc():
     out: tli_x_* updated (week count, sums, this-week values, flags, tag)."""
     w = Out()
     w.o("tli_calc")
+    # S3 3.7.0 settled counter: compare this week's volume with the slot's last one (before it is replaced below)
+    w.o("if")
+    w.l("limit = { var:tli_x_wk >= 1 }")
+    w.l(sv("tli_sd", "var:tli_vol"))
+    w.l("change_variable = { name = tli_sd subtract = var:tli_x_imp }")
+    w.iff("var:tli_sd < 0")
+    w.l("change_variable = { name = tli_sd multiply = -1 }")
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tli_sd < 0.01 }")
+    w.l(cv("tli_x_sw", 1))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_sw", 0))
+    w.c()
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_sw", 0))
+    w.c()
     w.l(cv("tli_x_wk", 1))
     w.l(sv("tli_x_imp", "var:tli_vol"))
     w.l(sv("tli_x_pd", "var:tli_pd"))
@@ -327,6 +355,14 @@ def eff_calc():
     for f, src in (("at", "tli_x_st"), ("an", "tli_x_sn")):
         w.l(sv("tli_x_" + f, "var:" + src))
         w.l("change_variable = { name = tli_x_%s divide = var:tli_x_wk }" % f)   # wk >= 1 here (incremented at the top)
+    # S3 3.7.0 checkpoints: freeze volume change vs baseline, treasury / week and net / week at weeks 4, 9, 13
+    for X in CKPTS:
+        w.iff("var:tli_x_wk = %d" % X)
+        w.l(sv("tli_x_c%dd" % X, "var:tli_x_imp"))
+        w.l("change_variable = { name = tli_x_c%dd subtract = var:tli_x_i0 }" % X)
+        w.l(sv("tli_x_c%dt" % X, "var:tli_x_at"))
+        w.l(sv("tli_x_c%dn" % X, "var:tli_x_an"))
+        w.c()
     for f, src in (("pb", "tli_x_p0"), ("pn", "tli_pd")):
         w.l(sv("tli_x_" + f, "var:" + src))
         w.l(cv("tli_x_" + f, 1))
@@ -412,12 +448,17 @@ def eff_hist_push():
     w.l(sv("tli_h0_net", "var:tli_h0_tre"))
     w.l(cv("tli_h0_net", "var:tli_h0_ind"))
     w.l(sv("tli_h0_an", "var:tli_x_an"))
+    w.l(sv("tli_h0_at", "var:tli_x_at"))
+    for f in EXTF:
+        w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
     w.l(sv("tli_h0_end", "var:tli_end"))
     # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
-    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s"' % (
+    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s %s sw=%s oc=%s cf=%s"' % (
         D, V("tli_h0_d", "|0"), V("tli_h0_g", "|0"), V("tli_h0_o", "|0"), V("tli_h0_n", "|0"), V("tli_h0_wk", "|0"),
         V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
-        V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1")))
+        V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1"),
+        V("tli_h0_at", "|2"), " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF),
+        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0")))
     # free the slot and the good's pointer
     w.l(sv("tli_cg", "var:tli_x_g"))
     w.l(sv("tli_cd", "var:tli_x_d"))
@@ -478,6 +519,7 @@ def eff_open():
     w.l(sv("tli_x_law", "var:tli_lawchg"))
     w.l(sv("tli_x_nb", "var:tli_b_nb"))
     w.l(sv("tli_x_d", "var:tli_dd"))
+    w.l(sv("tli_x_oc", "var:tli_decn"))   # S3 3.7.0 (cf stays 0: a new slot has every checkpoint)
     for f in ("i0", "l0", "p0") + PREDF:
         w.l(sv("tli_x_" + f, "var:tli_b_" + f))
     w.l("tli_slot_store = yes")
@@ -598,10 +640,12 @@ def dir_block(w, g, X):
     pred_copy(w, g, X)
     w.l("tli_open = yes")
     w.l(sv(SL, "var:tli_k"))
-    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s"' % (
+    w.l("tli_fx01 = yes")   # S3 3.7.0: every other open slot counts this change (reserved name, hot-reloads)
+    w.l(cv("tli_decn", 1))
+    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s"' % (
         D, g, X["tok"], V("tli_o", "|0"), V("tli_n", "|0"), V("tli_k", "|0"), V(RN, "|0"),
         V("tli_b_i0", "|3"), V("tli_b_l0", "|3"), V("tli_b_p0", "|5"), V("tli_lawchg", "|0"),
-        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1")))
+        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0")))   # x_oc = the new slot's starting count (tli_decn was already advanced)
     w.c()
     # ---- weekly update of this good's open slot in this direction
     w.o("if")
@@ -612,12 +656,21 @@ def dir_block(w, g, X):
     w.l(sv("tli_ln", "var:" + X["line"]))
     w.l(sv("tli_rt", "var:" + X["rate"]))
     w.l("tli_calc = yes")
-    w.l('debug_log = "tli W %s %s d=%s slot=%s k=%s v=%s bo=%s so=%s cons=%s prod=%s G=%s r=%s li=%s pd=%s att=%s dP=%s T=%s Gv=%s B=%s Pr=%s sT=%s sGv=%s sB=%s sPr=%s ca=%s lim=%s tag=%s"' % (
+    w.l('debug_log = "tli W %s %s d=%s slot=%s k=%s v=%s bo=%s so=%s cons=%s prod=%s G=%s r=%s li=%s pd=%s att=%s dP=%s T=%s Gv=%s B=%s Pr=%s sT=%s sGv=%s sB=%s sPr=%s ca=%s lim=%s tag=%s sw=%s oc=%s"' % (
         D, g, X["d"], V("tli_k", "|0"), V("tli_x_wk", "|0"), V("tli_vol", "|2"), V("tli_bo", "|2"), V("tli_so", "|2"),
         V("tli_cons", "|2"), V("tli_prod", "|2"), V("tli_G", "|2"), V("tli_rt", "|4"), V("tli_ln", "|2"), V("tli_pd", "|5"),
         V("tli_att", "|0"), V("tli_dP", "|5"), V("tli_x_wT", "|2"), V("tli_x_wGv", "|2"), V("tli_x_wB", "|2"), V("tli_x_wPr", "|2"),
         V("tli_x_T", "|2"), V("tli_x_Gv", "|2"), V("tli_x_B", "|2"), V("tli_x_Pr", "|2"),
-        V("tli_x_ca", "|0"), V("tli_x_lim", "|0"), V("tli_x_tag", "|0")))
+        V("tli_x_ca", "|0"), V("tli_x_lim", "|0"), V("tli_x_tag", "|0"), V("tli_x_sw", "|0"), V("tli_x_oc", "|0")))
+    # S3 3.7.0 checkpoint log (weeks 4, 9, 13 frozen in the slot; week 26 = the HIST end values)
+    w.o("if")
+    w.l("limit = { OR = { %s } }" % " ".join("var:tli_x_wk = %d" % X for X in CKPTS + (WEEKS,)))
+    w.l(sv("tli_cdv", "var:tli_x_imp"))
+    w.l("change_variable = { name = tli_cdv subtract = var:tli_x_i0 }")
+    w.l('debug_log = "tli CKPT %s %s d=%s slot=%s k=%s dv=%s at=%s an=%s sw=%s oc=%s cf=%s"' % (
+        D, g, X["d"], V("tli_k", "|0"), V("tli_x_wk", "|0"), V("tli_cdv", "|1"), V("tli_x_at", "|2"), V("tli_x_an", "|2"),
+        V("tli_x_sw", "|0"), V("tli_x_oc", "|0"), V("tli_x_cf", "|0")))
+    w.c()
     w.o("if")
     w.l("limit = { var:tli_x_wk >= %d }" % WEEKS)
     w.l(sv("tli_end", 0))
@@ -697,6 +750,29 @@ def eff_week():
         for f in MIG_H:
             w.l(sv("tli_h%d_%s" % (h, f), 0))
         w.c()
+    # S3 3.7.0: slots open at the upgrade keep counting with the checkpoints they can still reach (cf = weeks already tracked);
+    # finished history rows stay 13-week results (cf 99, no checkpoints) and get treasury / week from their sums
+    for k in range(1, NS + 1):
+        P = "tli_s%d_" % k
+        w.iff("has_variable = %sg NOT = { has_variable = %scf }" % (P, P))
+        for f in CKF + ["sw", "oc"]:
+            w.l(sv(P + f, 0))
+        w.l(sv(P + "cf", 0))
+        w.iff("has_variable = %swk var:%sg > 0" % (P, P))
+        w.l(sv(P + "cf", "var:%swk" % P))
+        w.c()
+        w.c()
+    for h in range(NH):
+        P = "tli_h%d_" % h
+        w.iff("has_variable = %sg NOT = { has_variable = %scf }" % (P, P))
+        for f in CKF + ["sw", "oc", "at"]:
+            w.l(sv(P + f, 0))
+        w.l(sv(P + "cf", 99))
+        w.iff("has_variable = %swk has_variable = %stre var:%swk > 0" % (P, P, P))
+        w.l(sv(P + "at", "var:%stre" % P))
+        w.l("change_variable = { name = %sat divide = var:%swk }" % (P, P))
+        w.c()
+        w.c()
     # slots and history rows written before I 0.2.0 have no direction: they are imports
     for k in range(1, NS + 1):
         w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_d }" % (k, k))
@@ -706,6 +782,12 @@ def eff_week():
         w.iff("has_variable = tli_h%d_g NOT = { has_variable = tli_h%d_d }" % (h, h))
         w.l(sv("tli_h%d_d" % h, 0))
         w.c()
+    w.l(sv("tli_decn", 0))   # S3 3.7.0 decisions detected so far in this scan
+    w.l(sv("tli_ownprev", -1))
+    w.iff("has_variable = tli_ownf")
+    w.l(sv("tli_ownprev", "var:tli_ownf"))
+    w.c()
+    w.l(sv("tli_ownchg", 0))
     w.l(sv("tli_lawprev", -1))
     w.iff("has_variable = tli_law")
     w.l(sv("tli_lawprev", "var:tli_law"))
@@ -737,6 +819,26 @@ def eff_week():
     w.o("else")
     w.l(sv("tli_not_owner", 1))
     w.c()
+    w.o("if")
+    w.l("limit = { var:tli_ownprev >= 0 var:tli_ownprev != var:tli_ownf }")
+    w.l(sv("tli_ownchg", 1))
+    w.c()
+    # S3 3.7.0: a trade law change or a market owner change ends every open evaluation ("cannot judge"), before this week's
+    # numbers enter; the checkpoints taken so far stay in the history row. Decisions found below (e.g. levels reset by the law) open new slots.
+    w.o("if")
+    w.l("limit = { OR = { var:tli_lawchg = 1 var:tli_ownchg = 1 } }")
+    w.l(sv("tli_end", 3))
+    w.iff("var:tli_ownchg = 1")
+    w.l(sv("tli_end", 4))
+    w.c()
+    for k in range(1, NS + 1):
+        w.iff("has_variable = tli_s%d_g var:tli_s%d_g > 0" % (k, k))
+        w.l(sv("tli_k", k))
+        w.l("tli_slot_load = yes")
+        w.l(sv("tli_x_tag", 6))
+        w.l("tli_hist_push = yes")
+        w.c()
+    w.c()
     for g in GOODS:
         good_block(w, g)
     w.c()  # exists market
@@ -745,9 +847,9 @@ def eff_week():
         w.iff("has_variable = tli_s%d_g var:tli_s%d_g > 0" % (k, k))
         w.l(cv("tli_open_n", 1))
         w.c()
-    w.l('debug_log = "tli WEEK %s %s wk=%s law=%s lawchg=%s owner=%s open=%s"' % (
+    w.l('debug_log = "tli WEEK %s %s wk=%s law=%s lawchg=%s owner=%s ownchg=%s open=%s"' % (
         D, BUILD, V("tli_wk", "|0"), V("tli_law", "|0"), V("tli_lawchg", "|0"),
-        V("tli_ownf", "|0"), V("tli_open_n", "|0")))
+        V("tli_ownf", "|0"), V("tli_ownchg", "|0"), V("tli_open_n", "|0")))
     # government-use scan request (consumed by the HUD workers)
     w.iff("NOT = { has_variable = tli_scan_gen }")
     w.l(sv("tli_scan_gen", 0))
@@ -757,6 +859,20 @@ def eff_week():
     w.c()
     w.c()
     return w.text()
+
+def eff_fx01():
+    """S3 3.7.0 tli_fx01 (reserved name, so it hot-reloads): a level change was just detected and opened slot var:tli_k;
+    every other open slot counts it as an other change (oc)."""
+    w = Out()
+    w.o("tli_fx01")
+    for k in range(1, NS + 1):
+        w.iff("NOT = { var:tli_k = %d } has_variable = tli_s%d_g var:tli_s%d_g > 0 has_variable = tli_s%d_oc" % (k, k, k, k))
+        w.l(cv("tli_s%d_oc" % k, 1))
+        w.c()
+    w.c()
+    return w.text()
+
+FX_BODY = {"tli_fx01": eff_fx01()}
 
 def eff_boot():
     w = Out()
@@ -774,7 +890,7 @@ RESERVED_TR = ["tli_trx%02d" % i for i in range(1, 11)]
 files["common/scripted_effects/tli_effects.txt"] = (
     "# Trade Lab Impact effects (generated by tools/generate.py - do not edit by hand). root = player country.\n\n" +
     eff_week() + "\n" + eff_calc() + "\n" + eff_slot_io() + "\n" + eff_hist_push() + "\n" + eff_open() + "\n" + eff_boot() + "\n" + eff_pred() +
-    "\n# reserved\n" + "".join("%s = {\n}\n" % n for n in RESERVED_FX))
+    "\n# reserved (a filled one keeps its name so the body hot-reloads)\n" + "".join(FX_BODY.get(n, "%s = {\n}\n" % n) for n in RESERVED_FX))
 # tli_svx01 = exports reader (reserved name reused so the new body hot-reloads without a restart)
 SV_BODY = {"tli_svx01": "\tvalue = 0\n\tscope:tli_mg = { add = market_goods_exports }\n"}
 files["common/script_values/tli_values.txt"] += "\n# reserved\n" + "".join("%s = {\n%s}\n" % (n, SV_BODY.get(n, "\tvalue = 0\n")) for n in RESERVED_SV)
@@ -1065,9 +1181,9 @@ def lvl_of(var):
 # colors as Trade Lab tooltips: #blue import, #purple export, #gold tariff, #cyan subvention.
 FS = 19
 TAGS = {0: "#grey TOO EARLY#!", 1: "#grey NO EFFECT#!", 2: "@green_checkmark! #P GOOD SO FAR#!", 3: "@red_cross! #N COSTS MONEY#!",
-        4: "#grey CANNOT TELL#!", 5: "#grey NO HISTORY#!"}
+        4: "#grey CANNOT TELL#!", 5: "#grey NO HISTORY#!", 6: "#grey CANNOT JUDGE#!"}
 HTAGS = {0: "#grey TOO SHORT#!", 1: "#grey NO EFFECT#!", 2: "@green_checkmark! #P GOOD#!", 3: "@red_cross! #N COSTS MONEY#!",
-         4: "#grey CANNOT TELL#!", 5: "#grey NO HISTORY#!"}
+         4: "#grey CANNOT TELL#!", 5: "#grey NO HISTORY#!", 6: "#grey CANNOT JUDGE#!"}
 for k, t in TAGS.items():
     LOC["tli_tag%d" % k] = t
 for k, t in HTAGS.items():
@@ -1135,7 +1251,7 @@ def cell(text, w, tip=None):
 
 def slot_block(k):
     P = "tli_s%d_" % k
-    LOC[P + "tag"] = chain(P + "tag", [(t, "tli_tag%d" % t) for t in range(6)], "tli_q")
+    LOC[P + "tag"] = chain(P + "tag", [(t, "tli_tag%d" % t) for t in range(7)], "tli_q")
     LOC[P + "lvl"] = "%s → #b %s#! #grey · week [%s|0] of %d#![SelectLocalization(%s, 'tli_law_note', 'tli_empty')]" % (
         lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), WEEKS, EQ(P + "law", 1))
     LOC[P + "facts"] = "#grey Price [%s|1] → [%s|1], %s [%s|0] → [%s|0]#!" % (
@@ -1155,7 +1271,7 @@ def slot_block(k):
                 ind(cell(money(P + "wn_k", P + "wn", "#grey this week#!"), 258, P + "tip_wk")) + "\n}") + "\n" +
             ind(tb(P + "facts")) + "\n}")
     body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), grid,
-                      tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), pred_block(P)])
+                      tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), ck_block(P, False), pred_block(P)])
     return card(GT(P + "g", "0.5"), body)
 
 # ---- S3 3.6.0: Trade Lab's prediction next to what really happened (mock-up approved by Raymond before loading) ----
@@ -1198,24 +1314,99 @@ def pred_block(P):
                                          row("tli_row_net", P + "pw_c", P + "an_c"), row("tli_row_imp", P + "py_c", P + "ry_c"))) + "\n}")
     return "\n".join([table, tb(P + "np", vis=NOT(HASPRED(P)))])
 
+# ---- S3 3.7.0: checkpoint table (Raymond 2026-12-05: 6-month check, checkpoints at weeks 4, 9, 13 and 26) ----
+# Columns Wk 4 | Wk 9 | Wk 13 | Wk 26 | Now (finished cards: End). A checkpoint is shown when it was reached and frozen
+# (cf < X <= wk; cf = weeks tracked before S3 3.7.0, 99 on rows finished before it), otherwise a grey dash.
+# Wk 26 is the history row's end values (the slot closes at week 26). Table text is 16 (cards use 19) so five number columns fit 488.
+CKW = (170, 56, 56, 62, 88, 56)   # label + 5 columns = 488
+# a cell that is still too wide shrinks to fontsize_min 11, then elides (vanilla textbox properties: gui/*.gui "fontsize_min", "elide = right")
+CKFS = 16
+LOC["tli_dash"] = "#grey –#!"
+LOC["tli_ck_h4"] = "#grey Wk 4#!"
+LOC["tli_ck_h9"] = "#grey Wk 9#!"
+LOC["tli_ck_h13"] = "#grey Wk 13#!"
+LOC["tli_ck_h26"] = "#grey Wk 26#!"
+LOC["tli_ck_hnow"] = "#grey Now#!"
+LOC["tli_ck_hend"] = "#grey End#!"
+CK_RD = "%s (vs before)"
+LOC["tli_ck_rt"] = "Treasury per week"
+LOC["tli_ck_rn"] = "#b Net#! per week"
+LOC["tli_ck_rp"] = "#grey Trade Lab predicted (Net)#!"
+LOC["tli_moving"] = "Still moving"
+LOC["tli_oc0"] = "no other changes while this was checked"
+LOC["tli_oc1"] = "1 other change while this was checked"
+LOC["tli_pre37"] = "#grey Measured before the checkpoints existed (13-week result).#!"
+LOC["tli_since37"] = " (counted since the update)"
+def ck_block(P, hist):
+    """S3 3.7.0 checkpoint table + one grey line (settled / still moving, other changes). Hidden when there was no baseline."""
+    def reached(X):
+        return AND(GT(P + "wk", X - 0.5), LTq(P + "cf", X - 0.5))
+    vals = {"d": "[Subtract_CFixedPoint(%s, %s)|0+]" % (JV(P + "imp"), JV(P + "i0")),
+            "t": "[%s|0+]" % JV(P + "at"), "n": "[%s|0+]" % JV(P + "an")}
+    LOC[P + "ck_now_d"], LOC[P + "ck_now_t"], LOC[P + "ck_now_n"] = vals["d"], vals["t"], vals["n"]
+    rows = []
+    LOC[P + "ck_rd"] = CK_RD % dirword(P + "d", "c")
+    for r, lab in (("d", P + "ck_rd"), ("t", "tli_ck_rt"), ("n", "tli_ck_rn")):
+        cells = [lab]
+        for X in CKPTS:
+            k = P + "ck%d%s" % (X, r)
+            LOC[k + "_v"] = "[%s|0+]" % JV(P + "c%d%s" % (X, r))
+            LOC[k] = "[SelectLocalization(%s, '%s_v', 'tli_dash')]" % (reached(X), k)
+            cells.append(k)
+        if hist:   # week 26 = the end values of a full window
+            k = P + "ck26" + r
+            LOC[k] = "[SelectLocalization(%s, '%s', 'tli_dash')]" % (reached(WEEKS), P + "ck_now_" + r)
+            cells.append(k)
+        else:
+            cells.append("tli_dash")
+        cells.append(P + "ck_now_" + r)
+        rows.append(cells)
+    # Trade Lab predicted Net (frozen pw): Wk 13, and Wk 26 marked (est.); empty unless the card was for exactly this level
+    LOC[P + "ck13p"] = "[SelectLocalization(%s, '%s', 'tli_empty')]" % (HASPRED(P), P + "ck13p_v")
+    LOC[P + "ck13p_v"] = "%s[%s|0+]" % (tilde(P), JV(P + "pw"))
+    LOC[P + "ck26p"] = "[SelectLocalization(%s, '%s', 'tli_empty')]" % (HASPRED(P), P + "ck26p_v")
+    LOC[P + "ck26p_v"] = "%s[%s|0+] #grey (est.)#!" % (tilde(P), JV(P + "pw"))
+    rows.append(["tli_ck_rp", "tli_empty", "tli_empty", P + "ck13p", P + "ck26p", "tli_empty"])
+    head = ["tli_empty", "tli_ck_h4", "tli_ck_h9", "tli_ck_h13", "tli_ck_h26", "tli_ck_hend" if hist else "tli_ck_hnow"]
+    def ckcell(text, wd, right):
+        lines = ["widget = {", "\tsize = { %d 24 }" % wd, "\ttextbox = {", "\t\tsize = { 100% 100% }", "\t\tfontsize = %d" % CKFS,
+                 "\t\tfontsize_min = 11", "\t\telide = right", "\t\talign = %s" % ("right|nobaseline" if right else "left|nobaseline"),
+                 "\t\ttext = \"%s\"" % text, "\t}", "}"]
+        return "\n".join(lines)
+    def row(cells):
+        return "flowcontainer = {\n" + "\n".join(ind(ckcell(c, wd, i > 0)) for i, (c, wd) in enumerate(zip(cells, CKW))) + "\n}"
+    table = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % NOT(EQ(P + "tag", 5)) +
+             "\n".join(ind(row(r)) for r in [head] + rows) + "\n}")
+    LOC[P + "set_y"] = "Settled: no change in %s for [%s|0] weeks" % (dirword(P + "d"), JV(P + "sw"))
+    LOC[P + "ocn"] = "[%s|0] other changes while this was checked" % JV(P + "oc")
+    LOC[P + "settle"] = "#grey [SelectLocalization(%s, '%s', 'tli_moving')] · [SelectLocalization(%s, 'tli_oc0', SelectLocalization(%s, 'tli_oc1', '%s'))][SelectLocalization(%s, 'tli_since37', 'tli_empty')]#!" % (
+        GT(P + "sw", 7.5), P + "set_y", EQ(P + "oc", 0), EQ(P + "oc", 1), P + "ocn", GT(P + "cf", 0.5))
+    lines = [table, tb(P + "settle", vis=AND(NOT(EQ(P + "tag", 5)), LTq(P + "cf", 98.5)))]
+    if hist:
+        lines.append(tb("tli_pre37", vis=GT(P + "cf", 98.5)))
+    return "\n".join(lines)
+
 def hist_block(h):
     P = "tli_h%d_" % h
-    LOC[P + "tag"] = chain(P + "tag", [(t, "tli_htag%d" % t) for t in range(6)], "tli_q")
-    LOC[P + "end"] = "[SelectLocalization(%s, 'tli_end1', SelectLocalization(%s, 'tli_end2', 'tli_empty'))]" % (EQ(P + "end", 1), EQ(P + "end", 2))
+    LOC[P + "tag"] = chain(P + "tag", [(t, "tli_htag%d" % t) for t in range(7)], "tli_q")
+    LOC[P + "end"] = "[%s]" % ("".join("SelectLocalization(%s, 'tli_end%d', " % (EQ(P + "end", e), e) for e in (1, 2, 3, 4)) + "'tli_empty'" + ")" * 4)
     LOC[P + "lvl"] = "%s → #b %s#! #grey · [%s|0] weeks%s#!" % (lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), LOC[P + "end"])
     LOC[P + "tip"] = ("After [%s|0] weeks. Treasury [%s|0+], industry [%s|0+].\\nPrice [%s|1] → [%s|1], %s [%s|0] → [%s|0]." % (
         JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
     LOC[P + "pline"] = "#grey Net a week: Trade Lab said#! %s%s #grey · real#! %s" % (
         tilde(P), money_in(P + "pw_m", P + "pw"), money_in(P + "an_m", P + "an"))
     body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), cell(money(P + "net_k", P + "net", "#b Net#!"), 488),
-                      tb(P + "pline", vis=HASPRED(P))])
+                      tb(P + "pline", vis=HASPRED(P)), ck_block(P, True)])
     return card(GT(P + "g", "0.5"), body, P + "tip")
 
 LOC["tli_empty"] = ""
 LOC["tli_law_note"] = "#grey . A law change reset this level.#!"
 LOC["tli_end1"] = ", changed again"
 LOC["tli_end2"] = ", cut short"
-LOC["tli_intro"] = "What really happened after each import or export change, next to what Trade Lab predicted. Checked every week for %d weeks. Hover a card for details." % WEEKS
+LOC["tli_end3"] = ", cannot judge: the trade law changed"
+LOC["tli_end4"] = ", cannot judge: the market owner changed"
+LOC["tli_intro"] = "What really happened after each import or export change, next to what Trade Lab predicted. Checked every week for %d weeks (about 6 months), with checkpoints at weeks %s and %d. Hover a card for details." % (
+    WEEKS, ", ".join(str(X) for X in CKPTS), WEEKS)
 LOC["tli_none"] = "#grey No changes yet. Change an import or export tariff or subsidy and it shows up here the next week.#!"
 LOC["tli_hist_title"] = "#b Finished#!"
 _open_any = GT("tli_open_n", "0.5")

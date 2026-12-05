@@ -451,8 +451,8 @@ def render(tracked, runs_info):
 
 # ---------------------------------------------------------------- impact mode
 
-IMPACT_WEEKS = 13
-IMPACT_CHECKPOINTS = (4, 8, 13)
+IMPACT_WEEKS = 26
+IMPACT_CHECKPOINTS = (4, 9, 13, 26)
 LIMIT_TOL = 0.7499
 
 
@@ -538,11 +538,26 @@ def impact_decision(run, runs, ev, cost, tqs):
     # window
     nxt = [e for e in run.lvls if e['good'] == g and e['dir'] == di and e['scan'] > s]
     s2 = min(e['scan'] for e in nxt) if nxt else None
-    ends = [(s + IMPACT_WEEKS - 1, 0), (len(W) - 1, 2)]
+    # (end scan, priority, reason); reason 0 full window, 1 changed again, 2 log ends, 3 law changed, 4 owner changed.
+    # The in-game tracker closes for "cannot judge" before anything else in that week, so it wins ties.
+    ends = [(s + IMPACT_WEEKS - 1, 1, 0), (len(W) - 1, 1, 2)]
     if s2 is not None:
-        ends.append((s2 - 1, 1))
-    end, why = min(ends)
-    if end == s + IMPACT_WEEKS - 1:
+        ends.append((s2 - 1, 1, 1))
+    for j in range(s + 1, min(s + IMPACT_WEEKS, len(W))):
+        a, c = W[j - 1], W[j]
+        if a.get('owner') is not None and c.get('owner') is not None and a['owner'] != c['owner']:
+            ends.append((j - 1, 0, 4))     # market owner changed (wins over a law change in the same week)
+            break
+        if a.get('law') is not None and c.get('law') is not None and a['law'] != c['law']:
+            ends.append((j - 1, 0, 3))     # trade law changed
+            break
+    end, _, why = min(ends)
+    if why in (3, 4):
+        # the closing scan is not part of the window; checkpoints before it stay
+        dec['closed'] = 'cannot judge: %s at week %d' % (
+            'trade law changed' if why == 3 else 'market owner changed', end - s + 2)
+        dec['cannot_judge'] = 'law' if why == 3 else 'owner'
+    elif end == s + IMPACT_WEEKS - 1:
         pass            # full window, no closing note
     elif why == 1:
         e2 = [e for e in nxt if e['scan'] == s2][0]
@@ -632,12 +647,24 @@ def impact_decision(run, runs, ev, cost, tqs):
         dec['weeks'].append(w)
     dec['missing_weeks'] = missing
     dec['tx_mismatch_weeks'] = mism
+    # settled weeks: same rule as the in-game sw (first tracked week 0; +1 when the volume moved < 0.01, else back to 0)
+    sw, pv = 0, None
+    for w in dec['weeks']:
+        sw = sw + 1 if pv is not None and abs(w['vol'] - pv) < 0.01 else 0
+        pv = w['vol']
+        w['sw'] = sw
+    dec['settled_weeks'] = sw
+    # other changes: level changes of any good/direction inside the window, except this good and direction
+    dec['other_changes'] = sum(1 for e in run.lvls
+                               if s <= e['scan'] <= end and not (e['good'] == g and e['dir'] == di))
     cps = [c for c in IMPACT_CHECKPOINTS if c <= k_end]
-    if k_end < IMPACT_WEEKS and k_end not in cps:
+    if k_end < IMPACT_WEEKS and k_end not in cps and why not in (3, 4):
         cps.append(k_end)
     for c in cps:
         dec['checkpoints'].append(impact_checkpoint(dec, c, tqs.get(g, 10.0)))
     dec['final_tag'] = dec['checkpoints'][-1]['tag'] if dec['checkpoints'] else None
+    if why in (3, 4):
+        dec['final_tag'] = 'CANNOT JUDGE'
     return dec
 
 
@@ -759,6 +786,11 @@ def impact_render(decs, parked, skipped, weeks=False):
                 out.append('           facts: price %s -> %s, %s %s -> %s' % (
                     un(f['price_before'], '{:,.1f}'), un(f['price_now'], '{:,.1f}'), word,
                     un(f['vol_before']), un(f['vol_now'])))
+        sw = d.get('settled_weeks', 0)
+        out.append('  ' + ('Settled: no change in %s for %d weeks' % (word, sw) if sw >= 8 else 'Still moving'))
+        oc = d.get('other_changes', 0)
+        if oc:
+            out.append('  %d other change%s while this was checked' % (oc, '' if oc == 1 else 's'))
         notes = list(d['flags'])
         lim = sum(1 for w in d['weeks'] if 'price at its limit' in w['flags'])
         if lim:
@@ -1089,12 +1121,12 @@ def impact_selftest():
         return [dict(rows={good: dict(r)}) for _ in range(n)]
 
     # 1 hand computed
-    sc = pre(4) + post(13)
+    sc = pre(4) + post(26)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     dec, _, _ = ana(sc)
     d = dec[0]
     w = d['weeks']
-    c1 = len(dec) == 1 and len(w) == 13 and d['baseline']['weeks'] == 4
+    c1 = len(dec) == 1 and len(w) == 26 and d['baseline']['weeks'] == 4
     for x in w:
         c1 = c1 and close(x['dVol'], 100) and close(x['off_now'], -0.075) and close(x['off_cf'], 0.0) \
             and close(x['dP'], -0.075 * base) and close(x['Gv'], 0.075 * base * 100) \
@@ -1103,11 +1135,22 @@ def impact_selftest():
             and not [f for f in x['flags'] if 'tariff balance' in f]
     check('1 hand computed', c1)
     last = d['checkpoints'][-1]
-    check('1 tag', [c['week'] for c in d['checkpoints']] == [4, 8, 13] and last['tag'] == 'COSTS MONEY'
-          and close(last['sums']['net'], 13 * (-0.25 * base * 100 + 0.075 * base * 100)))
+    check('1 tag', [c['week'] for c in d['checkpoints']] == [4, 9, 13, 26] and last['tag'] == 'COSTS MONEY'
+          and close(last['sums']['net'], 26 * (-0.25 * base * 100 + 0.075 * base * 100)))
+    check('1 settled', d['settled_weeks'] == 25 and d['other_changes'] == 0 and d['closed'] is None)
+    txt = '\n'.join(impact_render(dec, [], 0))
+    check('1 render settled', 'Settled: no change in imports for 25 weeks' in txt and 'other change' not in txt
+          and 'week 26' in txt)
+
+    # 1b a tariff that brings money: GOOD SO FAR before week 26, GOOD at 26
+    sc = pre(4) + post(26, ir=0.25, tx=0.25 * base * 200)
+    sc[4]['lvl'] = [(good, 'imp', 3, 2)]
+    d = ana(sc)[0][0]
+    check('1b good only at 26', [c['tag'] for c in d['checkpoints']] == ['GOOD SO FAR'] * 3 + ['GOOD']
+          and d['final_tag'] == 'GOOD')
 
     # 2 apply
-    sc = pre(4) + post(13)
+    sc = pre(4) + post(26)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     ap_date = T0 + datetime.timedelta(days=7 * 3 + 3)
     sc[4]['apply'] = [(ap_date, good, 4), (T0 + datetime.timedelta(days=7 * 4 - 1), good, 4)]
@@ -1128,46 +1171,47 @@ def impact_selftest():
           and d2['baseline']['weeks'] == 4 and d2['baseline']['dates'][0] == str(T0 + datetime.timedelta(days=7 * 5)))
 
     # 4 export inside window
-    sc = pre(4) + post(13)
+    sc = pre(4) + post(26)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     sc[7]['lvl'] = [(good, 'exp', 3, 2)]
     dec, parked, _ = ana(sc)
     di = [x for x in dec if x['dir'] == 'imp']
-    check('4 export note', len(di) == 1 and len(di[0]['weeks']) == 13 and di[0]['closed'] is None
+    check('4 export note', len(di) == 1 and len(di[0]['weeks']) == 26 and di[0]['closed'] is None
+          and di[0]['other_changes'] == 1
           and any('export level of this good also changed' in n for n in di[0]['notes']) and len(dec) == 2)
 
     # 5 short baseline / no baseline
-    sc = pre(1) + post(13)
+    sc = pre(1) + post(26)
     sc[1]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     check('5 short baseline', d['baseline']['weeks'] == 1 and 'short baseline (1 weeks)' in d['flags'])
-    sc = post(13)
+    sc = post(26)
     sc[0]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     check('5 no baseline', d['baseline'] is None and d['checkpoints'][-1]['tag'] == 'NO BASELINE'
           and 'dP' not in d['weeks'][0])
 
     # 6 untraded
-    sc = pre(4, imp=0, tx=0.0, ir=0.0) + post(13, imp=0, so=1000, tx=0.0, ir=0.0)
+    sc = pre(4, imp=0, tx=0.0, ir=0.0) + post(26, imp=0, so=1000, tx=0.0, ir=0.0)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     check('6 no effect', d['checkpoints'][-1]['tag'] == 'NO EFFECT')
 
     # 6b export-side money in the game's tariff balance must not count as an import effect
-    sc = pre(4, imp=0, exp=100, tx=270.0, ir=0.0) + post(13, imp=0, exp=150, so=1000, tx=500.0, ir=-0.25)
+    sc = pre(4, imp=0, exp=100, tx=270.0, ir=0.0) + post(26, imp=0, exp=150, so=1000, tx=500.0, ir=-0.25)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     check('6b export tx ignored', d['checkpoints'][-1]['tag'] == 'NO EFFECT' and close(d['weeks'][0]['T'], 0.0))
 
     # 7 bo = 0
-    sc = pre(4) + post(13, bo=0)
+    sc = pre(4) + post(26, bo=0)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     check('7 cannot attribute', d['checkpoints'][-1]['tag'] == 'CANNOT ATTRIBUTE'
           and d['weeks'][0]['dP'] is None and close(d['weeks'][0]['T'], -0.25 * base * 100))
 
     # 8 s_cf < 1
-    sc = pre(4, imp=0, tx=0.0, ir=0.0) + post(13, imp=100, so=100, ir=0.0, tx=0.0)
+    sc = pre(4, imp=0, tx=0.0, ir=0.0) + post(26, imp=100, so=100, ir=0.0, tx=0.0)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     x = d['weeks'][0]
@@ -1185,11 +1229,11 @@ def impact_selftest():
     check('9 log ends', d['closed'] == 'log ends')
 
     # 10 law change
-    sc = [dict(s, law=1) for s in pre(4)] + [dict(s, law=2) for s in post(13)]
+    sc = [dict(s, law=1) for s in pre(4)] + [dict(s, law=2) for s in post(26)]
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     check('10 law change', d['source'] == 'law change')
-    sc = [dict(s, law=1) for s in pre(4) + post(13)]
+    sc = [dict(s, law=1) for s in pre(4) + post(26)]
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     d = ana(sc)[0][0]
     check('10 outside', d['source'] == 'changed outside Trade Lab' and 'happened during the week before' in d['notes'])
@@ -1204,7 +1248,7 @@ def impact_selftest():
         r = dict(imp=0, exp=200, bo=1000, er=0.25, tx=0.25 * base * 200)
         r.update(kw)
         return [dict(rows={good: dict(r)}) for _ in range(n)]
-    sc = epre(4) + epost(13)
+    sc = epre(4) + epost(26)
     sc[4]['lvl'] = [(good, 'exp', 3, 2)]
     sc[4]['apply'] = [(T0 + datetime.timedelta(days=7 * 3 + 2), good, 2, 'e')]
     dec, parked, _ = ana(sc)
@@ -1221,7 +1265,7 @@ def impact_selftest():
     check('11 export render', 'Iron exports: ' in text and '0 imports, 1 exports' in text and 'parked' not in text)
 
     # 11b export subvention so large the buy orders without it would vanish
-    sc = epre(4, exp=0, bo=100, so=1000, cons=100) + epost(13, exp=900, bo=1000, so=1000, cons=100, er=-0.25,
+    sc = epre(4, exp=0, bo=100, so=1000, cons=100) + epost(26, exp=900, bo=1000, so=1000, cons=100, er=-0.25,
                                                          tx=-0.25 * base * 900)
     sc[4]['lvl'] = [(good, 'exp', 3, 4)]
     d = ana(sc)[0][0]
@@ -1230,7 +1274,7 @@ def impact_selftest():
           and 'price at its limit' in x['flags'] and close(x['T'], -0.25 * base * 900))
 
     # 11c imports present: the game's tx carries both sides, the export line ignores the import side
-    sc = epre(4, imp=50, ir=-0.25, tx=-0.25 * base * 50) + epost(13, imp=50, ir=-0.25, tx=0.25 * base * 200 - 0.25 * base * 50)
+    sc = epre(4, imp=50, ir=-0.25, tx=-0.25 * base * 50) + epost(26, imp=50, ir=-0.25, tx=0.25 * base * 200 - 0.25 * base * 50)
     sc[4]['lvl'] = [(good, 'exp', 3, 2)]
     d = ana(sc)[0][0]
     check('11c import side ignored', close(d['weeks'][0]['T'], 0.25 * base * 200) and d['tx_mismatch_weeks'] == 0)
@@ -1245,19 +1289,54 @@ def impact_selftest():
     check('11d closes on exports', e1['k_end'] == 6 and e1['closed'].startswith('closed: exports level changed again'))
 
     # owner = no
-    sc = pre(4) + post(13)
+    sc = pre(4) + post(26)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     sc[4]['owner'] = 'no'
     dec, _, skipped = ana(sc)
     check('owner no skipped', not dec and skipped == 1)
 
     # render / json smoke
-    sc = pre(4) + post(13)
+    sc = pre(4) + post(26)
     sc[4]['lvl'] = [(good, 'imp', 3, 4)]
     dec, parked, skipped = ana(sc)
     txt = '\n'.join(impact_render(dec, parked, skipped, True))
     js = json.dumps(impact_json(dec, parked, skipped), default=str)
-    check('render/json', 'week 13' in txt and 'SUMMARY' in txt and 'dVol' in js)
+    check('render/json', 'week 13' in txt and 'SUMMARY' in txt and 'dVol' in js and '"settled_weeks"' in js
+          and '"other_changes"' in js)
+
+    # 12 trade law changes at scan 10 (week 7 of the window): closed as cannot judge, checkpoint 4 stays,
+    # the law reset decision of that scan opens a fresh window (and the cannot-judge close wins over "changed again")
+    sc = [dict(s, law=1) for s in pre(4) + post(6)] + [dict(s, law=2) for s in post(20)]
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    sc[10]['lvl'] = [(good, 'imp', 4, 3)]
+    dec, _, _ = ana(sc)
+    d = [x for x in dec if x['old'] == 3][0]
+    d2 = [x for x in dec if x['old'] == 4][0]
+    check('12 law cannot judge', d['closed'] == 'cannot judge: trade law changed at week 7' and d['k_end'] == 6
+          and len(d['weeks']) == 6 and [c['week'] for c in d['checkpoints']] == [4] and d['final_tag'] == 'CANNOT JUDGE'
+          and d['other_changes'] == 0 and d2['closed'] == 'log ends' and len(d2['weeks']) == 20)
+    txt = '\n'.join(impact_render(dec, [], 0))
+    check('12 render', 'cannot judge: trade law changed at week 7' in txt and 'CANNOT JUDGE' in txt)
+
+    # 12b owner change (takes precedence over a law change in the same scan); a window cut before week 4 has no checkpoint
+    sc = [dict(s, law=1, owner='yes') for s in pre(4) + post(2)] + [dict(s, law=2, owner='other') for s in post(24)]
+    sc[4]['lvl'] = [(good, 'imp', 3, 4)]
+    d = ana(sc)[0][0]
+    check('12b owner cannot judge', d['closed'] == 'cannot judge: market owner changed at week 3'
+          and d['checkpoints'] == [] and d['final_tag'] == 'CANNOT JUDGE' and len(d['weeks']) == 2)
+
+    # 13 settled weeks and other changes: volumes 200 x5, 250 x3 -> the run of equal volumes at the end is 2 settled weeks
+    vols = [200] * 5 + [250] * 3
+    sc = pre(4) + [dict(rows={good: dict(imp=v_, so=1100, ir=-0.25, tx=-0.25 * base * v_)}) for v_ in vols]
+    sc[4]['lvl'] = [(good, 'imp', 3, 4), ('coal', 'imp', 3, 2)]
+    sc[6]['lvl'] = [(good, 'exp', 3, 2)]
+    sc[9]['lvl'] = [('coal', 'exp', 2, 3)]
+    dec, _, _ = ana(sc)
+    d = [x for x in dec if x['good'] == good and x['dir'] == 'imp'][0]
+    ws = [w['sw'] for w in d['weeks']]
+    txt = '\n'.join(impact_render([d], [], 0))
+    check('13 settled/other', ws == [0, 1, 2, 3, 4, 0, 1, 2] and d['settled_weeks'] == 2
+          and d['other_changes'] == 3 and 'Still moving' in txt and '3 other changes while this was checked' in txt)
     print('IMPACT SELFTEST %s' % ('PASSED' if all(ok) else 'FAILED'))
     return 0 if all(ok) else 1
 
