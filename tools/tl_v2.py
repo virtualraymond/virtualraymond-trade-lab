@@ -454,6 +454,7 @@ REASON = {
     38: "You changed the level this week. I will check again next week.",
     27: "It would cost the country more than it gains (Net below 0).",
     28: "Even maximum subsidies would not bring more imports.",
+    29: "I cannot tell how much trade would change, so I will not advise it.",   # S3 3.12.2
 }
 
 
@@ -630,7 +631,7 @@ def money_candidate(c, r1, cl):
             vr = V_SAVES
         elif rev:
             if row in (5, 10):
-                reason = 25
+                reason = 25 if c['sh'] > 0 else 29    # S3 3.12.2 (Japan bug B2): 25 names a shortage; with none, 29
             elif Imm < mat:
                 reason = 22
             elif Tc['c'] < 0:
@@ -674,6 +675,8 @@ def evaluate_good(inp):
         return res
     if inp.get('e0') is None:
         res['R'] = 32
+        # S3 3.12.2 (Japan bug B3): with no trade hub at all, an import in shortage says so (shortage hint reason 3)
+        res['short_none'] = 3 if (inp['dir'] == 'i' and inp['sh'] > 0 and inp.get('nohub')) else 0
         return res
     if inp['B'] > SIZE_MAX or inp['V0'] > SIZE_MAX or inp.get('Q', 0.0) > SIZE_MAX:
         res['R'] = 35          # numbers too large for the script's fixed-point arithmetic

@@ -231,7 +231,7 @@ def _money():
     b += S("v2_saves", 0)
     b += IF(OR(EQ("v2_row", 4), EQ("v2_row", 6), EQ("v2_row", 7), EQ("v2_row", 8)),
             IF(AND(GE("v2_Imm", "v2_mat"), GE("v2_Tmin", 0), GE("v2_Dn", 0)), S("v2_saves", 1)))
-    rev = [(OR(EQ("v2_row", 5), EQ("v2_row", 10)), S("v2_reason", 25)),
+    rev = [(OR(EQ("v2_row", 5), EQ("v2_row", 10)), IF(GT("shortage", 0), S("v2_reason", 25), S("v2_reason", 29))),   # S3 3.12.2 (B2)
            (LT("v2_Imm", "v2_mat"), S("v2_reason", 22)),
            (LT("v2_Tc", 0), S("v2_vr", 2))]
     notrev = [(OR(EQ("v2_row", 6), AND(EQ("v2_row", 10), LE("v2_yc", 0))), S("v2_reason", 13)),
@@ -515,7 +515,7 @@ def _drive():
     body = CALL(FX["pre"]) + loop + fin + snone
     b += chain([(EQ("v2_muted", 1), S("v2_R", 36)),
                 (EQ("v2_chg", 1), S("v2_R", 38)),
-                (EQ("v2_e0ok", 0), S("v2_R", 32)),
+                (EQ("v2_e0ok", 0), S("v2_R", 32) + IF(AND(EQ("dirE", 0), GT("shortage", 0), EQ("v2_nohub", 1)), S("v2_snone", 3))),   # S3 3.12.2 (B3)
                 (OR(GT("B", V2.SIZE_MAX), GT("V0", V2.SIZE_MAX), GT("prod", V2.SIZE_MAX)), S("v2_R", 35)),
                 (AND(EQ("v2_xoff", 1), EQ("dirE", 1)), S("v2_R", 37))], body)
     return b
@@ -589,6 +589,7 @@ def run_sim(inp, mode="trunc"):
     sim.setv("v2_e0ok", 0 if d.get('e0') is None else 1)
     sim.setv("v2_e0", d['e0'] if d.get('e0') is not None else 0.0)
     sim.setv("v2_xoff", 1 if d.get('xoff') else 0)
+    sim.setv("v2_nohub", 1 if d.get('nohub') else 0)   # S3 3.12.2 (B3): no trade hub at all
     sim.setv("v2_chg", 1 if d.get('chg') else 0)
     pm = d.get('pm')
     sim.setv("v2_pm", -1.0 if pm is None else pm)
@@ -638,7 +639,7 @@ def sim_result(sim):
 
 def _check_defined():
     errs = []
-    base = {"P0", "P", "B", "Sl", "V0", "r0", "dirE", "shortage", "G", "Gc", "prod", "k", "shortage", "v2_tq", "v2_muted", "v2_e0ok", "v2_e0", "v2_xoff", "v2_chg", "v2_pm",
+    base = {"P0", "P", "B", "Sl", "V0", "r0", "dirE", "shortage", "G", "Gc", "prod", "k", "shortage", "v2_tq", "v2_muted", "v2_e0ok", "v2_e0", "v2_xoff", "v2_nohub", "v2_chg", "v2_pm",
             "v2_tr", "v2_mat", "v2_L", "v2_budok", "v2_bud"} | {"v2_rt%d" % l for l in range(7)} | {"v2_vl%d" % l for l in range(7)}
     base |= {"v2_" + n for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid")} | {"v2_%s%d" % (f, k) for f in ("hm", "hi", "hn", "hc") for k in range(1, HUBN + 1)}
     # the driver's shortage name: generate.py sets v2_shortage from tl_ae_shortage (kept separate so the oracle harness owns it)
@@ -676,6 +677,7 @@ def _rand_inp(rng):
     out['fc'] = _rand_fc(random.Random(int(B * 1000)), float(P0))   # own stream: the v2 cases stay the ones of S3 3.4.x
     _rb = random.Random(int(B * 7))   # S3 3.12.0: experiment budget (own stream, the cases stay the same)
     out['bud'] = _rb.choice([None, None, 0.0, _rb.uniform(0, 50), _rb.uniform(0, 5000)])
+    out['nohub'] = random.Random(int(B * 11)).random() < 0.3   # S3 3.12.2 (B3), own stream
     return out
 
 

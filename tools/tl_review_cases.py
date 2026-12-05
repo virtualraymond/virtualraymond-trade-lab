@@ -144,6 +144,14 @@ short_case("full hub", e0=3, sh=0.1, hub=(100, 100), want_none=2)
 short_case("law allows no subsidy", e0=3, sh=0.1, allowed=(), want_none=4)
 r = v.evaluate_good(dict(sample(S=600, G=300, e0=3, shortage=0.1), fc=dict(sample()["fc"], hok=0)))
 check("shortage no trade hub: reason 3", r['short_none'] == 3, r['short_none'])
+# S3 3.12.2 Japan bug B3: no trade hub at all and no trader information: an import in shortage says "no trade hub"
+a = dict(sample(S=600, G=300, e0=3, shortage=0.5), e0=None, nohub=True)
+r = v.evaluate_good(a); s3, rs3 = sim_card(a)
+check("no hub at all: R 32 with shortage reason 3 (reference and script)", r['R'] == 32 and r['short_none'] == 3 and rs3['R'] == 32 and rs3['snone'] == 3, (r['R'], r.get('short_none'), rs3['R'], rs3['snone']))
+r = v.evaluate_good(dict(a, nohub=False))
+check("hubs exist, no trader information: no shortage reason", r['R'] == 32 and r['short_none'] == 0)
+# S3 3.12.2 Japan bug B2: reason 25 (a shortage) only with a shortage
+check("reason 29 exists", 29 in v.REASON)
 gen2 = (ROOT / "tools/generate.py").read_text(encoding="utf-8")
 check("auto skips shortage cards (flag 3)", "tl_au_f" in gen2 and "var:tl_au_f != 3" in gen2)
 

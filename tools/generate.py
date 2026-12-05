@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.12.1 18:30"
+BUILD = "S3 3.12.2 19:00"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -4784,6 +4784,11 @@ def v2_glue(w, g, d, P, il, vol, rt, bpv, bxv, myid):
     w.l(sv("tl_ae_v2_myid", myid))
     w.l(sv("tl_ae_v2_muted", "var:tl_ae_muted"))
     w.l(sv("tl_ae_v2_xoff", "var:tl_ar_xoff"))
+    w.l(sv("tl_ae_v2_nohub", 0))   # S3 3.12.2 (Japan bug B3): the hub table of the last scan is complete and empty
+    w.o("if")
+    w.l("limit = { has_variable = tl_scan_hubs has_variable = tl_hub_nh var:tl_hub_nh = 0 }")
+    w.l(sv("tl_ae_v2_nohub", 1))
+    w.c()
     w.l(sv("tl_ae_v2_L", "var:tl_ar_L"))
     w.l(sv("tl_ae_v2_mat", "var:tl_v2_mat"))
     w.l(sv("tl_ae_v2_budok", 1))                       # S3 3.12.0 (review C01): an experiment's weekly cost must fit the budget before it is ranked
@@ -4905,6 +4910,7 @@ def _v2_logs(w, g, d):
         f("tl_ae_v2_e0", 5), f("tl_ae_shortage", 5), f("tl_ae_G", 5), f("tl_ae_Gc", 5), f("tl_ae_prod", 5), f("tl_ae_k", 5), f("tl_ae_v2_pm", 5), f("tl_ae_v2_tr", 5),
         f("tl_ae_v2_mat", 5), f("tl_ae_v2_xoff", 0), f("tl_ae_v2_muted", 0), f("tl_ae_v2_chg", 0), vls, rts))
     ins += " bud=%s" % f("tl_ae_v2_bud", 5)   # S3 3.12.0 (C01 gate)
+    ins += " nohub=%s" % f("tl_ae_v2_nohub", 0)   # S3 3.12.2 (B3)
     # S3 3.5.0 forecast v3 inputs (tl_v2_check.py rebuilds the oracle's fc from them; wok/wk = weakest other trade at the hub from tl_fx31)
     ins += " fI=%s fE=%s fpin=%s fhok=%s fcap=%s fcapu=%s fwok=%s fwk=%s" % (f("tl_ae_v2_I", 2), f("tl_ae_v2_E", 2), f("tl_ae_v2_pin", 5), f("tl_ae_v2_hok", 0),
         f("tl_ae_v2_cap", 2), f("tl_ae_v2_capu", 2), f("tl_ae_v2_wok", 0), f("tl_ae_v2_wk", 4))
