@@ -3607,6 +3607,10 @@ tl_bridge_good = {
 		set_variable = { name = tl_mkt_np value = scope:np }
 		if = {
 			limit = { scope:g = g:ammunition }
+			debug_log = "tl MKTNP [TimeKeeper.GetCurrentDate.GetString] np=[THIS.GetCountry.MakeScope.Var('tl_mkt_np').GetValue|0]"
+		}
+		if = {
+			limit = { scope:g = g:ammunition }
 			set_variable = { name = tl_ammunition_mp value = scope:mp }
 			set_variable = { name = tl_ammunition_tx value = scope:tx }
 			set_variable = { name = tl_ammunition_bsh value = scope:bsh }
@@ -23933,7 +23937,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.14.4 11:30 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.14.5 12:00 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }

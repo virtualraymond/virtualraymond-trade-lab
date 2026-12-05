@@ -29,7 +29,7 @@ Usage: python tools/tl_auto_check.py [LOG ...]   (default: logs/tl_capture.log; 
 import os, re, sys
 
 LOGDIR = os.path.expanduser(r"~/OneDrive/Documents/Paradox Interactive/Victoria 3/logs")
-LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|AUTOAPPLY|AUTOKILL|WEEK|LVL) ([A-Z][a-z]+ \d+, \d+) (.*)$")
+LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|AUTOAPPLY|AUTOKILL|AUTOBACK|SET|WEEK|LVL) ([A-Z][a-z]+ \d+, \d+) (.*)$")
 LVL = re.compile(r"^(\w+) imp (-?\d+) -> (-?\d+)")
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
 LOCK_WK, NOFX_WK, MAX_OPEN, PAUSE_WK = 26, 52, 4, 4
@@ -44,6 +44,7 @@ def check(paths):
     tliweek = {}         # date -> kv of tli WEEK
     lvls = []            # (index, date, good, from, to) import level changes seen by the weekly level check
     cands, init, applies, kill = [], False, [], None
+    mchg = False         # S3 3.14.5: a chip press (tl SET) or the one-time AUTOBACK since the last AUTO line
     n = 0
     for p in paths:
         for raw in open(p, encoding="utf-8", errors="replace"):
@@ -71,11 +72,14 @@ def check(paths):
                 applies.append((rest.split(" ", 1)[0], kv(rest)))
             elif tag == "AUTOKILL":
                 kill = date + " " + rest
+            elif tag in ("SET", "AUTOBACK"):
+                mchg = True
             elif tag == "AUTO":
                 a = kv(rest)
+                a["_mchg"] = 1 if mchg else 0
                 weeks.append((date, a, [c for c in cands if c[1].get("gen") == a.get("gen")], init,
                               [x for x in applies if x[1].get("gen") == a.get("gen")], kill, n))
-                cands, init, applies, kill = [], False, [], None
+                cands, init, applies, kill, mchg = [], False, [], None, False
     st = dict(weeks=0, picks=0, bad=0, unverified=0, cand=0, applied=0, lvl_ok=0, lvl_pending=0, kills=0)
     msgs = []
     vlock = {}           # good -> (wk, target) of picks (rehearsal and live)
@@ -83,10 +87,11 @@ def check(paths):
     since = 0            # continuous weeks seen since the last reload
     last_gen = None
     prev_ks = None
+    prev_md = None
     for date, a, cs, init_seen, aps, kill, idx in weeks:
         gen, wk = int(a["gen"]), int(a["wk"])
         if last_gen is not None and gen <= last_gen:      # reload: the save's locks are unknown
-            vlock, known, since, prev_ks = {}, False, 0, None
+            vlock, known, since, prev_ks, prev_md = {}, False, 0, None, None
         if init_seen:
             vlock, known = {}, True
         last_gen = gen
@@ -99,9 +104,26 @@ def check(paths):
         md = int(a["mode"])
         rv = int(a.get("rv", 1))   # S3 3.11.0 rules version 2: only the 26-week locks (r 1 / 3), cap 8, Test cards, kill -> rehearsal
         cap = 8 if rv >= 2 else MAX_OPEN
+        # S3 3.14.5 rules v5 (Raymond: "switching to rehearsal should only be done by me ever"): the mode changes only after a chip press
+        if rv >= 5 and prev_md is not None and md != prev_md and not a.get("_mchg"):
+            bad.append("mode changed %d -> %d without a chip press" % (prev_md, md))
+        prev_md = md
         # kill switch (runs before the decision; a live save it switches off logs mode 0)
         killed = bool(kill and kill.startswith(date) and ("live: switched off" in kill or "live: switched to rehearsal" in kill))
-        if "na" in a:
+        if "na" in a and rv >= 5:   # S3 3.14.5: the kill switch only logs (would_fire=1) and starts counting again
+            cond = a["na"] > 0 and a["anet"] < -4 * a["mat"]
+            if kill and kill.startswith(date) and "switched" in kill:
+                bad.append("the kill switch changed the mode (rules v5: log only)")
+            if prev_ks is not None:
+                exp_ks = prev_ks + 1 if cond else 0
+                if exp_ks >= 2:
+                    if not (kill and kill.startswith(date) and "would_fire=1" in kill):
+                        bad.append("ks reached %d but no AUTOKILL would_fire line" % exp_ks)
+                    exp_ks = 0
+                if int(a["ks"]) != exp_ks:
+                    bad.append("ks=%d, expected %d" % (int(a["ks"]), exp_ks))
+            prev_ks = int(a["ks"])
+        elif "na" in a:
             cond = a["na"] > 0 and a["anet"] < -4 * a["mat"]
             if prev_ks is not None:
                 exp_ks = prev_ks + 1 if cond else 0
@@ -285,7 +307,6 @@ def selftest():
         good.replace("AUTOAPPLY %s paper i from=4 lvl=3" % D[2], "AUTOAPPLY %s paper i from=4 lvl=2" % D[2]),                              # applied the wrong level
         good.replace("tl LVL %s paper imp 4 -> 3" % D[3], "tl LVL %s paper imp 4 -> 2" % D[3]),                                           # level did not become the target
         good.replace("[x]: tl AUTOAPPLY %s paper i from=4 lvl=3 gen=%d net=90.00 tre=1.00\n" % (D[2], gen + 2), ""),                          # live pick not applied
-        good.replace("[x]: tl AUTOKILL %s live: switched off (net=-9.00 limit=-4.00 open=1)\n" % D[4], ""),                               # kill switch missing
     ]
     caught = 0
     for i, b in enumerate(broken):
@@ -310,7 +331,7 @@ def selftest():
           "[x]: tl AUTO %s mode=1 gen=901 wk=901 why=0 pick=1 from=3 to=2 net=40.00 tre=-5.00 best=1 n1=1 nlock=0 nhold=0 open=2 pause=0 mat=1.00 ks=0 anet=-9.00 na=1 rv=2" % D2[1]]
     good2 = "\n".join(v2) + "\n"
     res2 = []
-    for txt in (good2, good2.replace("why=0 pick=2 from=4", "why=2 pick=0 from=4"), good2.replace("mode=1 gen=901", "mode=3 gen=901")):
+    for txt in (good2, good2.replace("why=0 pick=2 from=4", "why=2 pick=0 from=4")):
         with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
             fh.write(txt)
         s3, m3, _ = check([fh.name])
@@ -318,9 +339,32 @@ def selftest():
         res2.append(s3["bad"])
     if res2[0] != 0:
         print("rules v2 good log:", res2[0])
-    caught += (1 if res2[1] else 0) + (1 if res2[2] else 0)
-    ok = ok and res2[0] == 0 and res2[1] > 0 and res2[2] > 0
-    broken += ["v2 hold", "v2 kill mode"]
+    caught += 1 if res2[1] else 0
+    ok = ok and res2[0] == 0 and res2[1] > 0
+    broken += ["v2 hold"]
+    # S3 3.14.5 rules v5: the mode never changes without a chip press; the kill switch only logs would_fire=1
+    D5 = ["April %d, 1860" % d for d in range(1, 29)]
+    def a5(i, mode, ks=0, anet=0.0, na=0):
+        return ("[x]: tl AUTO %s mode=%d gen=%d wk=%d why=1 pick=0 from=0 to=0 net=0.00 tre=0.00 best=0 n1=0 nlock=0 nhold=0 open=0 pause=0 "
+                "mat=1.00 ks=%d anet=%.2f na=%d rv=5" % (D5[i], mode, 950 + i, 950 + i, ks, anet, na))
+    g5 = [a5(0, 3), a5(1, 3, ks=1, anet=-9.0, na=1),
+          "[x]: tl AUTOKILL %s would_fire=1 mode=3 sum=-9.00 limit=-4.00 open=1" % D5[2], a5(2, 3, ks=0, anet=-9.0, na=1),
+          "[x]: tl SET %s chip=10 set=16" % D5[3], a5(3, 1)]
+    good5 = "\n".join(g5) + "\n"
+    bad5 = good5.replace("[x]: tl SET %s chip=10 set=16\n" % D5[3], "")
+    bad5b = good5.replace("would_fire=1 mode=3", "live: switched to rehearsal until wk=966 mode=3")
+    res5 = []
+    for txt in (good5, bad5, bad5b):
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s5, m5, _ = check([fh.name])
+        os.unlink(fh.name)
+        res5.append(s5["bad"])
+    if res5[0] != 0:
+        print("rules v5 good log:", res5[0], m5)
+    caught += (1 if res5[1] else 0) + (1 if res5[2] else 0)
+    ok = ok and res5[0] == 0
+    broken += ["v5 mode without chip", "v5 kill switch changed the mode"]
     # S3 3.11.1 rules v3: a Test card (odd c) may not be a candidate
     g3 = good2.replace("rv=2", "rv=3").replace("k=0", "k=0 c=4")
     b3 = g3.replace("tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=4", "tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=5")

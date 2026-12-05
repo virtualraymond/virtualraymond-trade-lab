@@ -23343,10 +23343,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.4 11:30 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.5 12:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.4 11:30 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.5 12:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		tli_week = yes
 	}
@@ -23421,7 +23421,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.4 11:30"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.5 12:00"
 	tl_week = yes
 }
 
@@ -95986,7 +95986,7 @@ tl_fx35 = {
 			}
 		}
 		if = {
-			limit = { has_variable = tl_au_kret var:tl_wk >= var:tl_au_kret }
+			limit = { has_variable = tl_au_kret }
 			remove_variable = tl_au_kret
 			if = {
 				limit = { has_variable = tl_au_killed }
@@ -95995,7 +95995,7 @@ tl_fx35 = {
 			if = {
 				limit = { var:tl_set >= 16 var:tl_set < 32 }
 				change_variable = { name = tl_set add = 32 }
-				debug_log = "tl AUTOBACK [TimeKeeper.GetCurrentDate.GetString] live again after 13 weeks in rehearsal set=[THIS.GetCountry.MakeScope.Var('tl_set').GetValue|0]"
+				debug_log = "tl AUTOBACK [TimeKeeper.GetCurrentDate.GetString] live again: the kill switch no longer changes the mode set=[THIS.GetCountry.MakeScope.Var('tl_set').GetValue|0]"
 			}
 		}
 		set_variable = { name = tl_au_md value = { value = var:tl_set divide = 16 floor = yes modulo = 4 } }
@@ -103402,18 +103402,8 @@ tl_fx35 = {
 		}
 		if = {
 			limit = { var:tl_au_ks >= 2 }
-			if = {
-				limit = { var:tl_au_md >= 2 }
-				change_variable = { name = tl_set subtract = { value = var:tl_au_md subtract = 1 multiply = 16 } }
-				set_variable = { name = tl_au_md value = 1 }
-				set_variable = { name = tl_au_killed value = 1 }
-				set_variable = { name = tl_au_kret value = { value = var:tl_wk add = 13 } }
-				set_variable = { name = tl_au_ks value = 0 }
-				debug_log = "tl AUTOKILL [TimeKeeper.GetCurrentDate.GetString] live: switched to rehearsal until wk=[THIS.GetCountry.MakeScope.Var('tl_au_kret').GetValue|0] (net=[THIS.GetCountry.MakeScope.Var('tl_au_net').GetValue|2] limit=[THIS.GetCountry.MakeScope.Var('tl_au_t').GetValue|2] open=[THIS.GetCountry.MakeScope.Var('tl_au_na').GetValue|0])"
-			}
-			else = {
-				debug_log = "tl AUTOKILL [TimeKeeper.GetCurrentDate.GetString] not live: would switch off (net=[THIS.GetCountry.MakeScope.Var('tl_au_net').GetValue|2] limit=[THIS.GetCountry.MakeScope.Var('tl_au_t').GetValue|2])"
-			}
+			set_variable = { name = tl_au_ks value = 0 }
+			debug_log = "tl AUTOKILL [TimeKeeper.GetCurrentDate.GetString] would_fire=1 mode=[THIS.GetCountry.MakeScope.Var('tl_au_md').GetValue|0] sum=[THIS.GetCountry.MakeScope.Var('tl_au_net').GetValue|2] limit=[THIS.GetCountry.MakeScope.Var('tl_au_t').GetValue|2] open=[THIS.GetCountry.MakeScope.Var('tl_au_na').GetValue|0]"
 		}
 		set_variable = { name = tl_au_bg value = var:tl_au_pg }
 		if = {
@@ -105874,7 +105864,7 @@ tl_fx35 = {
 			limit = { var:tl_au_why > 0 }
 			set_variable = { name = tl_au_pg value = 0 }
 		}
-		debug_log = "tl AUTO [TimeKeeper.GetCurrentDate.GetString] mode=[THIS.GetCountry.MakeScope.Var('tl_au_md').GetValue|0] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] why=[THIS.GetCountry.MakeScope.Var('tl_au_why').GetValue|0] pick=[THIS.GetCountry.MakeScope.Var('tl_au_pg').GetValue|0] from=[THIS.GetCountry.MakeScope.Var('tl_au_pf').GetValue|0] to=[THIS.GetCountry.MakeScope.Var('tl_au_pt').GetValue|0] net=[THIS.GetCountry.MakeScope.Var('tl_au_pn').GetValue|2] tre=[THIS.GetCountry.MakeScope.Var('tl_au_pa').GetValue|2] best=[THIS.GetCountry.MakeScope.Var('tl_au_bg').GetValue|0] n1=[THIS.GetCountry.MakeScope.Var('tl_au_n1').GetValue|0] nlock=[THIS.GetCountry.MakeScope.Var('tl_au_nl').GetValue|0] nhold=[THIS.GetCountry.MakeScope.Var('tl_au_nh').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tl_au_open').GetValue|0] pause=[THIS.GetCountry.MakeScope.Var('tl_au_pause').GetValue|0] mat=[THIS.GetCountry.MakeScope.Var('tl_au_mat').GetValue|2] ks=[THIS.GetCountry.MakeScope.Var('tl_au_ks').GetValue|0] anet=[THIS.GetCountry.MakeScope.Var('tl_au_net').GetValue|2] na=[THIS.GetCountry.MakeScope.Var('tl_au_na').GetValue|0] rv=4"
+		debug_log = "tl AUTO [TimeKeeper.GetCurrentDate.GetString] mode=[THIS.GetCountry.MakeScope.Var('tl_au_md').GetValue|0] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] why=[THIS.GetCountry.MakeScope.Var('tl_au_why').GetValue|0] pick=[THIS.GetCountry.MakeScope.Var('tl_au_pg').GetValue|0] from=[THIS.GetCountry.MakeScope.Var('tl_au_pf').GetValue|0] to=[THIS.GetCountry.MakeScope.Var('tl_au_pt').GetValue|0] net=[THIS.GetCountry.MakeScope.Var('tl_au_pn').GetValue|2] tre=[THIS.GetCountry.MakeScope.Var('tl_au_pa').GetValue|2] best=[THIS.GetCountry.MakeScope.Var('tl_au_bg').GetValue|0] n1=[THIS.GetCountry.MakeScope.Var('tl_au_n1').GetValue|0] nlock=[THIS.GetCountry.MakeScope.Var('tl_au_nl').GetValue|0] nhold=[THIS.GetCountry.MakeScope.Var('tl_au_nh').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tl_au_open').GetValue|0] pause=[THIS.GetCountry.MakeScope.Var('tl_au_pause').GetValue|0] mat=[THIS.GetCountry.MakeScope.Var('tl_au_mat').GetValue|2] ks=[THIS.GetCountry.MakeScope.Var('tl_au_ks').GetValue|0] anet=[THIS.GetCountry.MakeScope.Var('tl_au_net').GetValue|2] na=[THIS.GetCountry.MakeScope.Var('tl_au_na').GetValue|0] rv=5"
 	}
 }
 

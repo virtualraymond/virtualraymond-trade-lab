@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.4 11:30"
+BUILD = "S3 3.14.5 12:00"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -828,7 +828,11 @@ def _begin(w):
     w.c()
 
 def _bridge_good(w):
-    w.l(sv("tl_mkt_np", "scope:np"))   # S3 3.13.2 (review H11): countries in the market (one global; the card adds "(whole market)" above 1)
+    w.l(sv("tl_mkt_np", "scope:np"))
+    w.o("if")   # S3 3.14.5: log once per scan (on the first good): countries in the market as the game counts them (the grey whole-market line shows above 1)
+    w.l("limit = { scope:g = g:%s }" % ALL[0])
+    w.l('debug_log = "tl MKTNP %s np=%s"' % (D, V("tl_mkt_np", "|0")))
+    w.c()
     for g in ALL:
         P = "tl_%s_" % g
         w.o("if")
@@ -2504,6 +2508,7 @@ CARD_WORDS = dict(
     lo_exp="#grey If exports get pushed out by other trade: Net about#!",   # exports have no cards yet (paused); kept so the wording is fixed
     lo_wk="#grey a week#!",   # Net under a tenth of one of its three parts
     # the 2 x 2 grid
+    g_whole="#grey Buyers and producers are for the whole market, including other countries.#!",   # S3 3.14.5 (review H11)
     g_tre="Treasury", g_buy="Buyers", g_pro="Producers", g_net="Net", g_week=" a week",
     # hover of a card
     tt_wtrap="Treasury gains for a while, but your industry loses more.",
@@ -3205,12 +3210,11 @@ def _gcell(w, label, x, est, suffix="", even=None, wm=False):
     cells = ((p, big), (n, small), (z, AND(NOT(big), NOT(small))))
     if even:   # S3 3.5.1: "about even" replaces the number
         cells = tuple((t, AND(c, NOT(even))) for t, c in cells) + ((CWD["g_even"], even),)
-    # S3 3.14.3: "(whole market)" is a second textbox under its own visibility. 3.13.2 put a Select_CString into raw_text,
-    # which the game does not render: Buyers and Producers disappeared from every card.
+    # S3 3.14.5: fixed cell width, shrink to 12 then elide, so a cell never runs into its neighbour. "(whole market)" is no longer
+    # in the cells (3.13.2 / 3.14.3: it overflowed); _grid adds one grey line under the grid instead.
     for txt, c in cells:
-        for vc, sfx in (((AND(c, _multi_mkt()), WHOLE_MKT), (AND(c, NOT(_multi_mkt())), "")) if wm else ((c, ""),)):
-            o += ["\t\t\t\ttextbox = {", "\t\t\t\t\tvisible = \"[%s]\"" % vc, "\t\t\t\t\tsize = { 100% 100% }", "\t\t\t\t\talign = left|nobaseline",
-                  "\t\t\t\t\tfontsize = 19", "\t\t\t\t\traw_text = \"%s %s%s%s\"" % (label, txt, suffix, sfx), "\t\t\t\t}"]
+        o += ["\t\t\t\ttextbox = {", "\t\t\t\t\tvisible = \"[%s]\"" % c, "\t\t\t\t\tsize = { 100% 100% }", "\t\t\t\t\talign = left|nobaseline",
+              "\t\t\t\t\tfontsize = 19", "\t\t\t\t\tfontsize_min = 12", "\t\t\t\t\telide = right", "\t\t\t\t\traw_text = \"%s %s%s\"" % (label, txt, suffix), "\t\t\t\t}"]
     return o + ["\t\t\t}"]
 def _ltx(a, b): return "LessThan_CFixedPoint(%s, %s)" % (a, b)
 def _grid(P, est):
@@ -3224,7 +3228,8 @@ def _grid(P, est):
         return OR(AND(_ltx(_w10, x), _ltx(nx, _w10)), AND(_ltx(_w10, nx), _ltx(x, _w10)))
     even = OR(_under(St), OR(_under(buy), _under(prod)))
     return (["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_tre"], St, est) + _gcell(GW2, CWD["g_buy"], buy, est, wm=True) + ["\t\t}"]
-            + ["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_pro"], prod, est, wm=True) + _gcell(GW2, CWD["g_net"], Wn, est, CWD["g_week"], even) + ["\t\t}"])
+            + ["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_pro"], prod, est, wm=True) + _gcell(GW2, CWD["g_net"], Wn, est, CWD["g_week"], even) + ["\t\t}"]
+            + tb(CWD["g_whole"], _multi_mkt(), fs=16))   # S3 3.14.5: one grey line, only when the market has more than one country
 def _lo_lines(P):
     """S3 3.14.2: grey line under the Net row: the card's Net if the lots get pushed out by other trade (tl_<g>_vwl, only set on a row 6 card whose low end the
     replacement rule lowered). Three copies (up / down / zero, like the grid cells); the number is the same coloured signed money as the card's Net."""
@@ -3370,9 +3375,9 @@ _s_set += chip(300, 5, "[%s]" % SEL(RAISE_ON, Q("Suggest raising tariffs: on"), 
                "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=34, fs=18)
 _s_set += chip(300, 6, "[%s]" % SEL(EXP_OFF, Q("Advice on exports: off"), Q("Advice on exports: on")),
                "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=34, fs=18)
-_s_set += tb("Automatic changes: [%s]" % SEL(AUTO_LIVE, Q("On (at most one a week, including experiments). Press Off to stop."),
+_s_set += tb("Automatic changes: [%s]" % SEL(AUTO_LIVE, Q("On (at most one a week, including experiments). Only you can switch it off or to rehearsal."),
                                              SEL(AUTO_REH, Q("Rehearsal (shows what it would do, changes nothing)"), Q("Off"))), ind="\t")   # S3 3.8.0 / 3.11.0
-_s_set += tb("#N Automatic changes switched to rehearsal for 13 weeks: changes so far are losing money#!", isset("tl_au_killed"), ind="\t")
+# S3 3.14.5: no kill-switch notice (the kill switch no longer changes the mode)
 _s_set += ["\tflowcontainer = {", "\t\tspacing = 3"]
 _s_set += chip(110, 7, "Off", "Trade Lab makes no automatic changes. Changes already made stay and keep being checked. Applies at the next weekly check.", AND(NOT(AUTO_REH), NOT(AUTO_LIVE)), h=34, fs=18)
 _s_set += chip(150, 8, "Rehearsal", "Each week Trade Lab picks the one change it would make on its own and shows it on the Your changes tab. It changes nothing. Applies at the next weekly check.", AUTO_REH, h=34, fs=18)
@@ -5370,7 +5375,7 @@ def gen_auto():
     w.c()
     w.c()
     w.o("if")
-    w.l("limit = { has_variable = tl_au_kret var:tl_wk >= var:tl_au_kret }")
+    w.l("limit = { has_variable = tl_au_kret }")   # S3 3.14.5 (Raymond: "switching to rehearsal should only be done by me ever"): a kill-switch rehearsal ends at once
     w.l("remove_variable = tl_au_kret")
     w.o("if")
     w.l("limit = { has_variable = tl_au_killed }")
@@ -5379,7 +5384,7 @@ def gen_auto():
     w.o("if")
     w.l("limit = { var:tl_set >= 16 var:tl_set < 32 }")
     w.l(cv("tl_set", 32))
-    w.l('debug_log = "tl AUTOBACK %s live again after %d weeks in rehearsal set=%s"' % (D, AU_BACK_WK, V("tl_set", "|0")))
+    w.l('debug_log = "tl AUTOBACK %s live again: the kill switch no longer changes the mode set=%s"' % (D, V("tl_set", "|0")))
     w.c()
     w.c()
     w.l("set_variable = { name = tl_au_md value = { value = var:tl_set divide = 16 floor = yes modulo = 4 } }")
@@ -5560,19 +5565,10 @@ def gen_auto():
     w.c()
     w.o("if")
     w.l("limit = { var:tl_au_ks >= 2 }")
-    w.o("if")
-    w.l("limit = { var:tl_au_md >= 2 }")
-    w.l("change_variable = { name = tl_set subtract = { value = var:tl_au_md subtract = 1 multiply = 16 } }")
-    w.l(sv("tl_au_md", 1))
-    w.l(sv("tl_au_killed", 1))
-    w.l("set_variable = { name = tl_au_kret value = { value = var:tl_wk add = %d } }" % AU_BACK_WK)
+    # S3 3.14.5 (Raymond 2026-12-05: "switching to rehearsal should only be done by me ever. I don't care if it's losing money. we need that to collect data"):
+    # the kill switch never changes the mode; it only logs that it would have fired
     w.l(sv("tl_au_ks", 0))
-    w.l('debug_log = "tl AUTOKILL %s live: switched to rehearsal until wk=%s (net=%s limit=%s open=%s)"' % (
-        D, V("tl_au_kret", "|0"), V("tl_au_net", "|2"), V("tl_au_t", "|2"), V("tl_au_na", "|0")))
-    w.c()
-    w.o("else")
-    w.l('debug_log = "tl AUTOKILL %s not live: would switch off (net=%s limit=%s)"' % (D, V("tl_au_net", "|2"), V("tl_au_t", "|2")))
-    w.c()
+    w.l('debug_log = "tl AUTOKILL %s would_fire=1 mode=%s sum=%s limit=%s open=%s"' % (D, V("tl_au_md", "|0"), V("tl_au_net", "|2"), V("tl_au_t", "|2"), V("tl_au_na", "|0")))
     w.c()
     # decide
     w.l(sv("tl_au_bg", "var:tl_au_pg"))   # best surviving candidate before the caps (log / checker)
@@ -5630,7 +5626,7 @@ def gen_auto():
     w.l("limit = { var:tl_au_why > 0 }")
     w.l(sv("tl_au_pg", 0))
     w.c()
-    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=4"' % (
+    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=5"' % (
         D, V("tl_au_md", "|0"), V("tl_scan_run", "|0"), V("tl_wk", "|0"), V("tl_au_why", "|0"), V("tl_au_pg", "|0"), V("tl_au_pf", "|0"), V("tl_au_pt", "|0"),
         V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_au_bg", "|0"), V("tl_au_n1", "|0"), V("tl_au_nl", "|0"), V("tl_au_nh", "|0"),
         V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0")))

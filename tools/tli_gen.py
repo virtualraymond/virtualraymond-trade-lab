@@ -1752,12 +1752,12 @@ def pred_block(P):
     LOC[P + "at_c"] = "%s a week" % money_in(P + "at_m", P + "at")
     LOC[P + "pw_c"] = "%s%s a week, settled" % (tilde(P), money_in(P + "pw_m", P + "pw"))
     LOC[P + "an_c"] = "%s a week" % money_in(P + "an_m", P + "an")
-    LOC[P + "py_c"] = "%s[%s|0+] heading (about half by week 13)" % (tilde(P), JV(P + "py"))
+    LOC[P + "py_c"] = "%s[%s|0+] (heading)" % (tilde(P), JV(P + "py"))   # S3 3.14.5: shorter (overlapped the real column)
     LOC[P + "ry_c"] = "[Subtract_CFixedPoint(%s, %s)|0+] in [%s|0] weeks" % (JV(P + "imp"), JV(P + "i0"), JV(P + "wk"))
     LOC[P + "np"] = "[SelectLocalization(%s, 'tli_np_exp', SelectLocalization(%s, 'tli_np_other', 'tli_np_none'))]" % (
         EQ(P + "d", 1), EQ(P + "pk", 3))
     def row(a, b, c):
-        return "flowcontainer = {\n" + "\n".join(ind(cell(x, wd)) for x, wd in zip((a, b, c), PW)) + "\n}"
+        return "flowcontainer = {\n" + "\n".join(ind(cell(x, wd, fit=True)) for x, wd in zip((a, b, c), PW)) + "\n}"   # S3 3.14.5: fixed widths, shrink, never overlap
     table = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % HASPRED(P) +
              "\n".join(ind(r) for r in (row("tli_empty", P + "ph", "tli_real"), row("tli_row_tre", P + "pt_c", P + "at_c"),
                                          row("tli_row_net", P + "pw_c", P + "an_c"), row("tli_row_imp", P + "py_c", P + "ry_c"))) + "\n}")
@@ -1910,7 +1910,8 @@ LOC["tli_sc_y"] = "Your own calls: [%s|0] · [%s|0+] #grey (other level than adv
 LOC["tli_sc_f"] = "#grey Finished: Trade Lab's calls [%s|0] good, [%s|0] cost money · yours [%s|0] good, [%s|0] cost money#!" % (
     JV("tli_sct_g"), JV("tli_sct_b"), JV("tli_scy_g"), JV("tli_scy_b"))
 LOC["tli_sc_d"] = "Your other-level calls vs what Trade Lab advised then: [%s|0+] a week #grey (estimate, [%s|0] changes)#!" % (JV("tli_sc_dv"), JV("tli_sc_dn"))
-LOC["tli_sc_m"] = "Advice left unused: about [%s|0+] #grey (estimate: auto held back [%s|0+], nobody acted [%s|0+])#!" % (
+# S3 3.14.5: money format, and say what it is: a running total, each week a Go card sat unused adds one week of its Net
+LOC["tli_sc_m"] = "Advice left unused: about @money![%s|D] in total since tracking began #grey (each unused week of a card adds one week of its Net: auto held back @money![%s|D], nobody acted @money![%s|D])#!" % (
     JV("tli_ms_t"), JV("tli_ms_h"), JV("tli_ms_n"))
 LOC["tli_sc_p1"] = "#grey Trade Lab's predictions delivered [%s|0]%% so far ([%s|0] checks)#!" % (JV("tli_sc_pct"), JV("tli_scf_pn"))
 LOC["tli_sc_p0"] = "#grey Trade Lab's predictions: not enough finished checks yet ([%s|0] of 3)#!" % JV("tli_scf_pn")
