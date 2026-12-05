@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Trade Lab analyzer (pure stdlib), adapted from tl_probe_analyze.py.
 Usage: python tl_analyze.py [logs_dir]
-Reads debug*.log and error*.log, extracts ` tl ` lines (WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC), de-duplicates identical lines and prints:
+Reads debug*.log and error*.log, extracts ` tl ` lines (WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANTOT2 SCANSTALE SCANREARM REC SPLIT HUBS HUB DES), de-duplicates identical lines and prints:
 weeks seen (dates + build), boot lines, LVL changes, per-good ROW table of the last week, ERR counts, and EVERY error*.log line that
 mentions tl_, trade_lab or one of our file names. Exit code 1 if any error.log line matched (except the benign "set but is never used" variable warnings, which are only counted)."""
 import glob, os, re, sys, collections
 
 DEFAULT_LOGS = r"C:\Users\virtu.RAYMONDPC\OneDrive\Documents\Paradox Interactive\Victoria 3\logs"
-TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC GROW GSTART PIN UNPIN MKT-OWNER-CHANGED SELFBEGIN SELFEND SELFNUM SELFGV SELF".split()
+TAGS = "WEEK LVL ROW ERR BOOT SCAN SCANBEGIN SCANROW SCANTOT SCANSTALE SCANREARM REC GROW GSTART PIN UNPIN MKT-OWNER-CHANGED SELFBEGIN SELFEND SELFNUM SELFGV SELF SCANTOT2 SPLIT HUBS HUB DES".split()
 GAME_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 BENIGN_RE = re.compile(r"is set but is never used|is used but is never set|used but never set|set but never used|is never set|is never used")
 
@@ -244,6 +244,37 @@ def g_report(by, rows):
     for f in flags:
         print("   FLAG", f)
 
+def des_report(by):
+    """S2 step 2: hub table, construction split, and DES calibration lines (price = world x (1 + advantage) first-hour check)"""
+    print("\n== Hubs / split / DES (S2 2.2) ==")
+    for t in ("HUBS", "SCANTOT2", "SPLIT"):
+        if by[t]:
+            print("  last %-8s %s" % (t, by[t][-1][:220]))
+    hubs = by["HUB"]
+    if hubs:
+        lastd = max(dkey(l.split()[2]) for l in hubs)
+        for l in sorted((l for l in hubs if dkey(l.split()[2]) == lastd), key=lambda l: int(l.split()[3])):
+            print("  HUB  ", l[:160])
+    des = by["DES"]
+    print("  DES lines: %d" % len(des))
+    if not des:
+        return
+    lastd = max(dkey(l.split()[2]) for l in des)
+    chk = []
+    for l in des:
+        p = l.split()
+        if dkey(p[2]) != lastd:
+            continue
+        d = kvf(l)
+        pk = d.get("pin") if p[4] == "i" else d.get("pout")
+        if pk is not None and d.get("pw") and d.get("adv") is not None:
+            chk.append((p[3], p[4], pk, d["pw"], d["adv"], pk / d["pw"] - 1.0))
+    print("  price vs world (last DES week %s): price/pw - 1 against the advantage value" % "-".join(map(str, lastd)))
+    for g, di, pk, pw, adv, rel in sorted(chk)[:40]:
+        print("   %-12s %s price=%9.3f pw=%9.3f adv=%8.4f price/pw-1=%8.4f" % (g, di, pk, pw, adv, rel))
+    for l in des[-3:]:
+        print("  ", l[:300])
+
 def main(logs):
     lfiles = files_by_mtime(logs, ["tl_capture.log", "debug*.log"])  # capture survives log rotation; identical lines de-duplicated
     efiles = files_by_mtime(logs, ["error*.log"])
@@ -294,6 +325,7 @@ def main(logs):
 
     scan_report(by, rows)
     g_report(by, rows)
+    des_report(by)
 
     print("\n== ERR counts ==")
     cnt = collections.Counter(re.sub(r"^tl ERR \S+ ", "", l)[:60] for l in by["ERR"])

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.1.1 15:43"
+BUILD = "S2 2.2 16:03"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -62,6 +62,19 @@ for _l in gread("common/goods/00_goods.txt").splitlines():
     if _m and _cur and _cur not in PRICE:
         PRICE[_cur] = _m.group(1)
 assert all(g in PRICE for g in ALL)
+
+# traded quantity per good (GAME common/goods/00_goods.txt `traded_quantity`); goods without it (not tradeable) -> 0
+TQ = {}
+_cur = None
+for _l in gread("common/goods/00_goods.txt").splitlines():
+    _m = re.match(r"^([a-z_]+) = \{", _l)
+    if _m:
+        _cur = _m.group(1)
+    _m = re.match(r"^\s*traded_quantity = ([0-9.]+)", _l)
+    if _m and _cur and _cur not in TQ:
+        TQ[_cur] = _m.group(1)
+for _g in ALL:
+    TQ.setdefault(_g, "0")
 
 def V(name, fmt="|2"):
     """loc-style variable read usable in debug_log (probe-proven)."""
@@ -410,13 +423,21 @@ def good_block(w, g):
     """per-good sampling; returns (names set for every sampled good, names set only if watched)"""
     P = "tl_%s_" % g
     common = [P + "imp", P + "exp", P + "pd"]
-    watched = [P + x for x in ("bo", "so", "cons", "prod", "sh", "rn", "ir", "er", "imp_m", "pd_m")]
+    watched = [P + x for x in ("bo", "so", "cons", "prod", "sh", "rn", "ir", "er", "imp_m", "pd_m", "expp")]
     for k in ("imp", "pd"):  # export rings/mean dropped in step 3 (variable budget)
         watched += ring_names(g, k)
     w.l("# ---- %s" % g)
     w.o("if")
     w.l("limit = { scope:tl_m = { exists = mg:%s } }" % g)
     w.l("scope:tl_m = { mg:%s = { save_scope_as = tl_mg } }" % g)
+    # S2 2.2: previous week's export volume (kept as tl_<g>_expp for watched goods only, for the DES dvol field)
+    w.o("if")
+    w.l("limit = { has_variable = %sexp }" % P)
+    w.l(sv("tl_xp_prev", "var:%sexp" % P))
+    w.c()
+    w.o("else")
+    w.l(sv("tl_xp_prev", -1))
+    w.c()
     w.l(sv(P + "imp", "tl_v_imports"))
     w.l(sv(P + "exp", "tl_v_exports"))
     w.l(sv(P + "pd", "tl_v_pricier"))
@@ -431,6 +452,14 @@ def good_block(w, g):
     w.l("add_to_global_variable_list = { name = tl_watch target = g:%s }" % g)
     w.l("add_to_variable_list = { name = tl_watch_p target = g:%s }" % g)
     w.l(cv("tl_wn", 1))
+    w.o("if")
+    w.l("limit = { var:tl_xp_prev >= 0 }")
+    w.l(sv(P + "expp", "var:tl_xp_prev"))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { has_variable = %sexpp }" % P)
+    w.l("remove_variable = %sexpp" % P)
+    w.c()
     for nm, val in (("bo", "tl_v_buy_orders"), ("so", "tl_v_sell_orders"), ("cons", "tl_v_consumption"),
                     ("prod", "tl_v_production"), ("sh", "tl_v_shortage_ratio")):
         w.l(sv(P + nm, val))
@@ -552,6 +581,10 @@ def good_block(w, g):
     w.l("limit = { has_variable = %srn }" % P)
     w.l(sv(P + "rn", 0))
     w.c()
+    w.o("if")
+    w.l("limit = { has_variable = %sexpp }" % P)
+    w.l("remove_variable = %sexpp" % P)
+    w.c()
     w.c()
     w.c()  # if exists mg
     w.o("else")
@@ -653,11 +686,16 @@ def _begin(w):
     for v in ("tl_rec1", "tl_rec2", "tl_rec3") + tuple("tl_rec3_" + n for n in REC3_NAMES):
         w.l(sv(v, 0))
     for g in ALL:  # G accumulators: removed (not zeroed) to save variable slots
-        for a in ("ga", "ca", "sa"):
+        for a in ("ga", "ca", "sa") + HUBVARS:
             w.o("if")
             w.l("limit = { has_variable = tl_%s_%s }" % (g, a))
             w.l("remove_variable = tl_%s_%s" % (g, a))
             w.c()
+    w.l(sv("tl_hub_nh", 0))
+    w.o("if")
+    w.l("limit = { has_variable = tl_scan_hubs }")
+    w.l("remove_variable = tl_scan_hubs")
+    w.c()
     w.c()
     # G widgets are gated on tl_scan_go, so every tl_g_add runs after this reset (race-free by construction)
     w.l(sv("tl_scan_go", "var:tl_scan_run"))
@@ -673,13 +711,14 @@ def _bridge_good(w):
         w.l(sv(P + "mp", "scope:mp"))
         w.l(sv(P + "tx", "scope:tx"))
         w.l(sv(P + "bsh", "scope:bsh"))
+        w.l(sv(P + "pw", "scope:pw"))
         for nm, pre in (("vi", "v"), ("ve", "e")):
             w.l(sv(P + nm, "scope:%s0" % pre))
             for i in range(1, 7):
                 w.l("change_variable = { name = %s%s add = { value = scope:%s%d multiply = %d } }" % (P, nm, pre, i, 2 ** i))
-        w.l('debug_log = "tl SCANROW %s %s mp=%s bim=[SCOPE.GetValue(\'bim\')|3] bex=[SCOPE.GetValue(\'bex\')|3] tx=%s bsh=%s bir=%s ber=%s vi=%s ve=%s"' % (
+        w.l('debug_log = "tl SCANROW %s %s mp=%s bim=[SCOPE.GetValue(\'bim\')|3] bex=[SCOPE.GetValue(\'bex\')|3] tx=%s bsh=%s bir=%s ber=%s vi=%s ve=%s pw=%s"' % (
             D, g, V(P + "mp", "|3"), V(P + "tx", "|3"), V(P + "bsh", "|3"), V(P + "bir", "|4"), V(P + "ber", "|4"),
-            V(P + "vi", "|0"), V(P + "ve", "|0")))
+            V(P + "vi", "|0"), V(P + "ve", "|0"), V(P + "pw", "|3")))
         w.c()
 
 def _srates(w):
@@ -698,7 +737,7 @@ def _totals(w):
     w.l(sv("tl_bt_gov", "scope:gov"))
     w.l(sv("tl_bt_mil", "scope:mil"))
     w.l(sv("tl_bt_con", "scope:con"))
-    w.l("# tl_bt_gcon omitted: GetGovernmentConstructionGoodsExpenses has no hit in game gui/localization (only GetConstructionGoodsExpenses)")
+    w.l("# government/private construction split and weekly income are bridged by tl_bridge_tot2 (separate scripted GUI, so a bad accessor cannot break these totals)")
     w.l('debug_log = "tl SCANTOT %s cap=%s capu=%s gov=%s mil=%s gcon=na con=%s"' % (
         D, V("tl_cap", "|0"), V("tl_capu", "|0"), V("tl_bt_gov", "|2"), V("tl_bt_mil", "|2"), V("tl_bt_con", "|2")))
 
@@ -909,6 +948,27 @@ def _publish(w):
     w.l(sv("tl_share", 1))
     w.c()
     w.c()
+    # S2 2.2: government share of construction goods expenses from the vanilla split (gov / (gov + private)); the old estimate is kept in the log
+    w.l(sv("tl_share_old", "var:tl_share"))
+    w.l(sv("tl_share_raw_old", "var:tl_share_raw"))
+    w.l(sv("tl_split_ok", 0))
+    w.l(sv("tl_gshare", 0))
+    w.l(sv("tl_gtot", 0))
+    w.o("if")
+    w.l("limit = { has_variable = tl_bt_gcon has_variable = tl_bt_pcon }")
+    w.l(cv("tl_gtot", "var:tl_bt_gcon"))
+    w.l(cv("tl_gtot", "var:tl_bt_pcon"))
+    w.o("if")
+    w.l("limit = { var:tl_gtot > 0 }")
+    w.l("change_variable = { name = tl_gshare add = { value = var:tl_bt_gcon divide = var:tl_gtot } }")
+    w.l(sv("tl_split_ok", 1))
+    w.l(sv("tl_share", "var:tl_gshare"))
+    w.l(sv("tl_share_raw", "var:tl_gshare"))
+    w.c()
+    w.c()
+    w.l('debug_log = "tl SPLIT %s gen=%s ok=%s gcon=%s pcon=%s gshare=%s share_old=%s share_raw_old=%s inc=%s"' % (
+        D, V("tl_scan_run", "|0"), V("tl_split_ok", "|0"), V("tl_bt_gcon", "|2"), V("tl_bt_pcon", "|2"), V("tl_gshare", "|4"),
+        V("tl_share_old", "|4"), V("tl_share_raw_old", "|4"), V("tl_inc", "|2")))
     w.l(sv("tl_scan_share", "var:tl_share"))
     # reconciliation ratios (-1 when the budget total is unavailable)
     w.l(sv("tl_r1", -1))
@@ -959,6 +1019,17 @@ def _publish(w):
         w.c()
         w.l(sv(P + "G", "var:tl_pg"))
         w.l(sv(P + "gso", "var:tl_ps"))
+        # S2 2.2: class sums kept for the advisor: G1 = class 1 (treasury-paid), Gc = construction sector raw (both per week, gstarts-normalised)
+        w.l(sv(P + "G1", 0))
+        w.o("if")
+        w.l("limit = { has_variable = %sga }" % P)
+        w.l("change_variable = { name = %sG1 add = { value = var:%sga divide = var:tl_scan_gstarts } }" % (P, P))
+        w.c()
+        w.l(sv(P + "Gc", 0))
+        w.o("if")
+        w.l("limit = { has_variable = %sca }" % P)
+        w.l("change_variable = { name = %sGc add = { value = var:%sca divide = var:tl_scan_gstarts } }" % (P, P))
+        w.c()
         # q rule (gso is shown separately and never affects G): q2 = G is gstarts-normalised treasury use only (no construction part),
         # or the construction share is known (0 < share_raw <= 1); q1 = construction part present and share_raw > 1 (clamped) or 0/unknown.
         # Stored per good as tl_<g>_gq (1 or 2) at publish so the scorecard badge survives the next scan's begin (which removes ga/ca/sa).
@@ -967,6 +1038,7 @@ def _publish(w):
         w.o("limit")
         w.l("has_variable = %sca" % P)
         w.l("var:%sca > 0" % P)
+        w.l("var:tl_split_ok = 0")
         w.o("OR")
         w.l("var:tl_share_raw <= 0")
         w.l("var:tl_share_raw > 1")
@@ -1000,6 +1072,11 @@ def _publish(w):
         w.l("limit = { has_variable = %sgq }" % P)
         w.l(sv(P + "gq", 0))
         w.c()
+        for _nm in ("G1", "Gc"):
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, _nm))
+            w.l(sv(P + _nm, 0))
+            w.c()
         w.c()
     w.c()
     w.o("else")
@@ -1014,10 +1091,12 @@ def _end(w):
     w.l("var:tl_scan_run = var:tl_scan_due")
     w.c()
     _publish(w)
-    w.o("if")
-    w.l("limit = { has_variable = tl_scan_go }")
-    w.l("remove_variable = tl_scan_go")
-    w.c()
+    w.l("tl_des_log = yes")
+    for _f in ("tl_scan_go", "tl_scan_hubs"):
+        w.o("if")
+        w.l("limit = { has_variable = %s }" % _f)
+        w.l("remove_variable = %s" % _f)
+        w.c()
     w.l(sv("tl_scan_done", "var:tl_scan_run"))
     w.l(sv("tl_scan_done_wk", "var:tl_wk"))
     w.l('debug_log = "tl SCAN %s gen=%s starts=%s items=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_starts", "|0"), V("tl_scan_items", "|0")))
@@ -1030,10 +1109,11 @@ def _end(w):
     w.l(sv("tl_scan_run", 0))
     w.c()
     w.l('debug_log = "tl SCANSTALE %s run=%s due=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_due", "|0")))
-    w.o("if")
-    w.l("limit = { has_variable = tl_scan_go }")
-    w.l("remove_variable = tl_scan_go")
-    w.c()
+    for _f in ("tl_scan_go", "tl_scan_hubs"):
+        w.o("if")
+        w.l("limit = { has_variable = %s }" % _f)
+        w.l("remove_variable = %s" % _f)
+        w.c()
     w.l("remove_variable = tl_scan_due")
     w.l(sv("tl_scan_rearm", 1))
     w.c()
@@ -1046,10 +1126,149 @@ def _rearm(w):
     w.l('debug_log = "tl SCANREARM %s gen=%s"' % (D, V("tl_scan_gen", "|0")))
     w.c()
 
+HUBN = 6   # hub states kept (largest trade capacity first; ties keep the earlier-seen state)
+HUBVARS = ("bpi", "bxi", "bpe", "bxe") + (() if PROD else ("bai", "bae"))   # per-good best-hub scratch/persist; bai/bae (advantage) only in the main build (DES log)
+
+def _tot2(w):
+    w.l(sv("tl_bt_gcon", "scope:gcon"))
+    w.l(sv("tl_bt_pcon", "scope:pcon"))
+    w.l(sv("tl_inc", "scope:inc"))
+    w.l('debug_log = "tl SCANTOT2 %s gcon=%s pcon=%s inc=%s"' % (D, V("tl_bt_gcon", "|2"), V("tl_bt_pcon", "|2"), V("tl_inc", "|2")))
+
+def _gate_open(w, extra=()):
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = tl_scan_go")
+    w.l("has_variable = tl_scan_due")
+    w.l("var:tl_scan_go = var:tl_scan_due")
+    for e in extra:
+        w.l(e)
+    w.c()
+
+def _hubs(w):
+    """phase 1 (one call per market state with trade capacity > 0): insertion into the hub table sorted by capacity, max HUBN.
+    in: scope:s (state), scope:c (capacity), scope:u (usage). Table: tl_hub<k>_cap / _capu / _st, count tl_hub_nh (reset by tl_scan_begin)."""
+    _gate_open(w, ("has_variable = tl_hub_nh",))
+    w.l(sv("tl_hs_c", "scope:c"))
+    w.l(sv("tl_hs_u", "scope:u"))
+    w.l(sv("tl_hs_dup", 0))
+    for k in range(1, HUBN + 1):
+        w.o("if")
+        w.l("limit = { var:tl_hub_nh >= %d }" % k)
+        w.o("if")
+        w.l("limit = { var:tl_hub%d_st = scope:s }" % k)
+        w.l(sv("tl_hs_dup", 1))
+        w.c()
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_hs_dup = 0 }")
+    w.l(sv("tl_hs_done", 0))
+    for k in range(1, HUBN + 1):
+        w.l(sv("tl_hs_here", 0))
+        w.o("if")
+        w.l("limit = { var:tl_hs_done = 0 }")
+        w.o("if")
+        w.l("limit = { var:tl_hub_nh < %d }" % k)
+        w.l(sv("tl_hs_here", 1))
+        w.c()
+        w.o("else")
+        w.o("if")
+        w.l("limit = { var:tl_hub%d_cap < var:tl_hs_c }" % k)
+        w.l(sv("tl_hs_here", 1))
+        w.c()
+        w.c()
+        w.c()
+        w.o("if")
+        w.l("limit = { var:tl_hs_here = 1 }")
+        for j in range(HUBN, k, -1):
+            w.o("if")
+            w.l("limit = { var:tl_hub_nh >= %d }" % (j - 1))
+            for f in ("cap", "capu", "st"):
+                w.l(sv("tl_hub%d_%s" % (j, f), "var:tl_hub%d_%s" % (j - 1, f)))
+            w.c()
+        w.l(sv("tl_hub%d_cap" % k, "var:tl_hs_c"))
+        w.l(sv("tl_hub%d_capu" % k, "var:tl_hs_u"))
+        w.l(sv("tl_hub%d_st" % k, "scope:s"))
+        w.l(sv("tl_hs_done", 1))
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_hs_done = 1 var:tl_hub_nh < %d }" % HUBN)
+    w.l(cv("tl_hub_nh", 1))
+    w.c()
+    w.c()
+    w.c()
+
+def _hubsdone(w):
+    """timer end of phase 1: the hub table is final -> phase 2 (per good x hub) and the scan close may start; logs one HUB line per slot"""
+    _gate_open(w)
+    w.l(sv("tl_scan_hubs", "var:tl_scan_due"))
+    w.l('debug_log = "tl HUBS %s gen=%s n=%s"' % (D, V("tl_scan_due", "|0"), V("tl_hub_nh", "|0")))
+    for k in range(1, HUBN + 1):
+        w.o("if")
+        w.l("limit = { var:tl_hub_nh >= %d }" % k)
+        w.l('debug_log = "tl HUB %s %d [THIS.GetCountry.MakeScope.Var(\'tl_hub%d_st\').GetState.GetStateRegion.GetNameNoFormatting] cap=%s capu=%s"' % (D, k, k, V("tl_hub%d_cap" % k, "|0"), V("tl_hub%d_capu" % k, "|0")))
+        w.c()
+    w.c()
+
+def _hubrow(w):
+    """phase 2 (one call per watched good x hub-candidate state): reduce to the best hub per direction.
+    imports: lowest import price (GetStateImportPrice); exports: highest export price. Rate terms are equal across hubs, so the best hub does not
+    depend on the candidate tariff/subvention level. in: scope:g, scope:s, scope:pi/pe (prices), scope:ai/ae (relative advantage)."""
+    _gate_open(w, ("has_variable = tl_scan_hubs", "has_variable = tl_hub_nh"))
+    w.l(sv("tl_hh", 0))
+    for k in range(1, HUBN + 1):
+        w.o("if")
+        w.l("limit = { var:tl_hub_nh >= %d }" % k)
+        w.o("if")
+        w.l("limit = { var:tl_hub%d_st = scope:s }" % k)
+        w.l(sv("tl_hh", k))
+        w.c()
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_hh > 0 }")
+    w.l(sv("tl_hp_i", "scope:pi"))
+    w.l(sv("tl_hp_e", "scope:pe"))
+    w.l(sv("tl_ha_i", "scope:ai"))
+    w.l(sv("tl_ha_e", "scope:ae"))
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.o("if")
+        w.l("limit = { scope:g = g:%s }" % g)
+        for d, hp, ha, cmp_, pv, xv, av in (("i", "tl_hp_i", "tl_ha_i", ">", "bpi", "bxi", "bai"), ("e", "tl_hp_e", "tl_ha_e", "<", "bpe", "bxe", "bae")):
+            w.o("if")
+            w.l("limit = { var:%s > 0 }" % hp)
+            w.l(sv("tl_hb", 0))
+            w.o("if")
+            w.l("limit = { NOT = { has_variable = %s%s } }" % (P, pv))
+            w.l(sv("tl_hb", 1))
+            w.c()
+            w.o("else")
+            w.o("if")
+            w.l("limit = { var:%s%s %s var:%s }" % (P, pv, cmp_, hp))
+            w.l(sv("tl_hb", 1))
+            w.c()
+            w.o("else_if")
+            w.l("limit = { var:%s%s = var:%s var:%s%s > var:tl_hh }" % (P, pv, hp, P, xv))
+            w.l(sv("tl_hb", 1))
+            w.c()
+            w.c()
+            w.o("if")
+            w.l("limit = { var:tl_hb = 1 }")
+            w.l(sv(P + pv, "var:%s" % hp))
+            w.l(sv(P + xv, "var:tl_hh"))
+            if not PROD:
+                w.l(sv(P + av, "var:%s" % ha))
+            w.c()
+            w.c()
+        w.c()
+    w.c()
+    w.c()
+
 s += "\n# ---- step 2 scanner ----\n"
 for _n, _f in (("tl_scan_begin", _begin), ("tl_bridge_good", _bridge_good), ("tl_bridge_srates", _srates),
                ("tl_bridge_totals", _totals), ("tl_scan_gstart", _gstart), ("tl_g_add", _g_add),
-               ("tl_scan_end", _end), ("tl_scan_rearm", _rearm)):
+               ("tl_scan_end", _end), ("tl_scan_rearm", _rearm),
+               ("tl_bridge_tot2", _tot2), ("tl_bridge_hubs", _hubs), ("tl_hubs_done", _hubsdone), ("tl_bridge_hub", _hubrow)):
     s += "\n" + sgui(_n, _f)
 s = s.replace("\n# ---- step 2 scanner ----\n", "\n# ---- step 2/3 scanner ----\n" + class_comment(), 1)
 # ---- step 5: click-intent hook (second onclick on the 14 vanilla tariff/subvention setters, probe P5-proven) ----
@@ -1061,7 +1280,7 @@ def _intent(w):
     w.l('debug_log = "tl INTENT %s [SCOPE.sGoods(\'g\').GetName] dir=%s lvl=%s wk=%s"' % (
         D, V("tl_int_dir", "|0"), V("tl_int_lvl", "|0"), V("tl_wk", "|0")))
 s += "\n" + sgui("tl_intent", _intent)
-SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm", "tl_intent"]
+SGUI_NAMES = ["tl_scan_begin", "tl_bridge_good", "tl_bridge_srates", "tl_bridge_totals", "tl_scan_gstart", "tl_g_add", "tl_scan_end", "tl_scan_rearm", "tl_intent", "tl_bridge_tot2", "tl_bridge_hubs", "tl_hubs_done", "tl_bridge_hub"]
 
 # ---------------- Stage 2 step 1: in-game self-test (MAIN build only; the prod build never contains it) ----------------
 def gen_selftest():
@@ -1238,6 +1457,7 @@ bridge_call = _ex("tl_bridge_good", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('bex', MakeScopeValue(Goods.GetMarketExports))"
     ".AddScope('tx', MakeScopeValue(Goods.GetMarketTariffsSubventionsBalance))"
     ".AddScope('bsh', MakeScopeValue(Goods.GetShortageRatioInMarket))"
+    ".AddScope('pw', MakeScopeValue(Goods.GetWorldMarketBasePrice))"
     + _valid_scopes("v", "Import") + _valid_scopes("e", "Export") + ".End")
 srates_call = _ex("tl_bridge_srates", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('sit', MakeScopeValue(Goods.GetStateImportTariffRate))"
@@ -1251,11 +1471,25 @@ totals_call = _ex("tl_bridge_totals", _ROOT +
     ".AddScope('mil', MakeScopeValue(GetPlayer.GetMilitaryGoodsExpenses))"
     ".AddScope('con', MakeScopeValue(GetPlayer.GetConstructionGoodsExpenses)).End")
 GO = "GetPlayer.MakeScope.Var('tl_scan_go').IsSet"
+HUBS = "GetPlayer.MakeScope.Var('tl_scan_hubs').IsSet"
+tot2_call = _ex("tl_bridge_tot2", _ROOT +
+    ".AddScope('gcon', MakeScopeValue(GetPlayer.GetGovernmentConstructionGoodsExpenses))"
+    ".AddScope('pcon', MakeScopeValue(GetPlayer.GetPrivateConstructionGoodsExpenses))"
+    ".AddScope('inc', MakeScopeValue(GetPlayer.PredictWeeklyIncome)).End")
+hubs_call = _ex("tl_bridge_hubs", _ROOT + ".AddScope('s', State.MakeScope)"
+    ".AddScope('c', MakeScopeValue(IntToFixedPoint(State.GetTradeCapacity)))"
+    ".AddScope('u', MakeScopeValue(IntToFixedPoint(State.GetTradeCapacityUsage))).End")
+hubsdone_call = _ex("tl_hubs_done", _ROOT + ".End")
+hubrow_call = _ex("tl_bridge_hub", _ROOT + ".AddScope('g', Goods.MakeScope).AddScope('s', State.MakeScope)"
+    ".AddScope('pi', MakeScopeValue(Goods.GetStateImportPrice))"
+    ".AddScope('pe', MakeScopeValue(Goods.GetStateExportPrice))"
+    ".AddScope('ai', MakeScopeValue(Goods.GetStateRelativeImportAdvantage))"
+    ".AddScope('ae', MakeScopeValue(Goods.GetStateRelativeExportAdvantage)).End")
 gstart_call = _ex("tl_scan_gstart", _ROOT + ".End")
 gadd_call = _ex("tl_g_add", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self)))"
     ".AddScope('b', Building.MakeScope).End")
-HUD_CALLS = [begin_call, end_call, rearm_call, bridge_call, srates_call, totals_call, gstart_call, gadd_call]
+HUD_CALLS = [begin_call, end_call, rearm_call, bridge_call, srates_call, totals_call, gstart_call, gadd_call, tot2_call, hubs_call, hubsdone_call, hubrow_call]
 workers += f"""
 		# ---- scanner (step 2): begin + totals + per-watched-good bridge while tl_scan_due is set ----
 		# Global-list GUI accessor: none in game gui (grep GetGlobalList/GlobalVariable = 0 hits), so tl_week mirrors the watchlist
@@ -1280,6 +1514,15 @@ workers += f"""
 							name = tl_scan_tot_a
 							trigger_on_create = yes
 							on_start = "{totals_call}"
+						}}
+					}}
+					widget = {{
+						size = {{ 1 1 }}
+						alpha = 0
+						state = {{
+							name = tl_scan_tot2_a
+							trigger_on_create = yes
+							on_start = "{tot2_call}"
 						}}
 					}}
 					flowcontainer = {{
@@ -1353,9 +1596,9 @@ workers += f"""
 			}}
 		}}
 
-		# ---- scan close: 0.1 s after tl_scan_go appears, gated like the G scanner (SCSAB zwfit_scan_close pattern) ----
+		# ---- scan close: 0.15 s after the hub phase flag tl_scan_hubs appears (0.05 s after tl_scan_go), gated like the G scanner (SCSAB zwfit_scan_close pattern) ----
 		flowcontainer = {{
-			datamodel = "{_sel("And(" + SCAN + ", " + GO + ")")}"
+			datamodel = "{_sel("And(And(" + SCAN + ", " + GO + "), " + HUBS + ")")}"
 			item = {{
 				widget = {{
 					size = {{ 1 1 }}
@@ -1363,7 +1606,7 @@ workers += f"""
 					state = {{
 						name = tl_scan_close
 						trigger_on_create = yes
-						duration = 0.1
+						duration = 0.15
 						on_finish = "{end_call}"
 					}}
 				}}
@@ -1386,6 +1629,100 @@ workers += f"""
 			}}
 		}}
 """
+_capsel = _sel("GreaterThan_int32(State.GetTradeCapacity, '(int32)0')")
+workers += """
+		# ---- hub phase 1 (S2 2.2): market states with trade capacity > 0 -> sorted hub table; a timer then raises tl_scan_hubs ----
+		# Market.AccessMarketStates: gui/market_states_panel.gui:112; AccessPlayer.AccessFirstMarket: gui/budget_panel.gui:296, country_panel.gui:105 (datacontext);
+		# State.GetTradeCapacity with GreaterThan_int32: gui/building_details_panel.gui:643, custom_tooltip.gui:6735.
+		flowcontainer = {
+			datamodel = "%(go)s"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_hubs_t
+						trigger_on_create = yes
+						duration = 0.05
+						on_finish = "%(done)s"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "%(go)s"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					datacontext = "[AccessPlayer.AccessFirstMarket]"
+					flowcontainer = {
+						datamodel = "[Market.AccessMarketStates]"
+						item = {
+							flowcontainer = {
+								datamodel = "%(cap)s"
+								item = {
+									widget = {
+										size = { 1 1 }
+										alpha = 0
+										state = {
+											name = tl_hubs_a
+											trigger_on_create = yes
+											on_start = "%(hubs)s"
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# ---- hub phase 2 (S2 2.2): per watched good x hub-candidate state, after the hub table is final (tl_scan_hubs) ----
+		# Goods.WithStateContext(State.Self): gui/map_markers.gui:5694 (StateMarker.GetGoods.WithStateContext( State.Self )).
+		flowcontainer = {
+			datamodel = "%(ph2)s"
+			item = {
+				flowcontainer = {
+					datamodel = "[GetPlayer.MakeScope.GetList('tl_watch_p')]"
+					item = {
+						widget = {
+							size = { 1 1 }
+							alpha = 0
+							datacontext = "[Scope.GetGoods.WithMarketContext(GetPlayer.GetMarket.Self)]"
+							widget = {
+								size = { 1 1 }
+								alpha = 0
+								datacontext = "[AccessPlayer.AccessFirstMarket]"
+								flowcontainer = {
+									datamodel = "[Market.AccessMarketStates]"
+									item = {
+										flowcontainer = {
+											datamodel = "%(cap)s"
+											item = {
+												widget = {
+													size = { 1 1 }
+													alpha = 0
+													datacontext = "[Goods.WithStateContext(State.Self)]"
+													state = {
+														name = tl_hubs2_a
+														trigger_on_create = yes
+														on_start = "%(row)s"
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+""" % dict(go=_sel("And(" + SCAN + ", " + GO + ")"), done=hubsdone_call, cap=_capsel, hubs=hubs_call,
+           ph2=_sel("And(And(" + SCAN + ", " + GO + "), " + HUBS + ")"), row=hubrow_call)
 files["gui/0000_tl_hud.gui"] = (
     "# Trade Lab HUD hook: vanilla tick_of_day_icon (gui/timemanip.gui:77-104, 1.15.3) + boot worker + step-2 scanner workers.\n"
     "types tl_hud_types\n{\n" + "\n".join(tick_body) + "\n" + workers + "\t}\n}\n")
@@ -1586,7 +1923,7 @@ _lines += pair(isset("tl_scan_done_wk"), "Last scan: [%s|0] weeks ago[%s]" % (_a
 _lines += pair(isset("tl_cap"), "Trade capacity used / total: [%s|0] / [%s|0]" % (val("tl_capu"), val("tl_cap")),
                "Trade capacity used / total: " + DASH, "Bridged from the game UI (GetTradeCapacityUsage and GetTradeCapacity of the player market).")
 _lines += pair(isset("tl_scan_share"), "Construction share: [%s|%%0]" % val("tl_scan_share"),
-               "Construction share: " + DASH, "Estimated: share of construction-sector consumption attributed to government construction, from the budget total (GetConstructionGoodsExpenses) over the sampled consumption.")
+               "Construction share: " + DASH, "Government share of construction goods expenses: GetGovernmentConstructionGoodsExpenses / (government + private), bridged from the game UI. Falls back to the old estimate (GetConstructionGoodsExpenses over the sampled construction-sector consumption, capped at 100%) when the split is unavailable.")
 _lines += pair(AND(isset("tl_r1"), NOT(lt(val("tl_r1"), 0))), "Reconciliation r1: [%s|%%0]" % val("tl_r1"),
                "Reconciliation r1: " + DASH, "Estimated: sampled treasury-building consumption value divided by the budget total (government plus military goods expenses). Near 100% means the sample matches the budget.")
 _hdr = "\n".join(_lines)
@@ -1689,6 +2026,141 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"
 
+# ---------------- Stage 2 step 2: share readers + DES calibration log ----------------
+# market_goods_export_share / market_goods_import_share: market-goods scope triggers (common/achievements/ip4_iberian_twilight_achievements.txt:12
+# `mg:sugar = { market_goods_export_share >= 0.25 }`; trigger_localization 00_trigger_localization.txt:3118-3129). They give the MARKET's share of GLOBAL
+# exports / imports of the good, not a per-country share: that is the closest script source (no country-level share trigger exists). Read into a script value the
+# same way as tl_v_imports (probe-proven `scope:tl_mg = { add = <market goods trigger> }` form); the form for the share triggers is unproven until the first DES line.
+files["common/script_values/tl_values.txt"] += (
+    "\n# S2 2.2: share of global exports / imports of the saved market-goods scope scope:tl_mg (see generate.py comment).\n"
+    "tl_svx01 = {\n\tvalue = 0\n\tscope:tl_mg = { add = market_goods_export_share }\n}\n"
+    "tl_svx02 = {\n\tvalue = 0\n\tscope:tl_mg = { add = market_goods_import_share }\n}\n")
+
+def gen_des():
+    """tl_des_log (called from tl_scan_end after the publish): one `tl DES` line per watched good x direction at the best hub. Main build only."""
+    w = Out()
+    w.l("# S2 2.2 calibration log (main build only): rev = revenue per unit at the best hub after the CURRENT level's rate")
+    w.l("# imports: P - Pin - r*P0 ; exports: Pout - P - r*P0 (r signed: tariff +, subvention -). Fitted by tools/tl_desire_fit.py.")
+    w.o("tl_des_log")
+    w.o("if")
+    w.l("limit = { exists = market }")
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.o("if")
+        w.o("limit")
+        w.l("is_target_in_global_variable_list = { name = tl_watch target = g:%s }" % g)
+        w.o("market")
+        w.l("exists = mg:%s" % g)
+        w.c()
+        w.c()
+        w.o("market")
+        w.o("mg:%s" % g)
+        w.l("save_scope_as = tl_mg")
+        w.c()
+        w.c()
+        w.l(sv("tl_d_sx", "tl_svx01"))
+        w.l(sv("tl_d_sm", "tl_svx02"))
+        w.l(sv("tl_d_p", PRICE[g]))
+        w.o("if")
+        w.l("limit = { has_variable = %smp }" % P)
+        w.l(sv("tl_d_p", "var:%smp" % P))
+        w.c()
+        w.l(sv("tl_d_abs", 0))
+        w.o("if")
+        w.l("limit = { has_variable = %sprod has_variable = %scons }" % (P, P))
+        w.l(sv("tl_d_pc", "var:%sprod" % P))
+        w.l(cv("tl_d_pc", "var:%scons" % P))
+        w.o("if")
+        w.l("limit = { var:tl_d_pc = 0 }")
+        w.l(sv("tl_d_abs", 1))
+        w.c()
+        w.c()
+        w.l(sv("tl_d_pw", 0))
+        w.o("if")
+        w.l("limit = { has_variable = %spw }" % P)
+        w.l(sv("tl_d_pw", "var:%spw" % P))
+        w.c()
+        w.l(sv("tl_d_sh", 0))
+        w.o("if")
+        w.l("limit = { has_variable = %ssh }" % P)
+        w.l(sv("tl_d_sh", "var:%ssh" % P))
+        w.c()
+        for d, xv, pv, av, rt, vol, share in (("i", "bxi", "bpi", "bai", "ir", "imp", "tl_d_sx"), ("e", "bxe", "bpe", "bae", "er", "exp", "tl_d_sm")):
+            w.o("if")
+            w.l("limit = { has_variable = %s%s has_variable = %s%s }" % (P, xv, P, pv))
+            w.l(sv("tl_d_ok", 0))
+            for k in range(1, HUBN + 1):
+                w.o("if")
+                w.l("limit = { var:%s%s = %d }" % (P, xv, k))
+                w.o("if")
+                w.l("limit = { has_variable = tl_hub%d_st }" % k)
+                w.l(sv("tl_d_hs", "var:tl_hub%d_st" % k))
+                w.l(sv("tl_d_cap", "var:tl_hub%d_cap" % k))
+                w.l(sv("tl_d_capu", "var:tl_hub%d_capu" % k))
+                w.l(sv("tl_d_ok", 1))
+                w.c()
+                w.c()
+            w.o("if")
+            w.l("limit = { var:tl_d_ok = 1 }")
+            w.l(sv("tl_d_r", 0))
+            w.l(sv("tl_d_rok", 0))
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, rt))
+            w.l(sv("tl_d_r", "var:%s%s" % (P, rt)))
+            w.l(sv("tl_d_rok", 1))
+            w.c()
+            if d == "i":
+                w.l(sv("tl_d_rev", "var:tl_d_p"))
+                w.l(cv("tl_d_rev", "-var:%s%s" % (P, pv)) if False else "change_variable = { name = tl_d_rev subtract = var:%s%s }" % (P, pv))
+            else:
+                w.l(sv("tl_d_rev", "var:%s%s" % (P, pv)))
+                w.l("change_variable = { name = tl_d_rev subtract = var:tl_d_p }")
+            w.l("change_variable = { name = tl_d_rev add = { value = var:tl_d_r multiply = -%s } }" % PRICE[g])
+            w.l(sv("tl_d_vol", "var:%s%s" % (P, vol)))
+            w.l(sv("tl_d_dv", 0))
+            w.l(sv("tl_d_dok", 0))
+            if d == "i":
+                w.o("if")
+                w.l("limit = { has_variable = %srn }" % P)
+                w.o("if")
+                w.l("limit = { var:%srn >= 2 has_variable = %simp_r1 }" % (P, P))
+                w.l(sv("tl_d_dv", "var:%simp" % P))
+                w.l("change_variable = { name = tl_d_dv subtract = var:%simp_r1 }" % P)
+                w.l(sv("tl_d_dok", 1))
+                w.c()
+                w.c()
+            else:
+                w.o("if")
+                w.l("limit = { has_variable = %sexpp }" % P)
+                w.l(sv("tl_d_dv", "var:%sexp" % P))
+                w.l("change_variable = { name = tl_d_dv subtract = var:%sexpp }" % P)
+                w.l(sv("tl_d_dok", 1))
+                w.c()
+            w.l(sv("tl_d_adv", 0))
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, av))
+            w.l(sv("tl_d_adv", "var:%s%s" % (P, av)))
+            w.c()
+            pk = "pin" if d == "i" else "pout"
+            w.l('debug_log = "tl DES %s %s %s hub=[THIS.GetCountry.MakeScope.Var(\'tl_d_hs\').GetState.GetStateRegion.GetNameNoFormatting] rev=%s tq=%s r=%s share=%s sh=%s vol=%s dvol=%s cap=%s capu=%s %s=%s pw=%s adv=%s p=%s abs=%s p0=%s dok=%s rok=%s"' % (
+                D, g, d, V("tl_d_rev", "|3"), TQ[g], V("tl_d_r", "|4"), V(share, "|4"), V("tl_d_sh", "|3"), V("tl_d_vol", "|2"), V("tl_d_dv", "|2"),
+                V("tl_d_cap", "|0"), V("tl_d_capu", "|0"), pk, V(P + pv, "|3"), V("tl_d_pw", "|3"), V("tl_d_adv", "|4"), V("tl_d_p", "|3"),
+                V("tl_d_abs", "|0"), PRICE[g], V("tl_d_dok", "|0"), V("tl_d_rok", "|0")))
+            w.c()
+            w.c()
+        for av in ("bai", "bae"):
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, av))
+            w.l("remove_variable = %s%s" % (P, av))
+            w.c()
+        w.c()
+    w.c()
+    w.c()
+    return w.text()
+
+if not PROD:
+    files["common/scripted_effects/tl_effects.txt"] += "\n" + gen_des()
+
 # ---------------- Stage 2 reserved names (S2 2.1.1) ----------------
 # Hot reload does not register NEW scripted-effect names (S2 2.1 self-test: all 13 new tl_ae_* effects were no-ops
 # until a restart). Every name a later Stage 2 step may need is declared here once, so steps 2-5 fill bodies in place
@@ -1750,5 +2222,13 @@ _always = set()
 for _g, _v in _per_good.items():
     _always |= {n for n in _v if re.search(r"_(il|el|i_chg|e_chg|imp|exp|pd|ga|ca|sa|G|gso)$", n)}  # G accumulators/publish counted as always-present (upper bound)
 _W = int(os.environ.get("TL_WATCHED", "32"))
+_NEW_PG = ["pw", "G1", "Gc", "expp", "bpi", "bxi", "bpe", "bxe"]
+_NEW_TR = [] if PROD else ["bai", "bae"]
+_NEW_GL = ["tl_hub%d_%s" % (k, f) for k in range(1, HUBN + 1) for f in ("cap", "capu", "st")] + ["tl_hub_nh", "tl_inc", "tl_bt_gcon", "tl_bt_pcon", "tl_gshare", "tl_split_ok", "tl_gtot", "tl_share_old", "tl_share_raw_old"]
+for _s in _NEW_PG + _NEW_TR:
+    assert any(("tl_%s_" % _g + _s) in _vtxt for _g in ALL), _s
+print("S2 2.2 new variables at %d watched goods: persistent per-good %d x %d = %d + global %d = %d; transient (main build, removed after the DES log) %d x %d = %d; peak %d" % (
+    _W, len(_NEW_PG), _W, len(_NEW_PG) * _W, len(_NEW_GL), len(_NEW_PG) * _W + len(_NEW_GL), len(_NEW_TR), _W, len(_NEW_TR) * _W,
+    len(_NEW_PG) * _W + len(_NEW_GL) + len(_NEW_TR) * _W))
 print("variables: non-good %d, per-good max %d; all-54-watched upper bound %d; estimate with %d watched ~ %d" % (
     _other, _wmax, len(_names), _W, _other + len(_always) + _W * (_wmax - len(_always) // len(ALL))))

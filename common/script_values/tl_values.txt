@@ -45,6 +45,16 @@ tl_sv_watched = {
 	}
 }
 
+# S2 2.2: share of global exports / imports of the saved market-goods scope scope:tl_mg (see generate.py comment).
+tl_svx01 = {
+	value = 0
+	scope:tl_mg = { add = market_goods_export_share }
+}
+tl_svx02 = {
+	value = 0
+	scope:tl_mg = { add = market_goods_import_share }
+}
+
 # ======== Reserved script-value names (stubs; GUI fallback fields per design 3.3 and later steps) ========
 tl_gvf01 = {
 	value = 0
@@ -140,12 +150,6 @@ tl_gvf31 = {
 	value = 0
 }
 tl_gvf32 = {
-	value = 0
-}
-tl_svx01 = {
-	value = 0
-}
-tl_svx02 = {
 	value = 0
 }
 tl_svx03 = {

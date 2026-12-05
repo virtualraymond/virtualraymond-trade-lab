@@ -6373,6 +6373,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:ammunition } }
 				scope:tl_m = { mg:ammunition = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_ammunition_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_ammunition_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_ammunition_imp value = tl_v_imports }
 				set_variable = { name = tl_ammunition_exp value = tl_v_exports }
 				set_variable = { name = tl_ammunition_pd value = tl_v_pricier }
@@ -6387,6 +6394,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:ammunition }
 					add_to_variable_list = { name = tl_watch_p target = g:ammunition }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_ammunition_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_ammunition_expp }
+						remove_variable = tl_ammunition_expp
+					}
 					set_variable = { name = tl_ammunition_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_ammunition_so value = tl_v_sell_orders }
 					set_variable = { name = tl_ammunition_cons value = tl_v_consumption }
@@ -6594,6 +6609,10 @@ tl_week = {
 						limit = { has_variable = tl_ammunition_rn }
 						set_variable = { name = tl_ammunition_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_ammunition_expp }
+						remove_variable = tl_ammunition_expp
+					}
 				}
 			}
 			else = {
@@ -6603,6 +6622,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:small_arms } }
 				scope:tl_m = { mg:small_arms = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_small_arms_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_small_arms_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_small_arms_imp value = tl_v_imports }
 				set_variable = { name = tl_small_arms_exp value = tl_v_exports }
 				set_variable = { name = tl_small_arms_pd value = tl_v_pricier }
@@ -6617,6 +6643,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:small_arms }
 					add_to_variable_list = { name = tl_watch_p target = g:small_arms }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_small_arms_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_small_arms_expp }
+						remove_variable = tl_small_arms_expp
+					}
 					set_variable = { name = tl_small_arms_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_small_arms_so value = tl_v_sell_orders }
 					set_variable = { name = tl_small_arms_cons value = tl_v_consumption }
@@ -6824,6 +6858,10 @@ tl_week = {
 						limit = { has_variable = tl_small_arms_rn }
 						set_variable = { name = tl_small_arms_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_small_arms_expp }
+						remove_variable = tl_small_arms_expp
+					}
 				}
 			}
 			else = {
@@ -6833,6 +6871,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:artillery } }
 				scope:tl_m = { mg:artillery = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_artillery_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_artillery_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_artillery_imp value = tl_v_imports }
 				set_variable = { name = tl_artillery_exp value = tl_v_exports }
 				set_variable = { name = tl_artillery_pd value = tl_v_pricier }
@@ -6847,6 +6892,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:artillery }
 					add_to_variable_list = { name = tl_watch_p target = g:artillery }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_artillery_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_artillery_expp }
+						remove_variable = tl_artillery_expp
+					}
 					set_variable = { name = tl_artillery_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_artillery_so value = tl_v_sell_orders }
 					set_variable = { name = tl_artillery_cons value = tl_v_consumption }
@@ -7054,6 +7107,10 @@ tl_week = {
 						limit = { has_variable = tl_artillery_rn }
 						set_variable = { name = tl_artillery_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_artillery_expp }
+						remove_variable = tl_artillery_expp
+					}
 				}
 			}
 			else = {
@@ -7063,6 +7120,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:tanks } }
 				scope:tl_m = { mg:tanks = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_tanks_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_tanks_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_tanks_imp value = tl_v_imports }
 				set_variable = { name = tl_tanks_exp value = tl_v_exports }
 				set_variable = { name = tl_tanks_pd value = tl_v_pricier }
@@ -7077,6 +7141,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:tanks }
 					add_to_variable_list = { name = tl_watch_p target = g:tanks }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_tanks_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_tanks_expp }
+						remove_variable = tl_tanks_expp
+					}
 					set_variable = { name = tl_tanks_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_tanks_so value = tl_v_sell_orders }
 					set_variable = { name = tl_tanks_cons value = tl_v_consumption }
@@ -7284,6 +7356,10 @@ tl_week = {
 						limit = { has_variable = tl_tanks_rn }
 						set_variable = { name = tl_tanks_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_tanks_expp }
+						remove_variable = tl_tanks_expp
+					}
 				}
 			}
 			else = {
@@ -7293,6 +7369,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:aeroplanes } }
 				scope:tl_m = { mg:aeroplanes = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_aeroplanes_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_aeroplanes_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_aeroplanes_imp value = tl_v_imports }
 				set_variable = { name = tl_aeroplanes_exp value = tl_v_exports }
 				set_variable = { name = tl_aeroplanes_pd value = tl_v_pricier }
@@ -7307,6 +7390,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:aeroplanes }
 					add_to_variable_list = { name = tl_watch_p target = g:aeroplanes }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_aeroplanes_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_aeroplanes_expp }
+						remove_variable = tl_aeroplanes_expp
+					}
 					set_variable = { name = tl_aeroplanes_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_aeroplanes_so value = tl_v_sell_orders }
 					set_variable = { name = tl_aeroplanes_cons value = tl_v_consumption }
@@ -7514,6 +7605,10 @@ tl_week = {
 						limit = { has_variable = tl_aeroplanes_rn }
 						set_variable = { name = tl_aeroplanes_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_expp }
+						remove_variable = tl_aeroplanes_expp
+					}
 				}
 			}
 			else = {
@@ -7523,6 +7618,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:manowars } }
 				scope:tl_m = { mg:manowars = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_manowars_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_manowars_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_manowars_imp value = tl_v_imports }
 				set_variable = { name = tl_manowars_exp value = tl_v_exports }
 				set_variable = { name = tl_manowars_pd value = tl_v_pricier }
@@ -7537,6 +7639,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:manowars }
 					add_to_variable_list = { name = tl_watch_p target = g:manowars }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_manowars_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_manowars_expp }
+						remove_variable = tl_manowars_expp
+					}
 					set_variable = { name = tl_manowars_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_manowars_so value = tl_v_sell_orders }
 					set_variable = { name = tl_manowars_cons value = tl_v_consumption }
@@ -7744,6 +7854,10 @@ tl_week = {
 						limit = { has_variable = tl_manowars_rn }
 						set_variable = { name = tl_manowars_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_manowars_expp }
+						remove_variable = tl_manowars_expp
+					}
 				}
 			}
 			else = {
@@ -7753,6 +7867,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:ironclads } }
 				scope:tl_m = { mg:ironclads = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_ironclads_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_ironclads_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_ironclads_imp value = tl_v_imports }
 				set_variable = { name = tl_ironclads_exp value = tl_v_exports }
 				set_variable = { name = tl_ironclads_pd value = tl_v_pricier }
@@ -7767,6 +7888,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:ironclads }
 					add_to_variable_list = { name = tl_watch_p target = g:ironclads }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_ironclads_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_ironclads_expp }
+						remove_variable = tl_ironclads_expp
+					}
 					set_variable = { name = tl_ironclads_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_ironclads_so value = tl_v_sell_orders }
 					set_variable = { name = tl_ironclads_cons value = tl_v_consumption }
@@ -7974,6 +8103,10 @@ tl_week = {
 						limit = { has_variable = tl_ironclads_rn }
 						set_variable = { name = tl_ironclads_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_ironclads_expp }
+						remove_variable = tl_ironclads_expp
+					}
 				}
 			}
 			else = {
@@ -7983,6 +8116,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:grain } }
 				scope:tl_m = { mg:grain = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_grain_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_grain_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_grain_imp value = tl_v_imports }
 				set_variable = { name = tl_grain_exp value = tl_v_exports }
 				set_variable = { name = tl_grain_pd value = tl_v_pricier }
@@ -7997,6 +8137,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:grain }
 					add_to_variable_list = { name = tl_watch_p target = g:grain }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_grain_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_grain_expp }
+						remove_variable = tl_grain_expp
+					}
 					set_variable = { name = tl_grain_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_grain_so value = tl_v_sell_orders }
 					set_variable = { name = tl_grain_cons value = tl_v_consumption }
@@ -8204,6 +8352,10 @@ tl_week = {
 						limit = { has_variable = tl_grain_rn }
 						set_variable = { name = tl_grain_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_grain_expp }
+						remove_variable = tl_grain_expp
+					}
 				}
 			}
 			else = {
@@ -8213,6 +8365,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:fish } }
 				scope:tl_m = { mg:fish = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_fish_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_fish_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_fish_imp value = tl_v_imports }
 				set_variable = { name = tl_fish_exp value = tl_v_exports }
 				set_variable = { name = tl_fish_pd value = tl_v_pricier }
@@ -8227,6 +8386,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:fish }
 					add_to_variable_list = { name = tl_watch_p target = g:fish }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_fish_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_fish_expp }
+						remove_variable = tl_fish_expp
+					}
 					set_variable = { name = tl_fish_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_fish_so value = tl_v_sell_orders }
 					set_variable = { name = tl_fish_cons value = tl_v_consumption }
@@ -8434,6 +8601,10 @@ tl_week = {
 						limit = { has_variable = tl_fish_rn }
 						set_variable = { name = tl_fish_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_fish_expp }
+						remove_variable = tl_fish_expp
+					}
 				}
 			}
 			else = {
@@ -8443,6 +8614,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:fabric } }
 				scope:tl_m = { mg:fabric = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_fabric_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_fabric_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_fabric_imp value = tl_v_imports }
 				set_variable = { name = tl_fabric_exp value = tl_v_exports }
 				set_variable = { name = tl_fabric_pd value = tl_v_pricier }
@@ -8457,6 +8635,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:fabric }
 					add_to_variable_list = { name = tl_watch_p target = g:fabric }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_fabric_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_fabric_expp }
+						remove_variable = tl_fabric_expp
+					}
 					set_variable = { name = tl_fabric_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_fabric_so value = tl_v_sell_orders }
 					set_variable = { name = tl_fabric_cons value = tl_v_consumption }
@@ -8664,6 +8850,10 @@ tl_week = {
 						limit = { has_variable = tl_fabric_rn }
 						set_variable = { name = tl_fabric_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_fabric_expp }
+						remove_variable = tl_fabric_expp
+					}
 				}
 			}
 			else = {
@@ -8673,6 +8863,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:wood } }
 				scope:tl_m = { mg:wood = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_wood_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_wood_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_wood_imp value = tl_v_imports }
 				set_variable = { name = tl_wood_exp value = tl_v_exports }
 				set_variable = { name = tl_wood_pd value = tl_v_pricier }
@@ -8687,6 +8884,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:wood }
 					add_to_variable_list = { name = tl_watch_p target = g:wood }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_wood_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_wood_expp }
+						remove_variable = tl_wood_expp
+					}
 					set_variable = { name = tl_wood_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_wood_so value = tl_v_sell_orders }
 					set_variable = { name = tl_wood_cons value = tl_v_consumption }
@@ -8894,6 +9099,10 @@ tl_week = {
 						limit = { has_variable = tl_wood_rn }
 						set_variable = { name = tl_wood_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_wood_expp }
+						remove_variable = tl_wood_expp
+					}
 				}
 			}
 			else = {
@@ -8903,6 +9112,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:groceries } }
 				scope:tl_m = { mg:groceries = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_groceries_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_groceries_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_groceries_imp value = tl_v_imports }
 				set_variable = { name = tl_groceries_exp value = tl_v_exports }
 				set_variable = { name = tl_groceries_pd value = tl_v_pricier }
@@ -8917,6 +9133,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:groceries }
 					add_to_variable_list = { name = tl_watch_p target = g:groceries }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_groceries_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_groceries_expp }
+						remove_variable = tl_groceries_expp
+					}
 					set_variable = { name = tl_groceries_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_groceries_so value = tl_v_sell_orders }
 					set_variable = { name = tl_groceries_cons value = tl_v_consumption }
@@ -9124,6 +9348,10 @@ tl_week = {
 						limit = { has_variable = tl_groceries_rn }
 						set_variable = { name = tl_groceries_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_groceries_expp }
+						remove_variable = tl_groceries_expp
+					}
 				}
 			}
 			else = {
@@ -9133,6 +9361,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:clothes } }
 				scope:tl_m = { mg:clothes = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_clothes_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_clothes_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_clothes_imp value = tl_v_imports }
 				set_variable = { name = tl_clothes_exp value = tl_v_exports }
 				set_variable = { name = tl_clothes_pd value = tl_v_pricier }
@@ -9147,6 +9382,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:clothes }
 					add_to_variable_list = { name = tl_watch_p target = g:clothes }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_clothes_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_clothes_expp }
+						remove_variable = tl_clothes_expp
+					}
 					set_variable = { name = tl_clothes_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_clothes_so value = tl_v_sell_orders }
 					set_variable = { name = tl_clothes_cons value = tl_v_consumption }
@@ -9354,6 +9597,10 @@ tl_week = {
 						limit = { has_variable = tl_clothes_rn }
 						set_variable = { name = tl_clothes_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_clothes_expp }
+						remove_variable = tl_clothes_expp
+					}
 				}
 			}
 			else = {
@@ -9363,6 +9610,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:furniture } }
 				scope:tl_m = { mg:furniture = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_furniture_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_furniture_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_furniture_imp value = tl_v_imports }
 				set_variable = { name = tl_furniture_exp value = tl_v_exports }
 				set_variable = { name = tl_furniture_pd value = tl_v_pricier }
@@ -9377,6 +9631,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:furniture }
 					add_to_variable_list = { name = tl_watch_p target = g:furniture }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_furniture_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_furniture_expp }
+						remove_variable = tl_furniture_expp
+					}
 					set_variable = { name = tl_furniture_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_furniture_so value = tl_v_sell_orders }
 					set_variable = { name = tl_furniture_cons value = tl_v_consumption }
@@ -9584,6 +9846,10 @@ tl_week = {
 						limit = { has_variable = tl_furniture_rn }
 						set_variable = { name = tl_furniture_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_furniture_expp }
+						remove_variable = tl_furniture_expp
+					}
 				}
 			}
 			else = {
@@ -9593,6 +9859,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:paper } }
 				scope:tl_m = { mg:paper = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_paper_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_paper_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_paper_imp value = tl_v_imports }
 				set_variable = { name = tl_paper_exp value = tl_v_exports }
 				set_variable = { name = tl_paper_pd value = tl_v_pricier }
@@ -9607,6 +9880,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:paper }
 					add_to_variable_list = { name = tl_watch_p target = g:paper }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_paper_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_paper_expp }
+						remove_variable = tl_paper_expp
+					}
 					set_variable = { name = tl_paper_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_paper_so value = tl_v_sell_orders }
 					set_variable = { name = tl_paper_cons value = tl_v_consumption }
@@ -9814,6 +10095,10 @@ tl_week = {
 						limit = { has_variable = tl_paper_rn }
 						set_variable = { name = tl_paper_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_paper_expp }
+						remove_variable = tl_paper_expp
+					}
 				}
 			}
 			else = {
@@ -9823,6 +10108,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:services } }
 				scope:tl_m = { mg:services = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_services_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_services_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_services_imp value = tl_v_imports }
 				set_variable = { name = tl_services_exp value = tl_v_exports }
 				set_variable = { name = tl_services_pd value = tl_v_pricier }
@@ -9837,6 +10129,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:services }
 					add_to_variable_list = { name = tl_watch_p target = g:services }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_services_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_services_expp }
+						remove_variable = tl_services_expp
+					}
 					set_variable = { name = tl_services_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_services_so value = tl_v_sell_orders }
 					set_variable = { name = tl_services_cons value = tl_v_consumption }
@@ -10044,6 +10344,10 @@ tl_week = {
 						limit = { has_variable = tl_services_rn }
 						set_variable = { name = tl_services_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_services_expp }
+						remove_variable = tl_services_expp
+					}
 				}
 			}
 			else = {
@@ -10053,6 +10357,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:transportation } }
 				scope:tl_m = { mg:transportation = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_transportation_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_transportation_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_transportation_imp value = tl_v_imports }
 				set_variable = { name = tl_transportation_exp value = tl_v_exports }
 				set_variable = { name = tl_transportation_pd value = tl_v_pricier }
@@ -10067,6 +10378,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:transportation }
 					add_to_variable_list = { name = tl_watch_p target = g:transportation }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_transportation_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_transportation_expp }
+						remove_variable = tl_transportation_expp
+					}
 					set_variable = { name = tl_transportation_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_transportation_so value = tl_v_sell_orders }
 					set_variable = { name = tl_transportation_cons value = tl_v_consumption }
@@ -10274,6 +10593,10 @@ tl_week = {
 						limit = { has_variable = tl_transportation_rn }
 						set_variable = { name = tl_transportation_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_transportation_expp }
+						remove_variable = tl_transportation_expp
+					}
 				}
 			}
 			else = {
@@ -10283,6 +10606,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:electricity } }
 				scope:tl_m = { mg:electricity = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_electricity_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_electricity_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_electricity_imp value = tl_v_imports }
 				set_variable = { name = tl_electricity_exp value = tl_v_exports }
 				set_variable = { name = tl_electricity_pd value = tl_v_pricier }
@@ -10297,6 +10627,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:electricity }
 					add_to_variable_list = { name = tl_watch_p target = g:electricity }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_electricity_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_electricity_expp }
+						remove_variable = tl_electricity_expp
+					}
 					set_variable = { name = tl_electricity_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_electricity_so value = tl_v_sell_orders }
 					set_variable = { name = tl_electricity_cons value = tl_v_consumption }
@@ -10504,6 +10842,10 @@ tl_week = {
 						limit = { has_variable = tl_electricity_rn }
 						set_variable = { name = tl_electricity_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_electricity_expp }
+						remove_variable = tl_electricity_expp
+					}
 				}
 			}
 			else = {
@@ -10513,6 +10855,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:merchant_marine } }
 				scope:tl_m = { mg:merchant_marine = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_merchant_marine_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_merchant_marine_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_merchant_marine_imp value = tl_v_imports }
 				set_variable = { name = tl_merchant_marine_exp value = tl_v_exports }
 				set_variable = { name = tl_merchant_marine_pd value = tl_v_pricier }
@@ -10527,6 +10876,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:merchant_marine }
 					add_to_variable_list = { name = tl_watch_p target = g:merchant_marine }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_merchant_marine_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_merchant_marine_expp }
+						remove_variable = tl_merchant_marine_expp
+					}
 					set_variable = { name = tl_merchant_marine_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_merchant_marine_so value = tl_v_sell_orders }
 					set_variable = { name = tl_merchant_marine_cons value = tl_v_consumption }
@@ -10734,6 +11091,10 @@ tl_week = {
 						limit = { has_variable = tl_merchant_marine_rn }
 						set_variable = { name = tl_merchant_marine_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_expp }
+						remove_variable = tl_merchant_marine_expp
+					}
 				}
 			}
 			else = {
@@ -10743,6 +11104,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:clippers } }
 				scope:tl_m = { mg:clippers = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_clippers_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_clippers_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_clippers_imp value = tl_v_imports }
 				set_variable = { name = tl_clippers_exp value = tl_v_exports }
 				set_variable = { name = tl_clippers_pd value = tl_v_pricier }
@@ -10757,6 +11125,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:clippers }
 					add_to_variable_list = { name = tl_watch_p target = g:clippers }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_clippers_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_clippers_expp }
+						remove_variable = tl_clippers_expp
+					}
 					set_variable = { name = tl_clippers_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_clippers_so value = tl_v_sell_orders }
 					set_variable = { name = tl_clippers_cons value = tl_v_consumption }
@@ -10964,6 +11340,10 @@ tl_week = {
 						limit = { has_variable = tl_clippers_rn }
 						set_variable = { name = tl_clippers_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_clippers_expp }
+						remove_variable = tl_clippers_expp
+					}
 				}
 			}
 			else = {
@@ -10973,6 +11353,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:steamers } }
 				scope:tl_m = { mg:steamers = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_steamers_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_steamers_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_steamers_imp value = tl_v_imports }
 				set_variable = { name = tl_steamers_exp value = tl_v_exports }
 				set_variable = { name = tl_steamers_pd value = tl_v_pricier }
@@ -10987,6 +11374,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:steamers }
 					add_to_variable_list = { name = tl_watch_p target = g:steamers }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_steamers_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_steamers_expp }
+						remove_variable = tl_steamers_expp
+					}
 					set_variable = { name = tl_steamers_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_steamers_so value = tl_v_sell_orders }
 					set_variable = { name = tl_steamers_cons value = tl_v_consumption }
@@ -11194,6 +11589,10 @@ tl_week = {
 						limit = { has_variable = tl_steamers_rn }
 						set_variable = { name = tl_steamers_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_steamers_expp }
+						remove_variable = tl_steamers_expp
+					}
 				}
 			}
 			else = {
@@ -11203,6 +11602,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:silk } }
 				scope:tl_m = { mg:silk = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_silk_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_silk_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_silk_imp value = tl_v_imports }
 				set_variable = { name = tl_silk_exp value = tl_v_exports }
 				set_variable = { name = tl_silk_pd value = tl_v_pricier }
@@ -11217,6 +11623,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:silk }
 					add_to_variable_list = { name = tl_watch_p target = g:silk }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_silk_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_silk_expp }
+						remove_variable = tl_silk_expp
+					}
 					set_variable = { name = tl_silk_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_silk_so value = tl_v_sell_orders }
 					set_variable = { name = tl_silk_cons value = tl_v_consumption }
@@ -11424,6 +11838,10 @@ tl_week = {
 						limit = { has_variable = tl_silk_rn }
 						set_variable = { name = tl_silk_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_silk_expp }
+						remove_variable = tl_silk_expp
+					}
 				}
 			}
 			else = {
@@ -11433,6 +11851,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:dye } }
 				scope:tl_m = { mg:dye = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_dye_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_dye_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_dye_imp value = tl_v_imports }
 				set_variable = { name = tl_dye_exp value = tl_v_exports }
 				set_variable = { name = tl_dye_pd value = tl_v_pricier }
@@ -11447,6 +11872,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:dye }
 					add_to_variable_list = { name = tl_watch_p target = g:dye }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_dye_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_dye_expp }
+						remove_variable = tl_dye_expp
+					}
 					set_variable = { name = tl_dye_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_dye_so value = tl_v_sell_orders }
 					set_variable = { name = tl_dye_cons value = tl_v_consumption }
@@ -11654,6 +12087,10 @@ tl_week = {
 						limit = { has_variable = tl_dye_rn }
 						set_variable = { name = tl_dye_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_dye_expp }
+						remove_variable = tl_dye_expp
+					}
 				}
 			}
 			else = {
@@ -11663,6 +12100,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:sulfur } }
 				scope:tl_m = { mg:sulfur = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_sulfur_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_sulfur_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_sulfur_imp value = tl_v_imports }
 				set_variable = { name = tl_sulfur_exp value = tl_v_exports }
 				set_variable = { name = tl_sulfur_pd value = tl_v_pricier }
@@ -11677,6 +12121,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:sulfur }
 					add_to_variable_list = { name = tl_watch_p target = g:sulfur }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_sulfur_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_sulfur_expp }
+						remove_variable = tl_sulfur_expp
+					}
 					set_variable = { name = tl_sulfur_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_sulfur_so value = tl_v_sell_orders }
 					set_variable = { name = tl_sulfur_cons value = tl_v_consumption }
@@ -11884,6 +12336,10 @@ tl_week = {
 						limit = { has_variable = tl_sulfur_rn }
 						set_variable = { name = tl_sulfur_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_sulfur_expp }
+						remove_variable = tl_sulfur_expp
+					}
 				}
 			}
 			else = {
@@ -11893,6 +12349,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:coal } }
 				scope:tl_m = { mg:coal = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_coal_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_coal_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_coal_imp value = tl_v_imports }
 				set_variable = { name = tl_coal_exp value = tl_v_exports }
 				set_variable = { name = tl_coal_pd value = tl_v_pricier }
@@ -11907,6 +12370,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:coal }
 					add_to_variable_list = { name = tl_watch_p target = g:coal }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_coal_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_coal_expp }
+						remove_variable = tl_coal_expp
+					}
 					set_variable = { name = tl_coal_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_coal_so value = tl_v_sell_orders }
 					set_variable = { name = tl_coal_cons value = tl_v_consumption }
@@ -12114,6 +12585,10 @@ tl_week = {
 						limit = { has_variable = tl_coal_rn }
 						set_variable = { name = tl_coal_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_coal_expp }
+						remove_variable = tl_coal_expp
+					}
 				}
 			}
 			else = {
@@ -12123,6 +12598,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:iron } }
 				scope:tl_m = { mg:iron = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_iron_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_iron_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_iron_imp value = tl_v_imports }
 				set_variable = { name = tl_iron_exp value = tl_v_exports }
 				set_variable = { name = tl_iron_pd value = tl_v_pricier }
@@ -12137,6 +12619,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:iron }
 					add_to_variable_list = { name = tl_watch_p target = g:iron }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_iron_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_iron_expp }
+						remove_variable = tl_iron_expp
+					}
 					set_variable = { name = tl_iron_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_iron_so value = tl_v_sell_orders }
 					set_variable = { name = tl_iron_cons value = tl_v_consumption }
@@ -12344,6 +12834,10 @@ tl_week = {
 						limit = { has_variable = tl_iron_rn }
 						set_variable = { name = tl_iron_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_iron_expp }
+						remove_variable = tl_iron_expp
+					}
 				}
 			}
 			else = {
@@ -12353,6 +12847,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:lead } }
 				scope:tl_m = { mg:lead = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_lead_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_lead_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_lead_imp value = tl_v_imports }
 				set_variable = { name = tl_lead_exp value = tl_v_exports }
 				set_variable = { name = tl_lead_pd value = tl_v_pricier }
@@ -12367,6 +12868,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:lead }
 					add_to_variable_list = { name = tl_watch_p target = g:lead }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_lead_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_lead_expp }
+						remove_variable = tl_lead_expp
+					}
 					set_variable = { name = tl_lead_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_lead_so value = tl_v_sell_orders }
 					set_variable = { name = tl_lead_cons value = tl_v_consumption }
@@ -12574,6 +13083,10 @@ tl_week = {
 						limit = { has_variable = tl_lead_rn }
 						set_variable = { name = tl_lead_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_lead_expp }
+						remove_variable = tl_lead_expp
+					}
 				}
 			}
 			else = {
@@ -12583,6 +13096,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:copper } }
 				scope:tl_m = { mg:copper = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_copper_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_copper_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_copper_imp value = tl_v_imports }
 				set_variable = { name = tl_copper_exp value = tl_v_exports }
 				set_variable = { name = tl_copper_pd value = tl_v_pricier }
@@ -12597,6 +13117,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:copper }
 					add_to_variable_list = { name = tl_watch_p target = g:copper }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_copper_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_copper_expp }
+						remove_variable = tl_copper_expp
+					}
 					set_variable = { name = tl_copper_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_copper_so value = tl_v_sell_orders }
 					set_variable = { name = tl_copper_cons value = tl_v_consumption }
@@ -12804,6 +13332,10 @@ tl_week = {
 						limit = { has_variable = tl_copper_rn }
 						set_variable = { name = tl_copper_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_copper_expp }
+						remove_variable = tl_copper_expp
+					}
 				}
 			}
 			else = {
@@ -12813,6 +13345,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:hardwood } }
 				scope:tl_m = { mg:hardwood = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_hardwood_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_hardwood_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_hardwood_imp value = tl_v_imports }
 				set_variable = { name = tl_hardwood_exp value = tl_v_exports }
 				set_variable = { name = tl_hardwood_pd value = tl_v_pricier }
@@ -12827,6 +13366,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:hardwood }
 					add_to_variable_list = { name = tl_watch_p target = g:hardwood }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_hardwood_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_hardwood_expp }
+						remove_variable = tl_hardwood_expp
+					}
 					set_variable = { name = tl_hardwood_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_hardwood_so value = tl_v_sell_orders }
 					set_variable = { name = tl_hardwood_cons value = tl_v_consumption }
@@ -13034,6 +13581,10 @@ tl_week = {
 						limit = { has_variable = tl_hardwood_rn }
 						set_variable = { name = tl_hardwood_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_hardwood_expp }
+						remove_variable = tl_hardwood_expp
+					}
 				}
 			}
 			else = {
@@ -13043,6 +13594,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:rubber } }
 				scope:tl_m = { mg:rubber = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_rubber_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_rubber_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_rubber_imp value = tl_v_imports }
 				set_variable = { name = tl_rubber_exp value = tl_v_exports }
 				set_variable = { name = tl_rubber_pd value = tl_v_pricier }
@@ -13057,6 +13615,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:rubber }
 					add_to_variable_list = { name = tl_watch_p target = g:rubber }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_rubber_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_rubber_expp }
+						remove_variable = tl_rubber_expp
+					}
 					set_variable = { name = tl_rubber_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_rubber_so value = tl_v_sell_orders }
 					set_variable = { name = tl_rubber_cons value = tl_v_consumption }
@@ -13264,6 +13830,10 @@ tl_week = {
 						limit = { has_variable = tl_rubber_rn }
 						set_variable = { name = tl_rubber_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_rubber_expp }
+						remove_variable = tl_rubber_expp
+					}
 				}
 			}
 			else = {
@@ -13273,6 +13843,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:oil } }
 				scope:tl_m = { mg:oil = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_oil_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_oil_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_oil_imp value = tl_v_imports }
 				set_variable = { name = tl_oil_exp value = tl_v_exports }
 				set_variable = { name = tl_oil_pd value = tl_v_pricier }
@@ -13287,6 +13864,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:oil }
 					add_to_variable_list = { name = tl_watch_p target = g:oil }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_oil_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_oil_expp }
+						remove_variable = tl_oil_expp
+					}
 					set_variable = { name = tl_oil_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_oil_so value = tl_v_sell_orders }
 					set_variable = { name = tl_oil_cons value = tl_v_consumption }
@@ -13494,6 +14079,10 @@ tl_week = {
 						limit = { has_variable = tl_oil_rn }
 						set_variable = { name = tl_oil_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_oil_expp }
+						remove_variable = tl_oil_expp
+					}
 				}
 			}
 			else = {
@@ -13503,6 +14092,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:engines } }
 				scope:tl_m = { mg:engines = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_engines_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_engines_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_engines_imp value = tl_v_imports }
 				set_variable = { name = tl_engines_exp value = tl_v_exports }
 				set_variable = { name = tl_engines_pd value = tl_v_pricier }
@@ -13517,6 +14113,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:engines }
 					add_to_variable_list = { name = tl_watch_p target = g:engines }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_engines_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_engines_expp }
+						remove_variable = tl_engines_expp
+					}
 					set_variable = { name = tl_engines_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_engines_so value = tl_v_sell_orders }
 					set_variable = { name = tl_engines_cons value = tl_v_consumption }
@@ -13724,6 +14328,10 @@ tl_week = {
 						limit = { has_variable = tl_engines_rn }
 						set_variable = { name = tl_engines_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_engines_expp }
+						remove_variable = tl_engines_expp
+					}
 				}
 			}
 			else = {
@@ -13733,6 +14341,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:steel } }
 				scope:tl_m = { mg:steel = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_steel_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_steel_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_steel_imp value = tl_v_imports }
 				set_variable = { name = tl_steel_exp value = tl_v_exports }
 				set_variable = { name = tl_steel_pd value = tl_v_pricier }
@@ -13747,6 +14362,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:steel }
 					add_to_variable_list = { name = tl_watch_p target = g:steel }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_steel_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_steel_expp }
+						remove_variable = tl_steel_expp
+					}
 					set_variable = { name = tl_steel_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_steel_so value = tl_v_sell_orders }
 					set_variable = { name = tl_steel_cons value = tl_v_consumption }
@@ -13954,6 +14577,10 @@ tl_week = {
 						limit = { has_variable = tl_steel_rn }
 						set_variable = { name = tl_steel_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_steel_expp }
+						remove_variable = tl_steel_expp
+					}
 				}
 			}
 			else = {
@@ -13963,6 +14590,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:glass } }
 				scope:tl_m = { mg:glass = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_glass_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_glass_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_glass_imp value = tl_v_imports }
 				set_variable = { name = tl_glass_exp value = tl_v_exports }
 				set_variable = { name = tl_glass_pd value = tl_v_pricier }
@@ -13977,6 +14611,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:glass }
 					add_to_variable_list = { name = tl_watch_p target = g:glass }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_glass_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_glass_expp }
+						remove_variable = tl_glass_expp
+					}
 					set_variable = { name = tl_glass_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_glass_so value = tl_v_sell_orders }
 					set_variable = { name = tl_glass_cons value = tl_v_consumption }
@@ -14184,6 +14826,10 @@ tl_week = {
 						limit = { has_variable = tl_glass_rn }
 						set_variable = { name = tl_glass_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_glass_expp }
+						remove_variable = tl_glass_expp
+					}
 				}
 			}
 			else = {
@@ -14193,6 +14839,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:fertilizer } }
 				scope:tl_m = { mg:fertilizer = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_fertilizer_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_fertilizer_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_fertilizer_imp value = tl_v_imports }
 				set_variable = { name = tl_fertilizer_exp value = tl_v_exports }
 				set_variable = { name = tl_fertilizer_pd value = tl_v_pricier }
@@ -14207,6 +14860,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:fertilizer }
 					add_to_variable_list = { name = tl_watch_p target = g:fertilizer }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_fertilizer_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_fertilizer_expp }
+						remove_variable = tl_fertilizer_expp
+					}
 					set_variable = { name = tl_fertilizer_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_fertilizer_so value = tl_v_sell_orders }
 					set_variable = { name = tl_fertilizer_cons value = tl_v_consumption }
@@ -14414,6 +15075,10 @@ tl_week = {
 						limit = { has_variable = tl_fertilizer_rn }
 						set_variable = { name = tl_fertilizer_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_fertilizer_expp }
+						remove_variable = tl_fertilizer_expp
+					}
 				}
 			}
 			else = {
@@ -14423,6 +15088,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:tools } }
 				scope:tl_m = { mg:tools = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_tools_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_tools_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_tools_imp value = tl_v_imports }
 				set_variable = { name = tl_tools_exp value = tl_v_exports }
 				set_variable = { name = tl_tools_pd value = tl_v_pricier }
@@ -14437,6 +15109,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:tools }
 					add_to_variable_list = { name = tl_watch_p target = g:tools }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_tools_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_tools_expp }
+						remove_variable = tl_tools_expp
+					}
 					set_variable = { name = tl_tools_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_tools_so value = tl_v_sell_orders }
 					set_variable = { name = tl_tools_cons value = tl_v_consumption }
@@ -14644,6 +15324,10 @@ tl_week = {
 						limit = { has_variable = tl_tools_rn }
 						set_variable = { name = tl_tools_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_tools_expp }
+						remove_variable = tl_tools_expp
+					}
 				}
 			}
 			else = {
@@ -14653,6 +15337,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:explosives } }
 				scope:tl_m = { mg:explosives = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_explosives_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_explosives_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_explosives_imp value = tl_v_imports }
 				set_variable = { name = tl_explosives_exp value = tl_v_exports }
 				set_variable = { name = tl_explosives_pd value = tl_v_pricier }
@@ -14667,6 +15358,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:explosives }
 					add_to_variable_list = { name = tl_watch_p target = g:explosives }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_explosives_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_explosives_expp }
+						remove_variable = tl_explosives_expp
+					}
 					set_variable = { name = tl_explosives_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_explosives_so value = tl_v_sell_orders }
 					set_variable = { name = tl_explosives_cons value = tl_v_consumption }
@@ -14874,6 +15573,10 @@ tl_week = {
 						limit = { has_variable = tl_explosives_rn }
 						set_variable = { name = tl_explosives_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_explosives_expp }
+						remove_variable = tl_explosives_expp
+					}
 				}
 			}
 			else = {
@@ -14883,6 +15586,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:porcelain } }
 				scope:tl_m = { mg:porcelain = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_porcelain_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_porcelain_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_porcelain_imp value = tl_v_imports }
 				set_variable = { name = tl_porcelain_exp value = tl_v_exports }
 				set_variable = { name = tl_porcelain_pd value = tl_v_pricier }
@@ -14897,6 +15607,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:porcelain }
 					add_to_variable_list = { name = tl_watch_p target = g:porcelain }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_porcelain_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_porcelain_expp }
+						remove_variable = tl_porcelain_expp
+					}
 					set_variable = { name = tl_porcelain_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_porcelain_so value = tl_v_sell_orders }
 					set_variable = { name = tl_porcelain_cons value = tl_v_consumption }
@@ -15104,6 +15822,10 @@ tl_week = {
 						limit = { has_variable = tl_porcelain_rn }
 						set_variable = { name = tl_porcelain_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_porcelain_expp }
+						remove_variable = tl_porcelain_expp
+					}
 				}
 			}
 			else = {
@@ -15113,6 +15835,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:meat } }
 				scope:tl_m = { mg:meat = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_meat_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_meat_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_meat_imp value = tl_v_imports }
 				set_variable = { name = tl_meat_exp value = tl_v_exports }
 				set_variable = { name = tl_meat_pd value = tl_v_pricier }
@@ -15127,6 +15856,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:meat }
 					add_to_variable_list = { name = tl_watch_p target = g:meat }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_meat_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_meat_expp }
+						remove_variable = tl_meat_expp
+					}
 					set_variable = { name = tl_meat_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_meat_so value = tl_v_sell_orders }
 					set_variable = { name = tl_meat_cons value = tl_v_consumption }
@@ -15334,6 +16071,10 @@ tl_week = {
 						limit = { has_variable = tl_meat_rn }
 						set_variable = { name = tl_meat_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_meat_expp }
+						remove_variable = tl_meat_expp
+					}
 				}
 			}
 			else = {
@@ -15343,6 +16084,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:fruit } }
 				scope:tl_m = { mg:fruit = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_fruit_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_fruit_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_fruit_imp value = tl_v_imports }
 				set_variable = { name = tl_fruit_exp value = tl_v_exports }
 				set_variable = { name = tl_fruit_pd value = tl_v_pricier }
@@ -15357,6 +16105,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:fruit }
 					add_to_variable_list = { name = tl_watch_p target = g:fruit }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_fruit_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_fruit_expp }
+						remove_variable = tl_fruit_expp
+					}
 					set_variable = { name = tl_fruit_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_fruit_so value = tl_v_sell_orders }
 					set_variable = { name = tl_fruit_cons value = tl_v_consumption }
@@ -15564,6 +16320,10 @@ tl_week = {
 						limit = { has_variable = tl_fruit_rn }
 						set_variable = { name = tl_fruit_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_fruit_expp }
+						remove_variable = tl_fruit_expp
+					}
 				}
 			}
 			else = {
@@ -15573,6 +16333,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:liquor } }
 				scope:tl_m = { mg:liquor = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_liquor_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_liquor_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_liquor_imp value = tl_v_imports }
 				set_variable = { name = tl_liquor_exp value = tl_v_exports }
 				set_variable = { name = tl_liquor_pd value = tl_v_pricier }
@@ -15587,6 +16354,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:liquor }
 					add_to_variable_list = { name = tl_watch_p target = g:liquor }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_liquor_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_liquor_expp }
+						remove_variable = tl_liquor_expp
+					}
 					set_variable = { name = tl_liquor_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_liquor_so value = tl_v_sell_orders }
 					set_variable = { name = tl_liquor_cons value = tl_v_consumption }
@@ -15794,6 +16569,10 @@ tl_week = {
 						limit = { has_variable = tl_liquor_rn }
 						set_variable = { name = tl_liquor_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_liquor_expp }
+						remove_variable = tl_liquor_expp
+					}
 				}
 			}
 			else = {
@@ -15803,6 +16582,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:wine } }
 				scope:tl_m = { mg:wine = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_wine_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_wine_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_wine_imp value = tl_v_imports }
 				set_variable = { name = tl_wine_exp value = tl_v_exports }
 				set_variable = { name = tl_wine_pd value = tl_v_pricier }
@@ -15817,6 +16603,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:wine }
 					add_to_variable_list = { name = tl_watch_p target = g:wine }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_wine_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_wine_expp }
+						remove_variable = tl_wine_expp
+					}
 					set_variable = { name = tl_wine_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_wine_so value = tl_v_sell_orders }
 					set_variable = { name = tl_wine_cons value = tl_v_consumption }
@@ -16024,6 +16818,10 @@ tl_week = {
 						limit = { has_variable = tl_wine_rn }
 						set_variable = { name = tl_wine_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_wine_expp }
+						remove_variable = tl_wine_expp
+					}
 				}
 			}
 			else = {
@@ -16033,6 +16831,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:tea } }
 				scope:tl_m = { mg:tea = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_tea_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_tea_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_tea_imp value = tl_v_imports }
 				set_variable = { name = tl_tea_exp value = tl_v_exports }
 				set_variable = { name = tl_tea_pd value = tl_v_pricier }
@@ -16047,6 +16852,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:tea }
 					add_to_variable_list = { name = tl_watch_p target = g:tea }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_tea_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_tea_expp }
+						remove_variable = tl_tea_expp
+					}
 					set_variable = { name = tl_tea_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_tea_so value = tl_v_sell_orders }
 					set_variable = { name = tl_tea_cons value = tl_v_consumption }
@@ -16254,6 +17067,10 @@ tl_week = {
 						limit = { has_variable = tl_tea_rn }
 						set_variable = { name = tl_tea_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_tea_expp }
+						remove_variable = tl_tea_expp
+					}
 				}
 			}
 			else = {
@@ -16263,6 +17080,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:coffee } }
 				scope:tl_m = { mg:coffee = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_coffee_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_coffee_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_coffee_imp value = tl_v_imports }
 				set_variable = { name = tl_coffee_exp value = tl_v_exports }
 				set_variable = { name = tl_coffee_pd value = tl_v_pricier }
@@ -16277,6 +17101,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:coffee }
 					add_to_variable_list = { name = tl_watch_p target = g:coffee }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_coffee_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_coffee_expp }
+						remove_variable = tl_coffee_expp
+					}
 					set_variable = { name = tl_coffee_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_coffee_so value = tl_v_sell_orders }
 					set_variable = { name = tl_coffee_cons value = tl_v_consumption }
@@ -16484,6 +17316,10 @@ tl_week = {
 						limit = { has_variable = tl_coffee_rn }
 						set_variable = { name = tl_coffee_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_coffee_expp }
+						remove_variable = tl_coffee_expp
+					}
 				}
 			}
 			else = {
@@ -16493,6 +17329,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:sugar } }
 				scope:tl_m = { mg:sugar = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_sugar_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_sugar_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_sugar_imp value = tl_v_imports }
 				set_variable = { name = tl_sugar_exp value = tl_v_exports }
 				set_variable = { name = tl_sugar_pd value = tl_v_pricier }
@@ -16507,6 +17350,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:sugar }
 					add_to_variable_list = { name = tl_watch_p target = g:sugar }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_sugar_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_sugar_expp }
+						remove_variable = tl_sugar_expp
+					}
 					set_variable = { name = tl_sugar_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_sugar_so value = tl_v_sell_orders }
 					set_variable = { name = tl_sugar_cons value = tl_v_consumption }
@@ -16714,6 +17565,10 @@ tl_week = {
 						limit = { has_variable = tl_sugar_rn }
 						set_variable = { name = tl_sugar_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_sugar_expp }
+						remove_variable = tl_sugar_expp
+					}
 				}
 			}
 			else = {
@@ -16723,6 +17578,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:tobacco } }
 				scope:tl_m = { mg:tobacco = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_tobacco_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_tobacco_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_tobacco_imp value = tl_v_imports }
 				set_variable = { name = tl_tobacco_exp value = tl_v_exports }
 				set_variable = { name = tl_tobacco_pd value = tl_v_pricier }
@@ -16737,6 +17599,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:tobacco }
 					add_to_variable_list = { name = tl_watch_p target = g:tobacco }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_tobacco_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_tobacco_expp }
+						remove_variable = tl_tobacco_expp
+					}
 					set_variable = { name = tl_tobacco_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_tobacco_so value = tl_v_sell_orders }
 					set_variable = { name = tl_tobacco_cons value = tl_v_consumption }
@@ -16944,6 +17814,10 @@ tl_week = {
 						limit = { has_variable = tl_tobacco_rn }
 						set_variable = { name = tl_tobacco_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_tobacco_expp }
+						remove_variable = tl_tobacco_expp
+					}
 				}
 			}
 			else = {
@@ -16953,6 +17827,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:opium } }
 				scope:tl_m = { mg:opium = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_opium_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_opium_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_opium_imp value = tl_v_imports }
 				set_variable = { name = tl_opium_exp value = tl_v_exports }
 				set_variable = { name = tl_opium_pd value = tl_v_pricier }
@@ -16967,6 +17848,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:opium }
 					add_to_variable_list = { name = tl_watch_p target = g:opium }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_opium_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_opium_expp }
+						remove_variable = tl_opium_expp
+					}
 					set_variable = { name = tl_opium_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_opium_so value = tl_v_sell_orders }
 					set_variable = { name = tl_opium_cons value = tl_v_consumption }
@@ -17174,6 +18063,10 @@ tl_week = {
 						limit = { has_variable = tl_opium_rn }
 						set_variable = { name = tl_opium_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_opium_expp }
+						remove_variable = tl_opium_expp
+					}
 				}
 			}
 			else = {
@@ -17183,6 +18076,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:automobiles } }
 				scope:tl_m = { mg:automobiles = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_automobiles_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_automobiles_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_automobiles_imp value = tl_v_imports }
 				set_variable = { name = tl_automobiles_exp value = tl_v_exports }
 				set_variable = { name = tl_automobiles_pd value = tl_v_pricier }
@@ -17197,6 +18097,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:automobiles }
 					add_to_variable_list = { name = tl_watch_p target = g:automobiles }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_automobiles_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_automobiles_expp }
+						remove_variable = tl_automobiles_expp
+					}
 					set_variable = { name = tl_automobiles_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_automobiles_so value = tl_v_sell_orders }
 					set_variable = { name = tl_automobiles_cons value = tl_v_consumption }
@@ -17404,6 +18312,10 @@ tl_week = {
 						limit = { has_variable = tl_automobiles_rn }
 						set_variable = { name = tl_automobiles_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_automobiles_expp }
+						remove_variable = tl_automobiles_expp
+					}
 				}
 			}
 			else = {
@@ -17413,6 +18325,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:telephones } }
 				scope:tl_m = { mg:telephones = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_telephones_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_telephones_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_telephones_imp value = tl_v_imports }
 				set_variable = { name = tl_telephones_exp value = tl_v_exports }
 				set_variable = { name = tl_telephones_pd value = tl_v_pricier }
@@ -17427,6 +18346,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:telephones }
 					add_to_variable_list = { name = tl_watch_p target = g:telephones }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_telephones_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_telephones_expp }
+						remove_variable = tl_telephones_expp
+					}
 					set_variable = { name = tl_telephones_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_telephones_so value = tl_v_sell_orders }
 					set_variable = { name = tl_telephones_cons value = tl_v_consumption }
@@ -17634,6 +18561,10 @@ tl_week = {
 						limit = { has_variable = tl_telephones_rn }
 						set_variable = { name = tl_telephones_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_telephones_expp }
+						remove_variable = tl_telephones_expp
+					}
 				}
 			}
 			else = {
@@ -17643,6 +18574,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:radios } }
 				scope:tl_m = { mg:radios = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_radios_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_radios_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_radios_imp value = tl_v_imports }
 				set_variable = { name = tl_radios_exp value = tl_v_exports }
 				set_variable = { name = tl_radios_pd value = tl_v_pricier }
@@ -17657,6 +18595,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:radios }
 					add_to_variable_list = { name = tl_watch_p target = g:radios }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_radios_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_radios_expp }
+						remove_variable = tl_radios_expp
+					}
 					set_variable = { name = tl_radios_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_radios_so value = tl_v_sell_orders }
 					set_variable = { name = tl_radios_cons value = tl_v_consumption }
@@ -17864,6 +18810,10 @@ tl_week = {
 						limit = { has_variable = tl_radios_rn }
 						set_variable = { name = tl_radios_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_radios_expp }
+						remove_variable = tl_radios_expp
+					}
 				}
 			}
 			else = {
@@ -17873,6 +18823,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:luxury_clothes } }
 				scope:tl_m = { mg:luxury_clothes = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_luxury_clothes_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_luxury_clothes_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_luxury_clothes_imp value = tl_v_imports }
 				set_variable = { name = tl_luxury_clothes_exp value = tl_v_exports }
 				set_variable = { name = tl_luxury_clothes_pd value = tl_v_pricier }
@@ -17887,6 +18844,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_clothes }
 					add_to_variable_list = { name = tl_watch_p target = g:luxury_clothes }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_luxury_clothes_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_luxury_clothes_expp }
+						remove_variable = tl_luxury_clothes_expp
+					}
 					set_variable = { name = tl_luxury_clothes_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_luxury_clothes_so value = tl_v_sell_orders }
 					set_variable = { name = tl_luxury_clothes_cons value = tl_v_consumption }
@@ -18094,6 +19059,10 @@ tl_week = {
 						limit = { has_variable = tl_luxury_clothes_rn }
 						set_variable = { name = tl_luxury_clothes_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_expp }
+						remove_variable = tl_luxury_clothes_expp
+					}
 				}
 			}
 			else = {
@@ -18103,6 +19072,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:luxury_furniture } }
 				scope:tl_m = { mg:luxury_furniture = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_luxury_furniture_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_luxury_furniture_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_luxury_furniture_imp value = tl_v_imports }
 				set_variable = { name = tl_luxury_furniture_exp value = tl_v_exports }
 				set_variable = { name = tl_luxury_furniture_pd value = tl_v_pricier }
@@ -18117,6 +19093,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_furniture }
 					add_to_variable_list = { name = tl_watch_p target = g:luxury_furniture }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_luxury_furniture_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_luxury_furniture_expp }
+						remove_variable = tl_luxury_furniture_expp
+					}
 					set_variable = { name = tl_luxury_furniture_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_luxury_furniture_so value = tl_v_sell_orders }
 					set_variable = { name = tl_luxury_furniture_cons value = tl_v_consumption }
@@ -18324,6 +19308,10 @@ tl_week = {
 						limit = { has_variable = tl_luxury_furniture_rn }
 						set_variable = { name = tl_luxury_furniture_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_expp }
+						remove_variable = tl_luxury_furniture_expp
+					}
 				}
 			}
 			else = {
@@ -18333,6 +19321,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:gold } }
 				scope:tl_m = { mg:gold = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_gold_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_gold_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_gold_imp value = tl_v_imports }
 				set_variable = { name = tl_gold_exp value = tl_v_exports }
 				set_variable = { name = tl_gold_pd value = tl_v_pricier }
@@ -18347,6 +19342,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:gold }
 					add_to_variable_list = { name = tl_watch_p target = g:gold }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_gold_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_gold_expp }
+						remove_variable = tl_gold_expp
+					}
 					set_variable = { name = tl_gold_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_gold_so value = tl_v_sell_orders }
 					set_variable = { name = tl_gold_cons value = tl_v_consumption }
@@ -18554,6 +19557,10 @@ tl_week = {
 						limit = { has_variable = tl_gold_rn }
 						set_variable = { name = tl_gold_rn value = 0 }
 					}
+					if = {
+						limit = { has_variable = tl_gold_expp }
+						remove_variable = tl_gold_expp
+					}
 				}
 			}
 			else = {
@@ -18563,6 +19570,13 @@ tl_week = {
 			if = {
 				limit = { scope:tl_m = { exists = mg:fine_art } }
 				scope:tl_m = { mg:fine_art = { save_scope_as = tl_mg } }
+				if = {
+					limit = { has_variable = tl_fine_art_exp }
+					set_variable = { name = tl_xp_prev value = var:tl_fine_art_exp }
+				}
+				else = {
+					set_variable = { name = tl_xp_prev value = -1 }
+				}
 				set_variable = { name = tl_fine_art_imp value = tl_v_imports }
 				set_variable = { name = tl_fine_art_exp value = tl_v_exports }
 				set_variable = { name = tl_fine_art_pd value = tl_v_pricier }
@@ -18577,6 +19591,14 @@ tl_week = {
 					add_to_global_variable_list = { name = tl_watch target = g:fine_art }
 					add_to_variable_list = { name = tl_watch_p target = g:fine_art }
 					change_variable = { name = tl_wn add = 1 }
+					if = {
+						limit = { var:tl_xp_prev >= 0 }
+						set_variable = { name = tl_fine_art_expp value = var:tl_xp_prev }
+					}
+					else_if = {
+						limit = { has_variable = tl_fine_art_expp }
+						remove_variable = tl_fine_art_expp
+					}
 					set_variable = { name = tl_fine_art_bo value = tl_v_buy_orders }
 					set_variable = { name = tl_fine_art_so value = tl_v_sell_orders }
 					set_variable = { name = tl_fine_art_cons value = tl_v_consumption }
@@ -18783,6 +19805,10 @@ tl_week = {
 					if = {
 						limit = { has_variable = tl_fine_art_rn }
 						set_variable = { name = tl_fine_art_rn value = 0 }
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_expp }
+						remove_variable = tl_fine_art_expp
 					}
 				}
 			}
