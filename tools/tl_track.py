@@ -740,6 +740,8 @@ def impact_checkpoint(dec, k, tq):
     sm['industry'] = sm['B'] + sm['Pr']
     sm['net'] = sm['treasury'] + sm['industry']
     sm['cannot_attribute_weeks'] = cannot
+    # S3 3.14.4 (I 0.9.0): Buyers (B) and Producers (Pr) are stored and shown apart; per week = total / weeks tracked (the in-game c<X>t / c<X>b / c<X>p / c<X>n, ab, at, an)
+    sm['per_week'] = dict(treasury=sm['treasury'] / n, buyers=sm['B'] / n, producers=sm['Pr'] / n, net=sm['net'] / n)
     cp['sums'] = sm
     if n < 4:
         tag = 'TOO EARLY'
@@ -775,14 +777,14 @@ def impact_analyse(lines, args):
 
 def impact_summary(decs):
     tags = {}
-    tot = dict(treasury=0.0, industry=0.0, net=0.0)
+    tot = dict(treasury=0.0, buyers=0.0, producers=0.0, industry=0.0, net=0.0)
     for d in decs:
         tags[d['final_tag']] = tags.get(d['final_tag'], 0) + 1
         cps = [c for c in d['checkpoints'] if c.get('sums')]
         if cps:
             s = cps[-1]['sums']
-            for k in tot:
-                tot[k] += s[k]
+            for k, src in (('treasury', 'treasury'), ('buyers', 'B'), ('producers', 'Pr'), ('industry', 'industry'), ('net', 'net')):
+                tot[k] += s[src]
     return dict(decisions=len(decs), by_tag=tags, totals=tot)
 
 
@@ -814,6 +816,9 @@ def impact_render(decs, parked, skipped, weeks=False):
                        'industry %s (buyers %s, producers %s)  net %s  %s' % (
                            sg(sm['treasury']), sg(sm['T']), sg(sm['Gv']), sg(sm['industry']),
                            sg(sm['B']), sg(sm['Pr']), sg(sm['net']), cp['tag']))
+            pw = sm['per_week']
+            out.append('           per week: treasury %s  buyers %s  producers %s  net %s' % (
+                sg(pw['treasury']), sg(pw['buyers']), sg(pw['producers']), sg(pw['net'])))
             f = cp['facts']
             if f:
                 out.append('           facts: price %s -> %s, %s %s -> %s' % (
@@ -872,8 +877,8 @@ def impact_render(decs, parked, skipped, weeks=False):
     out.append('SUMMARY: %d decisions (%d imports, %d exports)' % (sm['decisions'], ni, sm['decisions'] - ni))
     for t, c in sorted(sm['by_tag'].items(), key=lambda x: -x[1]):
         out.append('  %-17s %d' % (t, c))
-    out.append('  total at last tracked week: treasury %s, industry %s, net %s' % (
-        sg(sm['totals']['treasury']), sg(sm['totals']['industry']), sg(sm['totals']['net'])))
+    out.append('  total at last tracked week: treasury %s, buyers %s, producers %s, net %s' % (
+        sg(sm['totals']['treasury']), sg(sm['totals']['buyers']), sg(sm['totals']['producers']), sg(sm['totals']['net'])))
     return out
 
 
@@ -1170,6 +1175,14 @@ def impact_selftest():
     last = d['checkpoints'][-1]
     check('1 tag', [c['week'] for c in d['checkpoints']] == [4, 9, 13, 26] and last['tag'] == 'COSTS MONEY'
           and close(last['sums']['net'], 26 * (-0.25 * base * 100 + 0.075 * base * 100)))
+    # S3 3.14.4: Net = Treasury + Buyers + Producers at every checkpoint, per week = total / weeks, and the mirror's split equals the hand numbers
+    pwk = all(close(c['sums']['net'], c['sums']['treasury'] + c['sums']['B'] + c['sums']['Pr'])
+              and close(c['sums']['per_week']['net'],
+                        c['sums']['per_week']['treasury'] + c['sums']['per_week']['buyers'] + c['sums']['per_week']['producers'])
+              and close(c['sums']['per_week']['buyers'], c['sums']['B'] / c['tracked']) for c in d['checkpoints'])
+    check('1 buyers/producers', pwk and close(last['sums']['per_week']['buyers'], 0.075 * base * 900)
+          and close(last['sums']['per_week']['producers'], -0.075 * base * 900)
+          and close(last['sums']['per_week']['treasury'], -0.25 * base * 100 + 0.075 * base * 100))
     check('1 settled', d['settled_weeks'] == 25 and d['other_changes'] == 0 and d['closed'] is None)
     txt = '\n'.join(impact_render(dec, [], 0))
     check('1 render settled', 'Settled: no change in imports for 25 weeks' in txt and 'other change' not in txt

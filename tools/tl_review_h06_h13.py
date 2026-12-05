@@ -199,7 +199,7 @@ check("H13 e flat run at the baseline: still NO EFFECT", last_tag(ana([dict(rows
 # in-game script: the generated tracker carries the same rules (text check on the generator output)
 import tli_gen
 gen = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tli_gen.py'), encoding='utf-8').read()
-check("tli_gen BUILD I 0.7.0", tli_gen.BUILD == "I 0.7.0")
+check("tli_gen BUILD I 0.9.0 (S3 3.14.4: Buyers / Producers split)", tli_gen.BUILD == "I 0.9.0")
 fx = tli_gen.eff_calc()
 check("tli_gen verdict uses net per week (tli_x_an)", 'name = tli_mt value = var:tli_x_an' in fx.replace('{ ', '').replace('set_variable = ', ''), fx[fx.index('tli_mt') - 80:fx.index('tli_mt') + 120])
 check("tli_gen no longer tests the direct transfer T for NO EFFECT", 'value = var:tli_x_T }' not in fx.split('tli_mt')[1][:80] and 'tli_mt divide' not in fx)

@@ -14,10 +14,14 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
+# I 0.9.0 (S3 3.14.4, owner "in the finished card there are no industry?"): industry is split into Buyers (B) and Producers (Pr) everywhere it is stored or shown:
+#   history rows buy / pro (totals), ab (Buyers per week), checkpoints c<X>b / c<X>p (per week, frozen like c<X>t / c<X>n); the finished card shows a 2 x 2 grid
+#   Treasury / Buyers / Producers / Net (totals and per week) and the checkpoint table has Buyers and Producers rows. Rows and frozen checkpoints written
+#   before the split carry BP_NA (no split known): the card shows the combined Industry and a grey dash for the split.
 # I 0.7.0 (external review H13): (e) verdict NO EFFECT when |net per week since the change| < 1 (was the direct transfer |T| / wk);
 #   (f) co-intervention: a change on a good while the other direction of the SAME good is open marks both slots cannot-attribute (ca = 999);
 #   (g) a steady pre-change trend in the baseline ring (3 same-sign steps, |newest - oldest| >= tq) marks the new slot cannot-attribute.
-BUILD = "I 0.7.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.9.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -32,6 +36,8 @@ LAW_TEST = sorted(enumerate(LAWS), key=lambda t: t[1] == "law_isolationism")
 WEEKS = 26          # tracking window (S3 3.7.0: was 13; final verdict at 26, week 13 is a "so far" read)
 CKPTS = (4, 9, 13)  # S3 3.7.0 checkpoints frozen into the slot (week 26 = the history row's end values)
 CKF = ["c%d%s" % (X, f) for X in CKPTS for f in "dtn"]   # c<X>d volume change vs baseline, c<X>t treasury / week, c<X>n net / week
+CKFB = ["c%d%s" % (X, f) for X in CKPTS for f in "bp"]  # S3 3.14.4 (I 0.9.0): c<X>b Buyers / week, c<X>p Producers / week at the checkpoint
+BP_NA = 99999999    # S3 3.14.4: "no Buyers / Producers split stored" (rows and frozen checkpoints written before I 0.9.0)
 BASE_WEEKS = 4      # baseline ring
 NS = 12             # open slots
 NH = 24             # history rows
@@ -162,10 +168,11 @@ SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr
          "sw", "oc", "cf",         # S3 3.7.0 settled weeks, other changes while open, pre-3.7 marker (weeks tracked before 3.7.0, 0 = new)
          "au",                     # S3 3.9.0 1 = the change was made by Trade Lab's automatic changes (card shows "Auto")
          "og", "cl", "cn",         # S3 3.10.0 origin (ORIGINS), the card's level (-1 none) and its predicted Net per week at the change
-         "wl"]                     # S3 3.14.2 (Trade Lab I 0.8.0) the card's Net per week at the LOW end (tl_<g>_vwl, replacement rule), WL_NA = none; slot only (history unchanged)
-HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
-         "at"] + CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0; au S3 3.9.0; history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
-EXTF = CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0)
+         "wl",                     # S3 3.14.2 (Trade Lab I 0.8.0) the card's Net per week at the LOW end (tl_<g>_vwl, replacement rule), WL_NA = none; slot only (history unchanged)
+         "ab"] + CKFB              # S3 3.14.4 Buyers per week since the change (B / wk), and the Buyers / Producers checkpoints
+HISTF = ["g", "o", "n", "wk", "tre", "ind", "buy", "pro", "ab", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
+         "at"] + CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"] + CKFB   # S3 3.7.0; au S3 3.9.0; buy / pro / ab / CKFB S3 3.14.4 (BP_NA on older rows); history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
+EXTF = CKF + CKFB + ["ab", "sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0; CKFB, ab S3 3.14.4)
 MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
 MIG_H = ("pk", "pt", "pw", "py", "an")
 PREDF = ("pk", "pt", "pw", "py")
@@ -374,6 +381,8 @@ def eff_calc():
     for f, src in (("at", "tli_x_st"), ("an", "tli_x_sn")):
         w.l(sv("tli_x_" + f, "var:" + src))
         w.l("change_variable = { name = tli_x_%s divide = var:tli_x_wk }" % f)   # wk >= 1 here (incremented at the top)
+    w.l(sv("tli_x_ab", "var:tli_x_B"))   # S3 3.14.4 Buyers per week
+    w.l("change_variable = { name = tli_x_ab divide = var:tli_x_wk }")
     # S3 3.7.0 checkpoints: freeze volume change vs baseline, treasury / week and net / week at weeks 4, 9, 13
     for X in CKPTS:
         w.iff("var:tli_x_wk = %d" % X)
@@ -381,6 +390,9 @@ def eff_calc():
         w.l("change_variable = { name = tli_x_c%dd subtract = var:tli_x_i0 }" % X)
         w.l(sv("tli_x_c%dt" % X, "var:tli_x_at"))
         w.l(sv("tli_x_c%dn" % X, "var:tli_x_an"))
+        w.l(sv("tli_x_c%db" % X, "var:tli_x_ab"))   # S3 3.14.4
+        w.l(sv("tli_x_c%dp" % X, "var:tli_x_Pr"))
+        w.l("change_variable = { name = tli_x_c%dp divide = var:tli_x_wk }" % X)
         w.c()
     for f, src in (("pb", "tli_x_p0"), ("pn", "tli_pd")):
         w.l(sv("tli_x_" + f, "var:" + src))
@@ -464,6 +476,8 @@ def eff_hist_push():
     w.l(cv("tli_h0_tre", "var:tli_x_Gv"))
     w.l(sv("tli_h0_ind", "var:tli_x_B"))
     w.l(cv("tli_h0_ind", "var:tli_x_Pr"))
+    w.l(sv("tli_h0_buy", "var:tli_x_B"))   # S3 3.14.4: industry split (ind stays B + Pr)
+    w.l(sv("tli_h0_pro", "var:tli_x_Pr"))
     w.l(sv("tli_h0_net", "var:tli_h0_tre"))
     w.l(cv("tli_h0_net", "var:tli_h0_ind"))
     w.l(sv("tli_h0_an", "var:tli_x_an"))
@@ -472,11 +486,12 @@ def eff_hist_push():
         w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
     w.l(sv("tli_h0_end", "var:tli_end"))
     # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
-    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s an=%s %s sw=%s oc=%s cf=%s au=%s og=%s cl=%s cn=%s"' % (
+    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s buy=%s pro=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s an=%s ab=%s %s sw=%s oc=%s cf=%s au=%s og=%s cl=%s cn=%s"' % (
         D, V("tli_h0_d", "|0"), V("tli_h0_g", "|0"), V("tli_h0_o", "|0"), V("tli_h0_n", "|0"), V("tli_h0_wk", "|0"),
-        V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
+        V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_buy", "|2"), V("tli_h0_pro", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
         V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1"),
-        V("tli_h0_at", "|2"), V("tli_h0_an", "|2"), " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF),
+        V("tli_h0_at", "|2"), V("tli_h0_an", "|2"), V("tli_h0_ab", "|2"),
+        " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF + CKFB),
         V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0"), V("tli_h0_au", "|0"), V("tli_h0_og", "|0"), V("tli_h0_cl", "|0"), V("tli_h0_cn", "|2")))
     # S3 3.8.0: a full import check that ended "no effect" (tag 1) or "costs money" (tag 3) blocks automatic steps in the same direction on that good
     # for 52 weeks: tli_<g>_nl = tl_wk x 10 + direction (1 toward subsidies, 2 toward tariffs); read by Trade Lab's tl_fx34
@@ -830,8 +845,10 @@ def dir_block(w, g, X):
     w.l("limit = { OR = { %s } }" % " ".join("var:tli_x_wk = %d" % X for X in CKPTS + (WEEKS,)))
     w.l(sv("tli_cdv", "var:tli_x_imp"))
     w.l("change_variable = { name = tli_cdv subtract = var:tli_x_i0 }")
-    w.l('debug_log = "tli CKPT %s %s d=%s slot=%s k=%s dv=%s at=%s an=%s sw=%s oc=%s cf=%s og=%s cl=%s cn=%s"' % (
-        D, g, X["d"], V("tli_k", "|0"), V("tli_x_wk", "|0"), V("tli_cdv", "|1"), V("tli_x_at", "|2"), V("tli_x_an", "|2"),
+    w.l(sv("tli_cap", "var:tli_x_Pr"))   # S3 3.14.4 Producers per week
+    w.l("change_variable = { name = tli_cap divide = var:tli_x_wk }")
+    w.l('debug_log = "tli CKPT %s %s d=%s slot=%s k=%s dv=%s at=%s an=%s b=%s p=%s sw=%s oc=%s cf=%s og=%s cl=%s cn=%s"' % (
+        D, g, X["d"], V("tli_k", "|0"), V("tli_x_wk", "|0"), V("tli_cdv", "|1"), V("tli_x_at", "|2"), V("tli_x_an", "|2"), V("tli_x_ab", "|2"), V("tli_cap", "|2"),
         V("tli_x_sw", "|0"), V("tli_x_oc", "|0"), V("tli_x_cf", "|0"), V("tli_x_og", "|0"), V("tli_x_cl", "|0"), V("tli_x_cn", "|2")))
     w.c()
     w.o("if")
@@ -1100,6 +1117,30 @@ def eff_week():
         w.l(sv(P + "at", "var:%stre" % P))
         w.l("change_variable = { name = %sat divide = var:%swk }" % (P, P))
         w.c()
+        w.c()
+    # S3 3.14.4 (I 0.9.0): slots open before the upgrade keep B / Pr sums (so ab = B / wk is exact) but their frozen checkpoints have no Buyers / Producers:
+    # BP_NA for a checkpoint already passed (wk >= X), 0 for one still to come. History rows have no split at all: BP_NA everywhere (card: combined Industry).
+    for k in range(1, NS + 1):
+        P = "tli_s%d_" % k
+        w.iff("has_variable = %sg NOT = { has_variable = %sab }" % (P, P))
+        w.l(sv(P + "ab", 0))
+        w.iff("has_variable = %swk has_variable = %sB var:%swk > 0" % (P, P, P))
+        w.l(sv(P + "ab", "var:%sB" % P))
+        w.l("change_variable = { name = %sab divide = var:%swk }" % (P, P))
+        w.c()
+        for X in CKPTS:
+            for f in "bp":
+                w.l(sv(P + "c%d%s" % (X, f), 0))
+            w.iff("has_variable = %swk var:%swk >= %d" % (P, P, X))
+            for f in "bp":
+                w.l(sv(P + "c%d%s" % (X, f), BP_NA))
+            w.c()
+        w.c()
+    for h in range(NH):
+        P = "tli_h%d_" % h
+        w.iff("has_variable = %sg NOT = { has_variable = %sbuy }" % (P, P))
+        for f in ["buy", "pro", "ab"] + CKFB:
+            w.l(sv(P + f, BP_NA))
         w.c()
     # S3 3.9.0: slots and history rows written before have no automatic-change marker: au 0 (made by the player)
     for k in range(1, NS + 1):
@@ -1584,17 +1625,17 @@ for i, nm in enumerate(LVL_COL):
 def lvl_col(var):
     return chain(var, [(i, "tli_lvc%d" % i) for i in range(7)], "tli_q")
 
-def money(key, var, label):
-    """'<label> @arrow_up! #P @money![x|D]#!' / arrow_down red / '#grey 0#!' (Trade Lab money line)."""
+def money(key, var, label, extra=""):
+    """'<label> @arrow_up! #P @money![x|D]#!' / arrow_down red / '#grey 0#!' (Trade Lab money line). extra = text after the number (S3 3.14.4: per week)."""
     neg = "Multiply_CFixedPoint(%s, '(CFixedPoint)-1')" % JV(var)
-    LOC[key + "_p"] = "%s @arrow_up! #P @money![%s|D]#!" % (label, JV(var))
-    LOC[key + "_n"] = "%s @arrow_down! #N @money![%s|D]#!" % (label, neg)
-    LOC[key + "_z"] = "%s #grey 0#!" % label
+    LOC[key + "_p"] = "%s @arrow_up! #P @money![%s|D]#!%s" % (label, JV(var), extra)
+    LOC[key + "_n"] = "%s @arrow_down! #N @money![%s|D]#!%s" % (label, neg, extra)
+    LOC[key + "_z"] = "%s #grey 0#!%s" % (label, extra)
     LOC[key] = "[SelectLocalization(%s, '%s_p', SelectLocalization(%s, '%s_n', '%s_z'))]" % (
         GT(var, "0.5"), key, LTq(var, "-0.5"), key, key)
     return key
 
-def tb(text, size="488 -1", fs=FS, align=None, pos=None, vis=None, tip=None, anchor=None):
+def tb(text, size="488 -1", fs=FS, align=None, pos=None, vis=None, tip=None, anchor=None, fit=False):
     o = "textbox = {\n"
     if pos: o += "\tposition = { %s }\n" % pos
     if anchor: o += "\tparentanchor = %s\n" % anchor
@@ -1605,6 +1646,7 @@ def tb(text, size="488 -1", fs=FS, align=None, pos=None, vis=None, tip=None, anc
     else:
         o += "\tsize = { %s }\n" % size
     o += "\tfontsize = %d\n" % fs
+    if fit: o += "\tfontsize_min = 12\n\telide = right\n"   # S3 3.14.4: long cells shrink to 12, then elide (vanilla textbox properties, as the checkpoint table)
     o += "\talign = %s\n" % (align or "left|nobaseline")
     if vis: o += "\tvisible = \"[%s]\"\n" % vis
     if tip: o += "\ttooltip = \"%s\"\n" % tip
@@ -1635,8 +1677,21 @@ def header(P, tagkey):
     return ("widget = {\n\tsize = { 488 26 }\n" + ind(tb(P + "head", "auto")) + "\n" +
             ind(tb(tagkey, "auto", align="right|nobaseline", anchor="right")) + "\n}")
 
-def cell(text, w, tip=None):
-    return "widget = {\n\tsize = { %d 26 }\n" % w + ("\ttooltip = \"%s\"\n" % tip if tip else "") + ind(tb(text, "100% 100%")) + "\n}"
+def cell(text, w, tip=None, fit=False):
+    return "widget = {\n\tsize = { %d 26 }\n" % w + ("\ttooltip = \"%s\"\n" % tip if tip else "") + ind(tb(text, "100% 100%", fit=fit)) + "\n}"
+
+def ISNA(n):
+    """S3 3.14.4: the Buyers / Producers split was not stored (BP_NA)"""
+    return GT(n, BP_NA - 0.5)
+LOC["tli_buy_na"] = "Buyers #grey –#!"
+LOC["tli_pro_na"] = "Producers #grey –#!"
+
+def grid4(vis, tre, buy, pro, net, tip_tre, tip_buy, tip_pro, tip_net, wd=(230, 258), fit=False):
+    """S3 3.14.4: the 2 x 2 grid of the advice card (Trade Lab S3 3.4.1 _grid): Treasury | Buyers over Producers | Net. Arguments are loc keys."""
+    c = lambda t, w, tip: cell(t, w, tip, fit)
+    return ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % vis +
+            ind("flowcontainer = {\n" + ind(c(tre, wd[0], tip_tre)) + "\n" + ind(c(buy, wd[1], tip_buy)) + "\n}") + "\n" +
+            ind("flowcontainer = {\n" + ind(c(pro, wd[0], tip_pro)) + "\n" + ind(c(net, wd[1], tip_net)) + "\n}") + "\n}")
 
 def adv_line(P):
     """S3 3.10.0: on a change to another level than the card advised (origin 4), what the card said at the time."""
@@ -1651,18 +1706,18 @@ def slot_block(k):
     LOC[P + "facts"] = "#grey Price [%s|1] → [%s|1], %s [%s|0] → [%s|0]#!" % (
         JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp"))
     LOC[P + "tip_tre"] = ("Money on this good since the change:\\nTariff or subsidy: [%s|0+]\\nCheaper government buying: [%s|0+]" % (JV(P + "T"), JV(P + "Gv")))
-    LOC[P + "tip_ind"] = ("Since the change:\\nBuyers (factories and others) save: [%s|0+]\\nYour own producers earn: [%s|0+]" % (JV(P + "B"), JV(P + "Pr")))
-    LOC[P + "tip_net"] = "Treasury plus industry: the whole country."
-    LOC[P + "tip_wk"] = "This week alone: treasury [%s|0+], industry [%s|0+]." % (JV(P + "wt"), JV(P + "wi"))
+    LOC[P + "tip_buy"] = ("Since the change:\\nWhat everyone who buys this good (factories and others, not your treasury) pays less or more: [%s|0+]" % JV(P + "B"))
+    LOC[P + "tip_pro"] = ("Since the change:\\nWhat your own producers of this good earn more or less: [%s|0+]" % JV(P + "Pr"))
+    LOC[P + "tip_net"] = ("Treasury plus buyers plus producers: the whole country.\\nThis week alone: treasury [%s|0+], buyers [%s|0+], producers [%s|0+], net [%s|0+]." % (
+        JV(P + "wt"), JV(P + "wB"), JV(P + "wPr"), JV(P + "wn")))
     LOC[P + "flat"] = "#grey %s did not move, so it cost nothing.#!" % dirword(P + "d", "c")
     LOC[P + "nohist"] = "#grey There was no history before this change, so it cannot be measured.#!"
-    LOC[P + "wkl"] = "#grey this week#!"
     full = NOT(OR(EQ(P + "tag", 1), EQ(P + "tag", 5)))
+    # S3 3.14.4: Treasury / Buyers / Producers / Net like the advice card (Treasury = tariff line + cheaper government buying; "this week" moved into the Net hover)
     grid = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % full +
-            ind("flowcontainer = {\n" + ind(cell(money(P + "st_k", P + "st", "Treasury"), 230, P + "tip_tre")) + "\n" +
-                ind(cell(money(P + "si_k", P + "si", "Industry"), 258, P + "tip_ind")) + "\n}") + "\n" +
-            ind("flowcontainer = {\n" + ind(cell(money(P + "sn_k", P + "sn", "#b Net#!"), 230, P + "tip_net")) + "\n" +
-                ind(cell(money(P + "wn_k", P + "wn", "#grey this week#!"), 258, P + "tip_wk")) + "\n}") + "\n" +
+            ind(grid4(full,
+                      money(P + "st_k", P + "st", "Treasury"), money(P + "sb_k", P + "B", "Buyers"), money(P + "sp_k", P + "Pr", "Producers"),
+                      money(P + "sn_k", P + "sn", "#b Net#!"), P + "tip_tre", P + "tip_buy", P + "tip_pro", P + "tip_net")) + "\n" +
             ind(tb(P + "facts")) + "\n}")
     body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), adv_line(P), grid,
                       tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), ck_block(P, False), pred_block(P)])
@@ -1725,6 +1780,8 @@ LOC["tli_ck_hend"] = "#grey End#!"
 CK_RD = "%s (vs before)"
 LOC["tli_ck_rt"] = "Treasury per week"
 LOC["tli_ck_rn"] = "#b Net#! per week"
+LOC["tli_ck_rb"] = "Buyers per week"      # S3 3.14.4
+LOC["tli_ck_rpr"] = "Producers per week"
 LOC["tli_ck_rp"] = "#grey Trade Lab predicted (Net)#!"
 LOC["tli_moving"] = "Still moving"
 LOC["tli_oc0"] = "no other changes while this was checked"
@@ -1735,20 +1792,27 @@ def ck_block(P, hist):
     """S3 3.7.0 checkpoint table + one grey line (settled / still moving, other changes). Hidden when there was no baseline."""
     def reached(X):
         return AND(GT(P + "wk", X - 0.5), LTq(P + "cf", X - 0.5))
+    # S3 3.14.4: Buyers / Producers per week. Producers now / end = Net - Treasury - Buyers (per week); BP_NA (rows and checkpoints written before) shows a dash
+    pnow = "Subtract_CFixedPoint(Subtract_CFixedPoint(%s, %s), %s)" % (JV(P + "an"), JV(P + "at"), JV(P + "ab"))
     vals = {"d": "[Subtract_CFixedPoint(%s, %s)|0+]" % (JV(P + "imp"), JV(P + "i0")),
-            "t": "[%s|0+]" % JV(P + "at"), "n": "[%s|0+]" % JV(P + "an")}
-    LOC[P + "ck_now_d"], LOC[P + "ck_now_t"], LOC[P + "ck_now_n"] = vals["d"], vals["t"], vals["n"]
+            "t": "[%s|0+]" % JV(P + "at"), "n": "[%s|0+]" % JV(P + "an"),
+            "b": "[%s|0+]" % JV(P + "ab"), "p": "[%s|0+]" % pnow}
+    for r in "dtn":
+        LOC[P + "ck_now_" + r] = vals[r]
+    for r in "bp":   # now / end column: a dash when the row has no split
+        LOC[P + "ck_nowv_" + r] = vals[r]
+        LOC[P + "ck_now_" + r] = "[SelectLocalization(%s, 'tli_dash', '%s')]" % (ISNA(P + "ab"), P + "ck_nowv_" + r)
     rows = []
     LOC[P + "ck_rd"] = CK_RD % dirword(P + "d", "c")
-    for r, lab in (("d", P + "ck_rd"), ("t", "tli_ck_rt"), ("n", "tli_ck_rn")):
+    for r, lab in (("d", P + "ck_rd"), ("t", "tli_ck_rt"), ("b", "tli_ck_rb"), ("p", "tli_ck_rpr"), ("n", "tli_ck_rn")):
         cells = [lab]
         for X in CKPTS:
-            k = P + "ck%d%s" % (X, r)
+            k = P + ("ck%d%s" if r in "dtn" else "ckx%d%s") % (X, r)   # ckx: the Buyers / Producers cells (P + "ck13p" / "ck26p" are the Trade Lab predicted cells)
             LOC[k + "_v"] = "[%s|0+]" % JV(P + "c%d%s" % (X, r))
-            LOC[k] = "[SelectLocalization(%s, '%s_v', 'tli_dash')]" % (reached(X), k)
+            LOC[k] = "[SelectLocalization(%s, '%s_v', 'tli_dash')]" % (AND(reached(X), NOT(ISNA(P + "c%d%s" % (X, r)))) if r in "bp" else reached(X), k)
             cells.append(k)
         if hist:   # week 26 = the end values of a full window
-            k = P + "ck26" + r
+            k = P + ("ck26" if r in "dtn" else "ckx26") + r
             LOC[k] = "[SelectLocalization(%s, '%s', 'tli_dash')]" % (reached(WEEKS), P + "ck_now_" + r)
             cells.append(k)
         else:
@@ -1789,7 +1853,29 @@ def hist_block(h):
         JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
     LOC[P + "pline"] = "#grey Net a week: Trade Lab said#! %s%s #grey · real#! %s" % (
         tilde(P), money_in(P + "pw_m", P + "pw"), money_in(P + "an_m", P + "an"))
-    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), adv_line(P), cell(money(P + "net_k", P + "net", "#b Net#!"), 488),
+    # S3 3.14.4 (owner: "in the finished card there are no industry?"): the advice card's 2 x 2 grid, totals over the window and per week
+    # (per week = total / weeks: at and ab are stored, Net = an, Producers = Net - Treasury - Buyers). Rows written before I 0.9.0 (buy = BP_NA) have no split:
+    # Buyers / Producers are grey dashes and the combined Industry gets its own line.
+    pnow = "Subtract_CFixedPoint(Subtract_CFixedPoint(%s, %s), %s)" % (JV(P + "an"), JV(P + "at"), JV(P + "ab"))
+    inow = "Subtract_CFixedPoint(%s, %s)" % (JV(P + "an"), JV(P + "at"))
+    wk_ = lambda e: " #grey ([%s|0+]/wk)#!" % e
+    LOC[P + "tip_gt"] = "Tariff or subsidy plus cheaper government buying, over the whole window."
+    LOC[P + "tip_gb"] = "Everyone who buys this good (factories and others, not your treasury): what the price change cost or saved them."
+    LOC[P + "tip_gp"] = "Your own producers of this good: what the price change earned or cost them."
+    LOC[P + "tip_gn"] = "Treasury plus buyers plus producers: the whole country."
+    LOC[P + "tip_gi"] = "Buyers and producers together. This card was written before they were counted separately."
+    new_ = grid4(NOT(ISNA(P + "buy")),
+                 money(P + "g_t", P + "tre", "Treasury", wk_(JV(P + "at"))), money(P + "g_b", P + "buy", "Buyers", wk_(JV(P + "ab"))),
+                 money(P + "g_p", P + "pro", "Producers", wk_(pnow)), money(P + "g_n", P + "net", "#b Net#!", wk_(JV(P + "an"))),
+                 P + "tip_gt", P + "tip_gb", P + "tip_gp", P + "tip_gn", wd=(244, 244), fit=True)
+    old_ = grid4(ISNA(P + "buy"),
+                 money(P + "o_t", P + "tre", "Treasury", wk_(JV(P + "at"))), "tli_buy_na", "tli_pro_na",
+                 money(P + "o_n", P + "net", "#b Net#!", wk_(JV(P + "an"))),
+                 P + "tip_gt", P + "tip_gi", P + "tip_gi", P + "tip_gn", wd=(244, 244), fit=True)
+    ind_old = ("flowcontainer = {\n\tvisible = \"[%s]\"\n" % ISNA(P + "buy") +
+               ind(cell(money(P + "o_i", P + "ind", "Buyers and producers together", wk_(inow)), 488, P + "tip_gi", True)) + "\n}")
+    LOC[P + "facts"] = "#grey %s [%s|0] → [%s|0] · Price [%s|1] → [%s|1]#!" % (dirword(P + "d", "c"), JV(P + "i0"), JV(P + "imp"), JV(P + "pb"), JV(P + "pn"))
+    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), adv_line(P), new_, old_, ind_old, tb(P + "facts"),
                       tb(P + "pline", vis=HASPRED(P)), ck_block(P, True)])
     return card(GT(P + "g", "0.5"), body, P + "tip")
 

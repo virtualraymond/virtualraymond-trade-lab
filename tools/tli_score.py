@@ -140,6 +140,18 @@ def read_rows(paths):
     return rows, decs, fcs
 
 
+BP_NA = 9e7   # S3 3.14.4 (tracker I 0.9.0): buy / pro / ab / c<X>b / c<X>p at or above this = "no Buyers / Producers split stored" (rows written before)
+
+
+def split_note(h, wk):
+    """S3 3.14.4: the Buyers / Producers split of a finished row, and the check Net = Treasury + Buyers + Producers. None for rows without it."""
+    if "buy" not in h or "pro" not in h or h["buy"] >= BP_NA or h["pro"] >= BP_NA:
+        return None
+    bad = abs(h["tre"] + h["buy"] + h["pro"] - h["net"]) > max(0.05 * wk, 1e-4 * abs(h["net"])) if "tre" in h and "net" in h else False
+    return "    split since the change: buyers %+.0f, producers %+.0f over %d weeks (%+.0f / %+.0f a week)%s" % (
+        h["buy"], h["pro"], wk, h["buy"] / wk, h["pro"] / wk, "  [Net mismatch: treasury + buyers + producers differs from Net]" if bad else "")
+
+
 def score(paths):
     rows, decs, fcs = read_rows(paths)
     out, tally = [], {}
@@ -228,6 +240,9 @@ def score(paths):
                        note=" (average since change: week 13 checkpoint not complete)")
             out.append("    imports (units):   measured %+.0f after %d (the forecast is a heading, no week-26 figure: heading %+.0f)" % (
                 h.get("v", 0.0) - h.get("i0", 0.0), wk, h["py"]))
+        sn = split_note(h, wk)
+        if sn:
+            out.append(sn)
     return rows, out, tally
 
 
@@ -259,7 +274,7 @@ def selftest():
         "[x]: tli HIST March 3, 1840 d=0 g=24 o=3 n=4 wk=13 tre=1300.00 ind=0.00 net=1300.00 tag=2 end=0 i0=10.0 v=60.0 pk=1 pt=300.00 pw=-200.00 py=45.0 at=100.00 " + CK0 + " sw=0 oc=0 cf=99",
         # full 26 weeks: week 13 = treasury 480 (pred 500: close), net -90 (pred -100: close), imports -190 (pred -200: close);
         # week 26 = treasury 13000/26 = 500 (close), net -2600/26 = -100 (close), imports -450 shown, not scored
-        "[x]: tli HIST March 3, 1841 d=0 g=25 o=3 n=4 wk=26 tre=13000.00 ind=-15600.00 net=-2600.00 tag=3 end=0 i0=640.0 v=190.0 pk=1 pt=500.00 pw=-100.00 py=-200.0 at=500.00 "
+        "[x]: tli HIST March 3, 1841 d=0 g=25 o=3 n=4 wk=26 tre=13000.00 ind=-15600.00 buy=-8000.00 pro=-7600.00 net=-2600.00 tag=3 end=0 i0=640.0 v=190.0 pk=1 pt=500.00 pw=-100.00 py=-200.0 at=500.00 "
         "c4d=-50.0 c4t=100.00 c4n=0.00 c9d=-150.0 c9t=400.00 c9n=-50.00 c13d=-190.0 c13t=480.00 c13n=-90.00 sw=3 oc=2 cf=0",
         # trade law changed after 7 weeks: cannot judge, week 13 not reached
         "[x]: tli HIST March 3, 1841 d=0 g=25 o=3 n=2 wk=7 tre=10.00 ind=5.00 net=15.00 tag=6 end=3 i0=10.0 v=5.0 pk=2 pt=50.00 pw=10.00 py=30.0 at=1.43 "
@@ -268,7 +283,7 @@ def selftest():
         "[x]: tli HIST March 3, 1841 d=1 g=25 o=3 n=2 wk=15 tre=10.00 ind=5.00 net=15.00 tag=6 end=4 i0=10.0 v=5.0 pk=2 pt=50.00 pw=10.00 py=30.0 at=0.67 "
         "c4d=1.0 c4t=2.00 c4n=3.00 c9d=5.0 c9t=6.00 c9n=7.00 c13d=25.0 c13t=10.00 c13n=40.00 sw=0 oc=0 cf=0",
         # slot that was open at the upgrade (cf=5): checkpoint 13 counts, full 26 weeks: week 13 treasury 100 vs 500 (smaller), week 26 close
-        "[x]: tli HIST March 3, 1842 d=0 g=26 o=3 n=4 wk=26 tre=13000.00 ind=-15600.00 net=-2600.00 tag=3 end=0 i0=640.0 v=190.0 pk=1 pt=500.00 pw=-100.00 py=-200.0 at=500.00 "
+        "[x]: tli HIST March 3, 1842 d=0 g=26 o=3 n=4 wk=26 tre=13000.00 ind=-15600.00 buy=99999999.00 pro=99999999.00 net=-2600.00 tag=3 end=0 i0=640.0 v=190.0 pk=1 pt=500.00 pw=-100.00 py=-200.0 at=500.00 "
         "c4d=0.0 c4t=0.00 c4n=0.00 c9d=-150.0 c9t=400.00 c9n=-50.00 c13d=-190.0 c13t=100.00 c13n=-100.00 sw=0 oc=0 cf=5",
         # changed again after 20 weeks (new style): week 13 scored, no week 26
         "[x]: tli HIST March 3, 1843 d=0 g=27 o=3 n=4 wk=20 tre=100.00 ind=0.00 net=100.00 tag=2 end=1 i0=0.0 v=0.0 pk=1 pt=5.00 pw=5.00 py=10.0 at=5.00 "
@@ -303,7 +318,15 @@ def selftest():
           and "(model's 13-week average)" in txt and "(settled = average, no volume change)" in txt
           and "cannot judge (tracker verdict 6)" in txt and "not scored: cannot attribute" in txt
           and "cut short (changed again), not scored" in txt and "no card" in txt and "[13-week result; legacy" in txt
-          and "[cut short: changed again]" in txt)
+          and "[cut short: changed again]" in txt
+          # S3 3.14.4: the split is printed for the row that has it, not for the row marked "no split" (BP_NA), and Net agrees
+          and txt.count("split since the change") == 1 and "buyers -8000, producers -7600 over 26 weeks (-308 / -292 a week)" in txt
+          and "Net mismatch" not in txt)
+    bad_row = [x.replace("pro=-7600.00", "pro=-5000.00") if "g=25 o=3 n=4 wk=26" in x else x for x in L]
+    with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh2:
+        fh2.write(chr(10).join(bad_row) + chr(10))
+    ok = ok and "Net mismatch" in chr(10).join(score([fh2.name])[1])
+    os.unlink(fh2.name)
     print("SELFTEST", "PASSED" if ok else "FAILED")
     if not ok:
         print(txt, tally)

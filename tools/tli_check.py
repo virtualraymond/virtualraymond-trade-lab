@@ -13,6 +13,10 @@ S3 3.7.0 ("6-month check", 26 tracked weeks) adds, all checked here:
                dependent, so the range is accepted; slots opened before the log started are skipped)
   HIST rows    checkpoint fields equal the CKPT values logged for that slot (zero when not reached: cf < X <= wk),
                at = tre / wk, end 0 means wk = 26 and the CKPT 26 values equal the HIST end values
+  S3 3.14.4 (tracker I 0.9.0) splits industry into Buyers (B) and Producers (Pr), also checked here when the line has the fields (older lines skip):
+               CKPT b / p = sB / k, sPr / k of the W line of the same week; HIST ind = buy + pro, Net = tre + buy + pro, ab = buy / wk, the frozen
+               c<X>b / c<X>p equal the CKPT b / p (0 or BP_NA when not reached), CKPT 26 b / p equal ab and pro / wk, buy / pro equal the last W line's sums.
+               BP_NA (99999999) = "no split stored" (rows and checkpoints written before the update): skipped, never counted as a mismatch
   cannot judge end 3 (trade law changed) / end 4 (market owner changed): tag 6, and no W line of the closed slot in
                or after that week (WEEK lawchg=1 / ownchg=1: no slot that was open before may log a W line)
 
@@ -27,6 +31,11 @@ LINE = re.compile(r": tli? (DEC|W|HIST|ROW|WEEK|CKPT) ([A-Z][a-z]+ \d+, \d+) (.*
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
 CKPTS = (4, 9, 13, 26)
 FULL_WEEKS = 26
+BP_NA = 9e7   # tracker I 0.9.0: buy / pro / ab / c<X>b / c<X>p at or above this = no Buyers / Producers split stored
+
+
+def isna(x):
+    return x >= BP_NA
 
 
 def kv(t):
@@ -59,7 +68,7 @@ def check(paths):
     dec = {}          # (good) -> baseline of the open slot
     st = dict(weeks=0, bad=0, rows=0, rowbad=0, decs=0, hist=0,
               ckpt=0, ckpt_bad=0, sw=0, sw_bad=0, oc=0, oc_bad=0, hc=0, hc_bad=0, stale=0,
-              cj3=0, cj4=0, nbad=0)
+              cj3=0, cj4=0, nbad=0, sp=0, sp_na=0)
     st["ends"] = {}
     sums = {}
     rows = {}
@@ -296,6 +305,11 @@ def check(paths):
                     bad.append("at %.2f vs %.2f" % (c["at"], at))
                 if "an" in c and not close(c["an"], an, tol2(an)):
                     bad.append("an %.2f vs %.2f" % (c["an"], an))
+                for f, name in (("b", "sB"), ("p", "sPr")):   # S3 3.14.4: Buyers / Producers per week
+                    if f in c and name in w:
+                        v = w[name] / k
+                        if not close(c[f], v, tol2(v)):
+                            bad.append("%s %.2f vs %.2f" % (f, c[f], v))
                 if s["dec"] is not None and s["i0"] is not None and "dv" in c:
                     dv = e["v"] - s["i0"]
                     tol = 0.11 + 0.5 * 10.0 ** -e["vp"] + 1e-4 * abs(dv)
@@ -365,6 +379,36 @@ def check(paths):
             bad.append("cf=%d on a slot opened by a 3.7 DEC line" % int(h["cf"]))
         if "at" in h and wk > 0 and "tre" in h and not close(h["at"], h["tre"] / wk, tol2(h["at"])):
             bad.append("at %.2f vs tre/wk %.2f" % (h["at"], h["tre"] / wk))
+        # S3 3.14.4: Buyers / Producers split (lines without it, and rows marked BP_NA, skip these checks)
+        if "buy" in h and "pro" in h:
+            if isna(h["buy"]) or isna(h["pro"]):
+                st["sp_na"] += 1
+            else:
+                st["sp"] += 1
+                tolb = max(0.05, 1e-4 * abs(h.get("net", 0.0)))
+                if "ind" in h and not close(h["ind"], h["buy"] + h["pro"], tolb):
+                    bad.append("ind %.2f vs buy + pro %.2f" % (h["ind"], h["buy"] + h["pro"]))
+                if "tre" in h and "net" in h and not close(h["net"], h["tre"] + h["buy"] + h["pro"], tolb):
+                    bad.append("net %.2f vs tre + buy + pro %.2f" % (h["net"], h["tre"] + h["buy"] + h["pro"]))
+                if "ab" in h and wk > 0 and not isna(h["ab"]) and not close(h["ab"], h["buy"] / wk, tol2(h["ab"])):
+                    bad.append("ab %.2f vs buy/wk %.2f" % (h["ab"], h["buy"] / wk))
+                if s["ws"] and s["ws"][-1]["k"] == wk and end != 1 and all(f in s["ws"][-1]["w"] for f in ("sB", "sPr")):
+                    lw = s["ws"][-1]["w"]
+                    for f, name in (("buy", "sB"), ("pro", "sPr")):
+                        if not close(h[f], lw[name], max(0.05 * wk, 1e-4 * abs(lw[name]))):
+                            bad.append("%s %.2f vs last W line %s %.2f" % (f, h[f], name, lw[name]))
+            for X in (4, 9, 13):
+                reached = int(h.get("cf", 0)) < X <= wk
+                ck = s["ck"].get(X)
+                for f in "bp":
+                    key = "c%d%s" % (X, f)
+                    if key not in h:
+                        continue
+                    if not reached:
+                        if abs(h[key]) > 1e-9 and not isna(h[key]):
+                            bad.append("%s=%.2f but checkpoint %d is not reached (cf=%d, wk=%d)" % (key, h[key], X, int(h.get("cf", 0)), wk))
+                    elif ck is not None and f in ck["c"] and not isna(h[key]) and not close(h[key], ck["c"][f], 0.02):
+                        bad.append("%s %.2f vs CKPT %.2f" % (key, h[key], ck["c"][f]))
         if end == 0:
             if wk != FULL_WEEKS:
                 bad.append("end 0 needs wk=%d, has %d" % (FULL_WEEKS, wk))
@@ -377,6 +421,10 @@ def check(paths):
                     bad.append("CKPT 26 at %.2f vs HIST at %.2f" % (c["at"], h["at"]))
                 if "an" in c and "net" in h and not close(c["an"], h["net"] / wk, tol2(c["an"]) + 0.01):
                     bad.append("CKPT 26 an %.2f vs HIST net/wk %.2f" % (c["an"], h["net"] / wk))
+                if "b" in c and "ab" in h and not isna(h["ab"]) and not close(c["b"], h["ab"], tol2(h["ab"]) + 0.01):
+                    bad.append("CKPT 26 b %.2f vs HIST ab %.2f" % (c["b"], h["ab"]))
+                if "p" in c and "pro" in h and not isna(h["pro"]) and not close(c["p"], h["pro"] / wk, tol2(c["p"]) + 0.01):
+                    bad.append("CKPT 26 p %.2f vs HIST pro/wk %.2f" % (c["p"], h["pro"] / wk))
         if s["ws"] and "sw" in h and s["ws"][-1]["sw"] is not None and s["ws"][-1]["k"] == wk and end != 1 \
                 and int(h["sw"]) != int(s["ws"][-1]["sw"]):
             bad.append("sw=%d vs last W line %d" % (int(h["sw"]), int(s["ws"][-1]["sw"])))
@@ -419,6 +467,7 @@ def main(argv):
         print(m)
     print("decisions %d, weeks checked %d, mismatches %d; weeks with a Trade Lab ROW %d, input differences %d; history rows %d; cut lines skipped %d" % (
         st["decs"], st["weeks"], st["bad"], st["rows"], st["rowbad"], st["hist"], st.get("cut", 0)))
+    print("3.14.4: history rows with the Buyers / Producers split %d (checked), without %d (marked no split; older rows are skipped)" % (st["sp"], st["sp_na"]))
     print("3.7.0: checkpoints checked %d (bad %d); settled-week checks %d (bad %d); other-change checks %d (bad %d); "
           "history checks %d (bad %d); end codes %s; cannot judge: law changed %d, owner changed %d, W lines after a close %d" % (
               st["ckpt"], st["ckpt_bad"], st["sw"], st["sw_bad"], st["oc"], st["oc_bad"], st["hc"], st["hc_bad"],
@@ -466,12 +515,16 @@ class _Slot:
 
     def vals(self):
         k, s = self.k, self.s
-        return (self.v - self.i0, (s["T"] + s["Gv"]) / k, (s["T"] + s["Gv"] + s["B"] + s["Pr"]) / k)
+        return (self.v - self.i0, (s["T"] + s["Gv"]) / k, (s["T"] + s["Gv"] + s["B"] + s["Pr"]) / k, s["B"] / k, s["Pr"] / k)
 
     def ckpt(self, date, cf=0):
-        dv, at, an = self.vals()
-        return "tli CKPT %s %s d=0 slot=%d k=%d dv=%s at=%s an=%s sw=%d oc=%d cf=%d" % (
-            date, self.good, self.slot, self.k, _tr(dv, 1), _tr(at, 2), _tr(an, 2), self.sw, self.oc, cf)
+        dv, at, an, b, p = self.vals()
+        return "tli CKPT %s %s d=0 slot=%d k=%d dv=%s at=%s an=%s b=%s p=%s sw=%d oc=%d cf=%d" % (
+            date, self.good, self.slot, self.k, _tr(dv, 1), _tr(at, 2), _tr(an, 2), _tr(b, 2), _tr(p, 2), self.sw, self.oc, cf)
+
+
+Z6 = "c4b=0.00 c4p=0.00 c9b=0.00 c9p=0.00 c13b=0.00 c13p=0.00"   # unreached checkpoints
+NA6 = " ".join("c%d%s=99999999.00" % (X, f) for X in (4, 9, 13) for f in "bp")   # frozen before I 0.9.0
 
 
 def _scenarios():
@@ -502,8 +555,10 @@ def _scenarios():
     tre = sl.s["T"] + sl.s["Gv"]
     ind = sl.s["B"] + sl.s["Pr"]
     cf = " ".join("c%d%s=%s" % (X, f, _tr(ck[X][i], 1 if f == "d" else 2)) for X in (4, 9, 13) for i, f in enumerate("dtn"))
-    hist1 = ("tli HIST %s d=0 g=23 o=3 n=4 wk=26 tre=%.2f ind=%.2f net=%.2f tag=2 end=0 i0=100.0 v=215.0 pk=0 pt=0.00 pw=0.00 "
-             "py=0.0 at=%s %s sw=%d oc=2 cf=0" % (dt(26), tre, ind, tre + ind, _tr(tre / 26, 2), cf, sl.sw))
+    cf += " " + " ".join("c%d%s=%s" % (X, f, _tr(ck[X][3 + i], 2)) for X in (4, 9, 13) for i, f in enumerate("bp"))
+    hist1 = ("tli HIST %s d=0 g=23 o=3 n=4 wk=26 tre=%.2f ind=%.2f buy=%.2f pro=%.2f net=%.2f tag=2 end=0 i0=100.0 v=215.0 pk=0 pt=0.00 pw=0.00 "
+             "py=0.0 at=%s an=%s ab=%s %s sw=%d oc=2 cf=0" % (dt(26), tre, ind, sl.s["B"], sl.s["Pr"], tre + ind, _tr(tre / 26, 2), _tr((tre + ind) / 26, 2),
+                                                                _tr(sl.s["B"] / 26, 2), cf, sl.sw))
     L.append(hist1)
     # --- scenario 2: the trade law changes in week 4 of two open slots (cannot judge, end 3), the law reset opens fresh slots
     E1 = datetime.date(1850, 1, 6)
@@ -522,12 +577,14 @@ def _scenarios():
         else:
             sw_a, sw_b = a.sw, b.sw
             stale_line = copy.deepcopy(a).week(d, 200.0, 1)         # what a slot that did not close would log (negative test)
-            L.append("tli HIST %s d=0 g=23 o=3 n=4 wk=3 tre=%.2f ind=%.2f net=%.2f tag=6 end=3 i0=100.0 v=200.0 pk=0 pt=0.00 pw=0.00 "
-                     "py=0.0 at=%s c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=0.00 c13n=0.00 sw=%d oc=1 cf=0" % (
-                         d, a.s["T"] + a.s["Gv"], a.s["B"] + a.s["Pr"], sum(a.s.values()), _tr((a.s["T"] + a.s["Gv"]) / 3, 2), sw_a))
-            L.append("tli HIST %s d=0 g=24 o=3 n=2 wk=3 tre=%.2f ind=%.2f net=%.2f tag=6 end=3 i0=100.0 v=203.0 pk=0 pt=0.00 pw=0.00 "
-                     "py=0.0 at=%s c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=0.00 c13n=0.00 sw=%d oc=1 cf=0" % (
-                         d, b.s["T"] + b.s["Gv"], b.s["B"] + b.s["Pr"], sum(b.s.values()), _tr((b.s["T"] + b.s["Gv"]) / 3, 2), sw_b))
+            L.append("tli HIST %s d=0 g=23 o=3 n=4 wk=3 tre=%.2f ind=%.2f buy=%.2f pro=%.2f net=%.2f tag=6 end=3 i0=100.0 v=200.0 pk=0 pt=0.00 pw=0.00 "
+                     "py=0.0 at=%s ab=%s c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=0.00 c13n=0.00 %s sw=%d oc=1 cf=0" % (
+                         d, a.s["T"] + a.s["Gv"], a.s["B"] + a.s["Pr"], a.s["B"], a.s["Pr"], sum(a.s.values()), _tr((a.s["T"] + a.s["Gv"]) / 3, 2),
+                         _tr(a.s["B"] / 3, 2), Z6, sw_a))
+            L.append("tli HIST %s d=0 g=24 o=3 n=2 wk=3 tre=%.2f ind=%.2f buy=%.2f pro=%.2f net=%.2f tag=6 end=3 i0=100.0 v=203.0 pk=0 pt=0.00 pw=0.00 "
+                     "py=0.0 at=%s ab=%s c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=0.00 c13n=0.00 %s sw=%d oc=1 cf=0" % (
+                         d, b.s["T"] + b.s["Gv"], b.s["B"] + b.s["Pr"], b.s["B"], b.s["Pr"], sum(b.s.values()), _tr((b.s["T"] + b.s["Gv"]) / 3, 2),
+                         _tr(b.s["B"] / 3, 2), Z6, sw_b))
             L.append("tli DEC %s iron imp 4 -> 3 slot=1 rn=3 i0=200 l0=-2000 p0=0 law=1 pk=0 pc=0 pt=0 pw=0 py=0 oc=0" % d)
             L.append("tli DEC %s coal imp 2 -> 3 slot=2 rn=3 i0=203 l0=-2030 p0=0 law=1 pk=0 pc=0 pt=0 pw=0 py=0 oc=1" % d)
             a2, b2 = _Slot("iron", 1, 200.0), _Slot("coal", 2, 203.0)
@@ -545,9 +602,10 @@ def _scenarios():
         if k <= 2:
             L.append(c.week(d, 150.0, 0))
         else:
-            L.append("tli HIST %s d=0 g=30 o=3 n=4 wk=2 tre=%.2f ind=%.2f net=%.2f tag=6 end=4 i0=100.0 v=150.0 pk=0 pt=0.00 pw=0.00 "
-                     "py=0.0 at=%s c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=0.00 c13n=0.00 sw=%d oc=0 cf=0" % (
-                         d, c.s["T"] + c.s["Gv"], c.s["B"] + c.s["Pr"], sum(c.s.values()), _tr((c.s["T"] + c.s["Gv"]) / 2, 2), c.sw))
+            # a row written before I 0.9.0: no split stored (BP_NA everywhere), the checks skip it
+            L.append("tli HIST %s d=0 g=30 o=3 n=4 wk=2 tre=%.2f ind=%.2f buy=99999999.00 pro=99999999.00 net=%.2f tag=6 end=4 i0=100.0 v=150.0 pk=0 pt=0.00 pw=0.00 "
+                     "py=0.0 at=%s ab=99999999.00 c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=0.00 c13n=0.00 %s sw=%d oc=0 cf=0" % (
+                         d, c.s["T"] + c.s["Gv"], c.s["B"] + c.s["Pr"], sum(c.s.values()), _tr((c.s["T"] + c.s["Gv"]) / 2, 2), NA6, c.sw))
     return [P + x for x in L], stale_line, hist1
 
 
@@ -603,6 +661,19 @@ def selftest():
     res["bad sw"] = broken(mutate(lambda x: " W " in x and "iron" in x and " k=6 " in x, lambda x: re.sub(r"sw=\d+", "sw=7", x)), "sw_bad")
     res["bad oc"] = broken(mutate(lambda x: " W " in x and "iron" in x and " k=10 " in x, lambda x: re.sub(r"oc=\d+", "oc=5", x)), "oc_bad")
     res["bad HIST ckpt"] = broken(mutate(lambda x: "HIST" in x and "wk=26" in x, lambda x: re.sub(r"c13d=[-\d.]+", "c13d=1.0", x)), "hc_bad")
+    # S3 3.14.4 split checks
+    res["bad CKPT b"] = broken(mutate(lambda x: "CKPT" in x and " k=9 " in x, lambda x: re.sub(r" b=[-\d.]+", " b=999.00", x)), "ckpt_bad")
+    res["bad CKPT p"] = broken(mutate(lambda x: "CKPT" in x and " k=4 " in x, lambda x: re.sub(r" p=[-\d.]+", " p=-999.00", x)), "ckpt_bad")
+    res["bad HIST buy"] = broken(mutate(lambda x: "HIST" in x and "wk=26" in x, lambda x: re.sub(r" buy=[-\d.]+", " buy=1.00", x)), "hc_bad")
+    res["bad HIST ab"] = broken(mutate(lambda x: "HIST" in x and "wk=26" in x, lambda x: re.sub(r" ab=[-\d.]+", " ab=1.00", x)), "hc_bad")
+    res["bad HIST c13b"] = broken(mutate(lambda x: "HIST" in x and "wk=26" in x, lambda x: re.sub(r" c13b=[-\d.]+", " c13b=1.00", x)), "hc_bad")
+    res["bad HIST c9p"] = broken(mutate(lambda x: "HIST" in x and "wk=26" in x, lambda x: re.sub(r" c9p=[-\d.]+", " c9p=1.00", x)), "hc_bad")
+    res["bad HIST b unreached"] = broken(mutate(lambda x: "HIST" in x and "end=3" in x and "g=23" in x, lambda x: x.replace("c4b=0.00", "c4b=5.00")), "hc_bad")
+    res["no split rows counted"] = (st["sp"] == 3 and st["sp_na"] == 1)
+    old_style = [re.sub(r" (buy|pro|ab)=[-\d.]+| c\d+[bp]=[-\d.]+", "", x) if "HIST" in x or "CKPT" in x else x for x in S]
+    old_style = [re.sub(r" [bp]=[-\d.]+", "", x) if "CKPT" in x else x for x in old_style]
+    s3, m3 = run(old_style)
+    res["lines without the split pass"] = s3["nbad"] == 0 and s3["bad"] == 0 and s3["sp"] == 0 and s3["sp_na"] == 0
     res["bad HIST unreached"] = broken(mutate(lambda x: "HIST" in x and "end=4" in x, lambda x: x.replace("c4t=0.00", "c4t=5.00")), "hc_bad")
     res["bad end 3 tag"] = broken(mutate(lambda x: "HIST" in x and "g=24" in x, lambda x: x.replace("tag=6", "tag=2")), "hc_bad")
     # a slot that keeps logging W lines in the week the trade law changed
