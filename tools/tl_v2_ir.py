@@ -33,7 +33,7 @@ FC_SK = 1000      # S3 3.5.1: the shrink slope v2_fss and the gap v2_fq are kept
 
 # fields copied into the three records (b best, a option a, o option b); candidate fields are v2_c_<f>
 FIELDS = ["l", "row", "vr", "key", "e1", "D", "r1", "y", "yc", "yl", "yh", "kind", "Imm", "Tc", "Tc_lo", "Tc_hi", "Tmin", "inside",
-          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate"]
+          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate", "short", "sun"]   # S3 3.12.0: shortage card, unsure (needs the shortage term)
 KEYCLAMP = 400000000
 DPK = 100         # S3 3.12.0 (review C03): price changes v2_dp / v2_dps / v2_sP are kept x DPK
 
@@ -140,7 +140,7 @@ def _classify():
     """rows 1-11 of plan 4.4. in v2_r1 (+ good constants). out v2_row v2_D v2_e1 v2_trd v2_y v2_rate"""
     b = S("v2_D", ("*", ("-", "r0", "v2_r1"), "P0")) + S("v2_e1", ("+", "v2_e0", "v2_D"))
     b += S("v2_trd", 0) + IF(GE("V0", "v2_tqh"), S("v2_trd", 1))
-    b += S("v2_y", 0) + S("v2_rate", 0) + S("v2_row", 11)
+    b += S("v2_y", 0) + S("v2_rate", 0) + S("v2_row", 11) + S("v2_sg1", 0) + S("v2_sg0", 0) + S("v2_sw1", 0)
     rows = []
     rows.append((AND(EQ("v2_trd", 1), LT("v2_e0", 0)), S("v2_row", 3)))
     # row 4: S3 3.5.1 shrink v3 (v2_smode = 1): all lots lost (v2_sall); otherwise the old test, traders lose money
@@ -151,7 +151,7 @@ def _classify():
                         (GT("v2_D", 0), S("v2_row", 8))], S("v2_row", 11))
     rows.append((AND(EQ("v2_trd", 1), GT("shortage", 0)), S("v2_row", 5)))
     rows.append((EQ("v2_trd", 1), sub))
-    rows.append((LE("v2_e1", 0), S("v2_row", 9) + S("v2_rate", 0.01)))
+    rows.append((AND(LE("v2_e1", 0), OR(EQ("v2_sg1", 0), LE("shortage", 0), EQ("dirE", 1))), S("v2_row", 9) + S("v2_rate", 0.01)))   # S3 3.12.0
     other = S("v2_row", 10) + chain([(LE("v2_e1", "v2_eP1"), S("v2_rate", 0.1)), (LE("v2_e1", "v2_eP2"), S("v2_rate", 0.26))], S("v2_rate", 0.52))
     # S3 3.5.0: imports toward subvention (D > 0) use forecast v3 (tl_fx32); exports and the tariff side keep y_est
     # S3 3.5.1: traded imports toward tariff / less subvention (D < 0) use forecast v3 shrink (tl_fx34)
@@ -301,21 +301,31 @@ def _cand():
             + S("v2_c_kind", "v2_kind") + S("v2_c_Imm", "v2_Imm") + S("v2_c_Tc", "v2_Tc") + S("v2_c_Tc_lo", "v2_Tl") + S("v2_c_Tc_hi", "v2_Th")
             + S("v2_c_Tmin", "v2_Tmin") + S("v2_c_inside", "v2_inside") + S("v2_c_Dn", "v2_Dn") + S("v2_c_cost", "v2_cost")
             + S("v2_c_Sett", "v2_Sett") + S("v2_c_buyers", "v2_buyers") + S("v2_c_producers", "v2_producers")
-            + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate"))
+            + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate") + S("v2_c_short", "v2_short") + S("v2_c_sun", "v2_sun"))
     track = []
     track += S("v2_grp", 0) + IF(LT("v2_r1", "r0"), S("v2_grp", 1))     # 1 = raise trade, 0 = reduce trade
     track += IF(EQ("v2_grp", 1), S("v2_anyr", 1), S("v2_anyd", 1))
     # S3 3.12.0 (review C01): an experiment needs Net (W) >= 0 and its weekly downside cost inside the budget (v2_bud, when v2_budok = 1)
     gate = IF(LT("v2_W", 0), S("v2_vr", 0) + S("v2_reason", 27),
               IF(AND(EQ("v2_budok", 1), GT("v2_cost", "v2_bud")), S("v2_vr", 0) + S("v2_reason", 15)))
-    track += work + IF(EQ("v2_vr", 4), gate) + rec
-    keep = IF(AND(GT("v2_vr", 0), OR(GT("v2_vr", "v2_bvr"), AND(EQ("v2_vr", "v2_bvr"), GT("v2_key", "v2_bkey")))),
-              CALL(FX["cpb"]) + S("v2_bvr", "v2_vr") + S("v2_bkey", "v2_key"))
+    # S3 3.12.0 shortage hint: imports in shortage, steps toward more trade: rows 5 / 10 that the game would start or grow become shortage
+    # cards (strategic verdict, key W, always shown); the others reason 28. v2_szr keeps the most subsidised step's why (the loop runs toward subsidy).
+    short = S("v2_short", 0) + S("v2_sun", 0)
+    short += IF(AND(EQ("dirE", 0), GT("shortage", 0), EQ("v2_grp", 1)),
+                IF(EQ("v2_sg1", 0), S("v2_szr", "v2_sw1"))
+                + IF(OR(EQ("v2_row", 5), EQ("v2_row", 10)),
+                     IF(EQ("v2_sg1", 1), S("v2_vr", 3) + S("v2_reason", 0) + S("v2_short", 1) + S("v2_key", "v2_W") + IF(EQ("v2_sg0", 0), S("v2_sun", 1)),
+                        S("v2_vr", 0) + S("v2_reason", 28))))
+    track += work + IF(EQ("v2_vr", 4), gate) + short + rec
+    keep = IF(EQ("v2_short", 1),
+              IF(OR(EQ("v2_bsh", 0), GT("v2_r1", "v2_b_r1")), CALL(FX["cpb"]) + S("v2_bvr", "v2_vr") + S("v2_bkey", "v2_key") + S("v2_bsh", 1)),
+              IF(AND(EQ("v2_bsh", 0), GT("v2_vr", 0), OR(GT("v2_vr", "v2_bvr"), AND(EQ("v2_vr", "v2_bvr"), GT("v2_key", "v2_bkey")))),
+                 CALL(FX["cpb"]) + S("v2_bvr", "v2_vr") + S("v2_bkey", "v2_key")))
     track += keep
     track += IF(AND(EQ("v2_vr", 0), GT("v2_reason", 0)),
                 IF(EQ("v2_grp", 1), IF(GT("v2_reason", "v2_rzr"), S("v2_rzr", "v2_reason")),
                    IF(GT("v2_reason", "v2_rzd"), S("v2_rzd", "v2_reason"))))
-    opt = IF(AND(OR(EQ("v2_row", 5), EQ("v2_row", 10)), EQ("v2_grp", 1), GT("v2_vr", 0)),
+    opt = IF(AND(OR(EQ("v2_row", 5), EQ("v2_row", 10)), EQ("v2_grp", 1), GT("v2_vr", 0), EQ("v2_short", 0)),
              IF(OR(EQ("v2_hasA", 0), GT("v2_r1", "v2_a_r1")), CALL(FX["cpa"]) + S("v2_hasA", 1))
              + IF(GE("v2_e1", "v2_eP1"), IF(OR(EQ("v2_hasB", 0), GT("v2_r1", "v2_o_r1")), CALL(FX["cpo"]) + S("v2_hasB", 1))))
     track += opt
@@ -441,8 +451,11 @@ def _fcshr():
 
 @proc(FX["fccand"], inputs=("v2_e1", "v2_r1"))
 def _fccand():
-    """forecast v3 of one candidate: whole lots within 13 weeks (v2_fl), volume v2_y = lots x tq"""
+    """forecast v3 of one candidate: whole lots within 13 weeks (v2_fl), volume v2_y = lots x tq.
+    S3 3.12.0: the subvention term x 20 for a good with no sell orders (E2); the shortage hint's grow tests with (v2_sg1, why v2_sw1) and
+    without (v2_sg0) the shortage term E4 = 300 x min(shortage, 1); the hub envelope v2_fenv uses the desirability with it"""
     b = S("v2_fb", 0) + IF(LT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_SUBV))) + IF(GT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_TARIFF)))
+    b += IF(AND(LT("v2_r1", 0), LE("Sl", 0)), S("v2_fb", ("*", "v2_fb", V2.FC_NEWGOOD)))
     b += S("v2_fD", ("*", "v2_e1", "v2_tq")) + S("v2_fD", ("+", "v2_fD", "v2_fb"))
     b += S("v2_fl", 0)
     room = S("v2_fq", ("/", ("-", "v2_fD", V2.FC_GROW), "v2_tq"))
@@ -454,10 +467,17 @@ def _fccand():
     b += IF(AND(GE("v2_fD", V2.FC_GROW), EQ("v2_hok", 1)), room)
     b += S("v2_y", ("*", "v2_fl", "v2_tq"))
     # S3 3.12.0 (review C06, tl_v2.fc_envelope): most lots the hub can carry within 13 weeks, whatever the shortage says
-    env = S("v2_fen", "v2_fsp") + IF(GE("v2_ffr", 1), IF(GT("v2_fen", "v2_ffl"), S("v2_fen", "v2_ffl")),
-                                     IF(OR(EQ("v2_wok", 0), LT("v2_fD", "v2_fw2")), S("v2_fen", 0)))
-    b += S("v2_fen", 0) + IF(EQ("v2_hok", 1), env)
+    b += S("v2_fsv", "shortage") + IF(GT("v2_fsv", 1), S("v2_fsv", 1)) + IF(LT("v2_fsv", 0), S("v2_fsv", 0))
+    b += S("v2_fDs", ("*", "v2_fsv", V2.FC_SHORT)) + S("v2_fDs", ("+", "v2_fDs", "v2_fD"))
+    for d_, e_ in (("v2_fDs", "v2_fen"), ("v2_fD", "v2_fe0")):
+        env = S(e_, "v2_fsp") + IF(GE("v2_ffr", 1), IF(GT(e_, "v2_ffl"), S(e_, "v2_ffl")),
+                                   IF(OR(EQ("v2_wok", 0), LT(d_, "v2_fw2")), S(e_, 0)))
+        b += S(e_, 0) + IF(EQ("v2_hok", 1), env)
     b += S("v2_fenv", ("*", "v2_fen", "v2_tq")) + S("v2_fev", 1)
+    # shortage hint (tl_v2.shortage_grows): why 3 no hub, 1 desirability under 50, 2 the hub cannot carry a lot
+    b += chain([(NE("v2_hok", 1), S("v2_sg1", 0) + S("v2_sw1", 3)), (LT("v2_fDs", V2.FC_GROW), S("v2_sg1", 0) + S("v2_sw1", 1)),
+                (LT("v2_fen", 1), S("v2_sg1", 0) + S("v2_sw1", 2))], S("v2_sg1", 1) + S("v2_sw1", 0))
+    b += S("v2_sg0", 0) + IF(AND(EQ("v2_hok", 1), GE("v2_fD", V2.FC_GROW), GE("v2_fe0", 1)), S("v2_sg0", 1))
     return b
 
 
@@ -466,6 +486,7 @@ def _drive():
     """one good x one direction. in: the tl_ae_ inputs plus v2_muted v2_e0ok v2_e0 v2_xoff v2_tq v2_tr v2_pm v2_mat v2_L v2_rt0..6 v2_vl0..6.
     out: v2_R, records b/a/o, v2_optA, v2_optB, v2_skey, v2_acost"""
     b = S("v2_R", 0) + S("v2_bvr", 0) + S("v2_bkey", -1000000000) + S("v2_hasA", 0) + S("v2_hasB", 0) + S("v2_rzr", 0) + S("v2_rzd", 0)
+    b += S("v2_bsh", 0) + S("v2_szr", 0) + S("v2_snone", 0) + S("v2_b_r1", 0) + S("v2_b_short", 0) + S("v2_b_sun", 0)   # S3 3.12.0 shortage hint
     for _n in ("b_row", "a_l", "o_l", "a_r1", "o_r1", "a_cost", "b_cost", "fenv"):
         b += S("v2_" + _n, 0)
     for _n in FIELDS:      # S3 3.12.0: record a may be copied into b (C01)
@@ -481,7 +502,7 @@ def _drive():
         a2b += S("v2_b_" + f, "v2_a_" + f)
     a2b += S("v2_bvr", "v2_a_vr") + S("v2_bkey", "v2_a_key")
     fin = IF(GT("v2_bvr", 0),
-             IF(AND(OR(EQ("v2_b_row", 5), EQ("v2_b_row", 10)), EQ("v2_hasA", 1), OR(EQ("v2_bvr", 4), EQ("v2_bvr", 3))),
+             IF(AND(OR(EQ("v2_b_row", 5), EQ("v2_b_row", 10)), EQ("v2_hasA", 1), OR(EQ("v2_bvr", 4), EQ("v2_bvr", 3)), EQ("v2_bsh", 0)),
                 S("v2_optA", 1) + IF(AND(EQ("v2_hasB", 1), NE("v2_o_l", "v2_a_l")), S("v2_optB", 1)) + a2b)
              + S("v2_R", 56) + S("v2_R", ("-", "v2_R", "v2_bvr"))
              + S("v2_skey", ("*", "v2_bvr", 1000000000)) + S("v2_ck", "v2_bkey")
@@ -490,7 +511,8 @@ def _drive():
              + S("v2_acost", "v2_b_cost"),
              chain([(EQ("v2_anyr", 1), S("v2_R", "v2_rzr") + IF(EQ("v2_R", 0), S("v2_R", 13))),
                     (EQ("v2_anyd", 1), S("v2_R", "v2_rzd") + IF(EQ("v2_R", 0), S("v2_R", 22)))], S("v2_R", 11)))
-    body = CALL(FX["pre"]) + loop + fin
+    snone = IF(AND(EQ("dirE", 0), GT("shortage", 0), EQ("v2_bsh", 0)), IF(EQ("v2_anyr", 1), S("v2_snone", "v2_szr"), S("v2_snone", 4)))
+    body = CALL(FX["pre"]) + loop + fin + snone
     b += chain([(EQ("v2_muted", 1), S("v2_R", 36)),
                 (EQ("v2_chg", 1), S("v2_R", 38)),
                 (EQ("v2_e0ok", 0), S("v2_R", 32)),
@@ -606,7 +628,8 @@ def fc_oracle(fc):
 
 def sim_result(sim):
     f = sim.getf
-    out = dict(R=int(round(f("v2_R"))), optA=int(round(f("v2_optA"))), optB=int(round(f("v2_optB"))), skey=f("v2_skey"), acost=f("v2_acost"))
+    out = dict(R=int(round(f("v2_R"))), optA=int(round(f("v2_optA"))), optB=int(round(f("v2_optB"))), skey=f("v2_skey"), acost=f("v2_acost"),
+               snone=int(round(sim.v.get("v2_snone", 0) / 100000.0)) if "v2_snone" in sim.v else 0)
     for pf in ("b", "a", "o"):
         if sim.v.get("v2_%s_l" % pf) is not None:
             out[pf] = {fld: f("v2_%s_%s" % (pf, fld)) for fld in FIELDS if ("v2_%s_%s" % (pf, fld)) in sim.v}
@@ -678,7 +701,8 @@ def _close(a, b, tol=0.002, ab=0.06):
 
 
 def _same(o, r):
-    return r['R'] == o['R'] and r['optA'] == (1 if o['opt_a'] else 0) and r['optB'] == (1 if o['opt_b'] else 0)
+    return (r['R'] == o['R'] and r['optA'] == (1 if o['opt_a'] else 0) and r['optB'] == (1 if o['opt_b'] else 0)
+            and r.get('snone', 0) == o.get('short_none', 0) and (o['best'] is None or int(round(r['b'].get('short', 0))) == o['best'].get('short', 0)))
 
 
 def compare(inp, mode="trunc"):
@@ -736,7 +760,7 @@ def _trend_check(rng, n=400):
 def _fc_sim(P0, tq, B, S, V0, fc):
     """a simulator with the per-good inputs tl_fx31 reads (as tl_fx18 leaves them)"""
     sim = ir.Sim()
-    for nm, x in (("B", B), ("Sl", S), ("P0", P0), ("v2_tq", tq), ("V0", V0)):
+    for nm, x in (("B", B), ("Sl", S), ("P0", P0), ("v2_tq", tq), ("V0", V0), ("shortage", 0)):
         sim.setv(nm, x)
     sim.setv("v2_bp0", P0 * 0.75)
     sim.setv("v2_Bh", B * 0.5)

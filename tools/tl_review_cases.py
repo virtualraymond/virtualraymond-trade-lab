@@ -116,5 +116,36 @@ for sev in (0.05, 0.5, 2.0, 4.0):
     m2 = v.evaluate_good(dict(a, sh=sev, fc=dict(a["fc"], cap=60, capu=0)))["cands"][4]
     check("C06 severity %.2f: volume within the free capacity (%s <= 60)" % (sev, m2["yc"]), m2["yc"] <= 60 and m2["yh"] <= 120)
 
+# ---- S3 3.12.0 shortage hint (owner Dec 5 2026): the cheapest subvention step that brings imports, always shown; else the reason ----
+def short_case(name, e0, sh, V=0, hub=(100, 0), allowed=(4, 5, 6), want_level=None, want_none=0, want_unsure=None, want_neg=None):
+    a = sample(S=600, V=V, G=300, e0=e0, allowed=allowed, hub=hub, shortage=sh)
+    r = v.evaluate_good(a)
+    s, rs = sim_card(a)
+    b = r['best']
+    if want_level is not None:
+        ok = b is not None and b['short'] == 1 and b['level'] == want_level and r['R'] == 53
+        check("shortage %s: card at level %s (reference)" % (name, want_level), ok, (r['R'], b and b['level'], b and b.get('short')))
+        check("shortage %s: script agrees" % name, rs['R'] == 53 and int(rs['b']['l']) == want_level and int(round(rs['b']['short'])) == 1, (rs['R'], rs.get('b', {}).get('l')))
+        if want_unsure is not None:
+            check("shortage %s: unsure marker %s" % (name, want_unsure), b['short_unsure'] == want_unsure and int(round(rs['b']['sun'])) == want_unsure)
+        if want_neg is not None:
+            check("shortage %s: Net below 0 (%.1f), still a card" % (name, b['W']), (b['W'] < 0) == want_neg)
+    else:
+        check("shortage %s: no card, reason %d (%s)" % (name, want_none, v.SHORT_WHY.get(want_none)), (b is None or not b['short']) and r['short_none'] == want_none, (r['R'], r['short_none']))
+        check("shortage %s: script agrees" % name, rs['snone'] == want_none, rs['snone'])
+
+
+short_case("low subsidies suffice", e0=3, sh=0.1, want_level=4, want_unsure=0)
+short_case("only max works", e0=-8, sh=0.02, want_level=6)
+short_case("only with the shortage term (unsure)", e0=-22, sh=0.1, want_level=6, want_unsure=1)
+short_case("nothing works", e0=-30, sh=0.02, want_none=1)
+short_case("negative Net, traded", e0=3, sh=0.1, V=200, want_level=4, want_neg=True)
+short_case("full hub", e0=3, sh=0.1, hub=(100, 100), want_none=2)
+short_case("law allows no subsidy", e0=3, sh=0.1, allowed=(), want_none=4)
+r = v.evaluate_good(dict(sample(S=600, G=300, e0=3, shortage=0.1), fc=dict(sample()["fc"], hok=0)))
+check("shortage no trade hub: reason 3", r['short_none'] == 3, r['short_none'])
+gen2 = (ROOT / "tools/generate.py").read_text(encoding="utf-8")
+check("auto skips shortage cards (flag 3)", "tl_au_f" in gen2 and "var:tl_au_f != 3" in gen2)
+
 print("TL_REVIEW_CASES %s (%d failed)" % ("PASSED" if not fails else "FAILED", len(fails)))
 sys.exit(1 if fails else 0)

@@ -59,7 +59,11 @@ def check_line(parsed):
     if R != r["R"]:
         # the game may have found the same card at a neighbouring trade step: report as a number problem only when the reason differs
         bad.append("R game=%d oracle=%d" % (R, r["R"]))
+    if "snone" in res and int(float(res["snone"])) != r.get("short_none", 0):   # S3 3.12.0 shortage hint
+        bad.append("shortage reason game=%s oracle=%d" % (res["snone"], r.get("short_none", 0)))
     b = r["best"]
+    if "bsh" in res and b is not None and int(float(res["bsh"])) != b.get("short", 0):
+        bad.append("shortage card game=%s oracle=%d" % (res["bsh"], b.get("short", 0)))
     if b is not None and R in (51, 52, 53, 54) and R == r["R"]:
         scale = inp["B"] * inp["P0"] * 0.75
         if int(float(res["bl"])) != b["level"]:

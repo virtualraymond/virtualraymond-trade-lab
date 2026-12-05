@@ -2430,6 +2430,9 @@ CARD_WORDS = dict(
     title="#b %s#! imports",
     tag_saves="@green_checkmark! #P SAVES MONEY#!",
     tag_ind="#blue_value FOR INDUSTRY#!",
+    tag_short="#blue_value FOR A SHORTAGE#!",   # S3 3.12.0 shortage hint
+    short_none="%s is short. Even maximum subsidies would not bring more imports: %s.",
+    short_why={1: "traders still lose money", 2: "no free trade capacity", 3: "no trade hub", 4: "the law doesn't allow it"},
     tag_trap="@red_cross! #N TRAP#!",
     arrow="→",
     about="~",
@@ -2476,7 +2479,7 @@ def cw_signed(x, negx, pre=""):
     return ("%s #P %s@money![%s|D]#!" % (W["up"], pre, x), "%s #N %s@money![%s|D]#!" % (W["down"], pre, negx), W["zero"])
 # S3 3.4.0 / 3.4.1: pack range tests of the v2 import pack (see v2_ui_import). Flag digit 1e8:
 #   on a Go code or the trap code 25: 1 treasury-gains-but-country-loses trap, 4 trade stops (5 = both)
-#   on a Test code: 2 strategic
+#   on a Test code: 2 strategic, 3 strategic for a shortage (S3 3.12.0: always shown, never taken by automatic changes)
 # Trap packs (code 25) carry the trap's target level in the "shown" digit: 25e9 + F x 1e8 + 994007 + 10 x target (tl_fx29, wl < wL always).
 V2_GO_CODES = [2, 4, 6, 12, 18, 20, 22]
 V2_TEST_CODES = [3, 5, 7, 13, 19, 21, 23]
@@ -2503,8 +2506,10 @@ def v2_ranges(kind):
         return _merge([(c * _E9, (c + 1) * _E9) for c in V2_GO_CODES])
     if kind == "test":
         return _merge([(c * _E9, (c + 1) * _E9) for c in V2_TEST_CODES])
-    if kind == "strat":
-        return [(c * _E9 + 2 * _E8, c * _E9 + 3 * _E8) for c in V2_TEST_CODES]
+    if kind == "strat":   # S3 3.12.0: flag 2 strategic, 3 strategic for a shortage
+        return [(c * _E9 + 2 * _E8, c * _E9 + 4 * _E8) for c in V2_TEST_CODES]
+    if kind == "short":
+        return [(c * _E9 + 3 * _E8, c * _E9 + 4 * _E8) for c in V2_TEST_CODES]
     if kind == "stop":
         return [(c * _E9 + 4 * _E8, (c + 1) * _E9) for c in V2_GO_CODES + [25]]
     if kind == "wtrap":
@@ -3203,7 +3208,7 @@ for _g in ALL:
     _b += _grid(_P, True) + _apply
     _tries += card(AND(_vis, AND(_pkin(_pk, "test"), NOT(_pkin(_pk, "strat")))), _b, _tip)
     # strategic card ("Costs money, strategic"): listed after the others
-    _b = _row1(_title, [(CWD["tag_ind"], None)]) + _change
+    _b = _row1(_title, [(CWD["tag_short"], _pkin(_pk, "short")), (CWD["tag_ind"], NOT(_pkin(_pk, "short")))]) + _change
     _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_strat"] % _nml))),
              OR(_r5, OR(NOT(_r10), AND(_subt, lt(_vy, "2")))))
     _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
@@ -3274,6 +3279,11 @@ _tabs += ["\t}"]
 _s_try = []
 _s_try += tb("Nothing worth trying this week.", AND(_LIST, lt(_NTRY, "0.5")), ind="\t")
 _s_try += _tries
+# S3 3.12.0 shortage hint: a good in shortage with no card says why (tl_<g>_vsr 1..4, written by v2_ui_import)
+for _g in ALL:
+    _vs = val("tl_%s_vsr" % _g)
+    for _k, _t in CWD["short_why"].items():
+        _s_try += tb(CWD["short_none"] % (ENAME[_g], _t), AND(_LIST, AND(isset("tl_%s_vsr" % _g), AND(gt(_vs, "%s" % (_k - 0.5)), lt(_vs, "%s" % (_k + 0.5))))), ind="\t")
 _s_trap = []
 _s_trap += tb("These changes would show more money in the game, but cost you more than they bring in. Leave them as they are.", AND(_LIST, gt(_NTRAP, "0.5")), ind="\t")
 _s_trap += tb("No traps this week.", AND(_LIST, lt(_NTRAP, "0.5")), ind="\t")
@@ -4671,7 +4681,15 @@ def v2_ui_import(w, g, P):
     w.c()
     w.o("else_if")
     w.l("limit = { var:tl_ae_v2_R = 53 }")
-    w.o("if")   # rule (d), S3 3.5.2 (owner Dec 5 2026: "net is negative surprised that it is recommending"): a strategic card whose country line W is clearly negative is not shown
+    w.o("if")   # S3 3.12.0 shortage hint (owner Dec 5 2026): a shortage card is always shown with its honest Net, flag 3 (FOR A SHORTAGE; auto skips it)
+    w.l("limit = { var:tl_ae_v2_bsh = 1 }")
+    w.l(sv("tl_v2_wk", 2))
+    w.l("change_variable = { name = tl_v2_wF add = 3 }")
+    w.l("tl_fx29 = yes")
+    w.l(sv("tl_v2_kv", 1))
+    w.l(cv("tl_v2_ny", 1))
+    w.c()
+    w.o("else_if")   # rule (d), S3 3.5.2 (owner Dec 5 2026: "net is negative surprised that it is recommending"): a strategic card whose country line W is clearly negative is not shown
     w.l("limit = { var:tl_v2_sW < 0 }")   # S3 3.6.1: any negative Net (was: below minus materiality)
     w.l(cv("tl_v2_hid", 1))
     w.c()
@@ -4727,6 +4745,15 @@ def v2_ui_import(w, g, P):
     w.o("else_if")
     w.l("limit = { has_variable = %svpm }" % P)
     w.l("remove_variable = %svpm" % P)
+    w.c()
+    # S3 3.12.0 shortage hint: why a good in shortage has no card (1 traders lose money, 2 no free capacity, 3 no hub, 4 law)
+    w.o("if")
+    w.l("limit = { var:tl_ae_owner = 1 var:tl_ae_v2_snone > 0 }")
+    w.l(sv("%svsr" % P, "var:tl_ae_v2_snone"))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { has_variable = %svsr }" % P)
+    w.l("remove_variable = %svsr" % P)
     w.c()
 
 
@@ -4883,6 +4910,7 @@ def _v2_logs(w, g, d):
         f("tl_ae_v2_b_Imm", 3), f("tl_ae_v2_b_Tc", 3), f("tl_ae_v2_b_Tmin", 3), f("tl_ae_v2_b_Dn", 3), f("tl_ae_v2_b_Sett", 3), f("tl_ae_v2_b_W", 3),
         f("tl_ae_v2_b_buyers", 3), f("tl_ae_v2_b_producers", 3), f("tl_ae_v2_b_treasury", 3), f("tl_ae_v2_b_yc", 3), f("tl_ae_v2_a_l", 0), f("tl_ae_v2_o_l", 0),
         f("tl_ae_v2_skey", 0)))
+    res += " bsh=%s sun=%s snone=%s" % (f("tl_ae_v2_bsh", 0), f("tl_ae_v2_b_sun", 0), f("tl_ae_v2_snone", 0))   # S3 3.12.0 shortage hint
     w.l('debug_log = "tl SELFCHK %s %s %s %s | %s"' % (D, g, d, ins, res))
 
 
@@ -5297,8 +5325,9 @@ def gen_auto():
         w.l("NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:%s } }" % g)
         w.c()
         w.l("set_variable = { name = tl_au_c value = { value = var:%sapi divide = 1000000000 floor = yes } }" % P)
+        w.l("set_variable = { name = tl_au_f value = { value = var:%sapi divide = 100000000 floor = yes modulo = 10 } }" % P)   # S3 3.12.0: flag digit
         w.o("if")
-        w.l("limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }")
+        w.l("limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }")   # S3 3.12.0: a shortage card (flag 3) is never taken by auto
         w.l("set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }")
         w.o("if")
         w.l("limit = { var:tl_au_e = 0 }")   # S3 3.11.1: Go cards only until the experiment path is fixed (review C01 / C02); Test cards come back in 3.12.0

@@ -107,6 +107,11 @@ FC_GROW = 50.0        # 00_ai.txt:1119 increase threshold of desirability
 FC_SUBV = 100.0       # 00_ai.txt:1127 desirability per 1.0 subvention
 FC_TARIFF = 25.0      # 00_ai.txt:1129 desirability per 1.0 tariff (subtracted)
 FC_STICKY = 2.0       # 00_ai.txt:1116 a swap needs twice the desirability of the replaced trade
+FC_NEWGOOD = 20.0     # S3 3.12.0 (review H02 / E2) 00_ai.txt:1128 AUTONOMOUS_TRADE_DESIRE_SUBVENTIONS_FACTOR_NEW_GOODS_MULT: the subvention term x 20
+                      # for importing a good that does not exist in the market (read here as: no sell orders at all, S <= 0)
+FC_SHORT = 300.0      # S3 3.12.0 (E4) 00_ai.txt:1131 AUTONOMOUS_TRADE_DESIRE_SHORTAGE_FACTOR: + 300 x the severity of the shortage penalty.
+                      # The scale of the game's severity against market_goods_shortage_ratio (our sh) is NOT proven by the game files, so
+                      # sev = min(sh, 1) is used and a card that needs the term is marked unsure (short_unsure).
 FC_WEEKS = 13         # the card's horizon
 FC_ROOM_MAX = 10000   # lots of room when the revenue does not fall with volume (slope <= 0) or falls very slowly; keeps the script numbers small
                       # (speed cap/10 x 13 is below it for any hub under 7,600 capacity)
@@ -163,14 +168,31 @@ def fc_envelope(fc, d):
     return speed
 
 
+def fc_bonus(r1, S):
+    """desirability terms of the level itself: + 100 x subvention (x 20 for a good not in the market, E2), - 25 x tariff"""
+    m = FC_NEWGOOD if S <= 0 else 1.0
+    return FC_SUBV * m * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)
+
+
+def shortage_grows(d, fc, tq):
+    """S3 3.12.0 shortage hint: would one more lot be imported at desirability d? (hub known, d >= 50, the hub can carry a lot).
+    Returns (grows, why): why 3 no trade hub, 1 traders still lose money (d < 50), 2 no free trade capacity (full, no 2x swap), 0 grows."""
+    if not fc.get('hok'):
+        return False, 3
+    if d < FC_GROW:
+        return False, 1
+    if fc_envelope(fc, d) < 1:
+        return False, 2
+    return True, 0
+
+
 def forecast_v3(rev1, r1, P0, tq, B, S, fc):
     """Lots (whole traded-quantity steps) an import can gain within FC_WEEKS weeks after the change.
     rev1 trader revenue per unit after the change, r1 signed rate after the change (tariff +, subvention -).
     fc: I, E world imports / exports, pin hub import price now, hok hub known, cap / capu hub capacity / used, weak (None or
     lowest D of the other trades at the hub). Returns (lots, reason)."""
     tq = tq if tq and tq > 0 else 1.0
-    bonus = FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)
-    d = rev1 * tq + bonus
+    d = rev1 * tq + fc_bonus(r1, S)
     if d < FC_GROW:
         return 0, "desirability under 50"
     if not fc.get('hok'):
@@ -336,7 +358,13 @@ def classify(inp):
         lots, why = forecast_v3(e1, r1, P0, tq, B, S, fc)
         y = float(lots * tq)
         ex['fc_lots'], ex['fc_why'] = lots, why
-        ex['fc_env'] = fc_envelope(fc, e1 * tq + FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)) * tq
+        # S3 3.12.0 shortage hint: desirability with and without the shortage term E4; the envelope uses the one with it
+        d0 = e1 * tq + fc_bonus(r1, S)
+        d1 = d0 + FC_SHORT * min(max(sh, 0.0), 1.0)
+        ex['fc_env'] = fc_envelope(fc, d1) * tq
+        if sh > 0:
+            ex['sg1'], ex['sw1'] = shortage_grows(d1, fc, tq)
+            ex['sg0'], _ = shortage_grows(d0, fc, tq)
     elif direction == 'i' and D < 0 and fc is not None and traded:
         # S3 3.5.1 forecast v3 shrink: keep line 25, lots lost until D is back at 25; all lost -> row 4, none -> row 6, else row 7
         lost, alll, why = shrink_v3(e1, r1, P0, tq, B, S, V0, fc)
@@ -375,11 +403,11 @@ def classify(inp):
         if D > 0:
             c = V0 + y
             return _fmt(out("D", 8, central=c, lo=V0, hi=V0 + 1.5 * y), central=c)
-    # row 9
-    if (not traded) and e1 <= 0:
+    # row 9 (S3 3.12.0: not when the shortage term makes the game start the import: then row 10)
+    if (not traded) and e1 <= 0 and not ex.get('sg1'):
         return _fmt(out("A0", 9, central=0.0, lo=0.0, hi=0.0, rate=0.01))
     # row 10
-    if (not traded) and e1 > 0:
+    if (not traded) and (e1 > 0 or ex.get('sg1')):
         rate = e1_rate_band(e1 / P0)
         d = out("E", 10, central=None, lo=0.0, hi=2 * y, rate=rate,
                 scenarios=(0.0, float(y), float(2 * y)))
@@ -392,6 +420,7 @@ def classify(inp):
 # Stage B part 2: money math, verdicts, reasons, the "country as a whole" line W
 # (plan sections 4.5 to 4.8 and 8.4).  The in-game script (tools/tl_v2_ir.py) mirrors this exactly.
 # ---------------------------------------------------------------------------
+SHORT_WHY = {1: "traders still lose money", 2: "no free trade capacity", 3: "no trade hub", 4: "the law doesn't allow it"}
 SH_GROW = (0.2, 0.35, 0.5, 4.55)          # share of the heading volume reached at weeks 1, 7, 13 and the sum over weeks 1..13
 SH_STOP = (0.08333, 0.58333, 1.0, 7.5)    # case B: linear to zero over 12 weeks (sum over weeks 1..13 = 7.5)
 P_ASSUMED = (0.6, 0.8, 1.0)               # assumed pass-through: low, central, high (labelled "assumed, not measured yet")
@@ -424,6 +453,7 @@ REASON = {
     37: "Advice on exports is switched off.",
     38: "You changed the level this week. I will check again next week.",
     27: "It would cost the country more than it gains (Net below 0).",
+    28: "Even maximum subsidies would not bring more imports.",
 }
 
 
@@ -657,6 +687,7 @@ def evaluate_good(inp):
     best = None
     oa = ob = None
     rz = {'raise': 0, 'reduce': 0}
+    rz_short = [0]
     anyvalid = {'raise': False, 'reduce': False}
     r0 = inp['rates'][L]
     for l in range(7):
@@ -675,9 +706,21 @@ def evaluate_good(inp):
         m = money_candidate(ci, r1, cl)
         m.update(level=l, r1=r1, e1=cl['e1'], D=cl['D'], rate=cl.get('rate'), case=cl['case'], label=cl.get('label'),
                  y_est=cl.get('y_est'), traded=cl['traded'])
+        # S3 3.12.0 shortage hint (owner Dec 5 2026): an import in shortage gets a card for the cheapest subvention step that brings imports;
+        # it is always shown (tag FOR A SHORTAGE, honest Net, never taken by auto). A step that brings nothing is reason 28.
+        shortmode = inp['dir'] == 'i' and inp['sh'] > 0 and inp.get('fc') is not None
+        m['short'] = 0
+        if shortmode and grp == 'raise':
+            if 'sg1' in cl:
+                rz_short[0] = cl['sw1'] if not cl['sg1'] else rz_short[0]
+            if cl['row'] in (5, 10) and cl.get('sg1'):
+                m['vr'], m['reason'], m['short'], m['key'] = V_STRATEGIC, 0, 1, m['W']
+                m['short_unsure'] = 0 if cl.get('sg0') else 1
+            elif cl['row'] in (5, 10):
+                m['vr'], m['reason'] = 0, 28
         # S3 3.12.0 (review C01): an experiment must pass the rules of a visible card before it can be ranked or shown:
         # Net for the country (W) at least 0, and its weekly downside cost inside the experiment budget (when the budget is known)
-        if m['vr'] == V_EXPERIMENT:
+        if m['vr'] == V_EXPERIMENT and not m['short']:
             if m['W'] < 0:
                 m['vr'], m['reason'] = 0, 27
             elif inp.get('bud') is not None and m['cost'] > inp['bud']:
@@ -686,18 +729,25 @@ def evaluate_good(inp):
         if m['vr'] == 0:
             if m['reason'] > rz[grp]:
                 rz[grp] = m['reason']
-        else:
-            if best is None or (m['vr'], m['key']) > (best['vr'], best['key']):
+        elif m['short']:
+            if best is None or not best['short'] or r1 > best['r1']:    # the cheapest shortage step wins over every other card
                 best = m
-        if cl['row'] in (5, 10) and not m['rev'] and cl['e1'] > 0 and m['vr'] > 0:   # S3 3.12.0: options only from eligible records
+        else:
+            if best is None or (not best['short'] and (m['vr'], m['key']) > (best['vr'], best['key'])):
+                best = m
+        if cl['row'] in (5, 10) and not m['rev'] and cl['e1'] > 0 and m['vr'] > 0 and not m['short']:   # S3 3.12.0: options only from eligible records
             if oa is None or r1 > oa['r1']:
                 oa = m
             if cl['e1'] >= E_BASE * P0 and (ob is None or r1 > ob['r1']):
                 ob = m
     res.update(best=best, reason_raise=rz['raise'], reason_reduce=rz['reduce'], any_raise=anyvalid['raise'],
                any_reduce=anyvalid['reduce'])
+    # S3 3.12.0 shortage hint: why no shortage card (the most subsidised step's reason; 4 = no step toward more trade allowed)
+    res['short_none'] = 0
+    if inp['dir'] == 'i' and inp['sh'] > 0 and inp.get('fc') is not None and (best is None or not best['short']):
+        res['short_none'] = rz_short[0] if anyvalid['raise'] else 4
     if best is not None:
-        if best['row'] in (5, 10) and oa is not None and best['vr'] in (V_EXPERIMENT, V_STRATEGIC):
+        if best['row'] in (5, 10) and oa is not None and best['vr'] in (V_EXPERIMENT, V_STRATEGIC) and not best['short']:
             res['opt_a'] = oa
             res['opt_b'] = ob if (ob is not None and ob['level'] != oa['level']) else None
             best = oa     # S3 3.12.0 (C01): the shown option IS the selected record (level, verdict, money, rank, budget)
