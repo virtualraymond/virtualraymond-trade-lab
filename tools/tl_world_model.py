@@ -56,6 +56,41 @@ def trader_revenue(direction, local, hub_price, rate, base):
     return (local - hub_price if direction == "i" else hub_price - local) - rate * base
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Weekly trade step and import forecast, written from the game files (plan doc section 12, rules E1-E9).
+#   E1 profit per capacity D = (price difference + subvention - tariff) * traded quantity   (tooltip STATE_IMPORT_EXPORT_GOOD_TOOLTIP)
+#   E5 grow only if D >= 50, shrink if D < 25                                               (00_ai.txt:1118-1119)
+#   E6 no shrink for 8 weeks after an increase                                              (00_ai.txt:1117)
+#   E7 hub full: a new lot needs D >= 2 * D of the trade it replaces                        (00_ai.txt:1116)
+#   E9 at most "weekly trades" successful changes a week, one per Trade Center level        (PM file:361, 00_ai.txt:1136)
+# The game picks goods with a random factor (00_ai.txt:1115), so volume is forecast as a range [0, ceiling].
+GROW, KEEP, STICKY, NO_SHRINK_WEEKS = 50.0, 25.0, 2.0, 8
+
+
+def lot_slope(base, tq, buy, sell, wim, wex, top_share, adv):
+    """Fall in import revenue per unit when one more lot (tq units) is imported: home price falls (A1), import price rises (A4, A6)."""
+    home = base * (market_offset(buy, sell + tq) - market_offset(buy, sell))
+    pw0 = world_price(base, wim, wex, top_share)
+    pw1 = world_price(base, wim + tq, wex, top_share)
+    return -(home) + (hub_import_price(pw1, adv) - hub_import_price(pw0, adv))
+
+
+def import_ceiling(rev_new, tq, slope, free_cap, weakest_d, weekly_trades, weeks):
+    """Most lots an import can gain in `weeks`. Returns (lots, reason)."""
+    d = rev_new * tq
+    if d < GROW:
+        return 0, "profit per capacity %.0f is under 50" % d
+    room = int((rev_new - GROW / tq) / slope) + 1 if slope > 0 else 10 ** 6
+    speed = int(weekly_trades * weeks)
+    if free_cap >= 1:
+        lots = min(room, int(free_cap), speed)
+        return lots, "room %d, free capacity %d, speed %d" % (room, free_cap, speed)
+    if weakest_d is None or d < STICKY * max(weakest_d, 0.0):
+        return 0, "hub full and profit %.0f is under twice the weakest trade (%.0f)" % (d, weakest_d or 0)
+    lots = min(room, speed)
+    return lots, "hub full, swaps allowed: room %d, speed %d" % (room, speed)
+
+
 class Stat:
     def __init__(self, name, tol):
         self.name, self.tol, self.e = name, tol, []
