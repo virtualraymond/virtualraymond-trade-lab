@@ -1,45 +1,60 @@
-# Trade Lab — Stage 2 handover (5 Dec 2026, S2 2.5.1)
+# Trade Lab — Stage 2 status (closed 4 Dec 2026, S2 2.7)
 
-Read this first, then `CLAUDE.md` (rules + learnings). The full design (`STAGE2_DESIGN.md` rev 1.2) and the running
-status (`STAGE2_STATUS.md`) live in Raymond's claude.ai Project "Victoria 3 Mods Projects"; everything a local session
-needs from them is summarised here.
+Read this first, then `CLAUDE.md` (rules + learnings). Stage 2 (the tariff/subvention advisor) is done: acceptance
+ran on Raymond's Ottoman save and the plain-language UI (S2 2.7) replaced the debug scorecard as the default view.
 
-## State
-| Step | What | Build / commit | Verified |
-|---|---|---|---|
-| 0 | Oracle v1.2 `tools/tl_reference_model.py` + `tools/tl_cases.json` (60 cases) | S2 2.0 | offline: 145 checks, 10k property test |
-| 1 | Evaluator `tl_adv_eval` (script, generated from `tools/tl_eval_ir.py`, simulated by `tools/tl_eval_sim.py`) + self-test button | S2 2.1 / 2.1.1 | in game 52/52 |
-| 2 | Hub bridge (per-hub import/export price, advantage, capacity), world price, income, construction split, G1/Gc, `DES` lines, `tools/tl_desire_fit.py` | S2 2.2 | price = world × advantage, no tariff (first-hour check) |
-| 3 | `tl_adv_run` each scan, packed results, total cost cap, `ADV`/`ADVSUM` lines, scorecard self-test | S2 2.3 | in game 60/60; 0 recs on IsValid=0 levels |
-| 4 | Level-bar marker (clock/arrow/trend/check), ≤12-line tooltip, stale flag, gold badge | S2 2.4 / 2.4.1 | tooltip checked on screen (grain exports) |
-| 5 | Scorecard Imp adv / Exp adv, header, settings chips (cap, Raise, export advice), per-good mute | S2 2.5 / 2.5.1 (main `b520bf1`, prod `6a9c6b6`) | rendered at 1920×1080; 2.5.1 fixes clipping (short names, G 40 px) — re-check the screenshot |
-| **6** | **Acceptance — NOT STARTED** | | |
+## Settled — don't revisit
+- **Test on the Ottoman save only** (`tl_acc_TUR.v3`). Raymond never switches countries; no `play` runs, no SCA/UKR/USA
+  matrix. Leaks after `play` switches are out of scope.
+- **Logs over screenshots.** Judge with `tools/tl_accept.py`, `tl_analyze.py`, `tl_selfcheck.py`, `tl_save_vars.py`;
+  ask for a screenshot only for layout/readability.
+- **MVP focus.** UI wording is ELI5: no acronyms, no codes (Go/Test/G/uncal. live only behind "Show details").
+- **UI = option A** (advice list in the journal entry + 3-line hover), approved by Raymond 4 Dec 2026. The S2 2.5
+  table, header lines and the self-test button stay behind "Show details" (GUI variable `tl_details`, not saved).
+- **Trap rule** (cell code 25): Hold, the shown candidate is L−1 (a move toward tariffs, earns money now, n0 > 0),
+  its final posture is Avoid (code 40–49) and its worst case is a loss (m_w < 0). The loss (−m_w) is stored in
+  `tl_<g>_ax<d>` for traps only.
+- **32-bit script math.** `modulo`/`floor` wrap at 2^31: strip digits ≥ 1e9 first (`_dig`). GUI literals ≥ 1e14 fail to parse.
+- **Calibration ships as "uncal."** (fit below the 0.9 bar, see table). Not a blocker.
+- Hot-reload rules, commit flow and generator-only edits: see `CLAUDE.md`.
 
-## Step 6 — acceptance (design §5)
-Run on Raymond's debug save via console `play SCA`, `play UKR`, `play USA` (SCA protectionism owner, UKR mercantilism non-owner in a protectionist owner's market, USA free trade owner), 8 in-game weeks each. Then check:
-1. Oracle passes offline; solver matches bisection on 10k cases. (done; rerun `python tools/tl_reference_model.py`)
-2. Self-test reproduces every `tl_cases.json` case (`python tools/tl_selfcheck.py --logs <logs>`; judge the last *completed* run — a run's tail can lag in the log by seconds).
-3. Across SCA/UKR/USA × 8 weeks: zero recommendations on a level whose IsValid bit was 0 (`tools/tl_analyze.py`).
-4. Unknown whenever G q0, rates unknown, scan stale or no price (self-test cases).
-5. n0 equals the native "change compared to current level" for 3 goods × 2 levels, incl. one customs-union owner (k exercised) — screenshots.
-6. Native tooltips + vanilla bar lines byte-identical (generator assert); marker tooltip ≤ 12 lines.
-7. Variables ≤ ceiling (measure in a save with `tools/tl_save_vars.py`; generator estimate is 2,478 at 32 watched, limit 2,480, ceiling 2,500); `error.log` has no `tl_` lines (ignore jomini "set but never used / used but never set" lint); hot reload keeps the scanner working.
-8. Scorecard renders at 1920×1080 without clipping (screenshot).
-9. Calibration: `python tools/tl_desire_fit.py --logs <logs>` on ≥ 300 `DES` observations across SCA/UKR/USA reaches separation ≥ 0.9; P6 paper classified unlikely; if so paste the printed `DESIRE_K/DESIRE_U/DESIRE_FIT` block into generate.py and set `DESIRE_CAL = 1`. If < 0.9, ship "uncal." and record the shortfall.
-10. First-hour check (import price = world × advantage impact, no tariff) — done in step 2.
-Report with `tools/tl_accept.py`.
+## Acceptance (design §5, Ottoman run, S2 2.6 → 2.7)
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Oracle offline, solver vs bisection | PASS — 145/0 checks, 10k property test |
+| 2 | Self-test reproduces `tl_cases.json` | PASS — 60/60 (run 12, S2 2.6) |
+| 3 | No recommendation on an IsValid=0 level | PASS — 0 violations (`tl_analyze.py`); pack mismatches only on truncated log lines |
+| 4 | Unknown on G q0 / rates unknown / stale / no price | PASS — self-test cases |
+| 5 | n0 equals the native "change vs current level" | PARTIAL — imports exact (small arms +540/−540, k = 1.00 on all imports); exports below the hub rate (tools k 0.85, grain k 0.40: native shows 0, ours ±60). Open, see below |
+| 6 | Vanilla bar lines byte-identical; marker tooltip short | PASS — generator assert; 9 lines in S2 2.6, 3 plain lines from S2 2.7 |
+| 7 | Variables ≤ ceiling; error.log clean; hot reload | PASS — 1,354 variables on TUR at 11 watched goods; no `tl_` errors (jomini lint ignored); reload keeps the scanner running |
+| 8 | Renders without clipping | PASS for the S2 2.6 table (4K at 200 %); S2 2.7 panel awaiting Raymond's screenshot |
+| 9 | Calibration separation ≥ 0.9 | FAIL (shipped "uncal.") — K 28.18, u 3.154, separation 0.8922 on 8,250 observations; P6 paper classified unlikely (pass). Weak point: "down" moves only 11 % consistent |
+| 10 | First-hour check (price = world × advantage) | PASS — step 2 |
 
-## Open items (decide/handle in step 6)
-- **Variable budget is full** (2,478/2,480 at 32 watched; all-54-watched upper bound ≈3,400). Decide: cap the watchlist at ~32, or raise the ceiling (Raymond's call; he approved 2,500).
-- **Reader performance unmeasured:** GUI readers (`tl_gvf*`, `tl_svx03–14`) find the player with `every_country = { limit = { is_player = yes } }` inside 54-way chains; the goods panel draws many bars. If lag shows, move the GUI-read per-good values to global variables (same count).
-- Calibration not shipped (first fit 0.893 on one 1849–54 Ottoman save: K 17.8, u 0.028 — revenue/unit dominates, percentage terms ≈ 0).
-- Scorecard adv-cell tooltips are static (rows are hard-coded per good, no goods datacontext); full numbers are on the bar marker.
-- Settings/mute apply at the next weekly scan (re-running the advisor on click would wipe stale marks and could read a half-written scan).
+## Final hashes
+- S2 2.7 code: main `27872ed`, prod `0b57c47` (pushed to `origin`).
+- Acceptance fixes: main `3994e71`, prod `d020b0f`. S2 2.6: main `08abfc2`, prod `f8a5ebb`. Tools: main `6f4479e`, prod `9355e86`.
+
+## Open
+- **Watchlist vs variable budget (Raymond's call).** Recommendation: cap the watchlist at 32 goods (2,479 estimated,
+  ceiling 2,500) rather than raise the ceiling. Ottoman reality is 11 watched goods / 1,354 variables, so no pressure today.
+  S2 2.7 adds one global (`tl_ar_xoff`).
+- **Export n0 mismatch (criterion 5).** Exports book below the hub rate (grain k 0.40, tools 0.85). Optional test: set
+  grain exports to High for 2 weeks and compare `tx`. Until then export advice money figures are rough.
+- **Calibration** below 0.9: needs more "down" move observations; rerun `tools/tl_desire_fit.py` on a longer save.
+- **S2 2.7 panel review:** Raymond to judge the journal panel and hover after one in-game week (traps appear only after
+  the first weekly check on 2.7).
+- GUI size: `gui/tl_widgets.gui` is ~2.8 MB (hard-coded cards per good × direction). Invisible cards are not evaluated;
+  if reload or panel lag shows, move per-good values to global variables (measure first).
+- Settings/mute apply at the next weekly check (re-running the advisor on click would wipe stale marks).
 - Cosmetic: S2 2.0 commit subjects start with a UTF-8 BOM (not rewritten).
 
 ## Key formats
 - Codes: posture 0 Unknown/1 Blocked/2 Go/3 Test/4 Avoid; plausibility 0 n/a/1 likely/2 possible/3 unlikely; code = posture×10 + plausibility; 40 = Avoid "no fiscal effect" (r1 = r0). Verb 1 Cut/2 Try/3 Raise. Levels 0 max_tariffs … 3 none … 6 max_subventions.
-- Persisted per good × direction (player vars): `tl_<g>_ap<i|e>` pack, `tl_<g>_an<i|e>` n0, `tl_<g>_ax<i|e>` pessimistic x (−1 none).
-  `pack = rec + 10·shown + 100·cm + 10000·cp + 1e6·verb + 1e7·mode + 1e9..1e10·cell code + 1e11·stale` (rec 7 = Hold; cm/cp 99 = no candidate; mode 0 required rise x*, 1 tolerance x†). Decoders: generate.py `SLOT` map; analyzer decodes the low digits.
-- Settings: one player var `tl_set` = cap code (0 = 1 % default, 1 = 0.5 %, 2 = 2 %, 3 = 5 %) + 4·Raise + 8·export-advice-off. Mute: player variable list `tl_mute_list`. Header counts `tl_adv_pk` (Go + 100·Test), `tl_adv_n/m/hid`.
-- Log tags: SCANROW, DES, HUB/HUBS, SPLIT, ADV, ADVSUM, STALE, MUTE, SELF/SELFNUM/SELFEND (main build only; prod strips debug_log).
+- Persisted per good × direction (player vars): `tl_<g>_ap<i|e>` pack, `tl_<g>_an<i|e>` n0 (treasury change per week of the shown candidate), `tl_<g>_ax<i|e>` pessimistic x (−1 none; for a trap: worst-case weekly loss).
+  `pack = rec + 10·shown + 100·cm + 10000·cp + 1e6·verb + 1e7·mode + 1e9..1e10·cell code + 1e11·stale` (rec 7 = Hold; cm/cp 99 = no candidate; mode 0 required rise x*, 1 tolerance x†).
+  Cell code: 0 none/blocked, 1 Hold, 2..23 = 2 + 2·target + (Test ? 1 : 0) + {Raise 0, Cut 4, Try 8}, 25 trap, 99 muted.
+- Settings: player var `tl_set` = cap code (0 = 1 % default, 1 = 0.5 %, 2 = 2 %, 3 = 5 %) + 4·Raise + 8·export-advice-off. Mute: player variable list `tl_mute_list`.
+  Counts `tl_adv_pk` = Go + 100·Test + 10000·traps (exports not counted while export advice is off); `tl_svx15` Go, `tl_svx16` Test; traps derived in the GUI.
+- Log tags: SCANROW, DES, HUB/HUBS, SPLIT, ADV, ADVSUM, STALE, MUTE, SET, SELF/SELFNUM/SELFEND (main build only; prod strips debug_log).

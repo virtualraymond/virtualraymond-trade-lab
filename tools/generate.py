@@ -2532,7 +2532,7 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Build stamp: BUILD in generate.py = "S1 1.0 HH:MM" (Pacific time), shown in the JE widget and the level-bar stamp.
 
 ## Learnings (Stage 2, Dec 2026) — read before changing anything
-- Handover/state: `docs/HANDOVER_S2.md` (step 6 acceptance is next).
+- Handover/state: `docs/HANDOVER_S2.md` (Stage 2 closed 4 Dec 2026; "Settled" and "Open" lists there).
 - **Hot reload does NOT register NEW scripted-effect / script-value / scripted-trigger names** — calls to them are silent no-ops until a game restart. Existing names reload fine; new scripted GUIs and GUI widgets reload fine. Reserved stubs exist near the end of generate.py (`RESERVED_FX/SV/TR`): fill one by defining its body under the same name and removing it from the list. Still free: effects `tl_adv_log, tl_hub_scan, tl_hub_row, tl_hub_best, tl_gsplit, tl_fx07..tl_fx40` (grep first; some tl_fx may be used), script values none spare after 2.5 (check), triggers `tl_trx01..tl_trx20`. Anything else new needs a restart — batch such names and ask Raymond for one restart.
 - **Goods-scope variables don't exist** ("This scope doesn't support variables. Scope: Goods"). There is no goods-from-key GUI accessor. Per-good values are player variables `tl_<good>_<field>`; the GUI reads them via script values on the goods scope (`this = g:<key>` 54-way chains).
 - **GUI loc rule:** data functions see the widget's datacontext only when the key is used as `tooltip = "KEY"` / `text = "KEY"` or nested via `SelectLocalization(cond, 'A', 'B')` / `AddLocalizationIf(cond, 'KEY')`. `Localize('KEY')` LOSES the context (blank `[Goods.GetName]`). A pair of `£` in loc is an icon marker — write amounts as plain numbers.
