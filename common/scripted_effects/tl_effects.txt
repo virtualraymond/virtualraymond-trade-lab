@@ -20001,10 +20001,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.6 17:20 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.7 17:43 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.6 17:20 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S2 2.7 17:43 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 	}
 }
@@ -20078,7 +20078,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S2 2.6 17:20"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S2 2.7 17:43"
 	tl_week = yes
 }
 
@@ -38572,6 +38572,9 @@ tl_adv_good = {
 				change_variable = { name = tl_ar_key add = 8 }
 			}
 			if = {
+				limit = { var:tl_ae_dirE = 1 var:tl_ar_xoff = 1 }
+			}
+			else_if = {
 				limit = { var:tl_ar_bkey = 0 }
 				change_variable = { name = tl_adv_pk add = 1 }
 			}
@@ -38606,10 +38609,20 @@ tl_adv_good = {
 				}
 				set_variable = { name = tl_ar_key value = 0 }
 			}
+			if = {
+				limit = { var:tl_ar_key = 1 var:tl_ar_cm >= 40 var:tl_ar_cm < 50 var:tl_ar_m_n0 > 0 var:tl_ar_m_w < 0 var:tl_ar_blc < var:tl_ar_L }
+				set_variable = { name = tl_ar_key value = 25 }
+				set_variable = { name = tl_ar_bxp value = var:tl_ar_m_w }
+				change_variable = { name = tl_ar_bxp multiply = -1 }
+			}
 		}
 		if = {
 			limit = { var:tl_ae_muted = 1 }
 			set_variable = { name = tl_ar_key value = 99 }
+		}
+		if = {
+			limit = { var:tl_ar_key = 25 OR = { var:tl_ae_dirE = 0 var:tl_ar_xoff = 0 } }
+			change_variable = { name = tl_adv_pk add = 10000 }
 		}
 		change_variable = { name = tl_ar_opack add = { value = var:tl_ar_key multiply = 1000000000 } }
 	}
@@ -48143,10 +48156,12 @@ tl_adv_run = {
 		set_variable = { name = tl_ae_raise_on value = 0 }
 		set_variable = { name = tl_int_dir value = 0 }
 		set_variable = { name = tl_int_wk value = 0 }
+		set_variable = { name = tl_ar_xoff value = 0 }
 		if = {
 			limit = { has_variable = tl_set }
 			set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }
 			set_variable = { name = tl_int_wk value = { value = var:tl_set divide = 4 floor = yes modulo = 2 } }
+			set_variable = { name = tl_ar_xoff value = { value = var:tl_set divide = 8 floor = yes modulo = 2 } }
 		}
 		if = {
 			limit = { var:tl_int_wk = 1 }

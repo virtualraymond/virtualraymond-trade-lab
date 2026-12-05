@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.6 17:20"
+BUILD = "S2 2.7 17:43"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1949,7 +1949,7 @@ files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
 files["common/script_values/tl_values.txt"] += (
     "\n# S2 2.5: Go count / Test count of the last advisor run (player variable tl_adv_pk = Go + 100 x Test)\n"
     "tl_svx15 = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_adv_pk }\n\t\tadd = { value = var:tl_adv_pk modulo = 100 }\n\t}\n}\n"
-    "tl_svx16 = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_adv_pk }\n\t\tadd = { value = var:tl_adv_pk divide = 100 floor = yes }\n\t}\n}\n")
+    "tl_svx16 = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_adv_pk }\n\t\tadd = { value = var:tl_adv_pk divide = 100 floor = yes modulo = 100 }\n\t}\n}\n")
 
 # ---- marker tooltip loc keys (localization/english/tl_l_english.yml) ----
 _PSET = "GetPlayer.MakeScope.Var('tl_set').GetValue"
@@ -1977,48 +1977,48 @@ def _k(name, text):
     assert '"' not in text
     _TT.append(' %s:0 "%s"\n' % (name, text))
 _cm = lambda x: x
+# S2 2.7: plain-language hover (Raymond, Dec 4 2026: "ELI5, no acronyms"). Three lines: what to do / why in money and goods / how sure.
+# The numbers and the decision are unchanged; the S2 2.6 technical lines are in the journal entry details (Show details).
+_ELI = ["the highest tariff", "a high tariff", "a low tariff", "no tariff", "a small subsidy", "a big subsidy", "the biggest subsidy"]
+def ELVL(slot):
+    return SELL(slot, {k: _ELI[k] for k in range(7)}, "?")
+def _mul(slot, k): return "Multiply_CFixedPoint(%s, '(CFixedPoint)%s')" % (SV(slot), k)
 for _d in "ie":
     _nm = "imports" if _d == "i" else "exports"
-    _pk = SLOT["pack_" + _d]; _rec = S(_d, "rec"); _sh = S(_d, "shown"); _L = SLOT["L_" + _d]
-    _cmP, _cmL, _cpP, _cpL = S(_d, "cmP"), S(_d, "cmL"), S(_d, "cpP"), S(_d, "cpL")
-    _ms = S(_d, "ms"); _verb = S(_d, "verb"); _mode = S(_d, "mode"); _x = SLOT["x_" + _d]; _n0 = SLOT["n0_" + _d]
-    _vol = SLOT["imp" if _d == "i" else "exp"]
-    _uncal = " · uncal." if DESIRE_CAL == 0 else ""
-    # header + body
-    _body = "SelectLocalization(%s, 'tl_tt_nodata', 'tl_tt_body_%s')" % (EQ(_pk, 0), _d)
+    _pk = SLOT["pack_" + _d]; _rec = S(_d, "rec"); _L = SLOT["L_" + _d]
+    _cmP, _cpP = S(_d, "cmP"), S(_d, "cpP")
+    _ms = S(_d, "ms"); _x = SLOT["x_" + _d]; _n0 = SLOT["n0_" + _d]
+    _blk = AND(AND(OR(EQ(_cmP, 1), EQ(_cmP, 9)), OR(EQ(_cpP, 1), EQ(_cpP, 9))), NOT(AND(EQ(_cmP, 9), EQ(_cpP, 9))))
+    _trap = AND(GE(_pk, 25000000000), LT(_pk, 26000000000))
+    # state order: no data, export advice off, changed since the check, blocked, suggestion, trap, nothing to do
+    _body = "SelectLocalization(%s, 'tl_tt_nodata', SelectLocalization(%s, 'tl_tt_stale', SelectLocalization(%s, 'tl_tt_blocked', SelectLocalization(%s, 'tl_tt_rec_%s', SelectLocalization(%s, 'tl_tt_trap_%s', 'tl_tt_hold')))))" % (
+        EQ(_pk, 0), EQ(_ms, 3), _blk, LT(_rec, 7), _d, _trap, _d)
     if _d == "e":
         _body = "SelectLocalization(%s, 'tl_tt_expoff', %s)" % (EXPOFF_L, _body)
-    _k("tl_tt_" + _d, "Trade Lab · [Goods.GetName] %s[AddLocalizationIf(%s, 'tl_tt_age')][AddTextIf(%s, ' · no scan yet')]%s\\n[%s]\\nBuild %s" % (
-        _nm, _SCAN, NOT(_SCAN), _uncal, _body, BUILD))
-    _k("tl_tt_body_" + _d, "Price [%s|1] ([SelectLocalization(%s, '+', '')][%s|0]%%) · world [%s|1] · %s [%s|0]/wk · G [%s|0]-[%s|0]/wk\\n[SelectLocalization(%s, 'tl_tt_stale', 'tl_tt_live_%s')]" % (
-        SV(SLOT["mp"]), GE(SLOT["pct"], 0), SV(SLOT["pct"]), SV(SLOT["pw"]), _nm, SV(_vol), SV(SLOT["glo"]), SV(SLOT["ghi"]), EQ(_ms, 3), _d))
-    _blk = AND(AND(OR(EQ(_cmP, 1), EQ(_cmP, 9)), OR(EQ(_cpP, 1), EQ(_cpP, 9))), NOT(AND(EQ(_cmP, 9), EQ(_cpP, 9))))
-    _k("tl_tt_live_" + _d, "[SelectLocalization(%s, 'tl_tt_blocked', 'tl_tt_cands_%s')]" % (_blk, _d))
-    _k("tl_tt_cands_" + _d, "[AddLocalizationIf(%s, 'tl_tt_cm_%s')][AddLocalizationIf(%s, 'tl_tt_cp_%s')][AddLocalizationIf(%s, 'tl_tt_sh_%s')][SelectLocalization(%s, 'tl_tt_rec_%s', 'tl_tt_hold')]" % (
-        LT(_cmP, 9), _d, LT(_cpP, 9), _d, LT(_sh, 7), _d, LT(_rec, 7), _d))
-    # candidate lines: L-1 is a Raise (tariff side, target < 3) or a Cut (target >= 3); L+1 is a Cut (target <= 3) or a Try (target > 3)
-    _vdn = SELL(_L, {k: ("Raise" if k - 1 < 3 else "Cut") for k in range(7)}, "?")
-    _vup = SELL(_L, {k: ("Cut" if k + 1 <= 3 else "Try") for k in range(7)}, "?")
-    _k("tl_tt_cm_" + _d, "< [%s] to [%s]: [%s][%s]\\n" % (_vdn, LVL(_L, -1), SELL(_cmP, _POST, "?"), _plaus(_cmP, _cmL)))
-    _k("tl_tt_cp_" + _d, "> [%s] to [%s]: [%s][%s]\\n" % (_vup, LVL(_L, 1), SELL(_cpP, _POST, "?"), _plaus(_cpP, _cpL)))
-    _vs = SELL(_verb, {1: "Cut", 2: "Try", 3: "Raise"}, "Move")
-    _k("tl_tt_sh_" + _d, "   [%s] to [%s]: [SelectLocalization(%s, '+', '')][%s|0]/wk now; [SelectLocalization(%s, 'tl_tt_m0x_%s', 'tl_tt_m1x_%s')][AddLocalizationIf(%s, 'tl_tt_raiseoff')]\\n" % (
-        _vs, LVL(_sh, 0), GE(_n0, 0), SV(_n0), EQ(_mode, 0), _d, _d, AND(EQ(_verb, 3), NOT(RAISE_ON_L))))
-    _k("tl_tt_m0x_" + _d, "[SelectLocalization(%s, 'tl_tt_m0n', 'tl_tt_m0_%s')]" % (LT(_x, 0), _d))
-    _k("tl_tt_m1x_" + _d, "[SelectLocalization(%s, 'tl_tt_m1n', 'tl_tt_m1_%s')]" % (LT(_x, 0), _d))
-    _k("tl_tt_m0_" + _d, "pays if %s rise at least [%s|0]/wk (pessimistic)" % (_nm, SV(_x)))
-    _k("tl_tt_m1_" + _d, "still pays unless %s fall more than [%s|0]/wk" % (_nm, SV(_x)))
-    _k("tl_tt_rec_" + _d, "Recommendation: [%s] to [%s] · [SelectLocalization(%s, 'Go', 'Test')] · worst [%s|0]/wk ([%s|1]%% of income)" % (
-        _vs, LVL(_rec, 0), EQ(_ms, 1), SV(S(_d, "abs")), SV(S(_d, "y"))))
-_k("tl_tt_raiseoff", " · not advised (Raise setting off)")
-_k("tl_tt_expoff", "Export advice is off (Trade Lab settings in the journal entry)")
-_k("tl_tt_age", " · scan [%s|0] wk ago" % _AGE)
-_k("tl_tt_nodata", "No advice yet (first weekly scan pending)")
-_k("tl_tt_hold", "Recommendation: Hold")
-_k("tl_tt_stale", "Level changed - re-evaluated at next weekly scan")
-_k("tl_tt_blocked", "Blocked: [Select_CString(GetPlayer.MakeScope.Var('tl_not_owner').IsSet, 'not the market owner', 'no valid candidate (good muted or unavailable)')]")
-_k("tl_tt_m0n", "never pays")
-_k("tl_tt_m1n", "pays even if all volume is lost")
+    _k("tl_tt_" + _d, "[%s][AddLocalizationIf(%s, 'tl_tt_late')]" % (_body, AND(_SCAN, _geq(_AGE, 3))))
+    _k("tl_tt_rec_" + _d, "#b Trade Lab: change to [%s]#!\\n[SelectLocalization(%s, 'tl_tt_cost_%s', SelectLocalization(%s, 'tl_tt_earn_%s', 'tl_tt_free_%s'))][AddLocalizationIf(%s, 'tl_tt_g')]\\n[SelectLocalization(%s, 'tl_tt_sure', 'tl_tt_maybe')]" % (
+        ELVL(_rec), LT(_n0, -0.5), _d, GE(_n0, 0.5), _d, _d, GE(SLOT["ghi"], 0.5), EQ(_ms, 1)))
+    _k("tl_tt_cost_" + _d, "It costs the treasury about @money![%s|0] a week. [SelectLocalization(%s, 'tl_tt_never', 'tl_tt_need_%s')]" % (_mul(_n0, -1), LT(_x, 0), _d))
+    _k("tl_tt_need_" + _d, "It pays for itself if %s grow by about [%s|0] a week or more." % (_nm, SV(_x)))
+    _k("tl_tt_earn_" + _d, "It brings in about @money![%s|0] a week. [SelectLocalization(%s, 'tl_tt_alls_%s', 'tl_tt_tol_%s')]" % (SV(_n0), LT(_x, 0), _d, _d))
+    _k("tl_tt_tol_" + _d, "It stays worth it unless %s drop by more than [%s|0] a week." % (_nm, SV(_x)))
+    _k("tl_tt_alls_" + _d, "It stays worth it even if all %s stop." % _nm)
+    _k("tl_tt_free_" + _d, "It costs nothing today, because you %s almost none right now." % ("import" if _d == "i" else "export"))
+    _k("tl_tt_trap_" + _d, "#b Trade Lab: keep it as it is#!\\n[SelectLocalization(%s, 'tl_tt_trapadd', SelectLocalization(%s, 'tl_tt_trapraise', 'tl_tt_trapcut'))] would show about @money![%s|0] a week more, but your government and army would pay more for what they buy: overall you could lose up to @money![%s|0] a week.\\nHow sure: fairly sure." % (
+        EQ(_L, 3), LT(_L, 3), SV(_n0), SV(_x)))
+_k("tl_tt_trapadd", "Adding a tariff")
+_k("tl_tt_trapraise", "A higher tariff")
+_k("tl_tt_trapcut", "Cutting the subsidy")
+_k("tl_tt_g", " Your government and army use about [%s|0] to [%s|0] a week." % (SV(SLOT["glo"]), SV(SLOT["ghi"])))
+_k("tl_tt_never", "It may never pay for itself.")
+_k("tl_tt_sure", "How sure: fairly sure.")
+_k("tl_tt_maybe", "How sure: not very. Try it and check again in a few weeks.")
+_k("tl_tt_hold", "#b Trade Lab: no change needed#!\\nNo change would earn or save you enough to matter.")
+_k("tl_tt_expoff", "#b Trade Lab: advice on exports is off#!\\nTurn it on in the Trade Lab journal entry.")
+_k("tl_tt_nodata", "#b Trade Lab: no advice yet#!\\nI check your market once a week; the first check runs soon.")
+_k("tl_tt_stale", "#b Trade Lab: you changed this#!\\nI will look at it again at next week's check.")
+_k("tl_tt_blocked", "#b Trade Lab: no advice#!\\n[Select_CString(GetPlayer.MakeScope.Var('tl_not_owner').IsSet, 'You trade inside another country market, so its tariffs apply.', 'This good is muted, or its level cannot be changed.')]")
+_k("tl_tt_late", "\\n(Last check was [%s|0] weeks ago; the weekly check may have stopped.)" % _AGE)
 TT_LOC = "".join(_TT)
 
 # ---------------- level bar gui ----------------
@@ -2343,6 +2343,142 @@ if not PROD:
            "\t}"]
     _st_tail = "\n\n" + "\n".join(_o)
 
+# ---- S2 2.7: plain-language advice list (Raymond approved option A + hover, Dec 4 2026). The S2 2.5 table moved behind "Show details". ----
+# Show/hide uses the GUI variable system (no script, not saved): GetVariableSystem.Toggle/Exists, gui/building_browser_panel.gui:84, battle.gui:1411-1419.
+# Wrapping text: textbox multiline + autoresize + minimumsize/maximumsize { w -1 }, gui/add_wargoal_panel.gui:278. Background entry_bg_simple
+# (building_browser_panel.gui:3712). Formatting #b / #P / #N ... #! and @money! in raw_text: gui (raw_text "#BOLD ...#!", "#variable @money![..]#!").
+ELI = ["the highest tariff", "a high tariff", "a low tariff", "no tariff", "a small subsidy", "a big subsidy", "the biggest subsidy"]
+ENAME = {}
+for _g in ALL:
+    _m = re.search(r'^ %s:\d* "(.*)"' % re.escape(_g), _LOC, re.M)
+    ENAME[_g] = _m.group(1).replace("'", "") if _m else _g
+def eli_lvl(var):
+    e = Q("?")
+    for i in range(6, -1, -1):
+        e = SEL(eq(val(var), i), Q(ELI[i]), e)
+    return e
+def MUL(a, k): return "Multiply_CFixedPoint(%s, %s)" % (a, _cf(k))
+_TGT = {}
+for _c in range(2, 24):
+    _lc = (_c - 2) // 2 if _c < 8 else ((_c - 6) // 2 if _c < 18 else (_c - 10) // 2)
+    _TGT[_c] = ELI[_lc]
+assert _TGT[19] == "a small subsidy" and _TGT[2] == "the highest tariff" and _TGT[8] == "a high tariff" and _TGT[17] == "a big subsidy" and _TGT[23] == "the biggest subsidy"
+def _ptree(p, iv, lo, hi):
+    if hi - lo == 1:
+        return Q(iv[lo][1])
+    mid = (lo + hi) // 2
+    return SEL(lt(p, "%d000000000" % iv[mid][0]), _ptree(p, iv, lo, mid), _ptree(p, iv, mid, hi))
+_IV_TGT = [(c, _TGT[c]) for c in range(2, 24) if c == 2 or _TGT[c] != _TGT[c - 1]]   # Go/Test pairs share a target: merged intervals
+_IV_SURE = [(c, "How sure: fairly sure." if c % 2 == 0 else "How sure: not very. Try it and check again in a few weeks.") for c in range(2, 24)]
+_SEEN = lambda P: gt(val(P + "rn"), 0)
+def code_in(P, d, lo, hi):
+    pk = P + "ap" + d
+    e = AND(AND(isset(pk), _SEEN(P)), AND(ge(val(pk), "%d000000000" % lo), lt(val(pk), "%d000000000" % hi)))
+    return AND(NOT(EXP_OFF), e) if d == "e" else e
+def is_stale(P, d): return AND(AND(isset(P + "ap" + d), _SEEN(P)), gt(val(P + "ap" + d), "99999999999"))
+CW = 488   # text width inside a card (504 - 2 x 8 margin)
+def tb(text, cond=None, w=CW, ind="\t\t"):
+    o = [ind + "textbox = {"]
+    if cond:
+        o.append(ind + "\tvisible = \"[%s]\"" % cond)
+    o += [ind + "\tminimumsize = { %d -1 }" % w, ind + "\tmaximumsize = { %d -1 }" % w, ind + "\tmultiline = yes", ind + "\tautoresize = yes",
+          ind + "\talign = left|nobaseline", ind + "\tfontsize = 13", ind + "\traw_text = \"%s\"" % text, ind + "}"]
+    return o
+def card(cond, body):
+    return (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % cond, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 2",
+             "\t\tmargin = { 8 5 }", "\t\tminimumsize = { @tl_widget_width -1 }", "\t\tbackground = {", "\t\t\tusing = entry_bg_simple", "\t\t}"]
+            + body + ["\t}"])
+def why_lines(P, d):
+    """the 'why' sentences of a Try card: cost/earn now and the break-even volume change (n0 = an<d>, x = ax<d>, G)."""
+    vol = "imports" if d == "i" else "exports"
+    n0, x = val(P + "an" + d), val(P + "ax" + d)
+    neg, pos = lt(n0, "-0.5"), gt(n0, "0.5")
+    xneg = lt(x, "0")
+    o = []
+    o += tb("It costs the treasury about @money![%s|0] a week. It pays for itself if %s grow by about [%s|0] a week or more." % (MUL(n0, -1), vol, x), AND(neg, NOT(xneg)))
+    o += tb("It costs the treasury about @money![%s|0] a week, and it may never pay for itself." % MUL(n0, -1), AND(neg, xneg))
+    o += tb("It brings in about @money![%s|0] a week. It stays worth it unless %s drop by more than [%s|0] a week." % (n0, vol, x), AND(pos, NOT(xneg)))
+    o += tb("It brings in about @money![%s|0] a week, and stays worth it even if all %s stop." % (n0, vol), AND(pos, xneg))
+    o += tb("It costs nothing today, because you %s almost none right now." % ("import" if d == "i" else "export"), AND(NOT(neg), NOT(pos)))
+    o += tb("Your government and army use about [%s|0] a week." % val(P + "G"), AND(isset(P + "G"), gt(val(P + "G"), "0.5")))
+    return o
+_tries, _traps = [], []
+for _d in "ie":
+    _dn = "imports" if _d == "i" else "exports"
+    for _g in ALL:
+        _P = "tl_%s_" % _g
+        _pk = val(_P + "ap" + _d)
+        _body = tb("#b %s %s#!" % (ENAME[_g], _dn))
+        _body += tb("Do: change from [%s] to [%s]." % (eli_lvl(_P + ("il" if _d == "i" else "el")), _ptree(_pk, _IV_TGT, 0, len(_IV_TGT))))
+        _body += why_lines(_P, _d)
+        _body += tb("[%s]" % _ptree(_pk, _IV_SURE, 0, len(_IV_SURE)))
+        _tries += card(code_in(_P, _d, 2, 24), _body)
+        _L = val(_P + ("il" if _d == "i" else "el"))
+        _head = SEL(eq(_L, 3), Q("do not add a tariff"), SEL(lt(_L, 3), Q("do not raise the tariff"), Q("do not cut the subsidy")))
+        _n0, _w = val(_P + "an" + _d), val(_P + "ax" + _d)
+        _tb = tb("#b %s %s: [%s]#!" % (ENAME[_g], _dn, _head))
+        _gok = AND(isset(_P + "G"), gt(val(_P + "G"), "0.5"))
+        _tb += tb("The game would show about @money![%s|0] a week more. But your government and army use about [%s|0] a week and would pay more for it, so overall you could lose up to @money![%s|0] a week." % (_n0, val(_P + "G"), _w), _gok)
+        _tb += tb("The game would show about @money![%s|0] a week more, but overall you could lose up to @money![%s|0] a week." % (_n0, _w), NOT(_gok))
+        _traps += card(code_in(_P, _d, 25, 26), _tb)
+_NTRY = sub(_GO, MUL(_TE, -1))     # Go + Test (no Add_ in game gui; Subtract_ of a negative)
+_NTRAP = MUL(sub(sub(val("tl_adv_pk"), _GO), MUL(_TE, 100)), "0.0001")
+_SCANNED = isset("tl_adv_m")
+_names_fine, _names_chg, _names_mut = [], [], []
+_chg_c, _mut_c = [], []
+for _g in ALL:
+    _P = "tl_%s_" % _g
+    _anyc = OR(OR(code_in(_P, "i", 2, 26), code_in(_P, "e", 2, 26)), OR(is_stale(_P, "i"), is_stale(_P, "e")))
+    _fine = AND(AND(_SEEN(_P), isset(_P + "api")), AND(NOT(_anyc), NOT(muted_cond(_P))))
+    _names_fine.append(SEL(_fine, Q("  \u2022 " + ENAME[_g]), Q("")))
+    _names_chg.append(SEL(OR(is_stale(_P, "i"), is_stale(_P, "e")), Q("  \u2022 " + ENAME[_g]), Q("")))
+    _names_mut.append(SEL(AND(_SEEN(_P), muted_cond(_P)), Q("  \u2022 " + ENAME[_g]), Q("")))
+    _chg_c.append(OR(is_stale(_P, "i"), is_stale(_P, "e")))
+    _mut_c.append(AND(_SEEN(_P), muted_cond(_P)))
+_any_chg = _chg_c[0]
+for _c in _chg_c[1:]: _any_chg = OR(_any_chg, _c)
+_any_mut = _mut_c[0]
+for _c in _mut_c[1:]: _any_mut = OR(_any_mut, _c)
+_adv = []
+_adv += tb("I check your market once a week and suggest tariff and subsidy changes that should save or earn you money. Each suggestion is also marked in gold on that good's tariff bar.", ind="\t")
+_adv += tb("Last checked: this week.", AND(isset("tl_scan_done_wk"), lt(_age, 1)), ind="\t")
+_adv += tb("Last checked: [%s|0] weeks ago." % _age, AND(isset("tl_scan_done_wk"), AND(ge(_age, 1), lt(_age, 3))), ind="\t")
+_adv += tb("Last checked: [%s|0] weeks ago. That is late: the weekly check may have stopped (try saving and loading)." % _age, AND(isset("tl_scan_done_wk"), ge(_age, 3)), ind="\t")
+_adv += tb("No check yet. The first one runs within a week.", NOT(isset("tl_scan_done_wk")), ind="\t")
+_adv += tb("You trade inside another country's market, so its tariffs apply to you. I have no advice while that is so.", isset("tl_not_owner"), ind="\t")
+_LIST = AND(_SCANNED, NOT(isset("tl_not_owner")))
+_adv += tb("#P Worth trying ([%s|0])#!" % _NTRY, AND(_LIST, gt(_NTRY, "0.5")), ind="\t")
+_adv += tb("Nothing worth trying this week.", AND(_LIST, lt(_NTRY, "0.5")), ind="\t")
+_adv += _tries
+_adv += tb("#N Traps: changes that look profitable but cost you ([%s|0])#!" % _NTRAP, AND(_LIST, gt(_NTRAP, "0.5")), ind="\t")
+_adv += _traps
+_adv += tb("#b Fine as they are:#![%s]" % "][".join(_names_fine), _LIST, ind="\t")
+_adv += tb("You changed these since the last check, so I will look again next week:[%s]" % "][".join(_names_chg), AND(_LIST, _any_chg), ind="\t")
+_adv += tb("Muted (no advice):[%s]" % "][".join(_names_mut), AND(_LIST, _any_mut), ind="\t")
+_adv += tb("[%s|0] tariff raises would earn money. Turn on Suggest raising tariffs below to see them." % val("tl_adv_hid"),
+           AND(_LIST, AND(isset("tl_adv_hid"), AND(gt(val("tl_adv_hid"), 0), NOT(RAISE_ON)))), ind="\t")
+_DET = "GetVariableSystem.Exists('tl_details')"
+_set = ["\tflowcontainer = {", "\t\tspacing = 3"]
+_set += cell(150, "The most a suggested change may cost the treasury each week, as a share of your weekly income. Applies at the next weekly check.", static="raw_text = \"Most a try may cost per week:\"")
+for _lab, _c, _k in (("0.5%", 1, 1), ("1%", 0, 2), ("2%", 2, 3), ("5%", 3, 4)):
+    _set += chip(34, _k, _lab, "At most %s of weekly income. Applies at the next weekly check." % _lab, cap_is(_c), h=20)
+_set += cell(60, "Share of your weekly income.", static="raw_text = \"of income\"")
+_set += ["\t}", "\tflowcontainer = {", "\t\tspacing = 3"]
+_set += chip(170, 5, "[%s]" % SEL(RAISE_ON, Q("Suggest raising tariffs: on"), Q("Suggest raising tariffs: off")),
+             "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=20)
+_set += chip(150, 6, "[%s]" % SEL(EXP_OFF, Q("Advice on exports: off"), Q("Advice on exports: on")),
+             "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=20)
+_set += ["\t\ttl_chipbtn = {",
+         "\t\t\tblockoverride \"chip_size\" { size = { 110 20 } }",
+         "\t\t\tblockoverride \"chip_click\" { onclick = \"[GetVariableSystem.Toggle('tl_details')]\" }",
+         "\t\t\tblockoverride \"chip_tip\" { raw_tooltip = \"The numbers behind the advice, for checking it. Not needed to use Trade Lab.\" }",
+         "\t\t\tblockoverride \"chip_text\" { raw_text = \"[%s]\" }" % SEL(_DET, Q("Hide details"), Q("Show details")),
+         "\t\t\tblockoverride \"chip_hl\" { visible = \"[%s]\" }" % _DET,
+         "\t\t}", "\t}"]
+_details = (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % _DET, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 1", ""]
+            + _lines + [""] + _cols.splitlines() + [""] + _rows.splitlines() + _st_tail.splitlines() + ["\t}"])
+_hdr = "\n".join(_adv) + "\n\n\tdivider_clean = {}\n\n" + "\n".join(_set) + "\n\n" + "\n".join(_details)
+
 files["gui/tl_widgets.gui"] = (
 "# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273; generated)\n"
 "@tl_widget_width = 504\n\n"
@@ -2363,8 +2499,8 @@ files["gui/tl_widgets.gui"] = (
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_a\" {}\n\t\t\tblock \"cell_text_a\" {}\n\t\t}\n"
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_b\" {}\n\t\t\tblock \"cell_text_b\" {}\n\t\t}\n\t}\n}\n\n"
 "flowcontainer = {\n\tname = \"tl_scorecard\"\n\tdirection = vertical\n\tparentanchor = hcenter\n\tignoreinvisible = yes\n"
-"\tvisible = \"[JournalEntry.GetCountry.IsValid]\"\n\tspacing = 1\n\tmargin = { 0 5 }\n\n\tdivider_clean = {}\n\n"
-+ _hdr + "\n\n" + _cols + "\n\n" + _rows + _st_tail + "\n}\n")
+"\tvisible = \"[JournalEntry.GetCountry.IsValid]\"\n\tspacing = 3\n\tmargin = { 0 5 }\n\n\tdivider_clean = {}\n\n"
++ _hdr + "\n}\n")
 
 # ---------------- localization ----------------
 files["localization/english/tl_l_english.yml"] = (
@@ -2862,6 +2998,9 @@ def gen_adv():
     w.l("change_variable = { name = tl_ar_key add = 8 }")
     w.c()
     w.o("if")
+    w.l("limit = { var:tl_ae_dirE = 1 var:tl_ar_xoff = 1 }")   # S2 2.7: export advice off -> not counted (the journal list hides it)
+    w.c()
+    w.o("else_if")
     w.l("limit = { var:tl_ar_bkey = 0 }")
     w.l("change_variable = { name = tl_adv_pk add = 1 }")
     w.c()
@@ -2896,10 +3035,24 @@ def gen_adv():
     w.c()
     w.l(SV("key", 0))
     w.c()
+    # S2 2.7 "trap" (journal advice list): no recommendation, the shown candidate is L-1 (the revenue step: one step toward
+    # tariffs always raises treasury income), it earns money now (n0 > 0) and its final posture is Avoid (code 40..49).
+    # The trap persists its worst-case weekly result as a positive loss in tl_<g>_ax<d> (via tl_ar_bxp; x itself is not shown for a trap).
+    w.o("if")
+    w.l("limit = { var:tl_ar_key = 1 var:tl_ar_cm >= 40 var:tl_ar_cm < 50 var:tl_ar_m_n0 > 0 var:tl_ar_m_w < 0 var:tl_ar_blc < var:tl_ar_L }")
+    w.l(SV("key", 25))
+    w.l(SV("bxp", "var:tl_ar_m_w"))
+    w.l("change_variable = { name = tl_ar_bxp multiply = -1 }")
+    w.c()
     w.c()
     w.o("if")
     w.l("limit = { var:tl_ae_muted = 1 }")
     w.l(SV("key", 99))
+    w.c()
+    # S2 2.7: trap count (x 10000 in tl_adv_pk, read by the journal entry); exports are not counted while export advice is off
+    w.o("if")
+    w.l("limit = { var:tl_ar_key = 25 OR = { var:tl_ae_dirE = 0 var:tl_ar_xoff = 0 } }")
+    w.l("change_variable = { name = tl_adv_pk add = 10000 }")
     w.c()
     w.l("change_variable = { name = tl_ar_opack add = { value = var:tl_ar_key multiply = 1000000000 } }")
     w.c()
@@ -3107,10 +3260,12 @@ def gen_adv_run():
     w.l(sv("tl_ae_raise_on", 0))
     w.l(sv("tl_int_dir", 0))
     w.l(sv("tl_int_wk", 0))
+    w.l(sv("tl_ar_xoff", 0))
     w.o("if")
     w.l("limit = { has_variable = tl_set }")
     w.l("set_variable = { name = tl_int_dir value = { value = var:tl_set modulo = 4 } }")
     w.l("set_variable = { name = tl_int_wk value = { value = var:tl_set divide = 4 floor = yes modulo = 2 } }")
+    w.l("set_variable = { name = tl_ar_xoff value = { value = var:tl_set divide = 8 floor = yes modulo = 2 } }")
     w.c()
     w.o("if")
     w.l("limit = { var:tl_int_wk = 1 }")

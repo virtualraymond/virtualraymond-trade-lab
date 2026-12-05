@@ -8835,7 +8835,7 @@ tl_svx16 = {
 	value = 0
 	every_country = {
 		limit = { is_player = yes has_variable = tl_adv_pk }
-		add = { value = var:tl_adv_pk divide = 100 floor = yes }
+		add = { value = var:tl_adv_pk divide = 100 floor = yes modulo = 100 }
 	}
 }
 
