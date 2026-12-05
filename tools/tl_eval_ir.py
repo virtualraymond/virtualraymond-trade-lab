@@ -76,6 +76,12 @@ def CALL(name):
     return [("call", name)]
 
 
+def FLOOR(dst, src):
+    """dst = floor(src) (Stage B part 2; script: set_variable value = { value = var:src floor = yes }, same grammar as
+    GAME common/script_values/politics_values.txt:41 and the mod's own tl_int_dir decode)."""
+    return [("floor", dst, src)]
+
+
 def cmp_(a, op, b):
     return ("cmp", a, op, b)
 
@@ -208,6 +214,10 @@ class Sim:
                     r = self.div(x, y)
                 self.nops += 1
                 self.v[d] = r
+            elif k == "floor":
+                x = self._val(st[2])
+                self.v[st[1]] = (x // FXS) * FXS
+                self.nops += 1
             elif k == "if":
                 self.run(st[2] if self.cond(st[1]) else st[3])
             elif k == "call":
@@ -217,8 +227,8 @@ class Sim:
             else:
                 raise ValueError(k)
             # range statistic (after every statement that wrote)
-            if k in ("set", "op"):
-                self.maxraw = max(self.maxraw, abs(self.v[st[1] if k == "set" else st[2]]))
+            if k in ("set", "op", "floor"):
+                self.maxraw = max(self.maxraw, abs(self.v[st[1] if k in ("set", "floor") else st[2]]))
 
 
 # ---------------------------------------------------------------------------
@@ -252,6 +262,10 @@ def _walk(body, defined, procs, memo, errors, where):
             if isvar(st[2]) and st[2] not in defined:
                 errors.append("%s: read of %s before write" % (where, st[2]))
             defined.add(st[1])
+        elif k == "floor":
+            if st[2] not in defined:
+                errors.append("%s: read of %s before write" % (where, st[2]))
+            defined.add(st[1])
         elif k == "op":
             for x in (st[2], st[3]):
                 if isvar(x) and x not in defined:
@@ -280,6 +294,8 @@ def written_vars(body, procs=None, seen=None):
             w.add(st[1])
         elif k == "op":
             w.add(st[2])
+        elif k == "floor":
+            w.add(st[1])
         elif k == "if":
             w |= written_vars(st[2], procs, seen) | written_vars(st[3], procs, seen)
         elif k == "call":
@@ -341,6 +357,8 @@ def emit_body(body, ind, L):
         k = st[0]
         if k == "set":
             L.append("%sset_variable = { name = %s%s value = %s }" % (t, PFX, st[1], _opnd(st[2])))
+        elif k == "floor":
+            L.append("%sset_variable = { name = %s%s value = { value = %s floor = yes } }" % (t, PFX, st[1], _opnd(st[2])))
         elif k == "op":
             _, sym, d, b = st
             L.append("%schange_variable = { name = %s%s %s = %s }" % (t, PFX, d, _CHG[sym], _opnd(b)))
