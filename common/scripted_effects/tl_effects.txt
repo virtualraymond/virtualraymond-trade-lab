@@ -23343,10 +23343,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.13.1 20:30 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.13.2 21:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.13.1 20:30 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.13.2 21:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		tli_week = yes
 	}
@@ -23421,7 +23421,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.13.1 20:30"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.13.2 21:00"
 	tl_week = yes
 }
 
@@ -46100,6 +46100,10 @@ tl_adv_cap = {
 # Evaluates the candidates L-1 and L+1; pass 2 also packs the result into tl_ar_opack (see generate.py).
 tl_adv_good = {
 	set_variable = { name = tl_ae_kr0 value = var:tl_ae_r0 }
+	if = {
+		limit = { NOT = { var:tl_ae_r0 = 0 } NOT = { var:tl_ae_klast = 0 } }
+		set_variable = { name = tl_ae_kr0 value = 0 }
+	}
 	set_variable = { name = tl_ae_kP0 value = var:tl_ae_P0 }
 	set_variable = { name = tl_ae_kV0 value = var:tl_ae_V0 }
 	set_variable = { name = tl_ae_klast value = 0 }
@@ -46749,6 +46753,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_ammunition_er }
+			set_variable = { name = tl_ae_klast value = var:tl_ammunition_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_ammunition_tx }
@@ -47127,6 +47136,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_ammunition_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_ammunition_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_ammunition_tx }
@@ -47368,6 +47382,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_small_arms_er }
+			set_variable = { name = tl_ae_klast value = var:tl_small_arms_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_small_arms_tx }
@@ -47746,6 +47765,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_small_arms_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_small_arms_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_small_arms_tx }
@@ -47987,6 +48011,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_artillery_er }
+			set_variable = { name = tl_ae_klast value = var:tl_artillery_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_artillery_tx }
@@ -48365,6 +48394,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_artillery_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_artillery_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_artillery_tx }
@@ -48606,6 +48640,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tanks_er }
+			set_variable = { name = tl_ae_klast value = var:tl_tanks_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tanks_tx }
@@ -48984,6 +49023,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tanks_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_tanks_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tanks_tx }
@@ -49225,6 +49269,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_aeroplanes_er }
+			set_variable = { name = tl_ae_klast value = var:tl_aeroplanes_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_aeroplanes_tx }
@@ -49603,6 +49652,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_aeroplanes_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_aeroplanes_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_aeroplanes_tx }
@@ -49844,6 +49898,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_manowars_er }
+			set_variable = { name = tl_ae_klast value = var:tl_manowars_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_manowars_tx }
@@ -50222,6 +50281,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_manowars_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_manowars_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_manowars_tx }
@@ -50463,6 +50527,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_ironclads_er }
+			set_variable = { name = tl_ae_klast value = var:tl_ironclads_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_ironclads_tx }
@@ -50841,6 +50910,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_ironclads_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_ironclads_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_ironclads_tx }
@@ -51082,6 +51156,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_grain_er }
+			set_variable = { name = tl_ae_klast value = var:tl_grain_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_grain_tx }
@@ -51460,6 +51539,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_grain_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_grain_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_grain_tx }
@@ -51701,6 +51785,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fish_er }
+			set_variable = { name = tl_ae_klast value = var:tl_fish_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fish_tx }
@@ -52079,6 +52168,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fish_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_fish_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fish_tx }
@@ -52320,6 +52414,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fabric_er }
+			set_variable = { name = tl_ae_klast value = var:tl_fabric_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fabric_tx }
@@ -52698,6 +52797,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fabric_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_fabric_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fabric_tx }
@@ -52939,6 +53043,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_wood_er }
+			set_variable = { name = tl_ae_klast value = var:tl_wood_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_wood_tx }
@@ -53317,6 +53426,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_wood_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_wood_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_wood_tx }
@@ -53558,6 +53672,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_groceries_er }
+			set_variable = { name = tl_ae_klast value = var:tl_groceries_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_groceries_tx }
@@ -53936,6 +54055,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_groceries_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_groceries_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_groceries_tx }
@@ -54177,6 +54301,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_clothes_er }
+			set_variable = { name = tl_ae_klast value = var:tl_clothes_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_clothes_tx }
@@ -54555,6 +54684,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_clothes_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_clothes_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_clothes_tx }
@@ -54796,6 +54930,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_furniture_er }
+			set_variable = { name = tl_ae_klast value = var:tl_furniture_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_furniture_tx }
@@ -55174,6 +55313,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_furniture_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_furniture_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_furniture_tx }
@@ -55415,6 +55559,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_paper_er }
+			set_variable = { name = tl_ae_klast value = var:tl_paper_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_paper_tx }
@@ -55793,6 +55942,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_paper_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_paper_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_paper_tx }
@@ -56034,6 +56188,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_services_er }
+			set_variable = { name = tl_ae_klast value = var:tl_services_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_services_tx }
@@ -56412,6 +56571,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_services_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_services_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_services_tx }
@@ -56653,6 +56817,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_transportation_er }
+			set_variable = { name = tl_ae_klast value = var:tl_transportation_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_transportation_tx }
@@ -57031,6 +57200,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_transportation_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_transportation_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_transportation_tx }
@@ -57272,6 +57446,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_electricity_er }
+			set_variable = { name = tl_ae_klast value = var:tl_electricity_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_electricity_tx }
@@ -57650,6 +57829,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_electricity_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_electricity_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_electricity_tx }
@@ -57891,6 +58075,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_merchant_marine_er }
+			set_variable = { name = tl_ae_klast value = var:tl_merchant_marine_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_merchant_marine_tx }
@@ -58269,6 +58458,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_merchant_marine_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_merchant_marine_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_merchant_marine_tx }
@@ -58510,6 +58704,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_clippers_er }
+			set_variable = { name = tl_ae_klast value = var:tl_clippers_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_clippers_tx }
@@ -58888,6 +59087,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_clippers_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_clippers_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_clippers_tx }
@@ -59129,6 +59333,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_steamers_er }
+			set_variable = { name = tl_ae_klast value = var:tl_steamers_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_steamers_tx }
@@ -59507,6 +59716,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_steamers_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_steamers_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_steamers_tx }
@@ -59748,6 +59962,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_silk_er }
+			set_variable = { name = tl_ae_klast value = var:tl_silk_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_silk_tx }
@@ -60126,6 +60345,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_silk_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_silk_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_silk_tx }
@@ -60367,6 +60591,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_dye_er }
+			set_variable = { name = tl_ae_klast value = var:tl_dye_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_dye_tx }
@@ -60745,6 +60974,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_dye_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_dye_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_dye_tx }
@@ -60986,6 +61220,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_sulfur_er }
+			set_variable = { name = tl_ae_klast value = var:tl_sulfur_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_sulfur_tx }
@@ -61364,6 +61603,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_sulfur_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_sulfur_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_sulfur_tx }
@@ -61605,6 +61849,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_coal_er }
+			set_variable = { name = tl_ae_klast value = var:tl_coal_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_coal_tx }
@@ -61983,6 +62232,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_coal_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_coal_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_coal_tx }
@@ -62224,6 +62478,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_iron_er }
+			set_variable = { name = tl_ae_klast value = var:tl_iron_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_iron_tx }
@@ -62602,6 +62861,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_iron_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_iron_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_iron_tx }
@@ -62843,6 +63107,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_lead_er }
+			set_variable = { name = tl_ae_klast value = var:tl_lead_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_lead_tx }
@@ -63221,6 +63490,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_lead_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_lead_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_lead_tx }
@@ -63462,6 +63736,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_copper_er }
+			set_variable = { name = tl_ae_klast value = var:tl_copper_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_copper_tx }
@@ -63840,6 +64119,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_copper_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_copper_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_copper_tx }
@@ -64081,6 +64365,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_hardwood_er }
+			set_variable = { name = tl_ae_klast value = var:tl_hardwood_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_hardwood_tx }
@@ -64459,6 +64748,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_hardwood_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_hardwood_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_hardwood_tx }
@@ -64700,6 +64994,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_rubber_er }
+			set_variable = { name = tl_ae_klast value = var:tl_rubber_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_rubber_tx }
@@ -65078,6 +65377,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_rubber_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_rubber_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_rubber_tx }
@@ -65319,6 +65623,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_oil_er }
+			set_variable = { name = tl_ae_klast value = var:tl_oil_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_oil_tx }
@@ -65697,6 +66006,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_oil_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_oil_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_oil_tx }
@@ -65938,6 +66252,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_engines_er }
+			set_variable = { name = tl_ae_klast value = var:tl_engines_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_engines_tx }
@@ -66316,6 +66635,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_engines_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_engines_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_engines_tx }
@@ -66557,6 +66881,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_steel_er }
+			set_variable = { name = tl_ae_klast value = var:tl_steel_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_steel_tx }
@@ -66935,6 +67264,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_steel_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_steel_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_steel_tx }
@@ -67176,6 +67510,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_glass_er }
+			set_variable = { name = tl_ae_klast value = var:tl_glass_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_glass_tx }
@@ -67554,6 +67893,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_glass_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_glass_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_glass_tx }
@@ -67795,6 +68139,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fertilizer_er }
+			set_variable = { name = tl_ae_klast value = var:tl_fertilizer_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fertilizer_tx }
@@ -68173,6 +68522,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fertilizer_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_fertilizer_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fertilizer_tx }
@@ -68414,6 +68768,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tools_er }
+			set_variable = { name = tl_ae_klast value = var:tl_tools_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tools_tx }
@@ -68792,6 +69151,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tools_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_tools_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tools_tx }
@@ -69033,6 +69397,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_explosives_er }
+			set_variable = { name = tl_ae_klast value = var:tl_explosives_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_explosives_tx }
@@ -69411,6 +69780,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_explosives_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_explosives_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_explosives_tx }
@@ -69652,6 +70026,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_porcelain_er }
+			set_variable = { name = tl_ae_klast value = var:tl_porcelain_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_porcelain_tx }
@@ -70030,6 +70409,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_porcelain_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_porcelain_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_porcelain_tx }
@@ -70271,6 +70655,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_meat_er }
+			set_variable = { name = tl_ae_klast value = var:tl_meat_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_meat_tx }
@@ -70649,6 +71038,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_meat_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_meat_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_meat_tx }
@@ -70890,6 +71284,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fruit_er }
+			set_variable = { name = tl_ae_klast value = var:tl_fruit_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fruit_tx }
@@ -71268,6 +71667,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fruit_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_fruit_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fruit_tx }
@@ -71509,6 +71913,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_liquor_er }
+			set_variable = { name = tl_ae_klast value = var:tl_liquor_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_liquor_tx }
@@ -71887,6 +72296,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_liquor_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_liquor_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_liquor_tx }
@@ -72128,6 +72542,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_wine_er }
+			set_variable = { name = tl_ae_klast value = var:tl_wine_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_wine_tx }
@@ -72506,6 +72925,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_wine_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_wine_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_wine_tx }
@@ -72747,6 +73171,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tea_er }
+			set_variable = { name = tl_ae_klast value = var:tl_tea_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tea_tx }
@@ -73125,6 +73554,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tea_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_tea_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tea_tx }
@@ -73366,6 +73800,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_coffee_er }
+			set_variable = { name = tl_ae_klast value = var:tl_coffee_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_coffee_tx }
@@ -73744,6 +74183,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_coffee_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_coffee_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_coffee_tx }
@@ -73985,6 +74429,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_sugar_er }
+			set_variable = { name = tl_ae_klast value = var:tl_sugar_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_sugar_tx }
@@ -74363,6 +74812,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_sugar_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_sugar_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_sugar_tx }
@@ -74604,6 +75058,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tobacco_er }
+			set_variable = { name = tl_ae_klast value = var:tl_tobacco_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tobacco_tx }
@@ -74982,6 +75441,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_tobacco_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_tobacco_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_tobacco_tx }
@@ -75223,6 +75687,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_opium_er }
+			set_variable = { name = tl_ae_klast value = var:tl_opium_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_opium_tx }
@@ -75601,6 +76070,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_opium_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_opium_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_opium_tx }
@@ -75842,6 +76316,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_automobiles_er }
+			set_variable = { name = tl_ae_klast value = var:tl_automobiles_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_automobiles_tx }
@@ -76220,6 +76699,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_automobiles_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_automobiles_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_automobiles_tx }
@@ -76461,6 +76945,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_telephones_er }
+			set_variable = { name = tl_ae_klast value = var:tl_telephones_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_telephones_tx }
@@ -76839,6 +77328,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_telephones_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_telephones_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_telephones_tx }
@@ -77080,6 +77574,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_radios_er }
+			set_variable = { name = tl_ae_klast value = var:tl_radios_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_radios_tx }
@@ -77458,6 +77957,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_radios_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_radios_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_radios_tx }
@@ -77699,6 +78203,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_luxury_clothes_er }
+			set_variable = { name = tl_ae_klast value = var:tl_luxury_clothes_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_luxury_clothes_tx }
@@ -78077,6 +78586,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_luxury_clothes_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_luxury_clothes_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_luxury_clothes_tx }
@@ -78318,6 +78832,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_luxury_furniture_er }
+			set_variable = { name = tl_ae_klast value = var:tl_luxury_furniture_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_luxury_furniture_tx }
@@ -78696,6 +79215,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_luxury_furniture_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_luxury_furniture_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_luxury_furniture_tx }
@@ -78937,6 +79461,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_gold_er }
+			set_variable = { name = tl_ae_klast value = var:tl_gold_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_gold_tx }
@@ -79315,6 +79844,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_gold_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_gold_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_gold_tx }
@@ -79556,6 +80090,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx01 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fine_art_er }
+			set_variable = { name = tl_ae_klast value = var:tl_fine_art_er }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fine_art_tx }
@@ -79934,6 +80473,11 @@ tl_fx04 = {
 			set_variable = { name = tl_ae_rates_known value = 1 }
 		}
 		set_variable = { name = tl_ae_share value = tl_svx02 }
+		set_variable = { name = tl_ae_klast value = 0 }
+		if = {
+			limit = { has_variable = tl_fine_art_ir }
+			set_variable = { name = tl_ae_klast value = var:tl_fine_art_ir }
+		}
 		set_variable = { name = tl_ae_ktx value = 0 }
 		if = {
 			limit = { has_variable = tl_fine_art_tx }
@@ -85758,6 +86302,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_ammunition_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ammunition_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_ammunition_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ammunition_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_ammunition_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ammunition_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_ammunition_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 1 }
 		tl_fx30 = yes
@@ -85768,6 +86320,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_ammunition_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ammunition_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_ammunition_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ammunition_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_ammunition_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ammunition_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_ammunition_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 2 }
 		tl_fx30 = yes
@@ -85778,6 +86338,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_small_arms_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_small_arms_ir multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_small_arms_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_small_arms_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_small_arms_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_small_arms_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_small_arms_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 3 }
 		tl_fx30 = yes
@@ -85788,6 +86356,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_small_arms_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_small_arms_er multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_small_arms_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_small_arms_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_small_arms_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_small_arms_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_small_arms_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 4 }
 		tl_fx30 = yes
@@ -85798,6 +86374,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_artillery_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_artillery_ir multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_artillery_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_artillery_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_artillery_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_artillery_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_artillery_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 5 }
 		tl_fx30 = yes
@@ -85808,6 +86392,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_artillery_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_artillery_er multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_artillery_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_artillery_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_artillery_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_artillery_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_artillery_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 6 }
 		tl_fx30 = yes
@@ -85818,6 +86410,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tanks_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tanks_ir multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3 }
+		if = {
+			limit = { var:tl_tanks_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tanks_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tanks_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tanks_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tanks_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 7 }
 		tl_fx30 = yes
@@ -85828,6 +86428,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tanks_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tanks_er multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3 }
+		if = {
+			limit = { var:tl_tanks_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tanks_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tanks_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tanks_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tanks_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 8 }
 		tl_fx30 = yes
@@ -85838,6 +86446,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_aeroplanes_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_aeroplanes_ir multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3 }
+		if = {
+			limit = { var:tl_aeroplanes_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_aeroplanes_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_aeroplanes_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_aeroplanes_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_aeroplanes_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 9 }
 		tl_fx30 = yes
@@ -85848,6 +86464,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_aeroplanes_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_aeroplanes_er multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3 }
+		if = {
+			limit = { var:tl_aeroplanes_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_aeroplanes_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_aeroplanes_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_aeroplanes_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_aeroplanes_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 10 }
 		tl_fx30 = yes
@@ -85858,6 +86482,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_manowars_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_manowars_ir multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_manowars_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_manowars_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_manowars_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_manowars_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_manowars_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 11 }
 		tl_fx30 = yes
@@ -85868,6 +86500,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_manowars_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_manowars_er multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_manowars_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_manowars_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_manowars_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_manowars_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_manowars_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 12 }
 		tl_fx30 = yes
@@ -85878,6 +86518,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_ironclads_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ironclads_ir multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_ironclads_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ironclads_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_ironclads_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ironclads_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_ironclads_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 13 }
 		tl_fx30 = yes
@@ -85888,6 +86536,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_ironclads_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ironclads_er multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_ironclads_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ironclads_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_ironclads_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_ironclads_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_ironclads_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 14 }
 		tl_fx30 = yes
@@ -85898,6 +86554,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_grain_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_grain_ir multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 12 }
+		if = {
+			limit = { var:tl_grain_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_grain_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_grain_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_grain_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_grain_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 15 }
 		tl_fx30 = yes
@@ -85908,6 +86572,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_grain_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_grain_er multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 12 }
+		if = {
+			limit = { var:tl_grain_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_grain_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_grain_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_grain_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_grain_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 16 }
 		tl_fx30 = yes
@@ -85918,6 +86590,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fish_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fish_ir multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 12 }
+		if = {
+			limit = { var:tl_fish_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fish_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fish_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fish_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fish_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 17 }
 		tl_fx30 = yes
@@ -85928,6 +86608,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fish_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fish_er multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 12 }
+		if = {
+			limit = { var:tl_fish_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fish_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fish_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fish_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fish_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 18 }
 		tl_fx30 = yes
@@ -85938,6 +86626,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fabric_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fabric_ir multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 10 }
+		if = {
+			limit = { var:tl_fabric_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fabric_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fabric_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fabric_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fabric_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 19 }
 		tl_fx30 = yes
@@ -85948,6 +86644,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fabric_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fabric_er multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 10 }
+		if = {
+			limit = { var:tl_fabric_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fabric_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fabric_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fabric_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fabric_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 20 }
 		tl_fx30 = yes
@@ -85958,6 +86662,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_wood_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wood_ir multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 10 }
+		if = {
+			limit = { var:tl_wood_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wood_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_wood_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wood_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_wood_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 21 }
 		tl_fx30 = yes
@@ -85968,6 +86680,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_wood_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wood_er multiply = 20 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 10 }
+		if = {
+			limit = { var:tl_wood_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wood_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_wood_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wood_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_wood_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 22 }
 		tl_fx30 = yes
@@ -85978,6 +86698,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_groceries_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_groceries_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 9 }
+		if = {
+			limit = { var:tl_groceries_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_groceries_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_groceries_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_groceries_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_groceries_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 23 }
 		tl_fx30 = yes
@@ -85988,6 +86716,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_groceries_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_groceries_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 9 }
+		if = {
+			limit = { var:tl_groceries_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_groceries_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_groceries_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_groceries_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_groceries_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 24 }
 		tl_fx30 = yes
@@ -85998,6 +86734,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_clothes_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clothes_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_clothes_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clothes_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_clothes_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clothes_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_clothes_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 25 }
 		tl_fx30 = yes
@@ -86008,6 +86752,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_clothes_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clothes_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_clothes_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clothes_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_clothes_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clothes_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_clothes_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 26 }
 		tl_fx30 = yes
@@ -86018,6 +86770,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_furniture_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_furniture_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_furniture_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_furniture_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_furniture_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_furniture_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_furniture_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 27 }
 		tl_fx30 = yes
@@ -86028,6 +86788,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_furniture_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_furniture_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_furniture_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_furniture_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_furniture_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_furniture_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_furniture_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 28 }
 		tl_fx30 = yes
@@ -86038,6 +86806,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_paper_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_paper_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 7 }
+		if = {
+			limit = { var:tl_paper_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_paper_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_paper_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_paper_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_paper_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 29 }
 		tl_fx30 = yes
@@ -86048,6 +86824,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_paper_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_paper_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 7 }
+		if = {
+			limit = { var:tl_paper_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_paper_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_paper_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_paper_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_paper_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 30 }
 		tl_fx30 = yes
@@ -86058,6 +86842,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_services_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_services_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_services_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_services_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_services_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_services_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_services_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 31 }
 		tl_fx30 = yes
@@ -86068,6 +86860,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_services_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_services_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_services_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_services_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_services_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_services_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_services_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 32 }
 		tl_fx30 = yes
@@ -86078,6 +86878,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_transportation_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_transportation_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_transportation_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_transportation_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_transportation_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_transportation_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_transportation_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 33 }
 		tl_fx30 = yes
@@ -86088,6 +86896,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_transportation_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_transportation_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_transportation_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_transportation_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_transportation_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_transportation_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_transportation_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 34 }
 		tl_fx30 = yes
@@ -86098,6 +86914,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_electricity_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_electricity_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_electricity_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_electricity_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_electricity_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_electricity_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_electricity_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 35 }
 		tl_fx30 = yes
@@ -86108,6 +86932,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_electricity_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_electricity_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_electricity_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_electricity_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_electricity_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_electricity_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_electricity_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 36 }
 		tl_fx30 = yes
@@ -86118,6 +86950,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_merchant_marine_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_merchant_marine_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_merchant_marine_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_merchant_marine_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_merchant_marine_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_merchant_marine_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_merchant_marine_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 37 }
 		tl_fx30 = yes
@@ -86128,6 +86968,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_merchant_marine_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_merchant_marine_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_merchant_marine_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_merchant_marine_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_merchant_marine_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_merchant_marine_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_merchant_marine_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 38 }
 		tl_fx30 = yes
@@ -86138,6 +86986,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_clippers_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clippers_ir multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_clippers_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clippers_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_clippers_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clippers_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_clippers_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 39 }
 		tl_fx30 = yes
@@ -86148,6 +87004,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_clippers_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clippers_er multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_clippers_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clippers_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_clippers_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_clippers_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_clippers_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 40 }
 		tl_fx30 = yes
@@ -86158,6 +87022,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_steamers_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steamers_ir multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_steamers_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steamers_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_steamers_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steamers_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_steamers_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 41 }
 		tl_fx30 = yes
@@ -86168,6 +87040,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_steamers_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steamers_er multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_steamers_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steamers_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_steamers_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steamers_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_steamers_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 42 }
 		tl_fx30 = yes
@@ -86178,6 +87058,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_silk_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_silk_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_silk_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_silk_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_silk_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_silk_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_silk_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 43 }
 		tl_fx30 = yes
@@ -86188,6 +87076,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_silk_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_silk_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_silk_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_silk_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_silk_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_silk_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_silk_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 44 }
 		tl_fx30 = yes
@@ -86198,6 +87094,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_dye_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_dye_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_dye_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_dye_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_dye_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_dye_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_dye_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 45 }
 		tl_fx30 = yes
@@ -86208,6 +87112,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_dye_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_dye_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_dye_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_dye_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_dye_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_dye_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_dye_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 46 }
 		tl_fx30 = yes
@@ -86218,6 +87130,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_sulfur_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sulfur_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_sulfur_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sulfur_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_sulfur_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sulfur_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_sulfur_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 47 }
 		tl_fx30 = yes
@@ -86228,6 +87148,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_sulfur_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sulfur_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_sulfur_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sulfur_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_sulfur_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sulfur_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_sulfur_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 48 }
 		tl_fx30 = yes
@@ -86238,6 +87166,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_coal_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coal_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 7 }
+		if = {
+			limit = { var:tl_coal_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coal_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_coal_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coal_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_coal_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 49 }
 		tl_fx30 = yes
@@ -86248,6 +87184,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_coal_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coal_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 7 }
+		if = {
+			limit = { var:tl_coal_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coal_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_coal_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coal_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_coal_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 50 }
 		tl_fx30 = yes
@@ -86258,6 +87202,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_iron_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_iron_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_iron_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_iron_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_iron_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_iron_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_iron_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 51 }
 		tl_fx30 = yes
@@ -86268,6 +87220,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_iron_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_iron_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_iron_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_iron_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_iron_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_iron_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_iron_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 52 }
 		tl_fx30 = yes
@@ -86278,6 +87238,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_lead_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_lead_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_lead_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_lead_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_lead_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_lead_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_lead_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 53 }
 		tl_fx30 = yes
@@ -86288,6 +87256,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_lead_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_lead_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_lead_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_lead_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_lead_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_lead_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_lead_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 54 }
 		tl_fx30 = yes
@@ -86298,6 +87274,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_copper_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_copper_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_copper_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_copper_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_copper_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_copper_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_copper_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 55 }
 		tl_fx30 = yes
@@ -86308,6 +87292,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_copper_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_copper_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_copper_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_copper_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_copper_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_copper_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_copper_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 56 }
 		tl_fx30 = yes
@@ -86318,6 +87310,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_hardwood_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_hardwood_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_hardwood_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_hardwood_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_hardwood_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_hardwood_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_hardwood_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 57 }
 		tl_fx30 = yes
@@ -86328,6 +87328,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_hardwood_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_hardwood_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_hardwood_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_hardwood_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_hardwood_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_hardwood_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_hardwood_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 58 }
 		tl_fx30 = yes
@@ -86338,6 +87346,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_rubber_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_rubber_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_rubber_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_rubber_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_rubber_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_rubber_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_rubber_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 59 }
 		tl_fx30 = yes
@@ -86348,6 +87364,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_rubber_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_rubber_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_rubber_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_rubber_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_rubber_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_rubber_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_rubber_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 60 }
 		tl_fx30 = yes
@@ -86358,6 +87382,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_oil_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_oil_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 6 }
+		if = {
+			limit = { var:tl_oil_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_oil_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_oil_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_oil_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_oil_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 61 }
 		tl_fx30 = yes
@@ -86368,6 +87400,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_oil_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_oil_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 6 }
+		if = {
+			limit = { var:tl_oil_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_oil_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_oil_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_oil_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_oil_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 62 }
 		tl_fx30 = yes
@@ -86378,6 +87418,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_engines_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_engines_ir multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_engines_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_engines_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_engines_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_engines_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_engines_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 63 }
 		tl_fx30 = yes
@@ -86388,6 +87436,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_engines_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_engines_er multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_engines_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_engines_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_engines_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_engines_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_engines_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 64 }
 		tl_fx30 = yes
@@ -86398,6 +87454,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_steel_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steel_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_steel_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steel_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_steel_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steel_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_steel_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 65 }
 		tl_fx30 = yes
@@ -86408,6 +87472,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_steel_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steel_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_steel_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steel_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_steel_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_steel_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_steel_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 66 }
 		tl_fx30 = yes
@@ -86418,6 +87490,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_glass_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_glass_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_glass_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_glass_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_glass_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_glass_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_glass_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 67 }
 		tl_fx30 = yes
@@ -86428,6 +87508,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_glass_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_glass_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_glass_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_glass_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_glass_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_glass_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_glass_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 68 }
 		tl_fx30 = yes
@@ -86438,6 +87526,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fertilizer_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fertilizer_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 7 }
+		if = {
+			limit = { var:tl_fertilizer_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fertilizer_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fertilizer_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fertilizer_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fertilizer_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 69 }
 		tl_fx30 = yes
@@ -86448,6 +87544,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fertilizer_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fertilizer_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 7 }
+		if = {
+			limit = { var:tl_fertilizer_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fertilizer_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fertilizer_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fertilizer_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fertilizer_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 70 }
 		tl_fx30 = yes
@@ -86458,6 +87562,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tools_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tools_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_tools_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tools_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tools_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tools_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tools_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 71 }
 		tl_fx30 = yes
@@ -86468,6 +87580,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tools_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tools_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_tools_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tools_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tools_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tools_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tools_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 72 }
 		tl_fx30 = yes
@@ -86478,6 +87598,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_explosives_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_explosives_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_explosives_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_explosives_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_explosives_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_explosives_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_explosives_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 73 }
 		tl_fx30 = yes
@@ -86488,6 +87616,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_explosives_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_explosives_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_explosives_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_explosives_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_explosives_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_explosives_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_explosives_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 74 }
 		tl_fx30 = yes
@@ -86498,6 +87634,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_porcelain_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_porcelain_ir multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_porcelain_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_porcelain_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_porcelain_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_porcelain_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_porcelain_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 75 }
 		tl_fx30 = yes
@@ -86508,6 +87652,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_porcelain_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_porcelain_er multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_porcelain_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_porcelain_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_porcelain_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_porcelain_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_porcelain_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 76 }
 		tl_fx30 = yes
@@ -86518,6 +87670,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_meat_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_meat_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_meat_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_meat_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_meat_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_meat_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_meat_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 77 }
 		tl_fx30 = yes
@@ -86528,6 +87688,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_meat_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_meat_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_meat_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_meat_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_meat_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_meat_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_meat_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 78 }
 		tl_fx30 = yes
@@ -86538,6 +87706,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fruit_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fruit_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_fruit_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fruit_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fruit_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fruit_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fruit_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 79 }
 		tl_fx30 = yes
@@ -86548,6 +87724,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fruit_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fruit_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_fruit_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fruit_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fruit_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fruit_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fruit_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 80 }
 		tl_fx30 = yes
@@ -86558,6 +87742,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_liquor_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_liquor_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_liquor_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_liquor_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_liquor_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_liquor_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_liquor_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 81 }
 		tl_fx30 = yes
@@ -86568,6 +87760,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_liquor_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_liquor_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_liquor_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_liquor_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_liquor_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_liquor_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_liquor_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 82 }
 		tl_fx30 = yes
@@ -86578,6 +87778,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_wine_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wine_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_wine_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wine_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_wine_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wine_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_wine_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 83 }
 		tl_fx30 = yes
@@ -86588,6 +87796,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_wine_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wine_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_wine_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wine_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_wine_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_wine_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_wine_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 84 }
 		tl_fx30 = yes
@@ -86598,6 +87814,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tea_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tea_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_tea_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tea_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tea_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tea_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tea_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 85 }
 		tl_fx30 = yes
@@ -86608,6 +87832,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tea_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tea_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_tea_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tea_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tea_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tea_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tea_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 86 }
 		tl_fx30 = yes
@@ -86618,6 +87850,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_coffee_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coffee_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_coffee_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coffee_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_coffee_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coffee_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_coffee_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 87 }
 		tl_fx30 = yes
@@ -86628,6 +87868,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_coffee_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coffee_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_coffee_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coffee_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_coffee_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_coffee_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_coffee_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 88 }
 		tl_fx30 = yes
@@ -86638,6 +87886,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_sugar_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sugar_ir multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_sugar_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sugar_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_sugar_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sugar_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_sugar_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 89 }
 		tl_fx30 = yes
@@ -86648,6 +87904,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_sugar_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sugar_er multiply = 30 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 8 }
+		if = {
+			limit = { var:tl_sugar_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sugar_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_sugar_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_sugar_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_sugar_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 90 }
 		tl_fx30 = yes
@@ -86658,6 +87922,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tobacco_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tobacco_ir multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_tobacco_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tobacco_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tobacco_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tobacco_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tobacco_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 91 }
 		tl_fx30 = yes
@@ -86668,6 +87940,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_tobacco_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tobacco_er multiply = 40 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_tobacco_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tobacco_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_tobacco_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_tobacco_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_tobacco_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 92 }
 		tl_fx30 = yes
@@ -86678,6 +87958,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_opium_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_opium_ir multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_opium_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_opium_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_opium_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_opium_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_opium_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 93 }
 		tl_fx30 = yes
@@ -86688,6 +87976,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_opium_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_opium_er multiply = 50 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 5 }
+		if = {
+			limit = { var:tl_opium_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_opium_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_opium_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_opium_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_opium_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 94 }
 		tl_fx30 = yes
@@ -86698,6 +87994,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_automobiles_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_automobiles_ir multiply = 100 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3 }
+		if = {
+			limit = { var:tl_automobiles_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_automobiles_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_automobiles_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_automobiles_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_automobiles_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 95 }
 		tl_fx30 = yes
@@ -86708,6 +88012,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_automobiles_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_automobiles_er multiply = 100 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3 }
+		if = {
+			limit = { var:tl_automobiles_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_automobiles_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_automobiles_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_automobiles_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_automobiles_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 96 }
 		tl_fx30 = yes
@@ -86718,6 +88030,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_telephones_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_telephones_ir multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_telephones_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_telephones_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_telephones_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_telephones_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_telephones_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 97 }
 		tl_fx30 = yes
@@ -86728,6 +88048,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_telephones_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_telephones_er multiply = 70 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_telephones_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_telephones_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_telephones_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_telephones_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_telephones_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 98 }
 		tl_fx30 = yes
@@ -86738,6 +88066,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_radios_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_radios_ir multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_radios_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_radios_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_radios_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_radios_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_radios_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 99 }
 		tl_fx30 = yes
@@ -86748,6 +88084,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_radios_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_radios_er multiply = 80 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 3.5 }
+		if = {
+			limit = { var:tl_radios_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_radios_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_radios_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_radios_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_radios_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 100 }
 		tl_fx30 = yes
@@ -86758,6 +88102,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_luxury_clothes_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_clothes_ir multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_luxury_clothes_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_clothes_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_luxury_clothes_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_clothes_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_luxury_clothes_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 101 }
 		tl_fx30 = yes
@@ -86768,6 +88120,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_luxury_clothes_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_clothes_er multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_luxury_clothes_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_clothes_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_luxury_clothes_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_clothes_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_luxury_clothes_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 102 }
 		tl_fx30 = yes
@@ -86778,6 +88138,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_luxury_furniture_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_furniture_ir multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_luxury_furniture_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_furniture_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_luxury_furniture_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_furniture_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_luxury_furniture_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 103 }
 		tl_fx30 = yes
@@ -86788,6 +88156,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_luxury_furniture_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_furniture_er multiply = 60 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 4 }
+		if = {
+			limit = { var:tl_luxury_furniture_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_furniture_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_luxury_furniture_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_luxury_furniture_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_luxury_furniture_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 104 }
 		tl_fx30 = yes
@@ -86798,6 +88174,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_gold_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_gold_ir multiply = 100 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_gold_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_gold_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_gold_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_gold_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_gold_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 105 }
 		tl_fx30 = yes
@@ -86808,6 +88192,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_gold_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_gold_er multiply = 100 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1 }
+		if = {
+			limit = { var:tl_gold_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_gold_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_gold_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_gold_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_gold_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 106 }
 		tl_fx30 = yes
@@ -86818,6 +88210,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fine_art_bpi }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fine_art_ir multiply = 200 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1.5 }
+		if = {
+			limit = { var:tl_fine_art_ir < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fine_art_ir multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fine_art_ir > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fine_art_ir multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fine_art_bxi }
 		set_variable = { name = tl_ae_v2_hid value = 107 }
 		tl_fx30 = yes
@@ -86828,6 +88228,14 @@ tl_fx33 = {
 		change_variable = { name = tl_ae_v2_hv subtract = var:tl_fine_art_mp }
 		change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fine_art_er multiply = 200 } }
 		change_variable = { name = tl_ae_v2_hv multiply = 1.5 }
+		if = {
+			limit = { var:tl_fine_art_er < 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fine_art_er multiply = 100 } }
+		}
+		else_if = {
+			limit = { var:tl_fine_art_er > 0 }
+			change_variable = { name = tl_ae_v2_hv subtract = { value = var:tl_fine_art_er multiply = 25 } }
+		}
 		set_variable = { name = tl_ae_v2_hb value = var:tl_fine_art_bxe }
 		set_variable = { name = tl_ae_v2_hid value = 108 }
 		tl_fx30 = yes

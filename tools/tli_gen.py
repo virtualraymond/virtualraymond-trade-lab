@@ -671,6 +671,16 @@ def eff_pred():
     w.c()
     return w.text()
 
+def ring_reset(w):
+    """(review H08, S3 3.13.2): at a law change forget the baseline rings of every good (counts only; the ring values are overwritten as new weeks come in)."""
+    w.iff("var:tli_lawchg >= 1")
+    for g in GOODS:
+        for X in DIRS:
+            w.iff("has_variable = tli_%s_%s" % (g, X["rn"]))
+            w.l(sv("tli_%s_%s" % (g, X["rn"]), 0))
+            w.c()
+    w.c()
+
 def dir_block(w, g, X):
     """decision detection and weekly update of one direction of one good (before this week enters the rings)."""
     P = "tli_%s_" % g
@@ -1194,8 +1204,13 @@ def eff_week():
         w.l("tli_hist_push = yes")
         w.c()
     w.c()
+    # I 0.7.0+ (review H08, S3 3.13.2): a trade law change (lawchg 1 = the law, 2 = its rate table) starts a fresh baseline: every good's ring counts rn / ern go to 0,
+    # before the decisions of this week (a decision on the law change itself has no same-law baseline) and again after this week was pushed
+    # (the change week's own volume still reflects the old law), so the first usable baseline weeks are the ones AFTER the change week.
+    ring_reset(w)
     for g in GOODS:
         good_block(w, g)
+    ring_reset(w)
     w.c()  # exists market
     sc_week(w)
     w.l(sv("tli_open_n", 0))

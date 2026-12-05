@@ -5242,6 +5242,409 @@ tli_week = {
 					tli_hist_push = yes
 				}
 			}
+			if = {
+				limit = { var:tli_lawchg >= 1 }
+				if = {
+					limit = { has_variable = tli_ammunition_rn }
+					set_variable = { name = tli_ammunition_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_ammunition_ern }
+					set_variable = { name = tli_ammunition_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_small_arms_rn }
+					set_variable = { name = tli_small_arms_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_small_arms_ern }
+					set_variable = { name = tli_small_arms_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_artillery_rn }
+					set_variable = { name = tli_artillery_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_artillery_ern }
+					set_variable = { name = tli_artillery_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tanks_rn }
+					set_variable = { name = tli_tanks_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tanks_ern }
+					set_variable = { name = tli_tanks_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_aeroplanes_rn }
+					set_variable = { name = tli_aeroplanes_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_aeroplanes_ern }
+					set_variable = { name = tli_aeroplanes_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_manowars_rn }
+					set_variable = { name = tli_manowars_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_manowars_ern }
+					set_variable = { name = tli_manowars_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_ironclads_rn }
+					set_variable = { name = tli_ironclads_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_ironclads_ern }
+					set_variable = { name = tli_ironclads_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_grain_rn }
+					set_variable = { name = tli_grain_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_grain_ern }
+					set_variable = { name = tli_grain_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fish_rn }
+					set_variable = { name = tli_fish_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fish_ern }
+					set_variable = { name = tli_fish_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fabric_rn }
+					set_variable = { name = tli_fabric_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fabric_ern }
+					set_variable = { name = tli_fabric_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wood_rn }
+					set_variable = { name = tli_wood_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wood_ern }
+					set_variable = { name = tli_wood_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_groceries_rn }
+					set_variable = { name = tli_groceries_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_groceries_ern }
+					set_variable = { name = tli_groceries_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clothes_rn }
+					set_variable = { name = tli_clothes_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clothes_ern }
+					set_variable = { name = tli_clothes_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_furniture_rn }
+					set_variable = { name = tli_furniture_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_furniture_ern }
+					set_variable = { name = tli_furniture_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_paper_rn }
+					set_variable = { name = tli_paper_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_paper_ern }
+					set_variable = { name = tli_paper_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_merchant_marine_rn }
+					set_variable = { name = tli_merchant_marine_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_merchant_marine_ern }
+					set_variable = { name = tli_merchant_marine_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clippers_rn }
+					set_variable = { name = tli_clippers_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clippers_ern }
+					set_variable = { name = tli_clippers_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steamers_rn }
+					set_variable = { name = tli_steamers_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steamers_ern }
+					set_variable = { name = tli_steamers_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_silk_rn }
+					set_variable = { name = tli_silk_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_silk_ern }
+					set_variable = { name = tli_silk_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_dye_rn }
+					set_variable = { name = tli_dye_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_dye_ern }
+					set_variable = { name = tli_dye_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sulfur_rn }
+					set_variable = { name = tli_sulfur_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sulfur_ern }
+					set_variable = { name = tli_sulfur_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coal_rn }
+					set_variable = { name = tli_coal_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coal_ern }
+					set_variable = { name = tli_coal_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_iron_rn }
+					set_variable = { name = tli_iron_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_iron_ern }
+					set_variable = { name = tli_iron_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_lead_rn }
+					set_variable = { name = tli_lead_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_lead_ern }
+					set_variable = { name = tli_lead_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_copper_rn }
+					set_variable = { name = tli_copper_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_copper_ern }
+					set_variable = { name = tli_copper_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_hardwood_rn }
+					set_variable = { name = tli_hardwood_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_hardwood_ern }
+					set_variable = { name = tli_hardwood_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_rubber_rn }
+					set_variable = { name = tli_rubber_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_rubber_ern }
+					set_variable = { name = tli_rubber_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_oil_rn }
+					set_variable = { name = tli_oil_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_oil_ern }
+					set_variable = { name = tli_oil_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_engines_rn }
+					set_variable = { name = tli_engines_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_engines_ern }
+					set_variable = { name = tli_engines_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steel_rn }
+					set_variable = { name = tli_steel_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steel_ern }
+					set_variable = { name = tli_steel_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_glass_rn }
+					set_variable = { name = tli_glass_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_glass_ern }
+					set_variable = { name = tli_glass_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fertilizer_rn }
+					set_variable = { name = tli_fertilizer_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fertilizer_ern }
+					set_variable = { name = tli_fertilizer_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tools_rn }
+					set_variable = { name = tli_tools_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tools_ern }
+					set_variable = { name = tli_tools_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_explosives_rn }
+					set_variable = { name = tli_explosives_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_explosives_ern }
+					set_variable = { name = tli_explosives_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_porcelain_rn }
+					set_variable = { name = tli_porcelain_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_porcelain_ern }
+					set_variable = { name = tli_porcelain_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_meat_rn }
+					set_variable = { name = tli_meat_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_meat_ern }
+					set_variable = { name = tli_meat_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fruit_rn }
+					set_variable = { name = tli_fruit_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fruit_ern }
+					set_variable = { name = tli_fruit_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_liquor_rn }
+					set_variable = { name = tli_liquor_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_liquor_ern }
+					set_variable = { name = tli_liquor_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wine_rn }
+					set_variable = { name = tli_wine_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wine_ern }
+					set_variable = { name = tli_wine_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tea_rn }
+					set_variable = { name = tli_tea_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tea_ern }
+					set_variable = { name = tli_tea_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coffee_rn }
+					set_variable = { name = tli_coffee_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coffee_ern }
+					set_variable = { name = tli_coffee_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sugar_rn }
+					set_variable = { name = tli_sugar_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sugar_ern }
+					set_variable = { name = tli_sugar_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tobacco_rn }
+					set_variable = { name = tli_tobacco_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tobacco_ern }
+					set_variable = { name = tli_tobacco_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_opium_rn }
+					set_variable = { name = tli_opium_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_opium_ern }
+					set_variable = { name = tli_opium_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_automobiles_rn }
+					set_variable = { name = tli_automobiles_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_automobiles_ern }
+					set_variable = { name = tli_automobiles_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_telephones_rn }
+					set_variable = { name = tli_telephones_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_telephones_ern }
+					set_variable = { name = tli_telephones_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_radios_rn }
+					set_variable = { name = tli_radios_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_radios_ern }
+					set_variable = { name = tli_radios_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_clothes_rn }
+					set_variable = { name = tli_luxury_clothes_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_clothes_ern }
+					set_variable = { name = tli_luxury_clothes_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_furniture_rn }
+					set_variable = { name = tli_luxury_furniture_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_furniture_ern }
+					set_variable = { name = tli_luxury_furniture_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fine_art_rn }
+					set_variable = { name = tli_fine_art_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fine_art_ern }
+					set_variable = { name = tli_fine_art_ern value = 0 }
+				}
+			}
 			# ---- ammunition (base 50, traded quantity 5)
 			if = {
 				limit = { scope:tli_m = { exists = mg:ammunition } }
@@ -40290,6 +40693,409 @@ tli_week = {
 						set_variable = { name = tli_end value = 5 }
 						tli_hist_push = yes
 					}
+				}
+			}
+			if = {
+				limit = { var:tli_lawchg >= 1 }
+				if = {
+					limit = { has_variable = tli_ammunition_rn }
+					set_variable = { name = tli_ammunition_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_ammunition_ern }
+					set_variable = { name = tli_ammunition_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_small_arms_rn }
+					set_variable = { name = tli_small_arms_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_small_arms_ern }
+					set_variable = { name = tli_small_arms_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_artillery_rn }
+					set_variable = { name = tli_artillery_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_artillery_ern }
+					set_variable = { name = tli_artillery_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tanks_rn }
+					set_variable = { name = tli_tanks_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tanks_ern }
+					set_variable = { name = tli_tanks_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_aeroplanes_rn }
+					set_variable = { name = tli_aeroplanes_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_aeroplanes_ern }
+					set_variable = { name = tli_aeroplanes_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_manowars_rn }
+					set_variable = { name = tli_manowars_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_manowars_ern }
+					set_variable = { name = tli_manowars_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_ironclads_rn }
+					set_variable = { name = tli_ironclads_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_ironclads_ern }
+					set_variable = { name = tli_ironclads_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_grain_rn }
+					set_variable = { name = tli_grain_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_grain_ern }
+					set_variable = { name = tli_grain_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fish_rn }
+					set_variable = { name = tli_fish_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fish_ern }
+					set_variable = { name = tli_fish_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fabric_rn }
+					set_variable = { name = tli_fabric_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fabric_ern }
+					set_variable = { name = tli_fabric_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wood_rn }
+					set_variable = { name = tli_wood_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wood_ern }
+					set_variable = { name = tli_wood_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_groceries_rn }
+					set_variable = { name = tli_groceries_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_groceries_ern }
+					set_variable = { name = tli_groceries_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clothes_rn }
+					set_variable = { name = tli_clothes_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clothes_ern }
+					set_variable = { name = tli_clothes_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_furniture_rn }
+					set_variable = { name = tli_furniture_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_furniture_ern }
+					set_variable = { name = tli_furniture_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_paper_rn }
+					set_variable = { name = tli_paper_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_paper_ern }
+					set_variable = { name = tli_paper_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_merchant_marine_rn }
+					set_variable = { name = tli_merchant_marine_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_merchant_marine_ern }
+					set_variable = { name = tli_merchant_marine_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clippers_rn }
+					set_variable = { name = tli_clippers_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_clippers_ern }
+					set_variable = { name = tli_clippers_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steamers_rn }
+					set_variable = { name = tli_steamers_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steamers_ern }
+					set_variable = { name = tli_steamers_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_silk_rn }
+					set_variable = { name = tli_silk_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_silk_ern }
+					set_variable = { name = tli_silk_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_dye_rn }
+					set_variable = { name = tli_dye_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_dye_ern }
+					set_variable = { name = tli_dye_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sulfur_rn }
+					set_variable = { name = tli_sulfur_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sulfur_ern }
+					set_variable = { name = tli_sulfur_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coal_rn }
+					set_variable = { name = tli_coal_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coal_ern }
+					set_variable = { name = tli_coal_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_iron_rn }
+					set_variable = { name = tli_iron_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_iron_ern }
+					set_variable = { name = tli_iron_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_lead_rn }
+					set_variable = { name = tli_lead_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_lead_ern }
+					set_variable = { name = tli_lead_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_copper_rn }
+					set_variable = { name = tli_copper_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_copper_ern }
+					set_variable = { name = tli_copper_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_hardwood_rn }
+					set_variable = { name = tli_hardwood_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_hardwood_ern }
+					set_variable = { name = tli_hardwood_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_rubber_rn }
+					set_variable = { name = tli_rubber_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_rubber_ern }
+					set_variable = { name = tli_rubber_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_oil_rn }
+					set_variable = { name = tli_oil_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_oil_ern }
+					set_variable = { name = tli_oil_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_engines_rn }
+					set_variable = { name = tli_engines_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_engines_ern }
+					set_variable = { name = tli_engines_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steel_rn }
+					set_variable = { name = tli_steel_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_steel_ern }
+					set_variable = { name = tli_steel_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_glass_rn }
+					set_variable = { name = tli_glass_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_glass_ern }
+					set_variable = { name = tli_glass_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fertilizer_rn }
+					set_variable = { name = tli_fertilizer_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fertilizer_ern }
+					set_variable = { name = tli_fertilizer_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tools_rn }
+					set_variable = { name = tli_tools_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tools_ern }
+					set_variable = { name = tli_tools_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_explosives_rn }
+					set_variable = { name = tli_explosives_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_explosives_ern }
+					set_variable = { name = tli_explosives_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_porcelain_rn }
+					set_variable = { name = tli_porcelain_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_porcelain_ern }
+					set_variable = { name = tli_porcelain_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_meat_rn }
+					set_variable = { name = tli_meat_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_meat_ern }
+					set_variable = { name = tli_meat_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fruit_rn }
+					set_variable = { name = tli_fruit_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fruit_ern }
+					set_variable = { name = tli_fruit_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_liquor_rn }
+					set_variable = { name = tli_liquor_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_liquor_ern }
+					set_variable = { name = tli_liquor_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wine_rn }
+					set_variable = { name = tli_wine_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_wine_ern }
+					set_variable = { name = tli_wine_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tea_rn }
+					set_variable = { name = tli_tea_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tea_ern }
+					set_variable = { name = tli_tea_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coffee_rn }
+					set_variable = { name = tli_coffee_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_coffee_ern }
+					set_variable = { name = tli_coffee_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sugar_rn }
+					set_variable = { name = tli_sugar_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_sugar_ern }
+					set_variable = { name = tli_sugar_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tobacco_rn }
+					set_variable = { name = tli_tobacco_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_tobacco_ern }
+					set_variable = { name = tli_tobacco_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_opium_rn }
+					set_variable = { name = tli_opium_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_opium_ern }
+					set_variable = { name = tli_opium_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_automobiles_rn }
+					set_variable = { name = tli_automobiles_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_automobiles_ern }
+					set_variable = { name = tli_automobiles_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_telephones_rn }
+					set_variable = { name = tli_telephones_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_telephones_ern }
+					set_variable = { name = tli_telephones_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_radios_rn }
+					set_variable = { name = tli_radios_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_radios_ern }
+					set_variable = { name = tli_radios_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_clothes_rn }
+					set_variable = { name = tli_luxury_clothes_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_clothes_ern }
+					set_variable = { name = tli_luxury_clothes_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_furniture_rn }
+					set_variable = { name = tli_luxury_furniture_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_luxury_furniture_ern }
+					set_variable = { name = tli_luxury_furniture_ern value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fine_art_rn }
+					set_variable = { name = tli_fine_art_rn value = 0 }
+				}
+				if = {
+					limit = { has_variable = tli_fine_art_ern }
+					set_variable = { name = tli_fine_art_ern value = 0 }
 				}
 			}
 		}

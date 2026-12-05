@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.13.1 20:30"
+BUILD = "S3 3.13.2 21:00"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -775,11 +775,27 @@ for _g in CKGOODS:
 def _begin(w):
     w.o("if")
     w.l("limit = { has_variable = tl_scan_due }")
+    # S3 3.13.2 (review H12): a SECOND begin of the same generation (HUD widgets recreated after a hot reload / load, or a rearm that reuses the number)
+    # restarts the per-scan accumulators exactly like a new generation (all begin-time resets below), instead of adding a second, possibly partial, pass
+    # on top of the first. A single clean scan has one begin (starts = 0 before it) and behaves as before. Logged as SCAN2.
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = tl_scan_run")
+    w.l("has_variable = tl_scan_starts")
+    w.l("var:tl_scan_run = var:tl_scan_due")
+    w.l("var:tl_scan_starts > 0")
+    w.c()
+    w.l('debug_log = "tl SCAN2 %s gen=%s starts=%s gstarts=%s"' % (D, V("tl_scan_run", "|0"), V("tl_scan_starts", "|0"), V("tl_scan_gstarts", "|0")))
+    w.c()
     w.o("if")
     w.o("limit")
     w.o("OR")
     w.l("NOT = { has_variable = tl_scan_run }")
     w.l("var:tl_scan_run != var:tl_scan_due")
+    w.o("AND")
+    w.l("has_variable = tl_scan_starts")
+    w.l("var:tl_scan_starts > 0")
+    w.c()
     w.c()
     w.c()
     w.l(sv("tl_scan_run", "var:tl_scan_due"))
@@ -812,6 +828,7 @@ def _begin(w):
     w.c()
 
 def _bridge_good(w):
+    w.l(sv("tl_mkt_np", "scope:np"))   # S3 3.13.2 (review H11): countries in the market (one global; the card adds "(whole market)" above 1)
     for g in ALL:
         P = "tl_%s_" % g
         w.o("if")
@@ -1613,6 +1630,22 @@ def _hubrow(w):
                 w.l(sv(P + av, "var:%s" % ha))
             w.c()
             w.c()
+        if not PROD:
+            # S3 3.13.2 H01 probe, log only (no decision reads these): national price mp vs the hub state's own price sp, both against the hub import price pin.
+            # tl_ha_i / tl_ha_e (advantage scratch of this call, already consumed above) are reused as rev_nat / rev_state; sp is read straight from the scope.
+            w.o("if")
+            w.l("limit = { var:tl_hp_i > 0 has_variable = %smp }" % P)
+            w.l(sv("tl_ha_i", "var:%smp" % P))
+            w.l("change_variable = { name = tl_ha_i subtract = var:tl_hp_i }")
+            w.l(sv("tl_ha_e", "scope:sp"))
+            w.l("change_variable = { name = tl_ha_e subtract = var:tl_hp_i }")
+            for k in range(1, HUBN + 1):
+                w.o("if")
+                w.l("limit = { var:tl_hh = %d }" % k)
+                w.l('debug_log = "tl HUBP %s %s hub=%d state=[THIS.GetCountry.MakeScope.Var(\'tl_hub%d_st\').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue(\'sp\')|3] mp=%s pin=%s rev_nat=%s rev_state=%s"' % (
+                    D, g, k, k, V(P + "mp", "|3"), V("tl_hp_i", "|3"), V("tl_ha_i", "|3"), V("tl_ha_e", "|3")))
+                w.c()
+            w.c()
         w.c()
     w.c()
     w.c()
@@ -1842,6 +1875,9 @@ end_call = _ex("tl_scan_end", _ROOT + ".End")
 rearm_call = _ex("tl_scan_rearm", _ROOT + ".End")
 bridge_call = _ex("tl_bridge_good", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('mp', MakeScopeValue(Goods.GetMarketPrice))"
+    # S3 3.13.2 (review H11): number of countries in the market. Goods.AccessMarket: gui/custom_tooltip.gui:2296,5006; Market.AccessParticipants: gui/market_states_panel.gui:36,
+    # gui/right_click_menu.gui:13233 (a list of Country incl. the owner, :55 ObjectsEqual(Market.GetOwner, Country.Self)); GetDataModelSize(Access chain): custom_tooltip.gui:5063.
+    ".AddScope('np', MakeScopeValue(IntToFixedPoint(GetDataModelSize(Goods.AccessMarket.AccessParticipants))))"
     ".AddScope('bim', MakeScopeValue(Goods.GetMarketImports))"
     ".AddScope('bex', MakeScopeValue(Goods.GetMarketExports))"
     ".AddScope('tx', MakeScopeValue(Goods.GetMarketTariffsSubventionsBalance))"
@@ -1923,7 +1959,11 @@ hubrow_call = _ex("tl_bridge_hub", _ROOT + ".AddScope('g', Goods.MakeScope).AddS
     ".AddScope('pi', MakeScopeValue(Goods.GetStateImportPrice))"
     ".AddScope('pe', MakeScopeValue(Goods.GetStateExportPrice))"
     ".AddScope('ai', MakeScopeValue(Goods.GetStateRelativeImportAdvantage))"
-    ".AddScope('ae', MakeScopeValue(Goods.GetStateRelativeExportAdvantage)).End")
+    + ("" if PROD else
+       # S3 3.13.2 H01 log-only probe (main build): the state's own price of the good on the same callback.
+       # Goods.GetStatePrice: gui/building_details_panel.gui:1354,2309 (same panel and Goods + state context as GetStateImportPrice :2294), gui/goods_local_prices_panel.gui:454
+       ".AddScope('sp', MakeScopeValue(Goods.GetStatePrice))")
+    + ".AddScope('ae', MakeScopeValue(Goods.GetStateRelativeExportAdvantage)).End")
 gstart_call = _ex("tl_scan_gstart", _ROOT + ".End")
 gadd_call = _ex("tl_g_add", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self)))"
@@ -3150,7 +3190,10 @@ def _row1(title, tags):
         o += ["\t\t\ttextbox = {"] + (["\t\t\t\tvisible = \"[%s]\"" % cond] if cond else []) + [
               "\t\t\t\tparentanchor = right", "\t\t\t\tautoresize = yes", "\t\t\t\talign = right|nobaseline", "\t\t\t\tfontsize = 19", "\t\t\t\traw_text = \"%s\"" % txt, "\t\t\t}"]
     return o + ["\t\t}"]
-def _gcell(w, label, x, est, suffix="", even=None):
+WHOLE_MKT = " (whole market)"   # S3 3.13.2 (review H11): Buyers / Producers are market-wide orders / production; shown when the market has more than one country
+def _multi_mkt():
+    return AND(isset("tl_mkt_np"), gt(val("tl_mkt_np"), "1.5"))
+def _gcell(w, label, x, est, suffix="", even=None, wm=False):
     pre = CWD["about"] if est else ""
     p, n, z = cw_signed(x, MUL(x, -1), pre)
     big, small = gt(x, "0.5"), lt(x, "-0.5")
@@ -3160,7 +3203,7 @@ def _gcell(w, label, x, est, suffix="", even=None):
         cells = tuple((t, AND(c, NOT(even))) for t, c in cells) + ((CWD["g_even"], even),)
     for txt, c in cells:
         o += ["\t\t\t\ttextbox = {", "\t\t\t\t\tvisible = \"[%s]\"" % c, "\t\t\t\t\tsize = { 100% 100% }", "\t\t\t\t\talign = left|nobaseline",
-              "\t\t\t\t\tfontsize = 19", "\t\t\t\t\traw_text = \"%s %s%s\"" % (label, txt, suffix), "\t\t\t\t}"]
+              "\t\t\t\t\tfontsize = 19", "\t\t\t\t\traw_text = \"%s %s%s%s\"" % (label, txt, suffix, ("[Select_CString(%s, '%s', '')]" % (_multi_mkt(), WHOLE_MKT)) if wm else ""), "\t\t\t\t}"]
     return o + ["\t\t\t}"]
 def _ltx(a, b): return "LessThan_CFixedPoint(%s, %s)" % (a, b)
 def _grid(P, est):
@@ -3173,8 +3216,8 @@ def _grid(P, est):
         nx = MUL(x, -1)
         return OR(AND(_ltx(_w10, x), _ltx(nx, _w10)), AND(_ltx(_w10, nx), _ltx(x, _w10)))
     even = OR(_under(St), OR(_under(buy), _under(prod)))
-    return (["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_tre"], St, est) + _gcell(GW2, CWD["g_buy"], buy, est) + ["\t\t}"]
-            + ["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_pro"], prod, est) + _gcell(GW2, CWD["g_net"], Wn, est, CWD["g_week"], even) + ["\t\t}"])
+    return (["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_tre"], St, est) + _gcell(GW2, CWD["g_buy"], buy, est, wm=True) + ["\t\t}"]
+            + ["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_pro"], prod, est, wm=True) + _gcell(GW2, CWD["g_net"], Wn, est, CWD["g_week"], even) + ["\t\t}"])
 def _rev_phrase(is_tar, stop, shrink):
     W = CWD
     return SEL(is_tar, SEL(stop, Q(W["ph_tar_stop"]), SEL(shrink, Q(W["ph_tar_shrink"]), Q(W["ph_tar_hold"]))),
@@ -3901,6 +3944,12 @@ def gen_adv():
     w.l("# Evaluates the candidates L-1 and L+1; pass 2 also packs the result into tl_ar_opack (see generate.py).")
     w.o("tl_adv_good")
     w.l(AE("kr0", "var:tl_ae_r0"))
+    # S3 3.13.2 (review H10): the market tariff / subvention balance (tx) is the whole good's, so a week with BOTH directions priced cannot be split:
+    # no learning of k from that week (kr0 = 0 -> tl_eval_ir proc kh gives k = 1, flag 3 = assumed, "split unverified"; flag 1 = measured needs one priced direction)
+    w.o("if")
+    w.l("limit = { NOT = { var:tl_ae_r0 = 0 } NOT = { var:tl_ae_klast = 0 } }")
+    w.l(AE("kr0", 0))
+    w.c()
     w.l(AE("kP0", "var:tl_ae_P0"))
     w.l(AE("kV0", "var:tl_ae_V0"))
     w.l(AE("klast", 0))
@@ -4234,6 +4283,16 @@ def gen_v2_effects():
                 w.l("change_variable = { name = tl_ae_v2_hv subtract = var:%smp }" % P)
             w.l("change_variable = { name = tl_ae_v2_hv subtract = { value = var:%s%s multiply = %s } }" % (P, rt, PRICE[g]))
             w.l("change_variable = { name = tl_ae_v2_hv multiply = %s }" % (TQ[g] if float(TQ[g]) > 0 else "1"))
+            # S3 3.13.2 (review H03 incumbent): the trade's own policy terms exactly like the candidate (tl_v2.fc_bonus without E2 / E3):
+            # + FC_SUBV x subvention (rate < 0), - FC_TARIFF x tariff (rate > 0); the rate is this trade's own direction (ir / er)
+            w.o("if")
+            w.l("limit = { var:%s%s < 0 }" % (P, rt))
+            w.l("change_variable = { name = tl_ae_v2_hv subtract = { value = var:%s%s multiply = %s } }" % (P, rt, fnum(V2.FC_SUBV)))
+            w.c()
+            w.o("else_if")
+            w.l("limit = { var:%s%s > 0 }" % (P, rt))
+            w.l("change_variable = { name = tl_ae_v2_hv subtract = { value = var:%s%s multiply = %s } }" % (P, rt, fnum(V2.FC_TARIFF)))
+            w.c()
             w.l(sv("tl_ae_v2_hb", "var:%s%s" % (P, xv)))
             w.l(sv("tl_ae_v2_hid", 1 + 2 * gi + dE))
             w.l("tl_fx30 = yes")
@@ -5009,6 +5068,12 @@ def gen_adv_all():
             w.l(sv("tl_ae_rates_known", 1))
             w.c()
             w.l(sv("tl_ae_share", shr))
+            # S3 3.13.2 (review H10): the opposite direction's rate; both rates nonzero -> tl_adv_good does not learn k from this week (assumed)
+            w.l(sv("tl_ae_klast", 0))   # existing scratch name (tl_adv_good clears it again; khas stays 0): carries the opposite rate, no new variable
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, "er" if d == "i" else "ir"))
+            w.l(sv("tl_ae_klast", "var:%s%s" % (P, "er" if d == "i" else "ir")))
+            w.c()
             w.l(sv("tl_ae_ktx", 0))
             w.o("if")
             w.l("limit = { has_variable = %stx }" % P)

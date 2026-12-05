@@ -517,7 +517,14 @@ def impact_decision(run, runs, ev, cost, tqs):
     dec['date_obj'] = dd
     # baseline
     # baseline = the 4 scans before the detection scan (all of them still had the old level; same rule as the in-game tracker)
-    bw = [w for w in W[:s] if w['rows'].get(g) is not None][-BASE_WEEKS:]
+    # S3 3.13.2 (review H08): a trade law change resets the in-game ring counts (rn / ern = 0, before the week's decisions and again after the change week
+    # was pushed), so the baseline only holds weeks AFTER the last law change at or before the detection scan: W[c + 1 : s], c = the scan that shows the new law.
+    c_law = None
+    for j in range(s, 0, -1):
+        if W[j - 1].get('law') is not None and W[j].get('law') is not None and W[j - 1]['law'] != W[j]['law']:
+            c_law = j
+            break
+    bw = [w for w in W[(c_law + 1 if c_law is not None else 0):s] if w['rows'].get(g) is not None][-BASE_WEEKS:]
     base = cost.get(g)
     if base is None:
         p0s = [(w['des'].get((g, dk)) or {}).get('p0') for w in bw]

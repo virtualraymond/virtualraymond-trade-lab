@@ -723,9 +723,22 @@ tl_scan_begin = {
 			limit = { has_variable = tl_scan_due }
 			if = {
 				limit = {
+					has_variable = tl_scan_run
+					has_variable = tl_scan_starts
+					var:tl_scan_run = var:tl_scan_due
+					var:tl_scan_starts > 0
+				}
+				debug_log = "tl SCAN2 [TimeKeeper.GetCurrentDate.GetString] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] starts=[THIS.GetCountry.MakeScope.Var('tl_scan_starts').GetValue|0] gstarts=[THIS.GetCountry.MakeScope.Var('tl_scan_gstarts').GetValue|0]"
+			}
+			if = {
+				limit = {
 					OR = {
 						NOT = { has_variable = tl_scan_run }
 						var:tl_scan_run != var:tl_scan_due
+						AND = {
+							has_variable = tl_scan_starts
+							var:tl_scan_starts > 0
+						}
 					}
 				}
 				set_variable = { name = tl_scan_run value = var:tl_scan_due }
@@ -3591,6 +3604,7 @@ tl_scan_begin = {
 tl_bridge_good = {
 	scope = country
 	effect = {
+		set_variable = { name = tl_mkt_np value = scope:np }
 		if = {
 			limit = { scope:g = g:ammunition }
 			set_variable = { name = tl_ammunition_mp value = scope:mp }
@@ -19499,6 +19513,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_ammunition_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_ammunition_mp }
+						set_variable = { name = tl_ha_i value = var:tl_ammunition_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ammunition hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ammunition hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ammunition hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ammunition hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ammunition hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ammunition hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ammunition_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:small_arms }
@@ -19548,6 +19593,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_small_arms_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_small_arms_bxe value = var:tl_hh }
 							set_variable = { name = tl_small_arms_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_small_arms_mp }
+						set_variable = { name = tl_ha_i value = var:tl_small_arms_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] small_arms hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] small_arms hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] small_arms hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] small_arms hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] small_arms hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] small_arms hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_small_arms_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -19601,6 +19677,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_artillery_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_artillery_mp }
+						set_variable = { name = tl_ha_i value = var:tl_artillery_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] artillery hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_artillery_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] artillery hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_artillery_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] artillery hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_artillery_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] artillery hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_artillery_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] artillery hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_artillery_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] artillery hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_artillery_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:tanks }
@@ -19650,6 +19757,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_tanks_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_tanks_bxe value = var:tl_hh }
 							set_variable = { name = tl_tanks_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_tanks_mp }
+						set_variable = { name = tl_ha_i value = var:tl_tanks_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tanks hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tanks_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tanks hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tanks_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tanks hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tanks_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tanks hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tanks_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tanks hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tanks_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tanks hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tanks_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -19703,6 +19841,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_aeroplanes_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_aeroplanes_mp }
+						set_variable = { name = tl_ha_i value = var:tl_aeroplanes_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] aeroplanes hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] aeroplanes hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] aeroplanes hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] aeroplanes hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] aeroplanes hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] aeroplanes hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_aeroplanes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:manowars }
@@ -19752,6 +19921,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_manowars_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_manowars_bxe value = var:tl_hh }
 							set_variable = { name = tl_manowars_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_manowars_mp }
+						set_variable = { name = tl_ha_i value = var:tl_manowars_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] manowars hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_manowars_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] manowars hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_manowars_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] manowars hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_manowars_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] manowars hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_manowars_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] manowars hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_manowars_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] manowars hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_manowars_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -19805,6 +20005,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_ironclads_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_ironclads_mp }
+						set_variable = { name = tl_ha_i value = var:tl_ironclads_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ironclads hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ironclads hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ironclads hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ironclads hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ironclads hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] ironclads hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_ironclads_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:grain }
@@ -19854,6 +20085,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_grain_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_grain_bxe value = var:tl_hh }
 							set_variable = { name = tl_grain_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_grain_mp }
+						set_variable = { name = tl_ha_i value = var:tl_grain_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] grain hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_grain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] grain hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_grain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] grain hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_grain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] grain hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_grain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] grain hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_grain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] grain hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_grain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -19907,6 +20169,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_fish_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_fish_mp }
+						set_variable = { name = tl_ha_i value = var:tl_fish_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fish hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fish_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fish hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fish_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fish hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fish_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fish hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fish_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fish hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fish_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fish hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fish_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:fabric }
@@ -19956,6 +20249,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_fabric_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_fabric_bxe value = var:tl_hh }
 							set_variable = { name = tl_fabric_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_fabric_mp }
+						set_variable = { name = tl_ha_i value = var:tl_fabric_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fabric hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fabric_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fabric hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fabric_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fabric hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fabric_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fabric hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fabric_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fabric hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fabric_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fabric hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fabric_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20009,6 +20333,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_wood_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_wood_mp }
+						set_variable = { name = tl_ha_i value = var:tl_wood_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wood hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wood hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wood hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wood hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wood hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wood hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:groceries }
@@ -20058,6 +20413,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_groceries_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_groceries_bxe value = var:tl_hh }
 							set_variable = { name = tl_groceries_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_groceries_mp }
+						set_variable = { name = tl_ha_i value = var:tl_groceries_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] groceries hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_groceries_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] groceries hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_groceries_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] groceries hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_groceries_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] groceries hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_groceries_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] groceries hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_groceries_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] groceries hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_groceries_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20111,6 +20497,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_clothes_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_clothes_mp }
+						set_variable = { name = tl_ha_i value = var:tl_clothes_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clothes hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clothes hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clothes hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clothes hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clothes hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clothes hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:furniture }
@@ -20160,6 +20577,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_furniture_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_furniture_bxe value = var:tl_hh }
 							set_variable = { name = tl_furniture_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_furniture_mp }
+						set_variable = { name = tl_ha_i value = var:tl_furniture_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] furniture hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] furniture hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] furniture hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] furniture hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] furniture hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] furniture hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20213,6 +20661,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_paper_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_paper_mp }
+						set_variable = { name = tl_ha_i value = var:tl_paper_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] paper hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_paper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] paper hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_paper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] paper hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_paper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] paper hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_paper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] paper hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_paper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] paper hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_paper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:services }
@@ -20262,6 +20741,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_services_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_services_bxe value = var:tl_hh }
 							set_variable = { name = tl_services_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_services_mp }
+						set_variable = { name = tl_ha_i value = var:tl_services_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] services hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_services_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] services hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_services_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] services hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_services_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] services hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_services_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] services hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_services_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] services hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_services_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20315,6 +20825,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_transportation_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_transportation_mp }
+						set_variable = { name = tl_ha_i value = var:tl_transportation_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] transportation hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_transportation_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] transportation hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_transportation_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] transportation hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_transportation_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] transportation hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_transportation_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] transportation hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_transportation_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] transportation hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_transportation_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:electricity }
@@ -20364,6 +20905,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_electricity_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_electricity_bxe value = var:tl_hh }
 							set_variable = { name = tl_electricity_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_electricity_mp }
+						set_variable = { name = tl_ha_i value = var:tl_electricity_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] electricity hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_electricity_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] electricity hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_electricity_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] electricity hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_electricity_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] electricity hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_electricity_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] electricity hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_electricity_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] electricity hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_electricity_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20417,6 +20989,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_merchant_marine_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_merchant_marine_mp }
+						set_variable = { name = tl_ha_i value = var:tl_merchant_marine_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] merchant_marine hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] merchant_marine hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] merchant_marine hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] merchant_marine hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] merchant_marine hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] merchant_marine hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_merchant_marine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:clippers }
@@ -20466,6 +21069,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_clippers_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_clippers_bxe value = var:tl_hh }
 							set_variable = { name = tl_clippers_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_clippers_mp }
+						set_variable = { name = tl_ha_i value = var:tl_clippers_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clippers hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clippers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clippers hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clippers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clippers hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clippers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clippers hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clippers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clippers hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clippers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] clippers hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_clippers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20519,6 +21153,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_steamers_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_steamers_mp }
+						set_variable = { name = tl_ha_i value = var:tl_steamers_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steamers hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steamers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steamers hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steamers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steamers hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steamers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steamers hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steamers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steamers hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steamers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steamers hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steamers_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:silk }
@@ -20568,6 +21233,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_silk_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_silk_bxe value = var:tl_hh }
 							set_variable = { name = tl_silk_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_silk_mp }
+						set_variable = { name = tl_ha_i value = var:tl_silk_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] silk hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_silk_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] silk hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_silk_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] silk hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_silk_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] silk hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_silk_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] silk hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_silk_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] silk hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_silk_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20621,6 +21317,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_dye_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_dye_mp }
+						set_variable = { name = tl_ha_i value = var:tl_dye_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] dye hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_dye_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] dye hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_dye_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] dye hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_dye_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] dye hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_dye_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] dye hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_dye_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] dye hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_dye_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:sulfur }
@@ -20670,6 +21397,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_sulfur_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_sulfur_bxe value = var:tl_hh }
 							set_variable = { name = tl_sulfur_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_sulfur_mp }
+						set_variable = { name = tl_ha_i value = var:tl_sulfur_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sulfur hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sulfur hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sulfur hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sulfur hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sulfur hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sulfur hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sulfur_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20723,6 +21481,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_coal_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_coal_mp }
+						set_variable = { name = tl_ha_i value = var:tl_coal_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coal hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coal_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coal hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coal_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coal hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coal_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coal hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coal_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coal hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coal_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coal hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coal_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:iron }
@@ -20772,6 +21561,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_iron_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_iron_bxe value = var:tl_hh }
 							set_variable = { name = tl_iron_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_iron_mp }
+						set_variable = { name = tl_ha_i value = var:tl_iron_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] iron hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_iron_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] iron hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_iron_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] iron hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_iron_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] iron hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_iron_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] iron hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_iron_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] iron hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_iron_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20825,6 +21645,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_lead_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_lead_mp }
+						set_variable = { name = tl_ha_i value = var:tl_lead_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] lead hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_lead_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] lead hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_lead_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] lead hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_lead_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] lead hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_lead_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] lead hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_lead_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] lead hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_lead_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:copper }
@@ -20874,6 +21725,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_copper_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_copper_bxe value = var:tl_hh }
 							set_variable = { name = tl_copper_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_copper_mp }
+						set_variable = { name = tl_ha_i value = var:tl_copper_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] copper hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_copper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] copper hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_copper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] copper hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_copper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] copper hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_copper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] copper hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_copper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] copper hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_copper_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -20927,6 +21809,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_hardwood_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_hardwood_mp }
+						set_variable = { name = tl_ha_i value = var:tl_hardwood_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] hardwood hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] hardwood hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] hardwood hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] hardwood hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] hardwood hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] hardwood hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_hardwood_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:rubber }
@@ -20976,6 +21889,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_rubber_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_rubber_bxe value = var:tl_hh }
 							set_variable = { name = tl_rubber_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_rubber_mp }
+						set_variable = { name = tl_ha_i value = var:tl_rubber_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] rubber hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_rubber_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] rubber hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_rubber_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] rubber hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_rubber_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] rubber hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_rubber_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] rubber hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_rubber_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] rubber hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_rubber_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21029,6 +21973,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_oil_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_oil_mp }
+						set_variable = { name = tl_ha_i value = var:tl_oil_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] oil hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_oil_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] oil hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_oil_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] oil hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_oil_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] oil hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_oil_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] oil hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_oil_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] oil hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_oil_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:engines }
@@ -21078,6 +22053,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_engines_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_engines_bxe value = var:tl_hh }
 							set_variable = { name = tl_engines_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_engines_mp }
+						set_variable = { name = tl_ha_i value = var:tl_engines_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] engines hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_engines_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] engines hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_engines_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] engines hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_engines_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] engines hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_engines_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] engines hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_engines_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] engines hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_engines_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21131,6 +22137,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_steel_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_steel_mp }
+						set_variable = { name = tl_ha_i value = var:tl_steel_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steel hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steel_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steel hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steel_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steel hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steel_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steel hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steel_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steel hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steel_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] steel hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_steel_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:glass }
@@ -21180,6 +22217,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_glass_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_glass_bxe value = var:tl_hh }
 							set_variable = { name = tl_glass_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_glass_mp }
+						set_variable = { name = tl_ha_i value = var:tl_glass_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] glass hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_glass_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] glass hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_glass_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] glass hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_glass_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] glass hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_glass_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] glass hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_glass_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] glass hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_glass_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21233,6 +22301,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_fertilizer_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_fertilizer_mp }
+						set_variable = { name = tl_ha_i value = var:tl_fertilizer_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fertilizer hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fertilizer hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fertilizer hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fertilizer hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fertilizer hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fertilizer hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fertilizer_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:tools }
@@ -21282,6 +22381,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_tools_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_tools_bxe value = var:tl_hh }
 							set_variable = { name = tl_tools_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_tools_mp }
+						set_variable = { name = tl_ha_i value = var:tl_tools_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tools hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tools_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tools hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tools_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tools hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tools_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tools hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tools_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tools hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tools_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tools hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tools_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21335,6 +22465,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_explosives_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_explosives_mp }
+						set_variable = { name = tl_ha_i value = var:tl_explosives_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] explosives hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_explosives_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] explosives hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_explosives_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] explosives hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_explosives_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] explosives hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_explosives_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] explosives hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_explosives_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] explosives hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_explosives_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:porcelain }
@@ -21384,6 +22545,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_porcelain_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_porcelain_bxe value = var:tl_hh }
 							set_variable = { name = tl_porcelain_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_porcelain_mp }
+						set_variable = { name = tl_ha_i value = var:tl_porcelain_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] porcelain hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] porcelain hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] porcelain hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] porcelain hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] porcelain hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] porcelain hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_porcelain_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21437,6 +22629,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_meat_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_meat_mp }
+						set_variable = { name = tl_ha_i value = var:tl_meat_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] meat hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_meat_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] meat hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_meat_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] meat hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_meat_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] meat hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_meat_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] meat hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_meat_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] meat hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_meat_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:fruit }
@@ -21486,6 +22709,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_fruit_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_fruit_bxe value = var:tl_hh }
 							set_variable = { name = tl_fruit_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_fruit_mp }
+						set_variable = { name = tl_ha_i value = var:tl_fruit_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fruit hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fruit_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fruit hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fruit_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fruit hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fruit_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fruit hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fruit_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fruit hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fruit_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fruit hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fruit_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21539,6 +22793,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_liquor_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_liquor_mp }
+						set_variable = { name = tl_ha_i value = var:tl_liquor_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] liquor hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_liquor_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] liquor hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_liquor_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] liquor hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_liquor_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] liquor hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_liquor_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] liquor hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_liquor_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] liquor hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_liquor_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:wine }
@@ -21588,6 +22873,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_wine_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_wine_bxe value = var:tl_hh }
 							set_variable = { name = tl_wine_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_wine_mp }
+						set_variable = { name = tl_ha_i value = var:tl_wine_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wine hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wine hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wine hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wine hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wine hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] wine hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_wine_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21641,6 +22957,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_tea_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_tea_mp }
+						set_variable = { name = tl_ha_i value = var:tl_tea_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tea hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tea_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tea hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tea_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tea hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tea_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tea hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tea_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tea hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tea_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tea hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tea_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:coffee }
@@ -21690,6 +23037,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_coffee_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_coffee_bxe value = var:tl_hh }
 							set_variable = { name = tl_coffee_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_coffee_mp }
+						set_variable = { name = tl_ha_i value = var:tl_coffee_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coffee hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coffee_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coffee hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coffee_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coffee hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coffee_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coffee hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coffee_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coffee hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coffee_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] coffee hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_coffee_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21743,6 +23121,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_sugar_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_sugar_mp }
+						set_variable = { name = tl_ha_i value = var:tl_sugar_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sugar hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sugar_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sugar hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sugar_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sugar hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sugar_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sugar hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sugar_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sugar hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sugar_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] sugar hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_sugar_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:tobacco }
@@ -21792,6 +23201,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_tobacco_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_tobacco_bxe value = var:tl_hh }
 							set_variable = { name = tl_tobacco_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_tobacco_mp }
+						set_variable = { name = tl_ha_i value = var:tl_tobacco_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tobacco hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tobacco hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tobacco hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tobacco hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tobacco hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] tobacco hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_tobacco_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21845,6 +23285,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_opium_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_opium_mp }
+						set_variable = { name = tl_ha_i value = var:tl_opium_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] opium hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_opium_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] opium hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_opium_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] opium hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_opium_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] opium hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_opium_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] opium hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_opium_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] opium hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_opium_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:automobiles }
@@ -21894,6 +23365,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_automobiles_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_automobiles_bxe value = var:tl_hh }
 							set_variable = { name = tl_automobiles_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_automobiles_mp }
+						set_variable = { name = tl_ha_i value = var:tl_automobiles_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] automobiles hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] automobiles hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] automobiles hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] automobiles hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] automobiles hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] automobiles hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_automobiles_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -21947,6 +23449,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_telephones_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_telephones_mp }
+						set_variable = { name = tl_ha_i value = var:tl_telephones_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] telephones hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_telephones_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] telephones hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_telephones_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] telephones hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_telephones_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] telephones hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_telephones_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] telephones hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_telephones_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] telephones hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_telephones_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:radios }
@@ -21996,6 +23529,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_radios_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_radios_bxe value = var:tl_hh }
 							set_variable = { name = tl_radios_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_radios_mp }
+						set_variable = { name = tl_ha_i value = var:tl_radios_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] radios hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_radios_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] radios hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_radios_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] radios hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_radios_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] radios hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_radios_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] radios hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_radios_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] radios hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_radios_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -22049,6 +23613,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_luxury_clothes_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_luxury_clothes_mp }
+						set_variable = { name = tl_ha_i value = var:tl_luxury_clothes_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_clothes hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_clothes hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_clothes hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_clothes hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_clothes hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_clothes hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_clothes_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:luxury_furniture }
@@ -22098,6 +23693,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_luxury_furniture_bpe value = var:tl_hp_e }
 							set_variable = { name = tl_luxury_furniture_bxe value = var:tl_hh }
 							set_variable = { name = tl_luxury_furniture_bae value = var:tl_ha_e }
+						}
+					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_luxury_furniture_mp }
+						set_variable = { name = tl_ha_i value = var:tl_luxury_furniture_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_furniture hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_furniture hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_furniture hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_furniture hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_furniture hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] luxury_furniture hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_luxury_furniture_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
 						}
 					}
 				}
@@ -22151,6 +23777,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_gold_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_gold_mp }
+						set_variable = { name = tl_ha_i value = var:tl_gold_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] gold hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_gold_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] gold hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_gold_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] gold hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_gold_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] gold hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_gold_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] gold hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_gold_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] gold hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_gold_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 				if = {
 					limit = { scope:g = g:fine_art }
@@ -22202,6 +23859,37 @@ tl_bridge_hub = {
 							set_variable = { name = tl_fine_art_bae value = var:tl_ha_e }
 						}
 					}
+					if = {
+						limit = { var:tl_hp_i > 0 has_variable = tl_fine_art_mp }
+						set_variable = { name = tl_ha_i value = var:tl_fine_art_mp }
+						change_variable = { name = tl_ha_i subtract = var:tl_hp_i }
+						set_variable = { name = tl_ha_e value = scope:sp }
+						change_variable = { name = tl_ha_e subtract = var:tl_hp_i }
+						if = {
+							limit = { var:tl_hh = 1 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fine_art hub=1 state=[THIS.GetCountry.MakeScope.Var('tl_hub1_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 2 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fine_art hub=2 state=[THIS.GetCountry.MakeScope.Var('tl_hub2_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 3 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fine_art hub=3 state=[THIS.GetCountry.MakeScope.Var('tl_hub3_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 4 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fine_art hub=4 state=[THIS.GetCountry.MakeScope.Var('tl_hub4_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 5 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fine_art hub=5 state=[THIS.GetCountry.MakeScope.Var('tl_hub5_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+						if = {
+							limit = { var:tl_hh = 6 }
+							debug_log = "tl HUBP [TimeKeeper.GetCurrentDate.GetString] fine_art hub=6 state=[THIS.GetCountry.MakeScope.Var('tl_hub6_st').GetState.GetStateRegion.GetNameNoFormatting] sp=[SCOPE.GetValue('sp')|3] mp=[THIS.GetCountry.MakeScope.Var('tl_fine_art_mp').GetValue|3] pin=[THIS.GetCountry.MakeScope.Var('tl_hp_i').GetValue|3] rev_nat=[THIS.GetCountry.MakeScope.Var('tl_ha_i').GetValue|3] rev_state=[THIS.GetCountry.MakeScope.Var('tl_ha_e').GetValue|3]"
+						}
+					}
 				}
 			}
 		}
@@ -22245,7 +23933,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.13.1 20:30 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.13.2 21:00 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }
