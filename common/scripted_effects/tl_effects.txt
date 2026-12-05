@@ -84,6 +84,7 @@ tl_week = {
 		set_variable = { name = tl_e_lvl value = 0 }
 		set_variable = { name = tl_e_nomg value = 0 }
 		set_variable = { name = tl_wn value = 0 }
+		set_variable = { name = tl_nsh value = 0 }
 		if = {
 			limit = { NOT = { has_variable = tl_s1_v12 } }
 			set_variable = { name = tl_s1_v12 value = 1 }
@@ -8706,11 +8707,16 @@ tl_week = {
 				set_variable = { name = tl_ammunition_exp value = tl_v_exports }
 				set_variable = { name = tl_ammunition_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_ammunition_G var:tl_ammunition_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:ammunition }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:ammunition }
@@ -8955,11 +8961,16 @@ tl_week = {
 				set_variable = { name = tl_small_arms_exp value = tl_v_exports }
 				set_variable = { name = tl_small_arms_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_small_arms_G var:tl_small_arms_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:small_arms }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:small_arms }
@@ -9204,11 +9215,16 @@ tl_week = {
 				set_variable = { name = tl_artillery_exp value = tl_v_exports }
 				set_variable = { name = tl_artillery_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_artillery_G var:tl_artillery_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:artillery }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:artillery }
@@ -9453,11 +9469,16 @@ tl_week = {
 				set_variable = { name = tl_tanks_exp value = tl_v_exports }
 				set_variable = { name = tl_tanks_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tanks_G var:tl_tanks_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tanks }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tanks }
@@ -9702,11 +9723,16 @@ tl_week = {
 				set_variable = { name = tl_aeroplanes_exp value = tl_v_exports }
 				set_variable = { name = tl_aeroplanes_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_aeroplanes_G var:tl_aeroplanes_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:aeroplanes }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:aeroplanes }
@@ -9951,11 +9977,16 @@ tl_week = {
 				set_variable = { name = tl_manowars_exp value = tl_v_exports }
 				set_variable = { name = tl_manowars_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_manowars_G var:tl_manowars_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:manowars }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:manowars }
@@ -10200,11 +10231,16 @@ tl_week = {
 				set_variable = { name = tl_ironclads_exp value = tl_v_exports }
 				set_variable = { name = tl_ironclads_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_ironclads_G var:tl_ironclads_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:ironclads }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:ironclads }
@@ -10449,11 +10485,16 @@ tl_week = {
 				set_variable = { name = tl_grain_exp value = tl_v_exports }
 				set_variable = { name = tl_grain_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_grain_G var:tl_grain_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:grain }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:grain }
@@ -10698,11 +10739,16 @@ tl_week = {
 				set_variable = { name = tl_fish_exp value = tl_v_exports }
 				set_variable = { name = tl_fish_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fish_G var:tl_fish_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fish }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fish }
@@ -10947,11 +10993,16 @@ tl_week = {
 				set_variable = { name = tl_fabric_exp value = tl_v_exports }
 				set_variable = { name = tl_fabric_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fabric_G var:tl_fabric_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fabric }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fabric }
@@ -11196,11 +11247,16 @@ tl_week = {
 				set_variable = { name = tl_wood_exp value = tl_v_exports }
 				set_variable = { name = tl_wood_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_wood_G var:tl_wood_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:wood }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:wood }
@@ -11445,11 +11501,16 @@ tl_week = {
 				set_variable = { name = tl_groceries_exp value = tl_v_exports }
 				set_variable = { name = tl_groceries_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_groceries_G var:tl_groceries_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:groceries }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:groceries }
@@ -11694,11 +11755,16 @@ tl_week = {
 				set_variable = { name = tl_clothes_exp value = tl_v_exports }
 				set_variable = { name = tl_clothes_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_clothes_G var:tl_clothes_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:clothes }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:clothes }
@@ -11943,11 +12009,16 @@ tl_week = {
 				set_variable = { name = tl_furniture_exp value = tl_v_exports }
 				set_variable = { name = tl_furniture_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_furniture_G var:tl_furniture_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:furniture }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:furniture }
@@ -12192,11 +12263,16 @@ tl_week = {
 				set_variable = { name = tl_paper_exp value = tl_v_exports }
 				set_variable = { name = tl_paper_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_paper_G var:tl_paper_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:paper }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:paper }
@@ -13188,11 +13264,16 @@ tl_week = {
 				set_variable = { name = tl_merchant_marine_exp value = tl_v_exports }
 				set_variable = { name = tl_merchant_marine_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_merchant_marine_G var:tl_merchant_marine_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:merchant_marine }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:merchant_marine }
@@ -13437,11 +13518,16 @@ tl_week = {
 				set_variable = { name = tl_clippers_exp value = tl_v_exports }
 				set_variable = { name = tl_clippers_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_clippers_G var:tl_clippers_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:clippers }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:clippers }
@@ -13686,11 +13772,16 @@ tl_week = {
 				set_variable = { name = tl_steamers_exp value = tl_v_exports }
 				set_variable = { name = tl_steamers_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_steamers_G var:tl_steamers_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:steamers }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:steamers }
@@ -13935,11 +14026,16 @@ tl_week = {
 				set_variable = { name = tl_silk_exp value = tl_v_exports }
 				set_variable = { name = tl_silk_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_silk_G var:tl_silk_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:silk }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:silk }
@@ -14184,11 +14280,16 @@ tl_week = {
 				set_variable = { name = tl_dye_exp value = tl_v_exports }
 				set_variable = { name = tl_dye_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_dye_G var:tl_dye_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:dye }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:dye }
@@ -14433,11 +14534,16 @@ tl_week = {
 				set_variable = { name = tl_sulfur_exp value = tl_v_exports }
 				set_variable = { name = tl_sulfur_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_sulfur_G var:tl_sulfur_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:sulfur }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:sulfur }
@@ -14682,11 +14788,16 @@ tl_week = {
 				set_variable = { name = tl_coal_exp value = tl_v_exports }
 				set_variable = { name = tl_coal_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_coal_G var:tl_coal_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:coal }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:coal }
@@ -14931,11 +15042,16 @@ tl_week = {
 				set_variable = { name = tl_iron_exp value = tl_v_exports }
 				set_variable = { name = tl_iron_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_iron_G var:tl_iron_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:iron }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:iron }
@@ -15180,11 +15296,16 @@ tl_week = {
 				set_variable = { name = tl_lead_exp value = tl_v_exports }
 				set_variable = { name = tl_lead_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_lead_G var:tl_lead_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:lead }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:lead }
@@ -15429,11 +15550,16 @@ tl_week = {
 				set_variable = { name = tl_copper_exp value = tl_v_exports }
 				set_variable = { name = tl_copper_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_copper_G var:tl_copper_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:copper }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:copper }
@@ -15678,11 +15804,16 @@ tl_week = {
 				set_variable = { name = tl_hardwood_exp value = tl_v_exports }
 				set_variable = { name = tl_hardwood_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_hardwood_G var:tl_hardwood_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:hardwood }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:hardwood }
@@ -15927,11 +16058,16 @@ tl_week = {
 				set_variable = { name = tl_rubber_exp value = tl_v_exports }
 				set_variable = { name = tl_rubber_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_rubber_G var:tl_rubber_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:rubber }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:rubber }
@@ -16176,11 +16312,16 @@ tl_week = {
 				set_variable = { name = tl_oil_exp value = tl_v_exports }
 				set_variable = { name = tl_oil_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_oil_G var:tl_oil_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:oil }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:oil }
@@ -16425,11 +16566,16 @@ tl_week = {
 				set_variable = { name = tl_engines_exp value = tl_v_exports }
 				set_variable = { name = tl_engines_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_engines_G var:tl_engines_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:engines }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:engines }
@@ -16674,11 +16820,16 @@ tl_week = {
 				set_variable = { name = tl_steel_exp value = tl_v_exports }
 				set_variable = { name = tl_steel_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_steel_G var:tl_steel_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:steel }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:steel }
@@ -16923,11 +17074,16 @@ tl_week = {
 				set_variable = { name = tl_glass_exp value = tl_v_exports }
 				set_variable = { name = tl_glass_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_glass_G var:tl_glass_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:glass }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:glass }
@@ -17172,11 +17328,16 @@ tl_week = {
 				set_variable = { name = tl_fertilizer_exp value = tl_v_exports }
 				set_variable = { name = tl_fertilizer_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fertilizer_G var:tl_fertilizer_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fertilizer }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fertilizer }
@@ -17421,11 +17582,16 @@ tl_week = {
 				set_variable = { name = tl_tools_exp value = tl_v_exports }
 				set_variable = { name = tl_tools_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tools_G var:tl_tools_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tools }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tools }
@@ -17670,11 +17836,16 @@ tl_week = {
 				set_variable = { name = tl_explosives_exp value = tl_v_exports }
 				set_variable = { name = tl_explosives_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_explosives_G var:tl_explosives_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:explosives }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:explosives }
@@ -17919,11 +18090,16 @@ tl_week = {
 				set_variable = { name = tl_porcelain_exp value = tl_v_exports }
 				set_variable = { name = tl_porcelain_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_porcelain_G var:tl_porcelain_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:porcelain }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:porcelain }
@@ -18168,11 +18344,16 @@ tl_week = {
 				set_variable = { name = tl_meat_exp value = tl_v_exports }
 				set_variable = { name = tl_meat_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_meat_G var:tl_meat_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:meat }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:meat }
@@ -18417,11 +18598,16 @@ tl_week = {
 				set_variable = { name = tl_fruit_exp value = tl_v_exports }
 				set_variable = { name = tl_fruit_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fruit_G var:tl_fruit_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fruit }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fruit }
@@ -18666,11 +18852,16 @@ tl_week = {
 				set_variable = { name = tl_liquor_exp value = tl_v_exports }
 				set_variable = { name = tl_liquor_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_liquor_G var:tl_liquor_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:liquor }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:liquor }
@@ -18915,11 +19106,16 @@ tl_week = {
 				set_variable = { name = tl_wine_exp value = tl_v_exports }
 				set_variable = { name = tl_wine_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_wine_G var:tl_wine_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:wine }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:wine }
@@ -19164,11 +19360,16 @@ tl_week = {
 				set_variable = { name = tl_tea_exp value = tl_v_exports }
 				set_variable = { name = tl_tea_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tea_G var:tl_tea_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tea }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tea }
@@ -19413,11 +19614,16 @@ tl_week = {
 				set_variable = { name = tl_coffee_exp value = tl_v_exports }
 				set_variable = { name = tl_coffee_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_coffee_G var:tl_coffee_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:coffee }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:coffee }
@@ -19662,11 +19868,16 @@ tl_week = {
 				set_variable = { name = tl_sugar_exp value = tl_v_exports }
 				set_variable = { name = tl_sugar_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_sugar_G var:tl_sugar_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:sugar }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:sugar }
@@ -19911,11 +20122,16 @@ tl_week = {
 				set_variable = { name = tl_tobacco_exp value = tl_v_exports }
 				set_variable = { name = tl_tobacco_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tobacco_G var:tl_tobacco_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tobacco }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tobacco }
@@ -20160,11 +20376,16 @@ tl_week = {
 				set_variable = { name = tl_opium_exp value = tl_v_exports }
 				set_variable = { name = tl_opium_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_opium_G var:tl_opium_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:opium }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:opium }
@@ -20409,11 +20630,16 @@ tl_week = {
 				set_variable = { name = tl_automobiles_exp value = tl_v_exports }
 				set_variable = { name = tl_automobiles_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_automobiles_G var:tl_automobiles_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:automobiles }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:automobiles }
@@ -20658,11 +20884,16 @@ tl_week = {
 				set_variable = { name = tl_telephones_exp value = tl_v_exports }
 				set_variable = { name = tl_telephones_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_telephones_G var:tl_telephones_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:telephones }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:telephones }
@@ -20907,11 +21138,16 @@ tl_week = {
 				set_variable = { name = tl_radios_exp value = tl_v_exports }
 				set_variable = { name = tl_radios_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_radios_G var:tl_radios_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:radios }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:radios }
@@ -21156,11 +21392,16 @@ tl_week = {
 				set_variable = { name = tl_luxury_clothes_exp value = tl_v_exports }
 				set_variable = { name = tl_luxury_clothes_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_luxury_clothes_G var:tl_luxury_clothes_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_clothes }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_clothes }
@@ -21405,11 +21646,16 @@ tl_week = {
 				set_variable = { name = tl_luxury_furniture_exp value = tl_v_exports }
 				set_variable = { name = tl_luxury_furniture_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_luxury_furniture_G var:tl_luxury_furniture_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_furniture }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_furniture }
@@ -21903,11 +22149,16 @@ tl_week = {
 				set_variable = { name = tl_fine_art_exp value = tl_v_exports }
 				set_variable = { name = tl_fine_art_pd value = tl_v_pricier }
 				if = {
+					limit = { tl_v_shortage_ratio > 0 }
+					change_variable = { name = tl_nsh add = 1 }
+				}
+				if = {
 					limit = {
 						OR = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fine_art_G var:tl_fine_art_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fine_art }
+							always = yes
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fine_art }
