@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.6.0 23:45"
+BUILD = "S3 3.6.1 00:05"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -4323,6 +4323,8 @@ def gen_v2_effects():
 #   (a) "Saves money now" is shown only if W >= -materiality; otherwise it becomes a trap card ("Treasury gains for a while, but your industry loses more.").
 #   (b) a pure tariff raise (target below the current level and below "no tariff") that saves money is hidden while "Suggest raising tariffs" is off (counted in tl_adv_hid).
 #   (c) experiments (verdict 4) are shown only when the v2 admission walk (tl_fx21) admits them (budget); tl_fx24 promotes them after the walk.
+#   (e) S3 3.6.1: no recommendation of any kind (Go, experiment, strategic) is shown when its Net W is below 0; (a) and (d) used minus materiality before.
+#       A hidden experiment still used its place in the admission budget (the walk is engine logic shared with tools/tl_v2.py and is not changed).
 V2_HOLD = 1000999977          # rec 7, shown 7, cm 99, cp 99, code 1 (hold / fine)
 V2_MUTED = 99000999977        # same, code 99
 V2_STALE = 101000999977       # hold + stale digit (changed this week, v2 reason 38)
@@ -4395,14 +4397,24 @@ def gen_v2_ui_effects():
     out += w.text() + "\n"
     w = Out()
     w.l("# tl_fx24 (S3 3.4.0): promote an admitted experiment card (import) after the admission walk. in tl_v2_wid (1 + 2 x good index), tl_v2_wl (target level).")
+    w.l("# S3 3.6.1 rule (e) (owner Dec 5 2026: \"fix the recommended giving net negative\"): an experiment whose Net (tl_<g>_vwi, v2 W) is below 0 is not shown (tl_v2_hid).")
     w.o("tl_fx24")
     w.l(sv("tl_v2_wL", -1))
+    w.l(sv("tl_v2_wt", -1))
     for gi, g in enumerate(ALL):
         w.o("if" if gi == 0 else "else_if")
         w.l("limit = { var:tl_v2_wid = %d has_variable = tl_%s_il }" % (1 + 2 * gi, g))
         w.l(sv("tl_v2_wL", "var:tl_%s_il" % g))
+        w.o("if")
+        w.l("limit = { has_variable = tl_%s_vwi }" % g)
+        w.l(sv("tl_v2_wt", "var:tl_%s_vwi" % g))
+        w.c()
         w.c()
     w.o("if")
+    w.l("limit = { var:tl_v2_wL >= 0 var:tl_v2_wt < 0 }")
+    w.l(cv("tl_v2_hid", 1))
+    w.c()
+    w.o("else_if")
     w.l("limit = { var:tl_v2_wL >= 0 }")
     w.l(sv("tl_v2_wk", 2))
     w.l(sv("tl_v2_wF", 0))
@@ -4463,7 +4475,7 @@ def v2_ui_import(w, g, P):
     w.o("else_if")
     w.l("limit = { var:tl_ae_v2_R = 51 }")
     w.o("if")
-    w.l("limit = { var:tl_v2_sW < var:tl_v2_nmat }")   # rule (a)
+    w.l("limit = { var:tl_v2_sW < 0 }")   # rule (a); S3 3.6.1: any negative Net (was: below minus materiality)
     w.l(sv("tl_v2_wk", 3))
     w.l("change_variable = { name = tl_v2_wF add = 1 }")
     w.l("tl_fx29 = yes")
@@ -4488,7 +4500,7 @@ def v2_ui_import(w, g, P):
     w.o("else_if")
     w.l("limit = { var:tl_ae_v2_R = 53 }")
     w.o("if")   # rule (d), S3 3.5.2 (owner Dec 5 2026: "net is negative surprised that it is recommending"): a strategic card whose country line W is clearly negative is not shown
-    w.l("limit = { var:tl_v2_sW < var:tl_v2_nmat }")
+    w.l("limit = { var:tl_v2_sW < 0 }")   # S3 3.6.1: any negative Net (was: below minus materiality)
     w.l(cv("tl_v2_hid", 1))
     w.c()
     w.o("else")
