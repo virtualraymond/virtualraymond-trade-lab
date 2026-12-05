@@ -75,12 +75,14 @@ def lot_slope(base, tq, buy, sell, wim, wex, top_share, adv):
     return -(home) + (hub_import_price(pw1, adv) - hub_import_price(pw0, adv))
 
 
-def import_ceiling(rev_new, tq, slope, free_cap, weakest_d, weekly_trades, weeks):
-    """Most lots an import can gain in `weeks`. Returns (lots, reason)."""
-    d = rev_new * tq
+def import_ceiling(rev_new, tq, slope, free_cap, weakest_d, weekly_trades, weeks, rate=0.0):
+    """Most lots an import can gain in `weeks`. Returns (lots, reason).
+    rate is signed (tariff +, subvention -). Rule E2 (00_ai.txt:1127,1129): desire +100 * subvention, -25 * tariff."""
+    bonus = 100.0 * max(-rate, 0.0) - 25.0 * max(rate, 0.0)
+    d = rev_new * tq + bonus
     if d < GROW:
-        return 0, "profit per capacity %.0f is under 50" % d
-    room = int((rev_new - GROW / tq) / slope) + 1 if slope > 0 else 10 ** 6
+        return 0, "desirability %.0f is under 50" % d
+    room = int((rev_new - (GROW - bonus) / tq) / slope) + 1 if slope > 0 else 10 ** 6
     speed = int(weekly_trades * weeks)
     if free_cap >= 1:
         lots = min(room, int(free_cap), speed)
