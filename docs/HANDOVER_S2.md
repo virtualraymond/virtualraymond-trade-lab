@@ -33,6 +33,7 @@ ran on Raymond's Ottoman save and the plain-language UI (S2 2.7) replaced the de
 | 10 | First-hour check (price = world × advantage) | PASS — step 2 |
 
 ## Final hashes
+- Git dir moved 2026-12-05 to `C:/Users/virtu.RAYMONDPC/git/trade_lab.git` (outside the mod folder and OneDrive); `trade_lab/.git` and `trade_lab_prod/.git` are pointer files.
 - S2 2.7 code: main `27872ed`, prod `0b57c47` (pushed to `origin`).
 - Acceptance fixes: main `3994e71`, prod `d020b0f`. S2 2.6: main `08abfc2`, prod `f8a5ebb`. Tools: main `6f4479e`, prod `9355e86`.
 
