@@ -25209,6 +25209,15 @@ tli_hist_push = {
 	set_variable = { name = tli_h0_cf value = var:tli_x_cf }
 	set_variable = { name = tli_h0_end value = var:tli_end }
 	debug_log = "tli HIST [TimeKeeper.GetCurrentDate.GetString] d=[THIS.GetCountry.MakeScope.Var('tli_h0_d').GetValue|0] g=[THIS.GetCountry.MakeScope.Var('tli_h0_g').GetValue|0] o=[THIS.GetCountry.MakeScope.Var('tli_h0_o').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tli_h0_n').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tli_h0_wk').GetValue|0] tre=[THIS.GetCountry.MakeScope.Var('tli_h0_tre').GetValue|2] ind=[THIS.GetCountry.MakeScope.Var('tli_h0_ind').GetValue|2] net=[THIS.GetCountry.MakeScope.Var('tli_h0_net').GetValue|2] tag=[THIS.GetCountry.MakeScope.Var('tli_h0_tag').GetValue|0] end=[THIS.GetCountry.MakeScope.Var('tli_h0_end').GetValue|0] i0=[THIS.GetCountry.MakeScope.Var('tli_h0_i0').GetValue|1] v=[THIS.GetCountry.MakeScope.Var('tli_h0_imp').GetValue|1] pk=[THIS.GetCountry.MakeScope.Var('tli_h0_pk').GetValue|0] pt=[THIS.GetCountry.MakeScope.Var('tli_h0_pt').GetValue|2] pw=[THIS.GetCountry.MakeScope.Var('tli_h0_pw').GetValue|2] py=[THIS.GetCountry.MakeScope.Var('tli_h0_py').GetValue|1] at=[THIS.GetCountry.MakeScope.Var('tli_h0_at').GetValue|2] c4d=[THIS.GetCountry.MakeScope.Var('tli_h0_c4d').GetValue|1] c4t=[THIS.GetCountry.MakeScope.Var('tli_h0_c4t').GetValue|2] c4n=[THIS.GetCountry.MakeScope.Var('tli_h0_c4n').GetValue|2] c9d=[THIS.GetCountry.MakeScope.Var('tli_h0_c9d').GetValue|1] c9t=[THIS.GetCountry.MakeScope.Var('tli_h0_c9t').GetValue|2] c9n=[THIS.GetCountry.MakeScope.Var('tli_h0_c9n').GetValue|2] c13d=[THIS.GetCountry.MakeScope.Var('tli_h0_c13d').GetValue|1] c13t=[THIS.GetCountry.MakeScope.Var('tli_h0_c13t').GetValue|2] c13n=[THIS.GetCountry.MakeScope.Var('tli_h0_c13n').GetValue|2] sw=[THIS.GetCountry.MakeScope.Var('tli_h0_sw').GetValue|0] oc=[THIS.GetCountry.MakeScope.Var('tli_h0_oc').GetValue|0] cf=[THIS.GetCountry.MakeScope.Var('tli_h0_cf').GetValue|0]"
+	set_variable = { name = tli_cnl value = 0 }
+	if = {
+		limit = { var:tli_end = 0 var:tli_x_d = 0 OR = { var:tli_x_tag = 1 var:tli_x_tag = 3 } has_variable = tl_wk }
+		set_variable = { name = tli_cnl value = 2 }
+		if = {
+			limit = { var:tli_x_n > var:tli_x_o }
+			set_variable = { name = tli_cnl value = 1 }
+		}
+	}
 	set_variable = { name = tli_cg value = var:tli_x_g }
 	set_variable = { name = tli_cd value = var:tli_x_d }
 	tli_clear_ptr = yes
@@ -25224,6 +25233,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_ammunition_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_ammunition_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] ammunition nl=[THIS.GetCountry.MakeScope.Var('tli_ammunition_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25234,6 +25248,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_small_arms_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_small_arms_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] small_arms nl=[THIS.GetCountry.MakeScope.Var('tli_small_arms_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25244,6 +25263,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_artillery_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_artillery_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] artillery nl=[THIS.GetCountry.MakeScope.Var('tli_artillery_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25254,6 +25278,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_tanks_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_tanks_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] tanks nl=[THIS.GetCountry.MakeScope.Var('tli_tanks_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25264,6 +25293,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_aeroplanes_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_aeroplanes_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] aeroplanes nl=[THIS.GetCountry.MakeScope.Var('tli_aeroplanes_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25274,6 +25308,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_manowars_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_manowars_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] manowars nl=[THIS.GetCountry.MakeScope.Var('tli_manowars_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25284,6 +25323,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_ironclads_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_ironclads_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] ironclads nl=[THIS.GetCountry.MakeScope.Var('tli_ironclads_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25294,6 +25338,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_grain_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_grain_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] grain nl=[THIS.GetCountry.MakeScope.Var('tli_grain_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25304,6 +25353,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_fish_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_fish_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] fish nl=[THIS.GetCountry.MakeScope.Var('tli_fish_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25314,6 +25368,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_fabric_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_fabric_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] fabric nl=[THIS.GetCountry.MakeScope.Var('tli_fabric_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25324,6 +25383,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_wood_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_wood_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] wood nl=[THIS.GetCountry.MakeScope.Var('tli_wood_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25334,6 +25398,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_groceries_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_groceries_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] groceries nl=[THIS.GetCountry.MakeScope.Var('tli_groceries_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25344,6 +25413,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_clothes_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_clothes_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] clothes nl=[THIS.GetCountry.MakeScope.Var('tli_clothes_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25354,6 +25428,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_furniture_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_furniture_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] furniture nl=[THIS.GetCountry.MakeScope.Var('tli_furniture_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25364,6 +25443,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_paper_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_paper_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] paper nl=[THIS.GetCountry.MakeScope.Var('tli_paper_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25374,6 +25458,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_merchant_marine_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_merchant_marine_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] merchant_marine nl=[THIS.GetCountry.MakeScope.Var('tli_merchant_marine_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25384,6 +25473,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_clippers_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_clippers_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] clippers nl=[THIS.GetCountry.MakeScope.Var('tli_clippers_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25394,6 +25488,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_steamers_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_steamers_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] steamers nl=[THIS.GetCountry.MakeScope.Var('tli_steamers_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25404,6 +25503,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_silk_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_silk_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] silk nl=[THIS.GetCountry.MakeScope.Var('tli_silk_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25414,6 +25518,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_dye_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_dye_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] dye nl=[THIS.GetCountry.MakeScope.Var('tli_dye_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25424,6 +25533,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_sulfur_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_sulfur_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] sulfur nl=[THIS.GetCountry.MakeScope.Var('tli_sulfur_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25434,6 +25548,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_coal_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_coal_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] coal nl=[THIS.GetCountry.MakeScope.Var('tli_coal_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25444,6 +25563,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_iron_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_iron_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] iron nl=[THIS.GetCountry.MakeScope.Var('tli_iron_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25454,6 +25578,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_lead_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_lead_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] lead nl=[THIS.GetCountry.MakeScope.Var('tli_lead_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25464,6 +25593,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_copper_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_copper_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] copper nl=[THIS.GetCountry.MakeScope.Var('tli_copper_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25474,6 +25608,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_hardwood_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_hardwood_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] hardwood nl=[THIS.GetCountry.MakeScope.Var('tli_hardwood_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25484,6 +25623,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_rubber_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_rubber_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] rubber nl=[THIS.GetCountry.MakeScope.Var('tli_rubber_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25494,6 +25638,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_oil_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_oil_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] oil nl=[THIS.GetCountry.MakeScope.Var('tli_oil_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25504,6 +25653,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_engines_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_engines_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] engines nl=[THIS.GetCountry.MakeScope.Var('tli_engines_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25514,6 +25668,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_steel_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_steel_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] steel nl=[THIS.GetCountry.MakeScope.Var('tli_steel_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25524,6 +25683,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_glass_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_glass_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] glass nl=[THIS.GetCountry.MakeScope.Var('tli_glass_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25534,6 +25698,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_fertilizer_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_fertilizer_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] fertilizer nl=[THIS.GetCountry.MakeScope.Var('tli_fertilizer_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25544,6 +25713,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_tools_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_tools_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] tools nl=[THIS.GetCountry.MakeScope.Var('tli_tools_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25554,6 +25728,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_explosives_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_explosives_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] explosives nl=[THIS.GetCountry.MakeScope.Var('tli_explosives_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25564,6 +25743,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_porcelain_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_porcelain_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] porcelain nl=[THIS.GetCountry.MakeScope.Var('tli_porcelain_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25574,6 +25758,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_meat_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_meat_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] meat nl=[THIS.GetCountry.MakeScope.Var('tli_meat_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25584,6 +25773,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_fruit_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_fruit_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] fruit nl=[THIS.GetCountry.MakeScope.Var('tli_fruit_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25594,6 +25788,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_liquor_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_liquor_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] liquor nl=[THIS.GetCountry.MakeScope.Var('tli_liquor_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25604,6 +25803,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_wine_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_wine_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] wine nl=[THIS.GetCountry.MakeScope.Var('tli_wine_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25614,6 +25818,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_tea_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_tea_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] tea nl=[THIS.GetCountry.MakeScope.Var('tli_tea_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25624,6 +25833,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_coffee_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_coffee_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] coffee nl=[THIS.GetCountry.MakeScope.Var('tli_coffee_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25634,6 +25848,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_sugar_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_sugar_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] sugar nl=[THIS.GetCountry.MakeScope.Var('tli_sugar_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25644,6 +25863,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_tobacco_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_tobacco_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] tobacco nl=[THIS.GetCountry.MakeScope.Var('tli_tobacco_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25654,6 +25878,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_opium_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_opium_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] opium nl=[THIS.GetCountry.MakeScope.Var('tli_opium_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25664,6 +25893,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_automobiles_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_automobiles_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] automobiles nl=[THIS.GetCountry.MakeScope.Var('tli_automobiles_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25674,6 +25908,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_telephones_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_telephones_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] telephones nl=[THIS.GetCountry.MakeScope.Var('tli_telephones_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25684,6 +25923,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_radios_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_radios_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] radios nl=[THIS.GetCountry.MakeScope.Var('tli_radios_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25694,6 +25938,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_luxury_clothes_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_luxury_clothes_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] luxury_clothes nl=[THIS.GetCountry.MakeScope.Var('tli_luxury_clothes_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25704,6 +25953,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_luxury_furniture_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_luxury_furniture_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] luxury_furniture nl=[THIS.GetCountry.MakeScope.Var('tli_luxury_furniture_nl').GetValue|0]"
+			}
 		}
 	}
 	if = {
@@ -25714,6 +25968,11 @@ tli_clear_ptr = {
 		}
 		else = {
 			set_variable = { name = tli_fine_art_slot value = 0 }
+			if = {
+				limit = { var:tli_cnl > 0 }
+				set_variable = { name = tli_fine_art_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }
+				debug_log = "tli NOFXLOCK [TimeKeeper.GetCurrentDate.GetString] fine_art nl=[THIS.GetCountry.MakeScope.Var('tli_fine_art_nl').GetValue|0]"
+			}
 		}
 	}
 }

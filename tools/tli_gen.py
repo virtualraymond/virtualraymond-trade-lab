@@ -459,6 +459,16 @@ def eff_hist_push():
         V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1"),
         V("tli_h0_at", "|2"), " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF),
         V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0")))
+    # S3 3.8.0: a full import check that ended "no effect" (tag 1) or "costs money" (tag 3) blocks automatic steps in the same direction on that good
+    # for 52 weeks: tli_<g>_nl = tl_wk x 10 + direction (1 toward subsidies, 2 toward tariffs); read by Trade Lab's tl_fx34
+    w.l(sv("tli_cnl", 0))
+    w.o("if")
+    w.l("limit = { var:tli_end = 0 var:tli_x_d = 0 OR = { var:tli_x_tag = 1 var:tli_x_tag = 3 } has_variable = tl_wk }")
+    w.l(sv("tli_cnl", 2))
+    w.iff("var:tli_x_n > var:tli_x_o")
+    w.l(sv("tli_cnl", 1))
+    w.c()
+    w.c()
     # free the slot and the good's pointer
     w.l(sv("tli_cg", "var:tli_x_g"))
     w.l(sv("tli_cd", "var:tli_x_d"))
@@ -475,6 +485,10 @@ def eff_hist_push():
         w.c()
         w.o("else")
         w.l(sv("tli_%s_slot" % g, 0))
+        w.iff("var:tli_cnl > 0")
+        w.l("set_variable = { name = tli_%s_nl value = { value = var:tl_wk multiply = 10 add = var:tli_cnl } }" % g)
+        w.l('debug_log = "tli NOFXLOCK %s %s nl=%s"' % (D, g, V("tli_%s_nl" % g, "|0")))
+        w.c()
         w.c()
         w.c()
     w.c()
@@ -1413,8 +1427,9 @@ _open_any = GT("tli_open_n", "0.5")
 _hist_any = GT("tli_h0_g", "0.5")
 # S3 3.6.0: the panel body is the "Your changes" tab of Trade Lab (generate.py puts TAB_GUI in a tab section of gui/tl_widgets.gui,
 # which also defines @tli_widget_width). Card look unchanged from the standalone I 0.2.1.
+TAB_GUI_INTRO = ind(tb("tli_intro"))   # S3 3.8.0: generate.py puts the automatic-changes line right after it
 TAB_GUI = (
-    ind(tb("tli_intro")) + "\n" +
+    TAB_GUI_INTRO + "\n" +
     ind(tb("tli_none", vis=AND(NOT(_open_any), NOT(_hist_any)))) + "\n" +
     "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n" +
     "\n".join(ind(slot_block(k), 2) for k in range(1, NS + 1)) + "\n\t}\n" +
