@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.0.1 18:34"
+BUILD = "S3 3.1.0 18:51"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2771,6 +2771,11 @@ if not PROD:
 DESIRE_K = 1.0     # a = DESIRE_K / (0.25 * P0)   (a-priori slope of revenue -> desirability)
 DESIRE_U = 100     # a-priori u (units of the subvention/tariff terms)
 ADV_K = SIM.ADV_K  # sorted cost slots of the total-cap pass (see tl_eval_sim.scorecard_script)
+# S3 3.1 group cap (tl_adv_good / tl_adv_run): one winner per good x direction; winners with a cost are kept in GRP_K slots sorted by the
+# oracle score (SR16, best first: tl_ar_gs<i> score, tl_ar_gc<i> cost > 0, tl_ar_ga<i> admitted) and admitted best-value-first while the running
+# cost stays <= cap x weekly income (a winner that does not fit is skipped, later cheaper ones may still fit). Cheapest-first (Stage 2) would
+# admit the weakest advice first once every level is a candidate (Mexico 1839: tools +220 a week before paper +902).
+GRP_K = 16
 # Packed result per good x direction (player variable tl_<g>_ap<i|e>), decimal digits, all integers (< 1e13):
 #   pack = rec + 10*shown + 100*cm + 10000*cp + 1000000*(verb + 10*mode)
 #   rec   0..6 recommended level index (0 Max tariff .. 3 None .. 6 Max subvention), 7 = Hold
@@ -2790,8 +2795,11 @@ def gen_adv():
     w.o("tl_fx06")
     for i in range(1, ADV_K + 1):
         w.l(SV("s%d" % i, 0))
-    for n, v in (("mtot", 0), ("hid", 0), ("ovf", 0), ("T", -1), ("tie", 0)):
+    for n, v in (("mtot", 0), ("hid", 0), ("ovf", 0), ("T", -1), ("tie", 0), ("grp", 0)):
         w.l(SV(n, v))
+    for i in range(1, GRP_K + 1):
+        for a in ("gs", "gc", "ga"):
+            w.l(SV("%s%d" % (a, i), 0))
     w.l(sv("tl_adv_n", 0))
     w.c()
     out += w.text() + "\n"
@@ -2851,12 +2859,14 @@ def gen_adv():
     w = Out()
     w.l("# tl_adv_dir: new direction group (one good x one direction, or one direction of a scorecard): reset the best-candidate tracker")
     w.o("tl_adv_dir")
-    for n, v in (("bkey", 99), ("bn0", 0), ("bxp", -1), ("blc", 7), ("bverb", 0), ("bmode", 0), ("cm", 99), ("cp", 99)):
+    for n, v in (("bkey", 99), ("bn0", 0), ("bxp", -1), ("blc", 7), ("bverb", 0), ("bmode", 0), ("cm", 99), ("cp", 99),
+                 ("bsc", 0), ("bw", 0), ("bpl", 0), ("bcost", 0), ("bcs", -1), ("ovc", 0), ("bys", -1), ("ncand", 0), ("nbig", 0)):
         w.l(SV(n, v))
-    if not PROD:
-        for pf in ("m", "p"):
-            for n, v in (("code", -1), ("n0", 0), ("xs", -1), ("xp", -1), ("w", 0), ("cap", -1)):
-                w.l(SV("%s_%s" % (pf, n), v))
+    for pf in ("m", "p"):
+        for n, v in (("code", -1), ("n0", 0), ("xs", -1), ("xp", -1), ("w", 0), ("cap", -1)):
+            if PROD and n not in ("n0", "w"):
+                continue
+            w.l(SV("%s_%s" % (pf, n), v))
     w.c()
     out += w.text() + "\n"
     # ---- tl_adv_pick: one evaluated candidate (tl_ae_* outputs) ----
@@ -2866,25 +2876,40 @@ def gen_adv():
     w.l("# revenue steps. Pass 2: total cap (admitted while the running sum <= cap x income, cheapest first) -> over-cap candidates become Avoid")
     w.l("# (40 + plausibility); the best recommendable Go/Test candidate (Go over Test, then higher n0, first listed wins) is tracked per direction group;")
     w.l("# when nothing is recommendable the best-ranked candidate is tracked as the one to show (key >= 10).")
+    # S3 3.1 group mode (var:tl_ar_grp = 1, set by tl_adv_good; 0 = the self-test scorecards, unchanged): every level of one good x direction is a
+    # candidate (slots tl_ar_cs 0 = L-1, 1 = L+1, 2.. = the other levels). The best one is tracked WITHOUT the cap in both passes (ranked by the
+    # oracle score SR16 = central net at the settle point, else n0); tl_adv_good puts only that winner through the total cap.
     w.o("tl_adv_pick")
+    w.o("if")
+    w.l("limit = { var:tl_ar_grp = 1 var:tl_ae_posture = 3 var:tl_ae_n0 < 0 }")
+    w.l(SV("cost", 0))
+    w.l("change_variable = { name = tl_ar_cost subtract = var:tl_ae_n0 }")
+    w.o("if")
+    w.l("limit = { var:tl_ar_cost > var:tl_ar_budget }")
+    w.l(AE("posture", 4))
+    w.l(AE("code", 40))
+    w.l("change_variable = { name = tl_ae_code add = var:tl_ae_pl }")
+    w.l("change_variable = { name = tl_ar_nbig add = 1 }")
+    w.c()
+    w.c()
     w.o("if")
     w.l("limit = { var:tl_ar_pass = 1 }")
     w.o("if")
-    w.l("limit = { var:tl_ae_posture = 3 var:tl_ae_n0 < 0 }")
+    w.l("limit = { var:tl_ae_posture = 3 var:tl_ae_n0 < 0 var:tl_ar_grp = 0 }")
     w.l("change_variable = { name = tl_ar_mtot add = 1 }")
     w.l(SV("ins", 0))
     w.l("change_variable = { name = tl_ar_ins add = { value = var:tl_ae_n0 multiply = -1 } }")
     w.l("tl_fx01 = yes")
     w.c()
     w.o("if")
-    w.l("limit = { var:tl_ae_revs = 1 var:tl_ae_raise_on = 0 }")
+    w.l("limit = { var:tl_ae_revs = 1 var:tl_ae_raise_on = 0 OR = { var:tl_ar_grp = 0 var:tl_ar_cs = 0 } }")
     w.l("change_variable = { name = tl_ar_hid add = 1 }")
     w.c()
     w.c()
     w.o("else")
     w.l(SV("cf", -1))
     w.o("if")
-    w.l("limit = { var:tl_ae_posture = 3 var:tl_ae_n0 < 0 }")
+    w.l("limit = { var:tl_ae_posture = 3 var:tl_ae_n0 < 0 var:tl_ar_grp = 0 }")
     w.l(SV("cost", 0))
     w.l("change_variable = { name = tl_ar_cost add = { value = var:tl_ae_n0 multiply = -1 } }")
     w.o("if")
@@ -2903,20 +2928,23 @@ def gen_adv():
     w.l("change_variable = { name = tl_ae_code add = var:tl_ae_pl }")
     w.c()
     w.c()
-    # candidate record (log scratch, main build only) and the final code of both candidates
+    # candidate record (n0 / worst in both builds: trap + "changes nothing" filter; the rest is log scratch, main build only) and the final code
+    # of the two adjacent candidates
     w.o("if")
     w.l("limit = { var:tl_ar_cs = 0 }")
     w.l(SV("cm", "var:tl_ae_code"))
     w.c()
-    w.o("else")
+    w.o("else_if")
+    w.l("limit = { var:tl_ar_cs = 1 }")
     w.l(SV("cp", "var:tl_ae_code"))
     w.c()
-    if not PROD:
-        for cs, pf in ((0, "m"), (1, "p")):
-            w.o("if")
-            w.l("limit = { var:tl_ar_cs = %d }" % cs)
+    for cs, pf in ((0, "m"), (1, "p")):
+        w.o("if")
+        w.l("limit = { var:tl_ar_cs = %d }" % cs)
+        w.l(SV(pf + "_n0", "var:tl_ae_n0"))
+        w.l(SV(pf + "_w", "var:tl_ae_worst"))
+        if not PROD:
             w.l(SV(pf + "_code", "var:tl_ae_code"))
-            w.l(SV(pf + "_n0", "var:tl_ae_n0"))
             w.l(SV(pf + "_xs", -1))
             w.o("if")
             w.l("limit = { var:tl_ae_xcok = 1 }")
@@ -2927,9 +2955,12 @@ def gen_adv():
             w.l("limit = { var:tl_ae_xpok = 1 }")
             w.l(SV(pf + "_xp", "var:tl_ae_xp"))
             w.c()
-            w.l(SV(pf + "_w", "var:tl_ae_worst"))
             w.l(SV(pf + "_cap", "var:tl_ar_cf"))
-            w.c()
+        w.c()
+    w.c()   # else (pass 2)
+    # ---- ranking (pass 2 always; pass 1 only in group mode, to find the winner whose cost enters the cap) ----
+    w.o("if")
+    w.l("limit = { OR = { var:tl_ar_pass = 2 var:tl_ar_grp = 1 } }")
     # ranking key: tier 0 = recommendable Go/Test, tier 1 = everything else; then Go < Test < Avoid < Blocked < Unknown
     w.l(SV("key", 10))
     w.o("if")
@@ -2949,18 +2980,43 @@ def gen_adv():
         w.l("limit = { var:tl_ae_posture = %d }" % post)
         w.l("change_variable = { name = tl_ar_key add = %d }" % rank)
         w.c()
+    # tie-break value: n0 (self-test scorecards) or the oracle score SR16 (group mode). A non-adjacent level only competes when it is
+    # recommendable Go/Test (key < 10): the candidate shown for a Hold / trap stays one of the two adjacent ones.
+    w.l(SV("rk", "var:tl_ae_n0"))
+    w.o("if")
+    w.l("limit = { var:tl_ar_grp = 1 }")
+    w.l(SV("rk", "var:tl_ae_sc"))
+    w.c()
     w.o("if")
     w.o("limit")
+    w.o("OR")
+    w.l("var:tl_ar_cs < 2")
+    w.l("var:tl_ar_key < 10")
+    w.c()
     w.o("OR")
     w.l("var:tl_ar_key < var:tl_ar_bkey")
     w.o("AND")
     w.l("var:tl_ar_key = var:tl_ar_bkey")
-    w.l("var:tl_ae_n0 > var:tl_ar_bn0")
+    w.l("var:tl_ar_rk > var:tl_ar_bsc")
     w.c()
     w.c()
     w.c()
     w.l(SV("bkey", "var:tl_ar_key"))
+    w.l(SV("bsc", "var:tl_ar_rk"))
     w.l(SV("bn0", "var:tl_ae_n0"))
+    w.l(SV("bw", "var:tl_ae_worst"))
+    w.l(SV("bpl", "var:tl_ae_pl"))
+    w.l(SV("bcs", "var:tl_ar_cs"))
+    w.l(SV("bcost", 0))
+    w.o("if")
+    w.l("limit = { var:tl_ae_posture = 3 var:tl_ae_n0 < 0 }")
+    w.l("change_variable = { name = tl_ar_bcost subtract = var:tl_ae_n0 }")
+    w.c()
+    w.l(SV("bys", -1))
+    w.o("if")
+    w.l("limit = { var:tl_ae_ysok = 1 }")
+    w.l(SV("bys", "var:tl_ae_ys"))
+    w.c()
     w.l(SV("bxp", -1))
     w.o("if")
     w.l("limit = { var:tl_ae_xpok = 1 }")
@@ -2970,7 +3026,7 @@ def gen_adv():
     w.l(SV("bverb", "var:tl_ae_verb"))
     w.l(SV("bmode", "var:tl_ae_mode"))
     w.c()
-    w.c()   # else (pass 2)
+    w.c()   # ranking
     w.c()
     out += w.text() + "\n"
     # ---- tl_adv_cap: threshold from the sorted array ----
@@ -3039,13 +3095,66 @@ def gen_adv():
     w.c()
     w.c()
     w.l("tl_adv_dir = yes")
-    for cs in (0, 1):
+    w.l(SV("grp", 1))
+    # S3 3.1 (Raymond, 5 Dec 2026: "sometimes moving more than 1 step is what we want"): slots 0 / 1 = L-1 / L+1 as before, 2..8 = levels 0..6
+    # (tl_fx03 drops L and its two neighbours, and the levels that cannot be recommended).
+    for cs in range(0, 9):
         w.l(SV("cs", cs))
         w.l("tl_fx03 = yes")
         w.o("if")
         w.l("limit = { var:tl_ar_exist = 1 }")
+        w.l("change_variable = { name = tl_ar_ncand add = 1 }")
         w.l("tl_adv_pick = yes")
+        if not PROD:
+            w.o("if")
+            w.l("limit = { var:tl_ar_pass = 2 }")
+            w.l('debug_log = "tl CAND %s e=%s cs=%s lc=%s code=%s r1=%s n0=%s xc=%s/%s xp=%s/%s ys=%s/%s ns=%s sc=%s rev=%s d1=%s w=%s"' % (
+                D, V("tl_ae_dirE", "|0"), V("tl_ar_cs", "|0"), V("tl_ar_lc", "|0"), V("tl_ae_code", "|0"), V("tl_ae_r1", "|4"), V("tl_ae_n0", "|2"),
+                V("tl_ae_xc", "|1"), V("tl_ae_xcok", "|0"), V("tl_ae_xp", "|1"), V("tl_ae_xpok", "|0"), V("tl_ae_ys", "|1"), V("tl_ae_ysok", "|0"),
+                V("tl_ae_nets", "|2"), V("tl_ae_sc", "|2"), V("tl_ae_revb", "|2"), V("tl_ae_d1", "|1"), V("tl_ae_worst", "|2")))
+            w.c()
         w.c()
+    # the winner (and only the winner) goes through the total cap: pass 1 inserts its cost, pass 2 tests it against the threshold
+    w.o("if")
+    w.l("limit = { var:tl_ar_pass = 1 var:tl_ar_bkey < 10 var:tl_ar_bcost > 0 }")
+    w.l("change_variable = { name = tl_ar_mtot add = 1 }")
+    w.l(SV("ins", "var:tl_ar_bsc"))
+    w.l(SV("inc", "var:tl_ar_bcost"))
+    for i in range(1, GRP_K + 1):   # sorted insert (score descending; gc = 0 marks an empty slot)
+        w.o("if")
+        w.l("limit = { var:tl_ar_inc > 0 OR = { var:tl_ar_gc%d = 0 var:tl_ar_ins > var:tl_ar_gs%d } }" % (i, i))
+        w.l(SV("tmp", "var:tl_ar_gs%d" % i))
+        w.l(SV("gs%d" % i, "var:tl_ar_ins"))
+        w.l(SV("ins", "var:tl_ar_tmp"))
+        w.l(SV("tmp", "var:tl_ar_gc%d" % i))
+        w.l(SV("gc%d" % i, "var:tl_ar_inc"))
+        w.l(SV("inc", "var:tl_ar_tmp"))
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_ar_inc > 0 }")
+    w.l(SV("ovf", 1))
+    w.c()
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_ar_pass = 2 var:tl_ar_bkey < 10 var:tl_ar_bcost > 0 }")
+    w.l(SV("tmp", 0))
+    for i in range(1, GRP_K + 1):
+        w.o("if")
+        w.l("limit = { var:tl_ar_ga%d = 1 var:tl_ar_gc%d = var:tl_ar_bcost var:tl_ar_gs%d = var:tl_ar_bsc }" % (i, i, i))
+        w.l(SV("tmp", 1))
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_ar_tmp = 0 }")
+    w.l(SV("ovc", 1))
+    w.l(SV("bkey", 12))
+    for cs, cv in ((0, "cm"), (1, "cp")):
+        w.o("if")
+        w.l("limit = { var:tl_ar_bcs = %d }" % cs)
+        w.l(SV(cv, 40))
+        w.l("change_variable = { name = tl_ar_%s add = var:tl_ar_bpl }" % cv)
+        w.c()
+    w.c()
+    w.c()
     w.o("if")
     w.l("limit = { var:tl_ar_pass = 2 }")
     w.l(SV("rec", -1))
@@ -3057,11 +3166,12 @@ def gen_adv():
     # (|n0| < 1) and its worst case is also under 1 (no effect on state purchases), e.g. a tariff raise on a good with zero imports. -> Hold.
     # S3 3.0.1: only the tariff-side step (m) is filtered. A subsidy-side step (p) with n0 = 0 is an untraded good whose trade is predicted
     # to start (the evaluator already returned Go/Test for it) - hiding it was a 2.7.3 regression (1 hit in the 1836 log).
-    for _c, _cmp in (("m", "<"),):
-        w.o("if")
-        w.l("limit = { var:tl_ar_rec >= 0 var:tl_ar_blc %s var:tl_ar_L var:tl_ar_%s_n0 > -1 var:tl_ar_%s_n0 < 1 var:tl_ar_%s_w > -1 var:tl_ar_%s_w < 1 }" % (_cmp, _c, _c, _c, _c))
-        w.l(SV("rec", -1))
-        w.c()
+    w.l(SV("nofx", 0))
+    w.o("if")
+    w.l("limit = { var:tl_ar_rec >= 0 var:tl_ar_blc < var:tl_ar_L var:tl_ar_bn0 > -1 var:tl_ar_bn0 < 1 var:tl_ar_bw > -1 var:tl_ar_bw < 1 }")
+    w.l(SV("rec", -1))
+    w.l(SV("nofx", 1))
+    w.c()
     w.l(SV("opack", 7))
     w.o("if")
     w.l("limit = { var:tl_ar_rec >= 0 }")
@@ -3130,7 +3240,7 @@ def gen_adv():
     # tariffs always raises treasury income), it earns money now (n0 > 0) and its final posture is Avoid (code 40..49).
     # The trap persists its worst-case weekly result as a positive loss in tl_<g>_ax<d> (via tl_ar_bxp; x itself is not shown for a trap).
     w.o("if")
-    w.l("limit = { var:tl_ar_key = 1 var:tl_ar_cm >= 40 var:tl_ar_cm < 50 var:tl_ar_m_n0 > 0 var:tl_ar_m_w < 0 var:tl_ar_blc < var:tl_ar_L }")
+    w.l("limit = { var:tl_ar_key = 1 var:tl_ar_cm >= 40 var:tl_ar_cm < 50 var:tl_ar_m_n0 > 0 var:tl_ar_m_w < 0 var:tl_ar_bcs = 0 }")
     w.l(SV("key", 25))
     w.l(SV("bxp", "var:tl_ar_m_w"))
     w.l("change_variable = { name = tl_ar_bxp multiply = -1 }")
@@ -3166,6 +3276,18 @@ def gen_adv():
     w.l(SV("exist", 1))
     w.l(SV("lc", "var:tl_ar_L"))
     w.l("change_variable = { name = tl_ar_lc add = 1 }")
+    w.c()
+    # S3 3.1: slot 2 + j = level j when it is at least two steps away from L
+    w.o("if")
+    w.l("limit = { var:tl_ar_cs >= 2 }")
+    w.l(SV("lc", "var:tl_ar_cs"))
+    w.l("change_variable = { name = tl_ar_lc subtract = 2 }")
+    w.l(SV("dl", "var:tl_ar_lc"))
+    w.l("change_variable = { name = tl_ar_dl subtract = var:tl_ar_L }")
+    w.o("if")
+    w.l("limit = { OR = { var:tl_ar_dl >= 2 var:tl_ar_dl <= -2 } }")
+    w.l(SV("exist", 1))
+    w.c()
     w.c()
     w.o("if")
     w.l("limit = { var:tl_ar_exist = 1 }")
@@ -3209,7 +3331,34 @@ def gen_adv():
     w.o("else")
     w.l(AE("sd", -1))
     w.c()
+    # S3 3.1: a non-adjacent level is only worth a full evaluation when it could be recommended: the game allows it (valid), and
+    #   toward subsidy: imports only (an export Try is never recommendable), a hub exists and the trader's revenue per unit after the step is > 0
+    #   toward tariff:  a Cut, or Raise advice is on.
+    w.o("if")
+    w.l("limit = { var:tl_ar_cs >= 2 }")
+    w.o("if")
+    w.l("limit = { var:tl_ae_valid = 0 }")
+    w.l(SV("exist", 0))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tl_ae_sd = 1 }")
+    w.l(SV("rv", "var:tl_ae_P"))
+    w.l("change_variable = { name = tl_ar_rv subtract = var:tl_ae_h1px }")
+    w.l("change_variable = { name = tl_ar_rv subtract = { value = var:tl_ae_r1 multiply = var:tl_ae_P0 } }")
+    w.o("if")
+    w.l("limit = { OR = { var:tl_ae_dirE = 1 var:tl_ar_hok = 0 var:tl_ar_rv <= 0 } }")
+    w.l(SV("exist", 0))
+    w.c()
+    w.c()
+    w.o("else_if")
+    w.l("limit = { NOT = { var:tl_ae_verb = 1 } var:tl_ae_raise_on = 0 }")
+    w.l(SV("exist", 0))
+    w.c()
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_ar_exist = 1 }")
     w.l("tl_adv_eval = yes")
+    w.c()
     w.c()
     w.c()
     out += w.text() + "\n"
@@ -3268,6 +3417,12 @@ def gen_adv_all():
         w.l(sv("tl_ae_g_q", "var:%sgq" % P))
         w.c()
         w.c()
+        # S3 3.1 (oracle SR17): reliable construction split (q2) -> the cautious G keeps the government's construction buying
+        w.l(sv("tl_ae_gcr", 0))
+        w.o("if")
+        w.l("limit = { var:tl_ae_g_q = 2 }")
+        w.l(sv("tl_ae_gcr", 1))
+        w.c()
         w.l(sv("tl_ae_owner", 1))
         w.o("if")
         w.l("limit = { has_variable = tl_not_owner }")
@@ -3315,13 +3470,15 @@ def gen_adv_all():
             w.l(sv("%san%s" % (P, d), "var:tl_ar_bn0"))
             w.l(sv("%sax%s" % (P, d), "var:tl_ar_bxp"))
             fm = lambda n, k: V(n, "|%d" % k)
-            w.l('debug_log = "tl ADV %s %s %s L=%s rec=%s m:%s %s %s %s %s p:%s %s %s %s %s G=%s/%s/%s Pw=%s H=%s/%s/%s cap=%s/%s k=%s kf=%s vb=%s pack=%s"' % (
+            w.l('debug_log = "tl ADV %s %s %s L=%s rec=%s m:%s %s %s %s %s p:%s %s %s %s %s G=%s/%s/%s Pw=%s H=%s/%s/%s cap=%s/%s k=%s kf=%s vb=%s pack=%s best=%s/%s/%s sc=%s bn0=%s ys=%s ovc=%s nofx=%s nc=%s big=%s"' % (
                 D, g, d, fm("tl_ar_L", 0), fm("tl_ar_rec", 0),
                 fm("tl_ar_m_code", 0), fm("tl_ar_m_n0", 2), fm("tl_ar_m_xs", 1), fm("tl_ar_m_xp", 1), fm("tl_ar_m_w", 2),
                 fm("tl_ar_p_code", 0), fm("tl_ar_p_n0", 2), fm("tl_ar_p_xs", 1), fm("tl_ar_p_xp", 1), fm("tl_ar_p_w", 2),
                 fm("tl_ae_glo", 0), fm("tl_ae_G", 0), fm("tl_ae_ghi", 0), V(P + "pw", "|3") if True else "",
                 fm("tl_ae_h1px", 2), fm("tl_ae_h1hr", 0), fm("tl_ae_h1fu", 0), fm("tl_ar_m_cap", 0), fm("tl_ar_p_cap", 0),
-                fm("tl_ae_k", 4), fm("tl_ae_kflag", 0), fm("tl_ar_vb", 0), fm("tl_ar_opack", 0)))
+                fm("tl_ae_k", 4), fm("tl_ae_kflag", 0), fm("tl_ar_vb", 0), fm("tl_ar_opack", 0),
+                fm("tl_ar_bcs", 0), fm("tl_ar_blc", 0), fm("tl_ar_bkey", 0), fm("tl_ar_bsc", 2), fm("tl_ar_bn0", 2), fm("tl_ar_bys", 1),
+                fm("tl_ar_ovc", 0), fm("tl_ar_nofx", 0), fm("tl_ar_ncand", 0), fm("tl_ar_nbig", 0)))
             w.c()
         w.c()
         w.o("else")
@@ -3386,6 +3543,21 @@ def gen_adv_run():
     w.l(sv("tl_ar_pass", 1))
     w.l("tl_fx04 = yes")
     w.l("tl_adv_cap = yes")
+    # S3 3.1 group cap: admit the winners best-value-first while the running cost fits the budget
+    w.l(sv("tl_ar_run", 0))
+    w.l(sv("tl_adv_n", 0))
+    for i in range(1, GRP_K + 1):
+        w.o("if")
+        w.l("limit = { var:tl_ar_gc%d > 0 }" % i)
+        w.l(sv("tl_ar_tmp", "var:tl_ar_run"))
+        w.l("change_variable = { name = tl_ar_tmp add = var:tl_ar_gc%d }" % i)
+        w.o("if")
+        w.l("limit = { var:tl_ar_tmp <= var:tl_ar_budget }")
+        w.l(sv("tl_ar_run", "var:tl_ar_tmp"))
+        w.l(sv("tl_ar_ga%d" % i, 1))
+        w.l("change_variable = { name = tl_adv_n add = 1 }")
+        w.c()
+        w.c()
     w.l(sv("tl_ar_pass", 2))
     w.l(sv("tl_adv_pk", 0))   # Go count + 100 x Test count of the recommendations of this run (counted in tl_adv_good pass 2); read by tl_svx15 / tl_svx16
     w.l("tl_fx04 = yes")

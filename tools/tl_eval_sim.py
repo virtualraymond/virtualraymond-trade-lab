@@ -20,7 +20,8 @@ OUTCOME_NAME = {0: None, 1: "pays_if", 2: "never_pays", 3: "pays_unless", 4: "pa
 LOG_FIELDS = [  # (log key, ir var, decimals)
     ("code", "code", 0), ("n0", "n0", 2), ("mode", "mode", 0), ("xs", "xc", 3), ("xp", "xp", 3), ("w", "worst", 2),
     ("dpp", "dpp", 4), ("d1", "d1", 3), ("rb", "revb", 2), ("glo", "glo", 2), ("ghi", "ghi", 2), ("k", "k", 4),
-    ("out", "outc", 0), ("rec", "recm", 0), ("rv", "revs", 0), ("verb", "verb", 0), ("none", "nonem", 0)]
+    ("out", "outc", 0), ("rec", "recm", 0), ("rv", "revs", 0), ("verb", "verb", 0), ("none", "nonem", 0),
+    ("ysok", "ysok", 0), ("ys", "ys", 3), ("ns", "nets", 2)]
 
 
 def case_vars(c):
@@ -31,7 +32,7 @@ def case_vars(c):
              valid=i["valid"], owner=i["owner"], muted=i["muted"], shortage=i["shortage"], tq=i["tq"],
              share=i["share"], prod=i["production"], cons=i["consumption"], cal=1 if i["sep"] >= ref.SEP_CALIBRATED else 0,
              a=i["a"], u=i["u"], rates_known=i["rates_known"], g_q=i["g_q"],
-             stale=1 if i["scan_weeks"] > ref.STALE_WEEKS else 0, raise_on=i["raise_on"], nh=len(i["hubs"]))
+             stale=1 if i["scan_weeks"] > ref.STALE_WEEKS else 0, raise_on=i["raise_on"], nh=len(i["hubs"]), gcr=i["g_con"])
     for h in range(1, ir.NHUBS + 1):
         hub = i["hubs"][h - 1] if h <= len(i["hubs"]) else dict(px=0, headroom=0, full=0)
         v["h%dpx" % h], v["h%dhr" % h], v["h%dfu" % h] = hub["px"], hub["headroom"], hub["full"]
@@ -52,7 +53,8 @@ def cand_result(s):
              outcome=OUTCOME_NAME[int(g("outc"))], recommendable=int(g("recm")), rev_step=int(g("revs")),
              n0=g("n0"), x_c=g("xc") if g("xcok") else None, x_p=g("xp") if g("xpok") else None, worst=g("worst"),
              dprice_pp=g("dpp") if g("dppok") else None, d1=g("d1") if g("d1ok") else None,
-             rev_best=g("revb") if g("revbok") else None, G_lo=g("glo"), G_hi=g("ghi"), k=None)
+             rev_best=g("revb") if g("revbok") else None, G_lo=g("glo"), G_hi=g("ghi"), k=None,
+             y_s=g("ys") if g("ysok") else None, net_s=g("nets") if g("ysok") else None)
     return r
 
 

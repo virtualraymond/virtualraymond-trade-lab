@@ -662,15 +662,17 @@ def _plaus():
 @proc("eval", inputs=("P0", "P", "B", "Sl", "V0", "r0", "r1", "k", "G1", "Gc", "G", "dirE", "verb", "sd", "valid", "owner",
                       "muted", "shortage", "tq", "share", "prod", "cons", "cal", "a", "u", "rates_known", "g_q", "stale",
                       "raise_on", "nh", "h1px", "h1hr", "h1fu", "h2px", "h2hr", "h2fu", "h3px", "h3hr", "h3fu",
-                      "h4px", "h4hr", "h4fu"))
+                      "h4px", "h4hr", "h4fu", "gcr"))
 def _eval():
     b = []
     b += CALL("setup")
-    b += S("glo", ("*", "G1", 0.9)) + S("ghi", ("+", ("*", "G1", 1.1), "Gc"))
+    b += IF(EQ("gcr", 1), S("glo", ("*", "G", 0.9)), S("glo", ("*", "G1", 0.9)))   # oracle SR17
+    b += S("ghi", ("+", ("*", "G1", 1.1), "Gc"))
     b += IF(AND(GT("B", 0), GT("Sl", 0)), S("numeric", 1), S("numeric", 0))
     b += S("xcok", 0) + S("xc", 0) + S("xpok", 0) + S("xp", 0) + S("outc", 0) + S("worst", "n0")
     b += S("dppok", 0) + S("dpp", 0)
     b += S("plaus", 0) + S("amb", 0) + S("d1", 0) + S("d1ok", 0) + S("revb", 0) + S("revbok", 0)
+    b += S("ysok", 0) + S("ys", 0) + S("nets", 0)
     num = []
     # central corner (G, m = 1)
     num += S("sG", "G") + S("sm", 1) + CALL("corner") + S("xc", "xr") + S("xcok", "xfound")
@@ -699,6 +701,24 @@ def _eval():
     num += S("dpp", ("*", ("-", "gn1", "gn0"), ("*", "sgn", 75))) + S("dppok", 1)
     num += S("v0h", ("*", "V0", 0.5))
     num += _plaus()
+    # Stage 3 (oracle SR15): settle point of a step toward subsidy - trade grows until the trader's revenue per unit is zero.
+    # g(M_s) = g(M0) - revb / (0.75 P0) (clamped at -1); M_s by the inverse of g on its piece; nets = central net there.
+    st = []
+    st += S("gM", "M0") + CALL("gn") + S("sg1", ("-", "gnv", ("/", "revb", ("*", "P0", 0.75))))
+    st += S("sclp", 0) + IF(LT("sg1", -1), S("sg1", -1) + S("sclp", 1)) + IF(LE("M0", "fixh"), S("sclp", 1))
+    st += IF(GE("sg1", 0), S("sM", ("/", "fix", ("+", "sg1", 1))), S("sM", ("*", "fix", ("-", 1, "sg1"))))
+    st += S("ys", ("-", "sM", "M0")) + IF(LT("ys", 0), S("ys", 0))
+    # no clamp and both ends on one piece: the precision-preserving forms (the 5-decimal g loses 0.1 % on a small revenue)
+    #   hyperbolic: y = (rev M0 / (0.75 P0)) (M_s / fix);   linear: y = rev fix / (0.75 P0);   price term = G rev exactly
+    st += IF(EQ("sclp", 0),
+             IF(AND(GE("sg1", 0), LT("M0", "fix")),
+                S("ys", ("*", ("/", ("*", "revb", "M0"), ("*", "P0", 0.75)), ("/", "sM", "fix"))),
+                IF(GE("M0", "fix"), S("ys", ("/", ("*", "revb", "fix"), ("*", "P0", 0.75))))))
+    st += IF(AND(EQ("sclp", 0), OR(AND(GE("sg1", 0), LT("M0", "fix")), GE("M0", "fix"))),
+             S("nets", ("+", ("+", "n0", ("*", "c", "ys")), ("*", ("*", "G", "revb"), "sgn"))),
+             S("sG", "G") + S("sm", 1) + CALL("prep") + S("nM", ("+", "M0", "ys")) + CALL("netg") + S("nets", "nv"))
+    st += S("ysok", 1)
+    num += IF(AND(GT("sd", 0), GE("nh", 1), GT("revb", 0)), st)
     b += IF(EQ("numeric", 1), num)
     # ---- unknown / blocked / posture ----
     b += S("unk", 0)
@@ -716,11 +736,14 @@ def _eval():
     pos += IF(EQ("amb", 1), S("posture", 4),
               IF(EQ("mode", 1),
                  IF(EQ("pl", 1), S("posture", 2), IF(EQ("pl", 2), S("posture", 3), S("posture", 4))),
-                 IF(AND(EQ("xpok", 1), OR(EQ("pl", 1), EQ("pl", 2))), S("posture", 3), S("posture", 4))))
+                 IF(AND(EQ("xpok", 1), OR(EQ("pl", 1), EQ("pl", 2))),
+                    IF(AND(EQ("ysok", 1), EQ("xcok", 1), GT("xc", "ys")), S("posture", 4), S("posture", 3)),   # SR15: cannot grow enough
+                    S("posture", 4))))
     b += IF(EQ("unk", 1), S("posture", 0) + S("pl", 0),
             IF(EQ("blk", 1), S("posture", 1) + S("pl", 0),
                IF(EQ("nofx", 1), S("posture", 4) + S("pl", 0), pos)))
     b += S("code", ("+", ("*", "posture", 10), "pl"))
+    b += S("sc", "n0") + IF(EQ("ysok", 1), S("sc", "nets"))   # SR16 ranking score
     # 'none' bit mask for the log: 1 x_c, 2 x_p, 4 d1, 8 rev_best, 16 dprice
     b += S("nonem", 0)
     b += IF(EQ("xcok", 0), S("nonem", ("+", "nonem", 1))) + IF(EQ("xpok", 0), S("nonem", ("+", "nonem", 2)))

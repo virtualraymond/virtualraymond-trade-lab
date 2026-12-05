@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.2",
+  "version": "1.3",
   "date": "2026-12-04",
   "generated_by": "tools/tl_reference_model.py --emit-cases",
   "codes": {
@@ -99,7 +99,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -119,6 +120,8 @@
     "G_lo": 7200.0,
     "G_hi": 10300.0,
     "k": 1.0,
+    "y_s": 25481.377775,
+    "net_s": 114750.0,
     "x_fixedpoint": 396.043785
    },
    "tolerance": {
@@ -139,6 +142,8 @@
     "G_lo": 7.2,
     "G_hi": 10.3,
     "k": 0.5,
+    "y_s": 25.481378,
+    "net_s": 114.75,
     "x_fixedpoint": 1.0
    }
   },
@@ -184,7 +189,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 31,
@@ -203,7 +209,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -222,7 +230,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -267,7 +277,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -286,7 +297,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 107333.708344
    },
    "tolerance": {
     "code": "exact",
@@ -305,7 +318,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 107.333708
    }
   },
   {
@@ -350,7 +365,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 42,
@@ -369,7 +385,9 @@
     "rev_best": 12.75,
     "G_lo": 9720.0,
     "G_hi": 13380.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 57083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -388,7 +406,9 @@
     "rev_best": 0.5,
     "G_lo": 9.72,
     "G_hi": 13.38,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 57.083708
    }
   },
   {
@@ -433,7 +453,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -452,7 +473,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -471,7 +494,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -516,7 +541,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 42,
@@ -535,7 +561,9 @@
     "rev_best": 10.75,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 19111.111111,
+    "net_s": -170666.666667
    },
    "tolerance": {
     "code": "exact",
@@ -554,7 +582,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 19.111111,
+    "net_s": 170.666667
    }
   },
   {
@@ -599,7 +629,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 21,
@@ -618,7 +649,9 @@
     "rev_best": 13.25,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -637,7 +670,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -682,7 +717,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 21,
@@ -701,7 +737,9 @@
     "rev_best": 17.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -720,7 +758,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -765,7 +805,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 21,
@@ -784,7 +825,9 @@
     "rev_best": 15.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -803,7 +846,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -848,7 +893,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 1
+    "raise_on": 1,
+    "g_con": 0
    },
    "expected": {
     "code": 21,
@@ -867,7 +913,9 @@
     "rev_best": 11.25,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -886,7 +934,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -931,7 +981,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 21,
@@ -950,7 +1001,9 @@
     "rev_best": 11.25,
     "G_lo": 0.0,
     "G_hi": 0.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -969,7 +1022,9 @@
     "rev_best": 0.5,
     "G_lo": 0.5,
     "G_hi": 0.5,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -1014,7 +1069,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 40,
@@ -1033,7 +1089,9 @@
     "rev_best": 15.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 29510.977775,
+    "net_s": 135000.0
    },
    "tolerance": {
     "code": "exact",
@@ -1052,7 +1110,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 29.510978,
+    "net_s": 135.0
    }
   },
   {
@@ -1097,7 +1157,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 40,
@@ -1116,7 +1177,9 @@
     "rev_best": 15.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -1135,7 +1198,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -1180,7 +1245,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -1199,7 +1265,9 @@
     "rev_best": 12.75,
     "G_lo": 16200.0,
     "G_hi": 21300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 161333.708344
    },
    "tolerance": {
     "code": "exact",
@@ -1218,7 +1286,273 @@
     "rev_best": 0.5,
     "G_lo": 16.2,
     "G_hi": 21.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 161.333708
+   }
+  },
+  {
+   "id": "S3-001-construction-good-reliable",
+   "description": "Reliable construction split (g_con 1): the cautious G keeps construction -> Test",
+   "type": "candidate",
+   "inputs": {
+    "good": "iron",
+    "P0": 40.0,
+    "P": 70.0,
+    "B": 330.0,
+    "S": 160.0,
+    "V0": 75.0,
+    "r0": 0.0,
+    "r1": -0.2,
+    "k": 1.0,
+    "G1": 4.0,
+    "Gc": 201.0,
+    "G": 205.0,
+    "direction": "i",
+    "verb": 2,
+    "s": 1,
+    "valid": 1,
+    "owner": 1,
+    "muted": 0,
+    "shortage": 0.0,
+    "tq": 5.0,
+    "share": 0.0,
+    "production": 85.0,
+    "consumption": 330.0,
+    "sep": 0.0,
+    "a": 0.5,
+    "u": 1.0,
+    "hubs": [
+     {
+      "px": 70.0,
+      "headroom": 1675.0,
+      "full": 0
+     }
+    ],
+    "rates_known": 1,
+    "g_q": 2,
+    "scan_weeks": 0,
+    "income": 400000.0,
+    "raise_on": 0,
+    "g_con": 1
+   },
+   "expected": {
+    "code": 31,
+    "posture": 3,
+    "plaus": 1,
+    "mode": "req",
+    "outcome": "pays_if",
+    "recommendable": 1,
+    "rev_step": 0,
+    "n0": -600.0,
+    "x_c": 15.294764,
+    "x_p": 28.49791,
+    "worst": -600.0,
+    "dprice_pp": -8.809245,
+    "d1": 2004.0,
+    "rev_best": 8.0,
+    "G_lo": 184.5,
+    "G_hi": 205.4,
+    "k": 1.0,
+    "y_s": 30.384615,
+    "net_s": 796.923077
+   },
+   "tolerance": {
+    "code": "exact",
+    "posture": "exact",
+    "plaus": "exact",
+    "mode": "exact",
+    "outcome": "exact",
+    "recommendable": "exact",
+    "rev_step": "exact",
+    "n0": 0.6,
+    "x_c": 0.5,
+    "x_p": 0.5,
+    "worst": 0.6,
+    "dprice_pp": 0.01,
+    "d1": 2.004,
+    "rev_best": 0.5,
+    "G_lo": 0.5,
+    "G_hi": 0.5,
+    "k": 0.5,
+    "y_s": 0.5,
+    "net_s": 0.796923
+   }
+  },
+  {
+   "id": "S3-002-construction-good-unreliable",
+   "description": "Same good, split not reliable (g_con 0): G_lo = 0.9 G1 -> never pays -> Avoid",
+   "type": "candidate",
+   "inputs": {
+    "good": "iron",
+    "P0": 40.0,
+    "P": 70.0,
+    "B": 330.0,
+    "S": 160.0,
+    "V0": 75.0,
+    "r0": 0.0,
+    "r1": -0.2,
+    "k": 1.0,
+    "G1": 4.0,
+    "Gc": 201.0,
+    "G": 205.0,
+    "direction": "i",
+    "verb": 2,
+    "s": 1,
+    "valid": 1,
+    "owner": 1,
+    "muted": 0,
+    "shortage": 0.0,
+    "tq": 5.0,
+    "share": 0.0,
+    "production": 85.0,
+    "consumption": 330.0,
+    "sep": 0.0,
+    "a": 0.5,
+    "u": 1.0,
+    "hubs": [
+     {
+      "px": 70.0,
+      "headroom": 1675.0,
+      "full": 0
+     }
+    ],
+    "rates_known": 1,
+    "g_q": 2,
+    "scan_weeks": 0,
+    "income": 400000.0,
+    "raise_on": 0,
+    "g_con": 0
+   },
+   "expected": {
+    "code": 42,
+    "posture": 4,
+    "plaus": 2,
+    "mode": "req",
+    "outcome": "never_pays",
+    "recommendable": 1,
+    "rev_step": 0,
+    "n0": -600.0,
+    "x_c": 15.294764,
+    "x_p": null,
+    "worst": -600.0,
+    "dprice_pp": -8.809245,
+    "d1": 2004.0,
+    "rev_best": 8.0,
+    "G_lo": 3.6,
+    "G_hi": 205.4,
+    "k": 1.0,
+    "y_s": 30.384615,
+    "net_s": 796.923077
+   },
+   "tolerance": {
+    "code": "exact",
+    "posture": "exact",
+    "plaus": "exact",
+    "mode": "exact",
+    "outcome": "exact",
+    "recommendable": "exact",
+    "rev_step": "exact",
+    "n0": 0.6,
+    "x_c": 0.5,
+    "x_p": "exact",
+    "worst": 0.6,
+    "dprice_pp": 0.01,
+    "d1": 2.004,
+    "rev_best": 0.5,
+    "G_lo": 0.5,
+    "G_hi": 0.5,
+    "k": 0.5,
+    "y_s": 0.5,
+    "net_s": 0.796923
+   }
+  },
+  {
+   "id": "S3-003-cannot-grow-enough",
+   "description": "Central x* 354 above the settle point 157 (revenue 0.1/unit): Avoid although plausible (code 41)",
+   "type": "candidate",
+   "inputs": {
+    "good": "paper",
+    "P0": 30.0,
+    "P": 33.0,
+    "B": 45333.0,
+    "S": 40000.0,
+    "V0": 600.0,
+    "r0": 0.0,
+    "r1": -0.125,
+    "k": 1.0,
+    "G1": 14400.0,
+    "Gc": 1500.0,
+    "G": 16000.0,
+    "direction": "i",
+    "verb": 2,
+    "s": 1,
+    "valid": 1,
+    "owner": 1,
+    "muted": 0,
+    "shortage": 0.0,
+    "tq": 7.0,
+    "share": 0.0,
+    "production": 20000.0,
+    "consumption": 18000.0,
+    "sep": 0.0,
+    "a": 0.5,
+    "u": 1.0,
+    "hubs": [
+     {
+      "px": 36.65,
+      "headroom": 3000.0,
+      "full": 0
+     }
+    ],
+    "rates_known": 1,
+    "g_q": 2,
+    "scan_weeks": 0,
+    "income": 400000.0,
+    "raise_on": 0,
+    "g_con": 0
+   },
+   "expected": {
+    "code": 41,
+    "posture": 4,
+    "plaus": 1,
+    "mode": "req",
+    "outcome": "pays_if",
+    "recommendable": 1,
+    "rev_step": 0,
+    "n0": -2250.0,
+    "x_c": 353.745141,
+    "x_p": 2439.885983,
+    "worst": -2250.0,
+    "dprice_pp": -0.745113,
+    "d1": 1250.093333,
+    "rev_best": 0.1,
+    "G_lo": 12960.0,
+    "G_hi": 17340.0,
+    "k": 1.0,
+    "y_s": 157.481477,
+    "net_s": -1240.555541
+   },
+   "tolerance": {
+    "code": "exact",
+    "posture": "exact",
+    "plaus": "exact",
+    "mode": "exact",
+    "outcome": "exact",
+    "recommendable": "exact",
+    "rev_step": "exact",
+    "n0": 2.25,
+    "x_c": 0.5,
+    "x_p": 2.439886,
+    "worst": 2.25,
+    "dprice_pp": 0.01,
+    "d1": 1.250093,
+    "rev_best": 0.5,
+    "G_lo": 12.96,
+    "G_hi": 17.34,
+    "k": 0.5,
+    "y_s": 0.5,
+    "net_s": 1.240556
    }
   },
   {
@@ -1263,7 +1597,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -1282,7 +1617,9 @@
     "rev_best": 15.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 29510.977775,
+    "net_s": 135000.0
    },
    "tolerance": {
     "code": "exact",
@@ -1301,7 +1638,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 29.510978,
+    "net_s": 135.0
    }
   },
   {
@@ -1346,7 +1685,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 42,
@@ -1365,7 +1705,9 @@
     "rev_best": 11.25,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 0.0,
+    "net_s": -2250.0
    },
    "tolerance": {
     "code": "exact",
@@ -1384,7 +1726,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 0.5,
+    "net_s": 2.25
    }
   },
   {
@@ -1429,7 +1773,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 10,
@@ -1448,7 +1793,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -1467,7 +1814,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -1512,7 +1861,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 10,
@@ -1531,7 +1881,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -1550,7 +1902,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -1595,7 +1949,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 10,
@@ -1614,7 +1969,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -1633,7 +1990,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -1678,7 +2037,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 10,
@@ -1697,7 +2057,9 @@
     "rev_best": 11.25,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -1716,7 +2078,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -1761,7 +2125,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 31,
@@ -1780,7 +2145,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -1799,7 +2166,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -1844,7 +2213,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 0,
@@ -1863,7 +2233,9 @@
     "rev_best": null,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -1882,7 +2254,9 @@
     "rev_best": "exact",
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -1927,7 +2301,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 0,
@@ -1946,7 +2321,9 @@
     "rev_best": null,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -1965,7 +2342,9 @@
     "rev_best": "exact",
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -2010,7 +2389,8 @@
     "g_q": 2,
     "scan_weeks": 3,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 0,
@@ -2029,7 +2409,9 @@
     "rev_best": 12.75,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 18833.708344
    },
    "tolerance": {
     "code": "exact",
@@ -2048,7 +2430,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 18.833708
    }
   },
   {
@@ -2093,7 +2477,8 @@
     "g_q": 0,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 0,
@@ -2112,7 +2497,9 @@
     "rev_best": 12.75,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 18833.708344
    },
    "tolerance": {
     "code": "exact",
@@ -2131,7 +2518,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 18.833708
    }
   },
   {
@@ -2176,7 +2565,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 0,
@@ -2195,7 +2585,9 @@
     "rev_best": 12.75,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 18833.708344
    },
    "tolerance": {
     "code": "exact",
@@ -2214,7 +2606,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 18.833708
    }
   },
   {
@@ -2259,7 +2653,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 43,
@@ -2278,7 +2673,9 @@
     "rev_best": -9.0,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -2297,7 +2694,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -2342,7 +2741,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 43,
@@ -2361,7 +2761,9 @@
     "rev_best": -9.0,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -2380,7 +2782,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -2425,7 +2829,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 42,
@@ -2444,7 +2849,9 @@
     "rev_best": 8.3,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 16011.817775,
+    "net_s": 127816.454668
    },
    "tolerance": {
     "code": "exact",
@@ -2463,7 +2870,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 16.011818,
+    "net_s": 127.816455
    }
   },
   {
@@ -2508,7 +2917,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 31,
@@ -2527,7 +2937,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -2546,7 +2958,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -2591,7 +3005,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -2610,7 +3025,9 @@
     "rev_best": 13.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 25481.377775,
+    "net_s": 114750.0
    },
    "tolerance": {
     "code": "exact",
@@ -2629,7 +3046,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 25.481378,
+    "net_s": 114.75
    }
   },
   {
@@ -2674,7 +3093,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 43,
@@ -2693,7 +3113,9 @@
     "rev_best": 8.875,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 17170.327775,
+    "net_s": 47680.635422
    },
    "tolerance": {
     "code": "exact",
@@ -2712,7 +3134,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 17.170328,
+    "net_s": 47.680635
    }
   },
   {
@@ -2757,7 +3181,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 43,
@@ -2776,7 +3201,9 @@
     "rev_best": 6.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 11377.777775,
+    "net_s": 51750.0
    },
    "tolerance": {
     "code": "exact",
@@ -2795,7 +3222,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 11.377778,
+    "net_s": 51.75
    }
   },
   {
@@ -2840,7 +3269,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -2859,7 +3289,9 @@
     "rev_best": 5.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -2878,7 +3310,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -2923,7 +3357,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 43,
@@ -2942,7 +3377,9 @@
     "rev_best": 7.25,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -2961,7 +3398,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -3006,7 +3445,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 21,
@@ -3025,7 +3465,9 @@
     "rev_best": 7.25,
     "G_lo": 0.0,
     "G_hi": 0.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -3044,7 +3486,9 @@
     "rev_best": 0.5,
     "G_lo": 0.5,
     "G_hi": 0.5,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -3089,7 +3533,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -3108,7 +3553,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 110333.708344
    },
    "tolerance": {
     "code": "exact",
@@ -3127,7 +3574,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 110.333708
    }
   },
   {
@@ -3172,7 +3621,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 32,
@@ -3191,7 +3641,9 @@
     "rev_best": 12.75,
     "G_lo": 12960.0,
     "G_hi": 17340.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 108083.708344
    },
    "tolerance": {
     "code": "exact",
@@ -3210,7 +3662,9 @@
     "rev_best": 0.5,
     "G_lo": 12.96,
     "G_hi": 17.34,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 108.083708
    }
   },
   {
@@ -3255,7 +3709,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 31,
@@ -3274,7 +3729,9 @@
     "rev_best": 15.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 0.25
+    "k": 0.25,
+    "y_s": 29510.977775,
+    "net_s": 134437.5
    },
    "tolerance": {
     "code": "exact",
@@ -3293,7 +3750,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 29.510978,
+    "net_s": 134.4375
    }
   },
   {
@@ -3338,7 +3797,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 42,
@@ -3357,7 +3817,9 @@
     "rev_best": 12.75,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 0.6
+    "k": 0.6,
+    "y_s": 24977.677775,
+    "net_s": 57200.225006
    },
    "tolerance": {
     "code": "exact",
@@ -3376,7 +3838,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 57.200225
    }
   },
   {
@@ -3421,7 +3885,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 42,
@@ -3440,7 +3905,9 @@
     "rev_best": 12.75,
     "G_lo": 7623.0,
     "G_hi": 10817.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": 24977.677775,
+    "net_s": 18833.708344
    },
    "tolerance": {
     "code": "exact",
@@ -3459,7 +3926,9 @@
     "rev_best": 0.5,
     "G_lo": 7.623,
     "G_hi": 10.817,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": 24.977678,
+    "net_s": 18.833708
    }
   },
   {
@@ -3504,7 +3973,8 @@
     "g_q": 2,
     "scan_weeks": 0,
     "income": 400000.0,
-    "raise_on": 0
+    "raise_on": 0,
+    "g_con": 0
    },
    "expected": {
     "code": 40,
@@ -3523,7 +3993,9 @@
     "rev_best": 15.0,
     "G_lo": 7200.0,
     "G_hi": 10300.0,
-    "k": 1.0
+    "k": 1.0,
+    "y_s": null,
+    "net_s": null
    },
    "tolerance": {
     "code": "exact",
@@ -3542,7 +4014,9 @@
     "rev_best": 0.5,
     "G_lo": 7.2,
     "G_hi": 10.3,
-    "k": 0.5
+    "k": 0.5,
+    "y_s": "exact",
+    "net_s": "exact"
    }
   },
   {
@@ -3839,7 +4313,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -3882,7 +4357,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -3925,7 +4401,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -3968,7 +4445,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      }
     ]
@@ -4040,7 +4518,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4083,7 +4562,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4126,7 +4606,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      }
     ]
@@ -4197,7 +4678,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4240,7 +4722,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4283,7 +4766,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      }
     ]
@@ -4354,7 +4838,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4397,7 +4882,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4440,7 +4926,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      }
     ]
@@ -4511,7 +4998,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4554,7 +5042,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      }
     ]
@@ -4624,7 +5113,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      }
     ]
@@ -4693,7 +5183,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      },
      {
@@ -4736,7 +5227,8 @@
        "g_q": 2,
        "scan_weeks": 0,
        "income": 400000.0,
-       "raise_on": 0
+       "raise_on": 0,
+       "g_con": 0
       }
      }
     ]
