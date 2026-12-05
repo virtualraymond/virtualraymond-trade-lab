@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.10 14:35"
+BUILD = "S3 3.14.11 15:05"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -466,6 +466,10 @@ def gen_week():
     w.c()
     w.l("clear_global_variable_list = tl_watch")
     w.l("clear_variable_list = tl_watch_p")
+    # S3 3.14.11 (owner, perf): tl_watch_p = goods READ IN DETAIL this week (HUD bridge + hub phase 2, the heavy GUI work). Every week: government goods,
+    # goods the government buys, pins, short goods, goods with a card, goods with an open tracked change, goods never read; the rest in turn (index mod 4).
+    w.l("set_variable = { name = tl_rot value = { value = var:tl_wk modulo 4 } }")
+    w.l(sv("tl_nheavy", 0))
     common_names, watched_names = [], []
     for g in ALL:
         cm, wt = good_block(w, g)
@@ -518,10 +522,10 @@ def gen_week():
     w.c()
     w.o("if")
     w.l("limit = { has_variable = tl_not_owner }")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=no watched=%s age=%s short=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=no watched=%s age=%s short=%s heavy=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0"), V("tl_nheavy", "|0")))
     w.c()
     w.o("else")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s short=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s short=%s heavy=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0"), V("tl_nheavy", "|0")))
     w.c()
     w.l("tli_week = yes")   # S3 3.6.0: decision impact tracker (tools/tli_gen.py); its own journal entry is gone
     w.o("if")   # S3 3.14.9: the first week back after Trade Lab was off is done (tli ended the open evaluations, rings restarted)
@@ -576,7 +580,26 @@ def good_block(w, g):
     w.c()
     w.c()
     w.l("add_to_global_variable_list = { name = tl_watch target = g:%s }" % g)
+    common.append(P + "rd")
+    w.o("if")
+    w.o("limit")
+    w.o("OR")
+    w.l("scope:tl_mg = { tl_is_gov_good = yes }")
+    w.l("AND = { has_variable = %sG var:%sG > 0 }" % (P, P))
+    w.l("is_target_in_global_variable_list = { name = tl_pinned target = g:%s }" % g)
+    w.l("has_variable = tl_wall_off")
+    w.l("tl_v_shortage_ratio > 0")
+    w.l("NOT = { has_variable = %srd }" % P)
+    w.l("AND = { has_variable = %sapi var:%sapi >= 2000000000 var:%sapi < 26000000000 }" % (P, P, P))
+    w.l("AND = { has_variable = tli_%s_slot var:tli_%s_slot > 0 }" % (g, g))
+    w.l("AND = { has_variable = tli_%s_eslot var:tli_%s_eslot > 0 }" % (g, g))
+    w.l("var:tl_rot = %d" % (ALL.index(g) % 4))
+    w.c()
+    w.c()
     w.l("add_to_variable_list = { name = tl_watch_p target = g:%s }" % g)
+    w.l(sv(P + "rd", "var:tl_wk"))
+    w.l(cv("tl_nheavy", 1))
+    w.c()
     w.l(cv("tl_wn", 1))
     w.o("if")
     w.l("limit = { var:tl_xp_prev >= 0 }")
@@ -837,11 +860,25 @@ def _begin(w):
     for v in ("tl_rec1", "tl_rec2", "tl_rec3") + tuple("tl_rec3_" + n for n in REC3_NAMES):
         w.l(sv(v, 0))
     for g in ALL:  # G accumulators: removed (not zeroed) to save variable slots
-        for a in ("ga", "ca", "sa") + HUBVARS + SPVARS:
+        for a in ("ga", "ca", "sa"):
             w.o("if")
             w.l("limit = { has_variable = tl_%s_%s }" % (g, a))
             w.l("remove_variable = tl_%s_%s" % (g, a))
             w.c()
+        # S3 3.14.11: hub / pass-through values are re-read only for goods read in detail this week; a watched good read in an earlier week keeps them
+        w.o("if")
+        w.o("limit")
+        w.o("OR")
+        w.l("is_target_in_variable_list = { name = tl_watch_p target = g:%s }" % g)
+        w.l("NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:%s } }" % g)
+        w.c()
+        w.c()
+        for a in HUBVARS + SPVARS:
+            w.o("if")
+            w.l("limit = { has_variable = tl_%s_%s }" % (g, a))
+            w.l("remove_variable = tl_%s_%s" % (g, a))
+            w.c()
+        w.c()
     w.l(sv("tl_hub_nh", 0))
     w.o("if")
     w.l("limit = { has_variable = tl_scan_hubs }")
@@ -3314,6 +3351,10 @@ def _rev_phrase(is_tar, stop, shrink):
     W = CWD
     return SEL(is_tar, SEL(stop, Q(W["ph_tar_stop"]), SEL(shrink, Q(W["ph_tar_shrink"]), Q(W["ph_tar_hold"]))),
                SEL(stop, Q(W["ph_sub_stop"]), SEL(shrink, Q(W["ph_sub_shrink"]), Q(W["ph_sub_hold"]))))
+def _age_line(P):
+    """S3 3.14.11: grey line on a card whose market data was read in an earlier week (goods outside the weekly group are read in turn every 4 weeks)."""
+    a = sub(val("tl_wk"), val(P + "rd"))
+    return tb("#grey Market data read [%s|0] week(s) ago; this good is read in turn every 4 weeks.#!" % a, AND(isset(P + "rd"), ge(a, "1")), fs=16)
 _tries, _tries_s, _traps = [], [], []
 # Three try-card copies per good (Go / experiment / strategic): the pack range tests sit once on the card, not on every line.
 for _g in ALL:
@@ -3335,7 +3376,7 @@ for _g in ALL:
     # Go card ("Saves money now"): always toward tariff; numbers without "~"
     _b = _row1(_title, [(CWD["tag_saves"], None)]) + _change
     _b += tb("[%s]" % _rev_phrase(lt(_pk, "%d" % (8 * _E9)), _pkin(_pk, "stop"), _shrink), lt(_pk, "%d" % (14 * _E9)))
-    _b += _grid(_P, False) + _lo_lines(_P) + _apply
+    _b += _grid(_P, False) + _lo_lines(_P) + _age_line(_P) + _apply
     _tries += card(AND(_vis, _pkin(_pk, "go")), _b, _tip)
     # experiment card: tag by its Treasury number, numbers with "~"
     _b = _row1(_title, [(CWD["tag_saves"], ge(_St, "0")), (CWD["tag_ind"], lt(_St, "0"))]) + _change
@@ -3343,14 +3384,14 @@ for _g in ALL:
              OR(_r5, OR(AND(_r10, AND(_subt, lt(_vy, "2"))), AND(NOT(_r10), lt(_vy, "2")))))
     _b += tb(CWD["ph_cheap_rng"] % (_nml, "[%s|D]" % _vy), AND(NOT(_r5), AND(NOT(_r10), ge(_vy, "2"))))
     _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
-    _b += _grid(_P, True) + _lo_lines(_P) + _apply
+    _b += _grid(_P, True) + _lo_lines(_P) + _age_line(_P) + _apply
     _tries += card(AND(_vis, AND(_pkin(_pk, "test"), NOT(_pkin(_pk, "strat")))), _b, _tip)
     # strategic card ("Costs money, strategic"): listed after the others
     _b = _row1(_title, [(CWD["tag_short"], _pkin(_pk, "short")), (CWD["tag_ind"], NOT(_pkin(_pk, "short")))]) + _change
     _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_strat"] % _nml))),
              OR(_r5, OR(NOT(_r10), AND(_subt, lt(_vy, "2")))))
     _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
-    _b += _grid(_P, True) + _lo_lines(_P) + _apply
+    _b += _grid(_P, True) + _lo_lines(_P) + _age_line(_P) + _apply
     _tries_s += card(AND(_vis, _pkin(_pk, "strat")), _b, _tip)
     # trap card (code 25): flag digit 4 / 5 = trade stops; target level in the shown digit
     _tb = _row1(_title, [(CWD["tag_trap"], None)])
@@ -3365,7 +3406,7 @@ for _g in ALL:
     _tb += tb(CWD["tr_13"], AND(NOT(_tneg), NOT(lt(val(_P + "vwi"), "-0.5"))))
     _ttar = _pkin(_pk, "ttlt3")
     _tb += tb("[%s]" % _rev_phrase(_ttar, ge(_pk, "%d" % (25 * _E9 + 4 * _E8)), _shrink), OR(_ttar, _pkin(_pk, "ttgt3")))
-    _tb += _grid(_P, False)
+    _tb += _grid(_P, False) + _age_line(_P)
     _traps += card(AND(V2ON, code_in(_P, "i", 25, 26)), _tb, _card_tip(_g, True))
 _tries += _tries_s
 CT_LOC = "".join(_CT)
@@ -5521,6 +5562,7 @@ def gen_auto():
         w.l("NOT = { has_variable = tl_not_owner }")
         w.l("var:%sapi >= 2000000000 var:%sapi < 24000000000" % (P, P))
         w.l("var:%svwi >= 0" % P)   # S3 3.11.0: Net >= 0 only (the treasury condition is gone)
+        w.l("has_variable = %srd var:%srd = var:tl_wk" % (P, P))   # S3 3.14.11: only goods read in detail this week
         w.l("NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:%s } }" % g)
         w.c()
         w.l("set_variable = { name = tl_au_c value = { value = var:%sapi divide = 1000000000 floor = yes } }" % P)
