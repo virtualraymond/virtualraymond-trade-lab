@@ -97,8 +97,10 @@ def check(paths):
         bad = []
         vlock = {g: v for g, v in vlock.items() if wk - v[0] < LOCK_WK}
         md = int(a["mode"])
+        rv = int(a.get("rv", 1))   # S3 3.11.0 rules version 2: only the 26-week locks (r 1 / 3), cap 8, Test cards, kill -> rehearsal
+        cap = 8 if rv >= 2 else MAX_OPEN
         # kill switch (runs before the decision; a live save it switches off logs mode 0)
-        killed = bool(kill and kill.startswith(date) and "live: switched off" in kill)
+        killed = bool(kill and kill.startswith(date) and ("live: switched off" in kill or "live: switched to rehearsal" in kill))
         if "na" in a:
             cond = a["na"] > 0 and a["anet"] < -4 * a["mat"]
             if prev_ks is not None:
@@ -108,9 +110,9 @@ def check(paths):
                     if exp_ks < 2:
                         bad.append("switched off with ks %d (expected 2 in a row)" % exp_ks)
                     exp_ks = 0
-                    if md != 0:
+                    if md != (1 if rv >= 2 else 0):
                         bad.append("switched off but mode=%d" % md)
-                elif exp_ks >= 2 and md == 2:
+                elif exp_ks >= 2 and md >= 2:
                     bad.append("ks reached %d in live mode but no switch-off" % exp_ks)
                 if int(a["ks"]) != exp_ks:
                     bad.append("ks=%d, expected %d" % (int(a["ks"]), exp_ks))
@@ -120,23 +122,23 @@ def check(paths):
         for g, c in cs:
             st["cand"] += 1
             order.append(g)
-            if c["w"] < 0 or c["a"] < 0 or int(c["to"]) == int(c["L"]):
+            if c["w"] < 0 or (rv < 2 and c["a"] < 0) or int(c["to"]) == int(c["L"]):
                 bad.append("%s is not a step-1 candidate (w=%s a=%s L=%s to=%s)" % (g, c["w"], c["a"], int(c["L"]), int(c["to"])))
             to, L = int(c["to"]), int(c["L"])
             d = 1 if to > L else 2
             chg, nl, nd = int(c["chg"]), int(c["nl"]), int(c["nd"])
-            k = int(c.get("k", 0))
+            k = int(c.get("k", 0)) if rv < 2 else 0
             if (k // d) % 2 == 1:
                 r = 5
             elif 0 <= chg < LOCK_WK:
                 r = 1
-            elif nl >= 0 and nl < NOFX_WK and nd == d:
+            elif rv < 2 and nl >= 0 and nl < NOFX_WK and nd == d:
                 r = 2
             elif g in vlock or (not known and int(c["r"]) == 3):
                 r = 3
                 if g not in vlock:
                     st["unverified"] += 1
-            elif int(c["hold"]) != (gen - 1) * 10 + to:
+            elif rv < 2 and int(c["hold"]) != (gen - 1) * 10 + to:
                 r = 4
             else:
                 r = 0
@@ -149,11 +151,11 @@ def check(paths):
             if r == 0 and c["w"] > best:
                 best, pick = c["w"], g
         n_open = len(vlock)
-        if md not in (1, 2):
+        if md not in (1, 2, 3) or (killed and rv < 2):
             why = 5
         elif wk < int(a["pause"]):
             why = 4
-        elif n_open >= MAX_OPEN:
+        elif n_open >= cap:
             why = 3
         elif pick:
             why = 0
@@ -166,7 +168,7 @@ def check(paths):
             st["unverified"] += 1
         if why != int(a["why"]):
             bad.append("why=%d, expected %d" % (int(a["why"]), why))
-        if (md in (1, 2) or killed) and int(a["n1"]) != len(cs):
+        if (md in (1, 2, 3) or killed) and int(a["n1"]) != len(cs):
             bad.append("n1=%d but %d AUTOC lines" % (int(a["n1"]), len(cs)))
         tw = tliweek.get(date)
         if tw and (tw.get("lawchg") == 1 or tw.get("ownchg") == 1) and int(a["pause"]) != wk + PAUSE_WK:
@@ -178,7 +180,7 @@ def check(paths):
             if int(a["to"]) != int(c["to"]) or int(a["from"]) != int(c["L"]) or abs(a["net"] - c["w"]) > 0.02:
                 bad.append("pick fields differ from %s's candidate line" % pick)
         # S3 3.9.0 live apply
-        if why == 0 and md == 2:
+        if why == 0 and md >= 2:
             if len(aps) != 1:
                 bad.append("live pick but %d AUTOAPPLY lines" % len(aps))
             else:
@@ -293,6 +295,30 @@ def selftest():
         caught += 1 if s2["bad"] > 0 else 0
         if s2["bad"] == 0:
             print("not caught: variant", i)
+    # S3 3.11.0 rules v2: no hold (a first-seen candidate is picked), a treasury < 0 card allowed, kill switch -> rehearsal (mode 1)
+    D2 = ["March %d, 1860" % d for d in range(1, 29)]
+    v2 = ["[x]: tl AUTOINIT %s set=48" % D2[0],
+          "[x]: tl AUTOC %s glass gen=900 L=3 to=2 w=40.00 a=-5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0" % D2[0],
+          "[x]: tl AUTOC %s tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0" % D2[0],
+          "[x]: tl AUTOAPPLY %s tools i from=4 lvl=3 gen=900 net=60.00 tre=5.00" % D2[0],
+          "[x]: tl AUTO %s mode=3 gen=900 wk=900 why=0 pick=2 from=4 to=3 net=60.00 tre=5.00 best=2 n1=2 nlock=0 nhold=0 open=1 pause=0 mat=1.00 ks=1 anet=-9.00 na=1 rv=2" % D2[0],
+          "[x]: tl LVL %s tools imp 4 -> 3" % D2[1],
+          "[x]: tl AUTOKILL %s live: switched to rehearsal until wk=914 (net=-9.00 limit=-4.00 open=1)" % D2[1],
+          "[x]: tl AUTOC %s glass gen=901 L=3 to=2 w=40.00 a=-5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=9002 k=0" % D2[1],
+          "[x]: tl AUTO %s mode=1 gen=901 wk=901 why=0 pick=1 from=3 to=2 net=40.00 tre=-5.00 best=1 n1=1 nlock=0 nhold=0 open=2 pause=0 mat=1.00 ks=0 anet=-9.00 na=1 rv=2" % D2[1]]
+    good2 = "\n".join(v2) + "\n"
+    res2 = []
+    for txt in (good2, good2.replace("why=0 pick=2 from=4", "why=2 pick=0 from=4"), good2.replace("mode=1 gen=901", "mode=3 gen=901")):
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s3, m3, _ = check([fh.name])
+        os.unlink(fh.name)
+        res2.append(s3["bad"])
+    if res2[0] != 0:
+        print("rules v2 good log:", res2[0])
+    caught += (1 if res2[1] else 0) + (1 if res2[2] else 0)
+    ok = ok and res2[0] == 0 and res2[1] > 0 and res2[2] > 0
+    broken += ["v2 hold", "v2 kill mode"]
     ok = ok and caught == len(broken)
     print("SELFTEST", "PASSED" if ok else "FAILED", "(broken variants caught %d of %d)" % (caught, len(broken)))
     return 0 if ok else 1

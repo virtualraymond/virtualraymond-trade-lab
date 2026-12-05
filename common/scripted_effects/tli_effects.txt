@@ -5702,7 +5702,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -6243,7 +6243,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -6784,7 +6784,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -7325,7 +7325,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -7866,7 +7866,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -8407,7 +8407,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -8948,7 +8948,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -9489,7 +9489,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -10030,7 +10030,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -10571,7 +10571,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -11112,7 +11112,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -11653,7 +11653,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -12194,7 +12194,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -12735,7 +12735,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -13276,7 +13276,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -13817,7 +13817,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -14358,7 +14358,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -14899,7 +14899,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -15440,7 +15440,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -15981,7 +15981,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -16522,7 +16522,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -17063,7 +17063,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -17604,7 +17604,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -18145,7 +18145,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -18686,7 +18686,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -19227,7 +19227,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -19768,7 +19768,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -20309,7 +20309,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -20850,7 +20850,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -21391,7 +21391,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -21932,7 +21932,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -22473,7 +22473,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -23014,7 +23014,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -23555,7 +23555,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -24096,7 +24096,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -24637,7 +24637,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -25178,7 +25178,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -25719,7 +25719,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -26260,7 +26260,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -26801,7 +26801,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -27342,7 +27342,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -27883,7 +27883,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -28424,7 +28424,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -28965,7 +28965,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -29506,7 +29506,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -30047,7 +30047,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -30588,7 +30588,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -31129,7 +31129,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -31670,7 +31670,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -32211,7 +32211,7 @@ tli_week = {
 						}
 						set_variable = { name = tli_mg_h value = 0 }
 						if = {
-							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 48 }
+							limit = { has_variable = tl_set var:tl_set >= 32 var:tl_set < 64 }
 							set_variable = { name = tli_mg_h value = 1 }
 						}
 						if = {
@@ -33118,7 +33118,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 }
 			change_variable = { name = tli_open_n add = 1 }
 		}
-		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.6.0 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
+		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.6.1 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
 		if = {
 			limit = { NOT = { has_variable = tli_scan_gen } }
 			set_variable = { name = tli_scan_gen value = 0 }
@@ -36891,7 +36891,7 @@ tli_open = {
 
 tli_boot = {
 	set_variable = { name = tli_booted value = 1 }
-	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.6.0"
+	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.6.1"
 }
 
 tli_pred = {

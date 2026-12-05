@@ -14,7 +14,7 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
-BUILD = "I 0.6.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.6.1"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -825,7 +825,7 @@ def missed_block(w, g):
     w.l("change_variable = { name = tli_mg_a multiply = 2 }")
     w.c()
     w.l(sv("tli_mg_h", 0))
-    w.iff("has_variable = tl_set var:tl_set >= 32 var:tl_set < 48")
+    w.iff("has_variable = tl_set var:tl_set >= 32 var:tl_set < 64")   # live: modes 2 and 3 (S3 3.11.0)
     w.l(sv("tli_mg_h", 1))
     w.c()
     w.o("if")
