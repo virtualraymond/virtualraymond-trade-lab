@@ -8757,6 +8757,8 @@ tl_week = {
 			}
 			clear_global_variable_list = tl_watch
 			clear_variable_list = tl_watch_p
+			set_variable = { name = tl_rot value = { value = var:tl_wk modulo 4 } }
+			set_variable = { name = tl_nheavy value = 0 }
 			# ---- ammunition
 			if = {
 				limit = { scope:tl_m = { exists = mg:ammunition } }
@@ -8785,7 +8787,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:ammunition }
-					add_to_variable_list = { name = tl_watch_p target = g:ammunition }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_ammunition_G var:tl_ammunition_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:ammunition }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_ammunition_rd }
+								AND = { has_variable = tl_ammunition_api var:tl_ammunition_api >= 2000000000 var:tl_ammunition_api < 26000000000 }
+								AND = { has_variable = tli_ammunition_slot var:tli_ammunition_slot > 0 }
+								AND = { has_variable = tli_ammunition_eslot var:tli_ammunition_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:ammunition }
+						set_variable = { name = tl_ammunition_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -9039,7 +9059,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:small_arms }
-					add_to_variable_list = { name = tl_watch_p target = g:small_arms }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_small_arms_G var:tl_small_arms_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:small_arms }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_small_arms_rd }
+								AND = { has_variable = tl_small_arms_api var:tl_small_arms_api >= 2000000000 var:tl_small_arms_api < 26000000000 }
+								AND = { has_variable = tli_small_arms_slot var:tli_small_arms_slot > 0 }
+								AND = { has_variable = tli_small_arms_eslot var:tli_small_arms_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:small_arms }
+						set_variable = { name = tl_small_arms_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -9293,7 +9331,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:artillery }
-					add_to_variable_list = { name = tl_watch_p target = g:artillery }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_artillery_G var:tl_artillery_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:artillery }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_artillery_rd }
+								AND = { has_variable = tl_artillery_api var:tl_artillery_api >= 2000000000 var:tl_artillery_api < 26000000000 }
+								AND = { has_variable = tli_artillery_slot var:tli_artillery_slot > 0 }
+								AND = { has_variable = tli_artillery_eslot var:tli_artillery_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:artillery }
+						set_variable = { name = tl_artillery_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -9547,7 +9603,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tanks }
-					add_to_variable_list = { name = tl_watch_p target = g:tanks }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_tanks_G var:tl_tanks_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:tanks }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_tanks_rd }
+								AND = { has_variable = tl_tanks_api var:tl_tanks_api >= 2000000000 var:tl_tanks_api < 26000000000 }
+								AND = { has_variable = tli_tanks_slot var:tli_tanks_slot > 0 }
+								AND = { has_variable = tli_tanks_eslot var:tli_tanks_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:tanks }
+						set_variable = { name = tl_tanks_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -9801,7 +9875,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:aeroplanes }
-					add_to_variable_list = { name = tl_watch_p target = g:aeroplanes }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_aeroplanes_G var:tl_aeroplanes_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:aeroplanes }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_aeroplanes_rd }
+								AND = { has_variable = tl_aeroplanes_api var:tl_aeroplanes_api >= 2000000000 var:tl_aeroplanes_api < 26000000000 }
+								AND = { has_variable = tli_aeroplanes_slot var:tli_aeroplanes_slot > 0 }
+								AND = { has_variable = tli_aeroplanes_eslot var:tli_aeroplanes_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:aeroplanes }
+						set_variable = { name = tl_aeroplanes_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -10055,7 +10147,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:manowars }
-					add_to_variable_list = { name = tl_watch_p target = g:manowars }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_manowars_G var:tl_manowars_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:manowars }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_manowars_rd }
+								AND = { has_variable = tl_manowars_api var:tl_manowars_api >= 2000000000 var:tl_manowars_api < 26000000000 }
+								AND = { has_variable = tli_manowars_slot var:tli_manowars_slot > 0 }
+								AND = { has_variable = tli_manowars_eslot var:tli_manowars_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:manowars }
+						set_variable = { name = tl_manowars_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -10309,7 +10419,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:ironclads }
-					add_to_variable_list = { name = tl_watch_p target = g:ironclads }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_ironclads_G var:tl_ironclads_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:ironclads }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_ironclads_rd }
+								AND = { has_variable = tl_ironclads_api var:tl_ironclads_api >= 2000000000 var:tl_ironclads_api < 26000000000 }
+								AND = { has_variable = tli_ironclads_slot var:tli_ironclads_slot > 0 }
+								AND = { has_variable = tli_ironclads_eslot var:tli_ironclads_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:ironclads }
+						set_variable = { name = tl_ironclads_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -10563,7 +10691,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:grain }
-					add_to_variable_list = { name = tl_watch_p target = g:grain }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_grain_G var:tl_grain_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:grain }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_grain_rd }
+								AND = { has_variable = tl_grain_api var:tl_grain_api >= 2000000000 var:tl_grain_api < 26000000000 }
+								AND = { has_variable = tli_grain_slot var:tli_grain_slot > 0 }
+								AND = { has_variable = tli_grain_eslot var:tli_grain_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:grain }
+						set_variable = { name = tl_grain_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -10817,7 +10963,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fish }
-					add_to_variable_list = { name = tl_watch_p target = g:fish }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_fish_G var:tl_fish_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:fish }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_fish_rd }
+								AND = { has_variable = tl_fish_api var:tl_fish_api >= 2000000000 var:tl_fish_api < 26000000000 }
+								AND = { has_variable = tli_fish_slot var:tli_fish_slot > 0 }
+								AND = { has_variable = tli_fish_eslot var:tli_fish_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:fish }
+						set_variable = { name = tl_fish_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -11071,7 +11235,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fabric }
-					add_to_variable_list = { name = tl_watch_p target = g:fabric }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_fabric_G var:tl_fabric_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:fabric }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_fabric_rd }
+								AND = { has_variable = tl_fabric_api var:tl_fabric_api >= 2000000000 var:tl_fabric_api < 26000000000 }
+								AND = { has_variable = tli_fabric_slot var:tli_fabric_slot > 0 }
+								AND = { has_variable = tli_fabric_eslot var:tli_fabric_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:fabric }
+						set_variable = { name = tl_fabric_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -11325,7 +11507,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:wood }
-					add_to_variable_list = { name = tl_watch_p target = g:wood }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_wood_G var:tl_wood_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:wood }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_wood_rd }
+								AND = { has_variable = tl_wood_api var:tl_wood_api >= 2000000000 var:tl_wood_api < 26000000000 }
+								AND = { has_variable = tli_wood_slot var:tli_wood_slot > 0 }
+								AND = { has_variable = tli_wood_eslot var:tli_wood_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:wood }
+						set_variable = { name = tl_wood_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -11579,7 +11779,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:groceries }
-					add_to_variable_list = { name = tl_watch_p target = g:groceries }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_groceries_G var:tl_groceries_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:groceries }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_groceries_rd }
+								AND = { has_variable = tl_groceries_api var:tl_groceries_api >= 2000000000 var:tl_groceries_api < 26000000000 }
+								AND = { has_variable = tli_groceries_slot var:tli_groceries_slot > 0 }
+								AND = { has_variable = tli_groceries_eslot var:tli_groceries_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:groceries }
+						set_variable = { name = tl_groceries_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -11833,7 +12051,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:clothes }
-					add_to_variable_list = { name = tl_watch_p target = g:clothes }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_clothes_G var:tl_clothes_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:clothes }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_clothes_rd }
+								AND = { has_variable = tl_clothes_api var:tl_clothes_api >= 2000000000 var:tl_clothes_api < 26000000000 }
+								AND = { has_variable = tli_clothes_slot var:tli_clothes_slot > 0 }
+								AND = { has_variable = tli_clothes_eslot var:tli_clothes_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:clothes }
+						set_variable = { name = tl_clothes_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -12087,7 +12323,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:furniture }
-					add_to_variable_list = { name = tl_watch_p target = g:furniture }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_furniture_G var:tl_furniture_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:furniture }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_furniture_rd }
+								AND = { has_variable = tl_furniture_api var:tl_furniture_api >= 2000000000 var:tl_furniture_api < 26000000000 }
+								AND = { has_variable = tli_furniture_slot var:tli_furniture_slot > 0 }
+								AND = { has_variable = tli_furniture_eslot var:tli_furniture_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:furniture }
+						set_variable = { name = tl_furniture_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -12341,7 +12595,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:paper }
-					add_to_variable_list = { name = tl_watch_p target = g:paper }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_paper_G var:tl_paper_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:paper }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_paper_rd }
+								AND = { has_variable = tl_paper_api var:tl_paper_api >= 2000000000 var:tl_paper_api < 26000000000 }
+								AND = { has_variable = tli_paper_slot var:tli_paper_slot > 0 }
+								AND = { has_variable = tli_paper_eslot var:tli_paper_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:paper }
+						set_variable = { name = tl_paper_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -12590,7 +12862,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:services }
-					add_to_variable_list = { name = tl_watch_p target = g:services }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_services_G var:tl_services_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:services }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_services_rd }
+								AND = { has_variable = tl_services_api var:tl_services_api >= 2000000000 var:tl_services_api < 26000000000 }
+								AND = { has_variable = tli_services_slot var:tli_services_slot > 0 }
+								AND = { has_variable = tli_services_eslot var:tli_services_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:services }
+						set_variable = { name = tl_services_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -12839,7 +13129,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:transportation }
-					add_to_variable_list = { name = tl_watch_p target = g:transportation }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_transportation_G var:tl_transportation_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:transportation }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_transportation_rd }
+								AND = { has_variable = tl_transportation_api var:tl_transportation_api >= 2000000000 var:tl_transportation_api < 26000000000 }
+								AND = { has_variable = tli_transportation_slot var:tli_transportation_slot > 0 }
+								AND = { has_variable = tli_transportation_eslot var:tli_transportation_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:transportation }
+						set_variable = { name = tl_transportation_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -13088,7 +13396,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:electricity }
-					add_to_variable_list = { name = tl_watch_p target = g:electricity }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_electricity_G var:tl_electricity_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:electricity }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_electricity_rd }
+								AND = { has_variable = tl_electricity_api var:tl_electricity_api >= 2000000000 var:tl_electricity_api < 26000000000 }
+								AND = { has_variable = tli_electricity_slot var:tli_electricity_slot > 0 }
+								AND = { has_variable = tli_electricity_eslot var:tli_electricity_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:electricity }
+						set_variable = { name = tl_electricity_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -13342,7 +13668,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:merchant_marine }
-					add_to_variable_list = { name = tl_watch_p target = g:merchant_marine }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_merchant_marine_G var:tl_merchant_marine_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:merchant_marine }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_merchant_marine_rd }
+								AND = { has_variable = tl_merchant_marine_api var:tl_merchant_marine_api >= 2000000000 var:tl_merchant_marine_api < 26000000000 }
+								AND = { has_variable = tli_merchant_marine_slot var:tli_merchant_marine_slot > 0 }
+								AND = { has_variable = tli_merchant_marine_eslot var:tli_merchant_marine_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:merchant_marine }
+						set_variable = { name = tl_merchant_marine_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -13596,7 +13940,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:clippers }
-					add_to_variable_list = { name = tl_watch_p target = g:clippers }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_clippers_G var:tl_clippers_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:clippers }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_clippers_rd }
+								AND = { has_variable = tl_clippers_api var:tl_clippers_api >= 2000000000 var:tl_clippers_api < 26000000000 }
+								AND = { has_variable = tli_clippers_slot var:tli_clippers_slot > 0 }
+								AND = { has_variable = tli_clippers_eslot var:tli_clippers_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:clippers }
+						set_variable = { name = tl_clippers_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -13850,7 +14212,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:steamers }
-					add_to_variable_list = { name = tl_watch_p target = g:steamers }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_steamers_G var:tl_steamers_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:steamers }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_steamers_rd }
+								AND = { has_variable = tl_steamers_api var:tl_steamers_api >= 2000000000 var:tl_steamers_api < 26000000000 }
+								AND = { has_variable = tli_steamers_slot var:tli_steamers_slot > 0 }
+								AND = { has_variable = tli_steamers_eslot var:tli_steamers_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:steamers }
+						set_variable = { name = tl_steamers_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -14104,7 +14484,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:silk }
-					add_to_variable_list = { name = tl_watch_p target = g:silk }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_silk_G var:tl_silk_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:silk }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_silk_rd }
+								AND = { has_variable = tl_silk_api var:tl_silk_api >= 2000000000 var:tl_silk_api < 26000000000 }
+								AND = { has_variable = tli_silk_slot var:tli_silk_slot > 0 }
+								AND = { has_variable = tli_silk_eslot var:tli_silk_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:silk }
+						set_variable = { name = tl_silk_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -14358,7 +14756,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:dye }
-					add_to_variable_list = { name = tl_watch_p target = g:dye }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_dye_G var:tl_dye_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:dye }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_dye_rd }
+								AND = { has_variable = tl_dye_api var:tl_dye_api >= 2000000000 var:tl_dye_api < 26000000000 }
+								AND = { has_variable = tli_dye_slot var:tli_dye_slot > 0 }
+								AND = { has_variable = tli_dye_eslot var:tli_dye_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:dye }
+						set_variable = { name = tl_dye_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -14612,7 +15028,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:sulfur }
-					add_to_variable_list = { name = tl_watch_p target = g:sulfur }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_sulfur_G var:tl_sulfur_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:sulfur }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_sulfur_rd }
+								AND = { has_variable = tl_sulfur_api var:tl_sulfur_api >= 2000000000 var:tl_sulfur_api < 26000000000 }
+								AND = { has_variable = tli_sulfur_slot var:tli_sulfur_slot > 0 }
+								AND = { has_variable = tli_sulfur_eslot var:tli_sulfur_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:sulfur }
+						set_variable = { name = tl_sulfur_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -14866,7 +15300,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:coal }
-					add_to_variable_list = { name = tl_watch_p target = g:coal }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_coal_G var:tl_coal_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:coal }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_coal_rd }
+								AND = { has_variable = tl_coal_api var:tl_coal_api >= 2000000000 var:tl_coal_api < 26000000000 }
+								AND = { has_variable = tli_coal_slot var:tli_coal_slot > 0 }
+								AND = { has_variable = tli_coal_eslot var:tli_coal_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:coal }
+						set_variable = { name = tl_coal_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -15120,7 +15572,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:iron }
-					add_to_variable_list = { name = tl_watch_p target = g:iron }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_iron_G var:tl_iron_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:iron }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_iron_rd }
+								AND = { has_variable = tl_iron_api var:tl_iron_api >= 2000000000 var:tl_iron_api < 26000000000 }
+								AND = { has_variable = tli_iron_slot var:tli_iron_slot > 0 }
+								AND = { has_variable = tli_iron_eslot var:tli_iron_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:iron }
+						set_variable = { name = tl_iron_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -15374,7 +15844,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:lead }
-					add_to_variable_list = { name = tl_watch_p target = g:lead }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_lead_G var:tl_lead_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:lead }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_lead_rd }
+								AND = { has_variable = tl_lead_api var:tl_lead_api >= 2000000000 var:tl_lead_api < 26000000000 }
+								AND = { has_variable = tli_lead_slot var:tli_lead_slot > 0 }
+								AND = { has_variable = tli_lead_eslot var:tli_lead_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:lead }
+						set_variable = { name = tl_lead_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -15628,7 +16116,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:copper }
-					add_to_variable_list = { name = tl_watch_p target = g:copper }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_copper_G var:tl_copper_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:copper }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_copper_rd }
+								AND = { has_variable = tl_copper_api var:tl_copper_api >= 2000000000 var:tl_copper_api < 26000000000 }
+								AND = { has_variable = tli_copper_slot var:tli_copper_slot > 0 }
+								AND = { has_variable = tli_copper_eslot var:tli_copper_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:copper }
+						set_variable = { name = tl_copper_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -15882,7 +16388,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:hardwood }
-					add_to_variable_list = { name = tl_watch_p target = g:hardwood }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_hardwood_G var:tl_hardwood_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:hardwood }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_hardwood_rd }
+								AND = { has_variable = tl_hardwood_api var:tl_hardwood_api >= 2000000000 var:tl_hardwood_api < 26000000000 }
+								AND = { has_variable = tli_hardwood_slot var:tli_hardwood_slot > 0 }
+								AND = { has_variable = tli_hardwood_eslot var:tli_hardwood_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:hardwood }
+						set_variable = { name = tl_hardwood_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -16136,7 +16660,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:rubber }
-					add_to_variable_list = { name = tl_watch_p target = g:rubber }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_rubber_G var:tl_rubber_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:rubber }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_rubber_rd }
+								AND = { has_variable = tl_rubber_api var:tl_rubber_api >= 2000000000 var:tl_rubber_api < 26000000000 }
+								AND = { has_variable = tli_rubber_slot var:tli_rubber_slot > 0 }
+								AND = { has_variable = tli_rubber_eslot var:tli_rubber_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:rubber }
+						set_variable = { name = tl_rubber_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -16390,7 +16932,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:oil }
-					add_to_variable_list = { name = tl_watch_p target = g:oil }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_oil_G var:tl_oil_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:oil }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_oil_rd }
+								AND = { has_variable = tl_oil_api var:tl_oil_api >= 2000000000 var:tl_oil_api < 26000000000 }
+								AND = { has_variable = tli_oil_slot var:tli_oil_slot > 0 }
+								AND = { has_variable = tli_oil_eslot var:tli_oil_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:oil }
+						set_variable = { name = tl_oil_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -16644,7 +17204,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:engines }
-					add_to_variable_list = { name = tl_watch_p target = g:engines }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_engines_G var:tl_engines_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:engines }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_engines_rd }
+								AND = { has_variable = tl_engines_api var:tl_engines_api >= 2000000000 var:tl_engines_api < 26000000000 }
+								AND = { has_variable = tli_engines_slot var:tli_engines_slot > 0 }
+								AND = { has_variable = tli_engines_eslot var:tli_engines_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:engines }
+						set_variable = { name = tl_engines_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -16898,7 +17476,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:steel }
-					add_to_variable_list = { name = tl_watch_p target = g:steel }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_steel_G var:tl_steel_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:steel }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_steel_rd }
+								AND = { has_variable = tl_steel_api var:tl_steel_api >= 2000000000 var:tl_steel_api < 26000000000 }
+								AND = { has_variable = tli_steel_slot var:tli_steel_slot > 0 }
+								AND = { has_variable = tli_steel_eslot var:tli_steel_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:steel }
+						set_variable = { name = tl_steel_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -17152,7 +17748,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:glass }
-					add_to_variable_list = { name = tl_watch_p target = g:glass }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_glass_G var:tl_glass_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:glass }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_glass_rd }
+								AND = { has_variable = tl_glass_api var:tl_glass_api >= 2000000000 var:tl_glass_api < 26000000000 }
+								AND = { has_variable = tli_glass_slot var:tli_glass_slot > 0 }
+								AND = { has_variable = tli_glass_eslot var:tli_glass_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:glass }
+						set_variable = { name = tl_glass_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -17406,7 +18020,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fertilizer }
-					add_to_variable_list = { name = tl_watch_p target = g:fertilizer }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_fertilizer_G var:tl_fertilizer_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:fertilizer }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_fertilizer_rd }
+								AND = { has_variable = tl_fertilizer_api var:tl_fertilizer_api >= 2000000000 var:tl_fertilizer_api < 26000000000 }
+								AND = { has_variable = tli_fertilizer_slot var:tli_fertilizer_slot > 0 }
+								AND = { has_variable = tli_fertilizer_eslot var:tli_fertilizer_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:fertilizer }
+						set_variable = { name = tl_fertilizer_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -17660,7 +18292,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tools }
-					add_to_variable_list = { name = tl_watch_p target = g:tools }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_tools_G var:tl_tools_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:tools }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_tools_rd }
+								AND = { has_variable = tl_tools_api var:tl_tools_api >= 2000000000 var:tl_tools_api < 26000000000 }
+								AND = { has_variable = tli_tools_slot var:tli_tools_slot > 0 }
+								AND = { has_variable = tli_tools_eslot var:tli_tools_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:tools }
+						set_variable = { name = tl_tools_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -17914,7 +18564,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:explosives }
-					add_to_variable_list = { name = tl_watch_p target = g:explosives }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_explosives_G var:tl_explosives_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:explosives }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_explosives_rd }
+								AND = { has_variable = tl_explosives_api var:tl_explosives_api >= 2000000000 var:tl_explosives_api < 26000000000 }
+								AND = { has_variable = tli_explosives_slot var:tli_explosives_slot > 0 }
+								AND = { has_variable = tli_explosives_eslot var:tli_explosives_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:explosives }
+						set_variable = { name = tl_explosives_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -18168,7 +18836,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:porcelain }
-					add_to_variable_list = { name = tl_watch_p target = g:porcelain }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_porcelain_G var:tl_porcelain_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:porcelain }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_porcelain_rd }
+								AND = { has_variable = tl_porcelain_api var:tl_porcelain_api >= 2000000000 var:tl_porcelain_api < 26000000000 }
+								AND = { has_variable = tli_porcelain_slot var:tli_porcelain_slot > 0 }
+								AND = { has_variable = tli_porcelain_eslot var:tli_porcelain_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:porcelain }
+						set_variable = { name = tl_porcelain_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -18422,7 +19108,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:meat }
-					add_to_variable_list = { name = tl_watch_p target = g:meat }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_meat_G var:tl_meat_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:meat }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_meat_rd }
+								AND = { has_variable = tl_meat_api var:tl_meat_api >= 2000000000 var:tl_meat_api < 26000000000 }
+								AND = { has_variable = tli_meat_slot var:tli_meat_slot > 0 }
+								AND = { has_variable = tli_meat_eslot var:tli_meat_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:meat }
+						set_variable = { name = tl_meat_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -18676,7 +19380,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fruit }
-					add_to_variable_list = { name = tl_watch_p target = g:fruit }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_fruit_G var:tl_fruit_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:fruit }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_fruit_rd }
+								AND = { has_variable = tl_fruit_api var:tl_fruit_api >= 2000000000 var:tl_fruit_api < 26000000000 }
+								AND = { has_variable = tli_fruit_slot var:tli_fruit_slot > 0 }
+								AND = { has_variable = tli_fruit_eslot var:tli_fruit_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:fruit }
+						set_variable = { name = tl_fruit_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -18930,7 +19652,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:liquor }
-					add_to_variable_list = { name = tl_watch_p target = g:liquor }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_liquor_G var:tl_liquor_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:liquor }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_liquor_rd }
+								AND = { has_variable = tl_liquor_api var:tl_liquor_api >= 2000000000 var:tl_liquor_api < 26000000000 }
+								AND = { has_variable = tli_liquor_slot var:tli_liquor_slot > 0 }
+								AND = { has_variable = tli_liquor_eslot var:tli_liquor_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:liquor }
+						set_variable = { name = tl_liquor_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -19184,7 +19924,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:wine }
-					add_to_variable_list = { name = tl_watch_p target = g:wine }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_wine_G var:tl_wine_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:wine }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_wine_rd }
+								AND = { has_variable = tl_wine_api var:tl_wine_api >= 2000000000 var:tl_wine_api < 26000000000 }
+								AND = { has_variable = tli_wine_slot var:tli_wine_slot > 0 }
+								AND = { has_variable = tli_wine_eslot var:tli_wine_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:wine }
+						set_variable = { name = tl_wine_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -19438,7 +20196,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tea }
-					add_to_variable_list = { name = tl_watch_p target = g:tea }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_tea_G var:tl_tea_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:tea }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_tea_rd }
+								AND = { has_variable = tl_tea_api var:tl_tea_api >= 2000000000 var:tl_tea_api < 26000000000 }
+								AND = { has_variable = tli_tea_slot var:tli_tea_slot > 0 }
+								AND = { has_variable = tli_tea_eslot var:tli_tea_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:tea }
+						set_variable = { name = tl_tea_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -19692,7 +20468,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:coffee }
-					add_to_variable_list = { name = tl_watch_p target = g:coffee }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_coffee_G var:tl_coffee_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:coffee }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_coffee_rd }
+								AND = { has_variable = tl_coffee_api var:tl_coffee_api >= 2000000000 var:tl_coffee_api < 26000000000 }
+								AND = { has_variable = tli_coffee_slot var:tli_coffee_slot > 0 }
+								AND = { has_variable = tli_coffee_eslot var:tli_coffee_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:coffee }
+						set_variable = { name = tl_coffee_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -19946,7 +20740,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:sugar }
-					add_to_variable_list = { name = tl_watch_p target = g:sugar }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_sugar_G var:tl_sugar_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:sugar }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_sugar_rd }
+								AND = { has_variable = tl_sugar_api var:tl_sugar_api >= 2000000000 var:tl_sugar_api < 26000000000 }
+								AND = { has_variable = tli_sugar_slot var:tli_sugar_slot > 0 }
+								AND = { has_variable = tli_sugar_eslot var:tli_sugar_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:sugar }
+						set_variable = { name = tl_sugar_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -20200,7 +21012,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tobacco }
-					add_to_variable_list = { name = tl_watch_p target = g:tobacco }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_tobacco_G var:tl_tobacco_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:tobacco }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_tobacco_rd }
+								AND = { has_variable = tl_tobacco_api var:tl_tobacco_api >= 2000000000 var:tl_tobacco_api < 26000000000 }
+								AND = { has_variable = tli_tobacco_slot var:tli_tobacco_slot > 0 }
+								AND = { has_variable = tli_tobacco_eslot var:tli_tobacco_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:tobacco }
+						set_variable = { name = tl_tobacco_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -20454,7 +21284,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:opium }
-					add_to_variable_list = { name = tl_watch_p target = g:opium }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_opium_G var:tl_opium_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:opium }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_opium_rd }
+								AND = { has_variable = tl_opium_api var:tl_opium_api >= 2000000000 var:tl_opium_api < 26000000000 }
+								AND = { has_variable = tli_opium_slot var:tli_opium_slot > 0 }
+								AND = { has_variable = tli_opium_eslot var:tli_opium_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:opium }
+						set_variable = { name = tl_opium_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -20708,7 +21556,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:automobiles }
-					add_to_variable_list = { name = tl_watch_p target = g:automobiles }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_automobiles_G var:tl_automobiles_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:automobiles }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_automobiles_rd }
+								AND = { has_variable = tl_automobiles_api var:tl_automobiles_api >= 2000000000 var:tl_automobiles_api < 26000000000 }
+								AND = { has_variable = tli_automobiles_slot var:tli_automobiles_slot > 0 }
+								AND = { has_variable = tli_automobiles_eslot var:tli_automobiles_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:automobiles }
+						set_variable = { name = tl_automobiles_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -20962,7 +21828,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:telephones }
-					add_to_variable_list = { name = tl_watch_p target = g:telephones }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_telephones_G var:tl_telephones_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:telephones }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_telephones_rd }
+								AND = { has_variable = tl_telephones_api var:tl_telephones_api >= 2000000000 var:tl_telephones_api < 26000000000 }
+								AND = { has_variable = tli_telephones_slot var:tli_telephones_slot > 0 }
+								AND = { has_variable = tli_telephones_eslot var:tli_telephones_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:telephones }
+						set_variable = { name = tl_telephones_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -21216,7 +22100,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:radios }
-					add_to_variable_list = { name = tl_watch_p target = g:radios }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_radios_G var:tl_radios_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:radios }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_radios_rd }
+								AND = { has_variable = tl_radios_api var:tl_radios_api >= 2000000000 var:tl_radios_api < 26000000000 }
+								AND = { has_variable = tli_radios_slot var:tli_radios_slot > 0 }
+								AND = { has_variable = tli_radios_eslot var:tli_radios_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:radios }
+						set_variable = { name = tl_radios_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -21470,7 +22372,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_clothes }
-					add_to_variable_list = { name = tl_watch_p target = g:luxury_clothes }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_luxury_clothes_G var:tl_luxury_clothes_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_clothes }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_luxury_clothes_rd }
+								AND = { has_variable = tl_luxury_clothes_api var:tl_luxury_clothes_api >= 2000000000 var:tl_luxury_clothes_api < 26000000000 }
+								AND = { has_variable = tli_luxury_clothes_slot var:tli_luxury_clothes_slot > 0 }
+								AND = { has_variable = tli_luxury_clothes_eslot var:tli_luxury_clothes_eslot > 0 }
+								var:tl_rot = 2
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:luxury_clothes }
+						set_variable = { name = tl_luxury_clothes_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -21724,7 +22644,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_furniture }
-					add_to_variable_list = { name = tl_watch_p target = g:luxury_furniture }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_luxury_furniture_G var:tl_luxury_furniture_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_furniture }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_luxury_furniture_rd }
+								AND = { has_variable = tl_luxury_furniture_api var:tl_luxury_furniture_api >= 2000000000 var:tl_luxury_furniture_api < 26000000000 }
+								AND = { has_variable = tli_luxury_furniture_slot var:tli_luxury_furniture_slot > 0 }
+								AND = { has_variable = tli_luxury_furniture_eslot var:tli_luxury_furniture_eslot > 0 }
+								var:tl_rot = 3
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:luxury_furniture }
+						set_variable = { name = tl_luxury_furniture_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -21973,7 +22911,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:gold }
-					add_to_variable_list = { name = tl_watch_p target = g:gold }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_gold_G var:tl_gold_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:gold }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_gold_rd }
+								AND = { has_variable = tl_gold_api var:tl_gold_api >= 2000000000 var:tl_gold_api < 26000000000 }
+								AND = { has_variable = tli_gold_slot var:tli_gold_slot > 0 }
+								AND = { has_variable = tli_gold_eslot var:tli_gold_eslot > 0 }
+								var:tl_rot = 0
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:gold }
+						set_variable = { name = tl_gold_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -22227,7 +23183,25 @@ tl_week = {
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fine_art }
-					add_to_variable_list = { name = tl_watch_p target = g:fine_art }
+					if = {
+						limit = {
+							OR = {
+								scope:tl_mg = { tl_is_gov_good = yes }
+								AND = { has_variable = tl_fine_art_G var:tl_fine_art_G > 0 }
+								is_target_in_global_variable_list = { name = tl_pinned target = g:fine_art }
+								has_variable = tl_wall_off
+								tl_v_shortage_ratio > 0
+								NOT = { has_variable = tl_fine_art_rd }
+								AND = { has_variable = tl_fine_art_api var:tl_fine_art_api >= 2000000000 var:tl_fine_art_api < 26000000000 }
+								AND = { has_variable = tli_fine_art_slot var:tli_fine_art_slot > 0 }
+								AND = { has_variable = tli_fine_art_eslot var:tli_fine_art_eslot > 0 }
+								var:tl_rot = 1
+							}
+						}
+						add_to_variable_list = { name = tl_watch_p target = g:fine_art }
+						set_variable = { name = tl_fine_art_rd value = var:tl_wk }
+						change_variable = { name = tl_nheavy add = 1 }
+					}
 					change_variable = { name = tl_wn add = 1 }
 					if = {
 						limit = { var:tl_xp_prev >= 0 }
@@ -76458,6 +77432,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_ammunition_api >= 2000000000 var:tl_ammunition_api < 24000000000
 					var:tl_ammunition_vwi >= 0
+					has_variable = tl_ammunition_rd var:tl_ammunition_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ammunition } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_ammunition_api divide = 1000000000 floor = yes } }
@@ -76570,6 +77545,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_small_arms_api >= 2000000000 var:tl_small_arms_api < 24000000000
 					var:tl_small_arms_vwi >= 0
+					has_variable = tl_small_arms_rd var:tl_small_arms_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:small_arms } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_small_arms_api divide = 1000000000 floor = yes } }
@@ -76682,6 +77658,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_artillery_api >= 2000000000 var:tl_artillery_api < 24000000000
 					var:tl_artillery_vwi >= 0
+					has_variable = tl_artillery_rd var:tl_artillery_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:artillery } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_artillery_api divide = 1000000000 floor = yes } }
@@ -76794,6 +77771,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tanks_api >= 2000000000 var:tl_tanks_api < 24000000000
 					var:tl_tanks_vwi >= 0
+					has_variable = tl_tanks_rd var:tl_tanks_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tanks } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tanks_api divide = 1000000000 floor = yes } }
@@ -76906,6 +77884,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_aeroplanes_api >= 2000000000 var:tl_aeroplanes_api < 24000000000
 					var:tl_aeroplanes_vwi >= 0
+					has_variable = tl_aeroplanes_rd var:tl_aeroplanes_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:aeroplanes } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_aeroplanes_api divide = 1000000000 floor = yes } }
@@ -77018,6 +77997,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_manowars_api >= 2000000000 var:tl_manowars_api < 24000000000
 					var:tl_manowars_vwi >= 0
+					has_variable = tl_manowars_rd var:tl_manowars_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:manowars } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_manowars_api divide = 1000000000 floor = yes } }
@@ -77130,6 +78110,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_ironclads_api >= 2000000000 var:tl_ironclads_api < 24000000000
 					var:tl_ironclads_vwi >= 0
+					has_variable = tl_ironclads_rd var:tl_ironclads_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ironclads } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_ironclads_api divide = 1000000000 floor = yes } }
@@ -77242,6 +78223,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_grain_api >= 2000000000 var:tl_grain_api < 24000000000
 					var:tl_grain_vwi >= 0
+					has_variable = tl_grain_rd var:tl_grain_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:grain } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_grain_api divide = 1000000000 floor = yes } }
@@ -77354,6 +78336,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fish_api >= 2000000000 var:tl_fish_api < 24000000000
 					var:tl_fish_vwi >= 0
+					has_variable = tl_fish_rd var:tl_fish_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fish } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fish_api divide = 1000000000 floor = yes } }
@@ -77466,6 +78449,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fabric_api >= 2000000000 var:tl_fabric_api < 24000000000
 					var:tl_fabric_vwi >= 0
+					has_variable = tl_fabric_rd var:tl_fabric_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fabric } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fabric_api divide = 1000000000 floor = yes } }
@@ -77578,6 +78562,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_wood_api >= 2000000000 var:tl_wood_api < 24000000000
 					var:tl_wood_vwi >= 0
+					has_variable = tl_wood_rd var:tl_wood_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wood } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_wood_api divide = 1000000000 floor = yes } }
@@ -77690,6 +78675,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_groceries_api >= 2000000000 var:tl_groceries_api < 24000000000
 					var:tl_groceries_vwi >= 0
+					has_variable = tl_groceries_rd var:tl_groceries_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:groceries } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_groceries_api divide = 1000000000 floor = yes } }
@@ -77802,6 +78788,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_clothes_api >= 2000000000 var:tl_clothes_api < 24000000000
 					var:tl_clothes_vwi >= 0
+					has_variable = tl_clothes_rd var:tl_clothes_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clothes } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_clothes_api divide = 1000000000 floor = yes } }
@@ -77914,6 +78901,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_furniture_api >= 2000000000 var:tl_furniture_api < 24000000000
 					var:tl_furniture_vwi >= 0
+					has_variable = tl_furniture_rd var:tl_furniture_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:furniture } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_furniture_api divide = 1000000000 floor = yes } }
@@ -78026,6 +79014,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_paper_api >= 2000000000 var:tl_paper_api < 24000000000
 					var:tl_paper_vwi >= 0
+					has_variable = tl_paper_rd var:tl_paper_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:paper } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_paper_api divide = 1000000000 floor = yes } }
@@ -78138,6 +79127,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_services_api >= 2000000000 var:tl_services_api < 24000000000
 					var:tl_services_vwi >= 0
+					has_variable = tl_services_rd var:tl_services_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:services } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_services_api divide = 1000000000 floor = yes } }
@@ -78250,6 +79240,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_transportation_api >= 2000000000 var:tl_transportation_api < 24000000000
 					var:tl_transportation_vwi >= 0
+					has_variable = tl_transportation_rd var:tl_transportation_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:transportation } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_transportation_api divide = 1000000000 floor = yes } }
@@ -78362,6 +79353,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_electricity_api >= 2000000000 var:tl_electricity_api < 24000000000
 					var:tl_electricity_vwi >= 0
+					has_variable = tl_electricity_rd var:tl_electricity_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:electricity } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_electricity_api divide = 1000000000 floor = yes } }
@@ -78474,6 +79466,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_merchant_marine_api >= 2000000000 var:tl_merchant_marine_api < 24000000000
 					var:tl_merchant_marine_vwi >= 0
+					has_variable = tl_merchant_marine_rd var:tl_merchant_marine_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:merchant_marine } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_merchant_marine_api divide = 1000000000 floor = yes } }
@@ -78586,6 +79579,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_clippers_api >= 2000000000 var:tl_clippers_api < 24000000000
 					var:tl_clippers_vwi >= 0
+					has_variable = tl_clippers_rd var:tl_clippers_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clippers } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_clippers_api divide = 1000000000 floor = yes } }
@@ -78698,6 +79692,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_steamers_api >= 2000000000 var:tl_steamers_api < 24000000000
 					var:tl_steamers_vwi >= 0
+					has_variable = tl_steamers_rd var:tl_steamers_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steamers } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_steamers_api divide = 1000000000 floor = yes } }
@@ -78810,6 +79805,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_silk_api >= 2000000000 var:tl_silk_api < 24000000000
 					var:tl_silk_vwi >= 0
+					has_variable = tl_silk_rd var:tl_silk_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:silk } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_silk_api divide = 1000000000 floor = yes } }
@@ -78922,6 +79918,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_dye_api >= 2000000000 var:tl_dye_api < 24000000000
 					var:tl_dye_vwi >= 0
+					has_variable = tl_dye_rd var:tl_dye_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:dye } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_dye_api divide = 1000000000 floor = yes } }
@@ -79034,6 +80031,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_sulfur_api >= 2000000000 var:tl_sulfur_api < 24000000000
 					var:tl_sulfur_vwi >= 0
+					has_variable = tl_sulfur_rd var:tl_sulfur_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sulfur } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_sulfur_api divide = 1000000000 floor = yes } }
@@ -79146,6 +80144,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_coal_api >= 2000000000 var:tl_coal_api < 24000000000
 					var:tl_coal_vwi >= 0
+					has_variable = tl_coal_rd var:tl_coal_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coal } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_coal_api divide = 1000000000 floor = yes } }
@@ -79258,6 +80257,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_iron_api >= 2000000000 var:tl_iron_api < 24000000000
 					var:tl_iron_vwi >= 0
+					has_variable = tl_iron_rd var:tl_iron_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:iron } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_iron_api divide = 1000000000 floor = yes } }
@@ -79370,6 +80370,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_lead_api >= 2000000000 var:tl_lead_api < 24000000000
 					var:tl_lead_vwi >= 0
+					has_variable = tl_lead_rd var:tl_lead_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:lead } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_lead_api divide = 1000000000 floor = yes } }
@@ -79482,6 +80483,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_copper_api >= 2000000000 var:tl_copper_api < 24000000000
 					var:tl_copper_vwi >= 0
+					has_variable = tl_copper_rd var:tl_copper_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:copper } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_copper_api divide = 1000000000 floor = yes } }
@@ -79594,6 +80596,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_hardwood_api >= 2000000000 var:tl_hardwood_api < 24000000000
 					var:tl_hardwood_vwi >= 0
+					has_variable = tl_hardwood_rd var:tl_hardwood_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:hardwood } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_hardwood_api divide = 1000000000 floor = yes } }
@@ -79706,6 +80709,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_rubber_api >= 2000000000 var:tl_rubber_api < 24000000000
 					var:tl_rubber_vwi >= 0
+					has_variable = tl_rubber_rd var:tl_rubber_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:rubber } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_rubber_api divide = 1000000000 floor = yes } }
@@ -79818,6 +80822,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_oil_api >= 2000000000 var:tl_oil_api < 24000000000
 					var:tl_oil_vwi >= 0
+					has_variable = tl_oil_rd var:tl_oil_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:oil } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_oil_api divide = 1000000000 floor = yes } }
@@ -79930,6 +80935,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_engines_api >= 2000000000 var:tl_engines_api < 24000000000
 					var:tl_engines_vwi >= 0
+					has_variable = tl_engines_rd var:tl_engines_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:engines } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_engines_api divide = 1000000000 floor = yes } }
@@ -80042,6 +81048,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_steel_api >= 2000000000 var:tl_steel_api < 24000000000
 					var:tl_steel_vwi >= 0
+					has_variable = tl_steel_rd var:tl_steel_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steel } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_steel_api divide = 1000000000 floor = yes } }
@@ -80154,6 +81161,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_glass_api >= 2000000000 var:tl_glass_api < 24000000000
 					var:tl_glass_vwi >= 0
+					has_variable = tl_glass_rd var:tl_glass_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:glass } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_glass_api divide = 1000000000 floor = yes } }
@@ -80266,6 +81274,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fertilizer_api >= 2000000000 var:tl_fertilizer_api < 24000000000
 					var:tl_fertilizer_vwi >= 0
+					has_variable = tl_fertilizer_rd var:tl_fertilizer_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fertilizer } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fertilizer_api divide = 1000000000 floor = yes } }
@@ -80378,6 +81387,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tools_api >= 2000000000 var:tl_tools_api < 24000000000
 					var:tl_tools_vwi >= 0
+					has_variable = tl_tools_rd var:tl_tools_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tools } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tools_api divide = 1000000000 floor = yes } }
@@ -80490,6 +81500,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_explosives_api >= 2000000000 var:tl_explosives_api < 24000000000
 					var:tl_explosives_vwi >= 0
+					has_variable = tl_explosives_rd var:tl_explosives_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:explosives } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_explosives_api divide = 1000000000 floor = yes } }
@@ -80602,6 +81613,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_porcelain_api >= 2000000000 var:tl_porcelain_api < 24000000000
 					var:tl_porcelain_vwi >= 0
+					has_variable = tl_porcelain_rd var:tl_porcelain_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:porcelain } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_porcelain_api divide = 1000000000 floor = yes } }
@@ -80714,6 +81726,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_meat_api >= 2000000000 var:tl_meat_api < 24000000000
 					var:tl_meat_vwi >= 0
+					has_variable = tl_meat_rd var:tl_meat_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:meat } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_meat_api divide = 1000000000 floor = yes } }
@@ -80826,6 +81839,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fruit_api >= 2000000000 var:tl_fruit_api < 24000000000
 					var:tl_fruit_vwi >= 0
+					has_variable = tl_fruit_rd var:tl_fruit_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fruit } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fruit_api divide = 1000000000 floor = yes } }
@@ -80938,6 +81952,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_liquor_api >= 2000000000 var:tl_liquor_api < 24000000000
 					var:tl_liquor_vwi >= 0
+					has_variable = tl_liquor_rd var:tl_liquor_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:liquor } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_liquor_api divide = 1000000000 floor = yes } }
@@ -81050,6 +82065,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_wine_api >= 2000000000 var:tl_wine_api < 24000000000
 					var:tl_wine_vwi >= 0
+					has_variable = tl_wine_rd var:tl_wine_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wine } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_wine_api divide = 1000000000 floor = yes } }
@@ -81162,6 +82178,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tea_api >= 2000000000 var:tl_tea_api < 24000000000
 					var:tl_tea_vwi >= 0
+					has_variable = tl_tea_rd var:tl_tea_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tea } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tea_api divide = 1000000000 floor = yes } }
@@ -81274,6 +82291,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_coffee_api >= 2000000000 var:tl_coffee_api < 24000000000
 					var:tl_coffee_vwi >= 0
+					has_variable = tl_coffee_rd var:tl_coffee_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coffee } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_coffee_api divide = 1000000000 floor = yes } }
@@ -81386,6 +82404,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_sugar_api >= 2000000000 var:tl_sugar_api < 24000000000
 					var:tl_sugar_vwi >= 0
+					has_variable = tl_sugar_rd var:tl_sugar_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sugar } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_sugar_api divide = 1000000000 floor = yes } }
@@ -81498,6 +82517,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tobacco_api >= 2000000000 var:tl_tobacco_api < 24000000000
 					var:tl_tobacco_vwi >= 0
+					has_variable = tl_tobacco_rd var:tl_tobacco_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tobacco } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tobacco_api divide = 1000000000 floor = yes } }
@@ -81610,6 +82630,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_opium_api >= 2000000000 var:tl_opium_api < 24000000000
 					var:tl_opium_vwi >= 0
+					has_variable = tl_opium_rd var:tl_opium_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:opium } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_opium_api divide = 1000000000 floor = yes } }
@@ -81722,6 +82743,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_automobiles_api >= 2000000000 var:tl_automobiles_api < 24000000000
 					var:tl_automobiles_vwi >= 0
+					has_variable = tl_automobiles_rd var:tl_automobiles_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:automobiles } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_automobiles_api divide = 1000000000 floor = yes } }
@@ -81834,6 +82856,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_telephones_api >= 2000000000 var:tl_telephones_api < 24000000000
 					var:tl_telephones_vwi >= 0
+					has_variable = tl_telephones_rd var:tl_telephones_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:telephones } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_telephones_api divide = 1000000000 floor = yes } }
@@ -81946,6 +82969,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_radios_api >= 2000000000 var:tl_radios_api < 24000000000
 					var:tl_radios_vwi >= 0
+					has_variable = tl_radios_rd var:tl_radios_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:radios } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_radios_api divide = 1000000000 floor = yes } }
@@ -82058,6 +83082,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_luxury_clothes_api >= 2000000000 var:tl_luxury_clothes_api < 24000000000
 					var:tl_luxury_clothes_vwi >= 0
+					has_variable = tl_luxury_clothes_rd var:tl_luxury_clothes_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_clothes } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_luxury_clothes_api divide = 1000000000 floor = yes } }
@@ -82170,6 +83195,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_luxury_furniture_api >= 2000000000 var:tl_luxury_furniture_api < 24000000000
 					var:tl_luxury_furniture_vwi >= 0
+					has_variable = tl_luxury_furniture_rd var:tl_luxury_furniture_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_furniture } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_luxury_furniture_api divide = 1000000000 floor = yes } }
@@ -82282,6 +83308,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_gold_api >= 2000000000 var:tl_gold_api < 24000000000
 					var:tl_gold_vwi >= 0
+					has_variable = tl_gold_rd var:tl_gold_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:gold } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_gold_api divide = 1000000000 floor = yes } }
@@ -82394,6 +83421,7 @@ tl_fx35 = {
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fine_art_api >= 2000000000 var:tl_fine_art_api < 24000000000
 					var:tl_fine_art_vwi >= 0
+					has_variable = tl_fine_art_rd var:tl_fine_art_rd = var:tl_wk
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fine_art } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fine_art_api divide = 1000000000 floor = yes } }

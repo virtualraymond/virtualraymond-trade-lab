@@ -763,32 +763,40 @@ tl_scan_begin = {
 					remove_variable = tl_ammunition_sa
 				}
 				if = {
-					limit = { has_variable = tl_ammunition_bpi }
-					remove_variable = tl_ammunition_bpi
-				}
-				if = {
-					limit = { has_variable = tl_ammunition_bxi }
-					remove_variable = tl_ammunition_bxi
-				}
-				if = {
-					limit = { has_variable = tl_ammunition_bpe }
-					remove_variable = tl_ammunition_bpe
-				}
-				if = {
-					limit = { has_variable = tl_ammunition_bxe }
-					remove_variable = tl_ammunition_bxe
-				}
-				if = {
-					limit = { has_variable = tl_ammunition_spu }
-					remove_variable = tl_ammunition_spu
-				}
-				if = {
-					limit = { has_variable = tl_ammunition_spx }
-					remove_variable = tl_ammunition_spx
-				}
-				if = {
-					limit = { has_variable = tl_ammunition_spn }
-					remove_variable = tl_ammunition_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:ammunition }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:ammunition } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_bpi }
+						remove_variable = tl_ammunition_bpi
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_bxi }
+						remove_variable = tl_ammunition_bxi
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_bpe }
+						remove_variable = tl_ammunition_bpe
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_bxe }
+						remove_variable = tl_ammunition_bxe
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_spu }
+						remove_variable = tl_ammunition_spu
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_spx }
+						remove_variable = tl_ammunition_spx
+					}
+					if = {
+						limit = { has_variable = tl_ammunition_spn }
+						remove_variable = tl_ammunition_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_small_arms_ga }
@@ -803,32 +811,40 @@ tl_scan_begin = {
 					remove_variable = tl_small_arms_sa
 				}
 				if = {
-					limit = { has_variable = tl_small_arms_bpi }
-					remove_variable = tl_small_arms_bpi
-				}
-				if = {
-					limit = { has_variable = tl_small_arms_bxi }
-					remove_variable = tl_small_arms_bxi
-				}
-				if = {
-					limit = { has_variable = tl_small_arms_bpe }
-					remove_variable = tl_small_arms_bpe
-				}
-				if = {
-					limit = { has_variable = tl_small_arms_bxe }
-					remove_variable = tl_small_arms_bxe
-				}
-				if = {
-					limit = { has_variable = tl_small_arms_spu }
-					remove_variable = tl_small_arms_spu
-				}
-				if = {
-					limit = { has_variable = tl_small_arms_spx }
-					remove_variable = tl_small_arms_spx
-				}
-				if = {
-					limit = { has_variable = tl_small_arms_spn }
-					remove_variable = tl_small_arms_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:small_arms }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:small_arms } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_bpi }
+						remove_variable = tl_small_arms_bpi
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_bxi }
+						remove_variable = tl_small_arms_bxi
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_bpe }
+						remove_variable = tl_small_arms_bpe
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_bxe }
+						remove_variable = tl_small_arms_bxe
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_spu }
+						remove_variable = tl_small_arms_spu
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_spx }
+						remove_variable = tl_small_arms_spx
+					}
+					if = {
+						limit = { has_variable = tl_small_arms_spn }
+						remove_variable = tl_small_arms_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_artillery_ga }
@@ -843,32 +859,40 @@ tl_scan_begin = {
 					remove_variable = tl_artillery_sa
 				}
 				if = {
-					limit = { has_variable = tl_artillery_bpi }
-					remove_variable = tl_artillery_bpi
-				}
-				if = {
-					limit = { has_variable = tl_artillery_bxi }
-					remove_variable = tl_artillery_bxi
-				}
-				if = {
-					limit = { has_variable = tl_artillery_bpe }
-					remove_variable = tl_artillery_bpe
-				}
-				if = {
-					limit = { has_variable = tl_artillery_bxe }
-					remove_variable = tl_artillery_bxe
-				}
-				if = {
-					limit = { has_variable = tl_artillery_spu }
-					remove_variable = tl_artillery_spu
-				}
-				if = {
-					limit = { has_variable = tl_artillery_spx }
-					remove_variable = tl_artillery_spx
-				}
-				if = {
-					limit = { has_variable = tl_artillery_spn }
-					remove_variable = tl_artillery_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:artillery }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:artillery } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_artillery_bpi }
+						remove_variable = tl_artillery_bpi
+					}
+					if = {
+						limit = { has_variable = tl_artillery_bxi }
+						remove_variable = tl_artillery_bxi
+					}
+					if = {
+						limit = { has_variable = tl_artillery_bpe }
+						remove_variable = tl_artillery_bpe
+					}
+					if = {
+						limit = { has_variable = tl_artillery_bxe }
+						remove_variable = tl_artillery_bxe
+					}
+					if = {
+						limit = { has_variable = tl_artillery_spu }
+						remove_variable = tl_artillery_spu
+					}
+					if = {
+						limit = { has_variable = tl_artillery_spx }
+						remove_variable = tl_artillery_spx
+					}
+					if = {
+						limit = { has_variable = tl_artillery_spn }
+						remove_variable = tl_artillery_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_tanks_ga }
@@ -883,32 +907,40 @@ tl_scan_begin = {
 					remove_variable = tl_tanks_sa
 				}
 				if = {
-					limit = { has_variable = tl_tanks_bpi }
-					remove_variable = tl_tanks_bpi
-				}
-				if = {
-					limit = { has_variable = tl_tanks_bxi }
-					remove_variable = tl_tanks_bxi
-				}
-				if = {
-					limit = { has_variable = tl_tanks_bpe }
-					remove_variable = tl_tanks_bpe
-				}
-				if = {
-					limit = { has_variable = tl_tanks_bxe }
-					remove_variable = tl_tanks_bxe
-				}
-				if = {
-					limit = { has_variable = tl_tanks_spu }
-					remove_variable = tl_tanks_spu
-				}
-				if = {
-					limit = { has_variable = tl_tanks_spx }
-					remove_variable = tl_tanks_spx
-				}
-				if = {
-					limit = { has_variable = tl_tanks_spn }
-					remove_variable = tl_tanks_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:tanks }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:tanks } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_tanks_bpi }
+						remove_variable = tl_tanks_bpi
+					}
+					if = {
+						limit = { has_variable = tl_tanks_bxi }
+						remove_variable = tl_tanks_bxi
+					}
+					if = {
+						limit = { has_variable = tl_tanks_bpe }
+						remove_variable = tl_tanks_bpe
+					}
+					if = {
+						limit = { has_variable = tl_tanks_bxe }
+						remove_variable = tl_tanks_bxe
+					}
+					if = {
+						limit = { has_variable = tl_tanks_spu }
+						remove_variable = tl_tanks_spu
+					}
+					if = {
+						limit = { has_variable = tl_tanks_spx }
+						remove_variable = tl_tanks_spx
+					}
+					if = {
+						limit = { has_variable = tl_tanks_spn }
+						remove_variable = tl_tanks_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_aeroplanes_ga }
@@ -923,32 +955,40 @@ tl_scan_begin = {
 					remove_variable = tl_aeroplanes_sa
 				}
 				if = {
-					limit = { has_variable = tl_aeroplanes_bpi }
-					remove_variable = tl_aeroplanes_bpi
-				}
-				if = {
-					limit = { has_variable = tl_aeroplanes_bxi }
-					remove_variable = tl_aeroplanes_bxi
-				}
-				if = {
-					limit = { has_variable = tl_aeroplanes_bpe }
-					remove_variable = tl_aeroplanes_bpe
-				}
-				if = {
-					limit = { has_variable = tl_aeroplanes_bxe }
-					remove_variable = tl_aeroplanes_bxe
-				}
-				if = {
-					limit = { has_variable = tl_aeroplanes_spu }
-					remove_variable = tl_aeroplanes_spu
-				}
-				if = {
-					limit = { has_variable = tl_aeroplanes_spx }
-					remove_variable = tl_aeroplanes_spx
-				}
-				if = {
-					limit = { has_variable = tl_aeroplanes_spn }
-					remove_variable = tl_aeroplanes_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:aeroplanes }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:aeroplanes } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_bpi }
+						remove_variable = tl_aeroplanes_bpi
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_bxi }
+						remove_variable = tl_aeroplanes_bxi
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_bpe }
+						remove_variable = tl_aeroplanes_bpe
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_bxe }
+						remove_variable = tl_aeroplanes_bxe
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_spu }
+						remove_variable = tl_aeroplanes_spu
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_spx }
+						remove_variable = tl_aeroplanes_spx
+					}
+					if = {
+						limit = { has_variable = tl_aeroplanes_spn }
+						remove_variable = tl_aeroplanes_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_manowars_ga }
@@ -963,32 +1003,40 @@ tl_scan_begin = {
 					remove_variable = tl_manowars_sa
 				}
 				if = {
-					limit = { has_variable = tl_manowars_bpi }
-					remove_variable = tl_manowars_bpi
-				}
-				if = {
-					limit = { has_variable = tl_manowars_bxi }
-					remove_variable = tl_manowars_bxi
-				}
-				if = {
-					limit = { has_variable = tl_manowars_bpe }
-					remove_variable = tl_manowars_bpe
-				}
-				if = {
-					limit = { has_variable = tl_manowars_bxe }
-					remove_variable = tl_manowars_bxe
-				}
-				if = {
-					limit = { has_variable = tl_manowars_spu }
-					remove_variable = tl_manowars_spu
-				}
-				if = {
-					limit = { has_variable = tl_manowars_spx }
-					remove_variable = tl_manowars_spx
-				}
-				if = {
-					limit = { has_variable = tl_manowars_spn }
-					remove_variable = tl_manowars_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:manowars }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:manowars } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_manowars_bpi }
+						remove_variable = tl_manowars_bpi
+					}
+					if = {
+						limit = { has_variable = tl_manowars_bxi }
+						remove_variable = tl_manowars_bxi
+					}
+					if = {
+						limit = { has_variable = tl_manowars_bpe }
+						remove_variable = tl_manowars_bpe
+					}
+					if = {
+						limit = { has_variable = tl_manowars_bxe }
+						remove_variable = tl_manowars_bxe
+					}
+					if = {
+						limit = { has_variable = tl_manowars_spu }
+						remove_variable = tl_manowars_spu
+					}
+					if = {
+						limit = { has_variable = tl_manowars_spx }
+						remove_variable = tl_manowars_spx
+					}
+					if = {
+						limit = { has_variable = tl_manowars_spn }
+						remove_variable = tl_manowars_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_ironclads_ga }
@@ -1003,32 +1051,40 @@ tl_scan_begin = {
 					remove_variable = tl_ironclads_sa
 				}
 				if = {
-					limit = { has_variable = tl_ironclads_bpi }
-					remove_variable = tl_ironclads_bpi
-				}
-				if = {
-					limit = { has_variable = tl_ironclads_bxi }
-					remove_variable = tl_ironclads_bxi
-				}
-				if = {
-					limit = { has_variable = tl_ironclads_bpe }
-					remove_variable = tl_ironclads_bpe
-				}
-				if = {
-					limit = { has_variable = tl_ironclads_bxe }
-					remove_variable = tl_ironclads_bxe
-				}
-				if = {
-					limit = { has_variable = tl_ironclads_spu }
-					remove_variable = tl_ironclads_spu
-				}
-				if = {
-					limit = { has_variable = tl_ironclads_spx }
-					remove_variable = tl_ironclads_spx
-				}
-				if = {
-					limit = { has_variable = tl_ironclads_spn }
-					remove_variable = tl_ironclads_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:ironclads }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:ironclads } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_bpi }
+						remove_variable = tl_ironclads_bpi
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_bxi }
+						remove_variable = tl_ironclads_bxi
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_bpe }
+						remove_variable = tl_ironclads_bpe
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_bxe }
+						remove_variable = tl_ironclads_bxe
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_spu }
+						remove_variable = tl_ironclads_spu
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_spx }
+						remove_variable = tl_ironclads_spx
+					}
+					if = {
+						limit = { has_variable = tl_ironclads_spn }
+						remove_variable = tl_ironclads_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_grain_ga }
@@ -1043,32 +1099,40 @@ tl_scan_begin = {
 					remove_variable = tl_grain_sa
 				}
 				if = {
-					limit = { has_variable = tl_grain_bpi }
-					remove_variable = tl_grain_bpi
-				}
-				if = {
-					limit = { has_variable = tl_grain_bxi }
-					remove_variable = tl_grain_bxi
-				}
-				if = {
-					limit = { has_variable = tl_grain_bpe }
-					remove_variable = tl_grain_bpe
-				}
-				if = {
-					limit = { has_variable = tl_grain_bxe }
-					remove_variable = tl_grain_bxe
-				}
-				if = {
-					limit = { has_variable = tl_grain_spu }
-					remove_variable = tl_grain_spu
-				}
-				if = {
-					limit = { has_variable = tl_grain_spx }
-					remove_variable = tl_grain_spx
-				}
-				if = {
-					limit = { has_variable = tl_grain_spn }
-					remove_variable = tl_grain_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:grain }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:grain } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_grain_bpi }
+						remove_variable = tl_grain_bpi
+					}
+					if = {
+						limit = { has_variable = tl_grain_bxi }
+						remove_variable = tl_grain_bxi
+					}
+					if = {
+						limit = { has_variable = tl_grain_bpe }
+						remove_variable = tl_grain_bpe
+					}
+					if = {
+						limit = { has_variable = tl_grain_bxe }
+						remove_variable = tl_grain_bxe
+					}
+					if = {
+						limit = { has_variable = tl_grain_spu }
+						remove_variable = tl_grain_spu
+					}
+					if = {
+						limit = { has_variable = tl_grain_spx }
+						remove_variable = tl_grain_spx
+					}
+					if = {
+						limit = { has_variable = tl_grain_spn }
+						remove_variable = tl_grain_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_fish_ga }
@@ -1083,32 +1147,40 @@ tl_scan_begin = {
 					remove_variable = tl_fish_sa
 				}
 				if = {
-					limit = { has_variable = tl_fish_bpi }
-					remove_variable = tl_fish_bpi
-				}
-				if = {
-					limit = { has_variable = tl_fish_bxi }
-					remove_variable = tl_fish_bxi
-				}
-				if = {
-					limit = { has_variable = tl_fish_bpe }
-					remove_variable = tl_fish_bpe
-				}
-				if = {
-					limit = { has_variable = tl_fish_bxe }
-					remove_variable = tl_fish_bxe
-				}
-				if = {
-					limit = { has_variable = tl_fish_spu }
-					remove_variable = tl_fish_spu
-				}
-				if = {
-					limit = { has_variable = tl_fish_spx }
-					remove_variable = tl_fish_spx
-				}
-				if = {
-					limit = { has_variable = tl_fish_spn }
-					remove_variable = tl_fish_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:fish }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:fish } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_fish_bpi }
+						remove_variable = tl_fish_bpi
+					}
+					if = {
+						limit = { has_variable = tl_fish_bxi }
+						remove_variable = tl_fish_bxi
+					}
+					if = {
+						limit = { has_variable = tl_fish_bpe }
+						remove_variable = tl_fish_bpe
+					}
+					if = {
+						limit = { has_variable = tl_fish_bxe }
+						remove_variable = tl_fish_bxe
+					}
+					if = {
+						limit = { has_variable = tl_fish_spu }
+						remove_variable = tl_fish_spu
+					}
+					if = {
+						limit = { has_variable = tl_fish_spx }
+						remove_variable = tl_fish_spx
+					}
+					if = {
+						limit = { has_variable = tl_fish_spn }
+						remove_variable = tl_fish_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_fabric_ga }
@@ -1123,32 +1195,40 @@ tl_scan_begin = {
 					remove_variable = tl_fabric_sa
 				}
 				if = {
-					limit = { has_variable = tl_fabric_bpi }
-					remove_variable = tl_fabric_bpi
-				}
-				if = {
-					limit = { has_variable = tl_fabric_bxi }
-					remove_variable = tl_fabric_bxi
-				}
-				if = {
-					limit = { has_variable = tl_fabric_bpe }
-					remove_variable = tl_fabric_bpe
-				}
-				if = {
-					limit = { has_variable = tl_fabric_bxe }
-					remove_variable = tl_fabric_bxe
-				}
-				if = {
-					limit = { has_variable = tl_fabric_spu }
-					remove_variable = tl_fabric_spu
-				}
-				if = {
-					limit = { has_variable = tl_fabric_spx }
-					remove_variable = tl_fabric_spx
-				}
-				if = {
-					limit = { has_variable = tl_fabric_spn }
-					remove_variable = tl_fabric_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:fabric }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:fabric } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_fabric_bpi }
+						remove_variable = tl_fabric_bpi
+					}
+					if = {
+						limit = { has_variable = tl_fabric_bxi }
+						remove_variable = tl_fabric_bxi
+					}
+					if = {
+						limit = { has_variable = tl_fabric_bpe }
+						remove_variable = tl_fabric_bpe
+					}
+					if = {
+						limit = { has_variable = tl_fabric_bxe }
+						remove_variable = tl_fabric_bxe
+					}
+					if = {
+						limit = { has_variable = tl_fabric_spu }
+						remove_variable = tl_fabric_spu
+					}
+					if = {
+						limit = { has_variable = tl_fabric_spx }
+						remove_variable = tl_fabric_spx
+					}
+					if = {
+						limit = { has_variable = tl_fabric_spn }
+						remove_variable = tl_fabric_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_wood_ga }
@@ -1163,32 +1243,40 @@ tl_scan_begin = {
 					remove_variable = tl_wood_sa
 				}
 				if = {
-					limit = { has_variable = tl_wood_bpi }
-					remove_variable = tl_wood_bpi
-				}
-				if = {
-					limit = { has_variable = tl_wood_bxi }
-					remove_variable = tl_wood_bxi
-				}
-				if = {
-					limit = { has_variable = tl_wood_bpe }
-					remove_variable = tl_wood_bpe
-				}
-				if = {
-					limit = { has_variable = tl_wood_bxe }
-					remove_variable = tl_wood_bxe
-				}
-				if = {
-					limit = { has_variable = tl_wood_spu }
-					remove_variable = tl_wood_spu
-				}
-				if = {
-					limit = { has_variable = tl_wood_spx }
-					remove_variable = tl_wood_spx
-				}
-				if = {
-					limit = { has_variable = tl_wood_spn }
-					remove_variable = tl_wood_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:wood }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:wood } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_wood_bpi }
+						remove_variable = tl_wood_bpi
+					}
+					if = {
+						limit = { has_variable = tl_wood_bxi }
+						remove_variable = tl_wood_bxi
+					}
+					if = {
+						limit = { has_variable = tl_wood_bpe }
+						remove_variable = tl_wood_bpe
+					}
+					if = {
+						limit = { has_variable = tl_wood_bxe }
+						remove_variable = tl_wood_bxe
+					}
+					if = {
+						limit = { has_variable = tl_wood_spu }
+						remove_variable = tl_wood_spu
+					}
+					if = {
+						limit = { has_variable = tl_wood_spx }
+						remove_variable = tl_wood_spx
+					}
+					if = {
+						limit = { has_variable = tl_wood_spn }
+						remove_variable = tl_wood_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_groceries_ga }
@@ -1203,32 +1291,40 @@ tl_scan_begin = {
 					remove_variable = tl_groceries_sa
 				}
 				if = {
-					limit = { has_variable = tl_groceries_bpi }
-					remove_variable = tl_groceries_bpi
-				}
-				if = {
-					limit = { has_variable = tl_groceries_bxi }
-					remove_variable = tl_groceries_bxi
-				}
-				if = {
-					limit = { has_variable = tl_groceries_bpe }
-					remove_variable = tl_groceries_bpe
-				}
-				if = {
-					limit = { has_variable = tl_groceries_bxe }
-					remove_variable = tl_groceries_bxe
-				}
-				if = {
-					limit = { has_variable = tl_groceries_spu }
-					remove_variable = tl_groceries_spu
-				}
-				if = {
-					limit = { has_variable = tl_groceries_spx }
-					remove_variable = tl_groceries_spx
-				}
-				if = {
-					limit = { has_variable = tl_groceries_spn }
-					remove_variable = tl_groceries_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:groceries }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:groceries } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_groceries_bpi }
+						remove_variable = tl_groceries_bpi
+					}
+					if = {
+						limit = { has_variable = tl_groceries_bxi }
+						remove_variable = tl_groceries_bxi
+					}
+					if = {
+						limit = { has_variable = tl_groceries_bpe }
+						remove_variable = tl_groceries_bpe
+					}
+					if = {
+						limit = { has_variable = tl_groceries_bxe }
+						remove_variable = tl_groceries_bxe
+					}
+					if = {
+						limit = { has_variable = tl_groceries_spu }
+						remove_variable = tl_groceries_spu
+					}
+					if = {
+						limit = { has_variable = tl_groceries_spx }
+						remove_variable = tl_groceries_spx
+					}
+					if = {
+						limit = { has_variable = tl_groceries_spn }
+						remove_variable = tl_groceries_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_clothes_ga }
@@ -1243,32 +1339,40 @@ tl_scan_begin = {
 					remove_variable = tl_clothes_sa
 				}
 				if = {
-					limit = { has_variable = tl_clothes_bpi }
-					remove_variable = tl_clothes_bpi
-				}
-				if = {
-					limit = { has_variable = tl_clothes_bxi }
-					remove_variable = tl_clothes_bxi
-				}
-				if = {
-					limit = { has_variable = tl_clothes_bpe }
-					remove_variable = tl_clothes_bpe
-				}
-				if = {
-					limit = { has_variable = tl_clothes_bxe }
-					remove_variable = tl_clothes_bxe
-				}
-				if = {
-					limit = { has_variable = tl_clothes_spu }
-					remove_variable = tl_clothes_spu
-				}
-				if = {
-					limit = { has_variable = tl_clothes_spx }
-					remove_variable = tl_clothes_spx
-				}
-				if = {
-					limit = { has_variable = tl_clothes_spn }
-					remove_variable = tl_clothes_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:clothes }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:clothes } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_clothes_bpi }
+						remove_variable = tl_clothes_bpi
+					}
+					if = {
+						limit = { has_variable = tl_clothes_bxi }
+						remove_variable = tl_clothes_bxi
+					}
+					if = {
+						limit = { has_variable = tl_clothes_bpe }
+						remove_variable = tl_clothes_bpe
+					}
+					if = {
+						limit = { has_variable = tl_clothes_bxe }
+						remove_variable = tl_clothes_bxe
+					}
+					if = {
+						limit = { has_variable = tl_clothes_spu }
+						remove_variable = tl_clothes_spu
+					}
+					if = {
+						limit = { has_variable = tl_clothes_spx }
+						remove_variable = tl_clothes_spx
+					}
+					if = {
+						limit = { has_variable = tl_clothes_spn }
+						remove_variable = tl_clothes_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_furniture_ga }
@@ -1283,32 +1387,40 @@ tl_scan_begin = {
 					remove_variable = tl_furniture_sa
 				}
 				if = {
-					limit = { has_variable = tl_furniture_bpi }
-					remove_variable = tl_furniture_bpi
-				}
-				if = {
-					limit = { has_variable = tl_furniture_bxi }
-					remove_variable = tl_furniture_bxi
-				}
-				if = {
-					limit = { has_variable = tl_furniture_bpe }
-					remove_variable = tl_furniture_bpe
-				}
-				if = {
-					limit = { has_variable = tl_furniture_bxe }
-					remove_variable = tl_furniture_bxe
-				}
-				if = {
-					limit = { has_variable = tl_furniture_spu }
-					remove_variable = tl_furniture_spu
-				}
-				if = {
-					limit = { has_variable = tl_furniture_spx }
-					remove_variable = tl_furniture_spx
-				}
-				if = {
-					limit = { has_variable = tl_furniture_spn }
-					remove_variable = tl_furniture_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:furniture }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:furniture } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_furniture_bpi }
+						remove_variable = tl_furniture_bpi
+					}
+					if = {
+						limit = { has_variable = tl_furniture_bxi }
+						remove_variable = tl_furniture_bxi
+					}
+					if = {
+						limit = { has_variable = tl_furniture_bpe }
+						remove_variable = tl_furniture_bpe
+					}
+					if = {
+						limit = { has_variable = tl_furniture_bxe }
+						remove_variable = tl_furniture_bxe
+					}
+					if = {
+						limit = { has_variable = tl_furniture_spu }
+						remove_variable = tl_furniture_spu
+					}
+					if = {
+						limit = { has_variable = tl_furniture_spx }
+						remove_variable = tl_furniture_spx
+					}
+					if = {
+						limit = { has_variable = tl_furniture_spn }
+						remove_variable = tl_furniture_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_paper_ga }
@@ -1323,32 +1435,40 @@ tl_scan_begin = {
 					remove_variable = tl_paper_sa
 				}
 				if = {
-					limit = { has_variable = tl_paper_bpi }
-					remove_variable = tl_paper_bpi
-				}
-				if = {
-					limit = { has_variable = tl_paper_bxi }
-					remove_variable = tl_paper_bxi
-				}
-				if = {
-					limit = { has_variable = tl_paper_bpe }
-					remove_variable = tl_paper_bpe
-				}
-				if = {
-					limit = { has_variable = tl_paper_bxe }
-					remove_variable = tl_paper_bxe
-				}
-				if = {
-					limit = { has_variable = tl_paper_spu }
-					remove_variable = tl_paper_spu
-				}
-				if = {
-					limit = { has_variable = tl_paper_spx }
-					remove_variable = tl_paper_spx
-				}
-				if = {
-					limit = { has_variable = tl_paper_spn }
-					remove_variable = tl_paper_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:paper }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:paper } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_paper_bpi }
+						remove_variable = tl_paper_bpi
+					}
+					if = {
+						limit = { has_variable = tl_paper_bxi }
+						remove_variable = tl_paper_bxi
+					}
+					if = {
+						limit = { has_variable = tl_paper_bpe }
+						remove_variable = tl_paper_bpe
+					}
+					if = {
+						limit = { has_variable = tl_paper_bxe }
+						remove_variable = tl_paper_bxe
+					}
+					if = {
+						limit = { has_variable = tl_paper_spu }
+						remove_variable = tl_paper_spu
+					}
+					if = {
+						limit = { has_variable = tl_paper_spx }
+						remove_variable = tl_paper_spx
+					}
+					if = {
+						limit = { has_variable = tl_paper_spn }
+						remove_variable = tl_paper_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_services_ga }
@@ -1363,32 +1483,40 @@ tl_scan_begin = {
 					remove_variable = tl_services_sa
 				}
 				if = {
-					limit = { has_variable = tl_services_bpi }
-					remove_variable = tl_services_bpi
-				}
-				if = {
-					limit = { has_variable = tl_services_bxi }
-					remove_variable = tl_services_bxi
-				}
-				if = {
-					limit = { has_variable = tl_services_bpe }
-					remove_variable = tl_services_bpe
-				}
-				if = {
-					limit = { has_variable = tl_services_bxe }
-					remove_variable = tl_services_bxe
-				}
-				if = {
-					limit = { has_variable = tl_services_spu }
-					remove_variable = tl_services_spu
-				}
-				if = {
-					limit = { has_variable = tl_services_spx }
-					remove_variable = tl_services_spx
-				}
-				if = {
-					limit = { has_variable = tl_services_spn }
-					remove_variable = tl_services_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:services }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:services } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_services_bpi }
+						remove_variable = tl_services_bpi
+					}
+					if = {
+						limit = { has_variable = tl_services_bxi }
+						remove_variable = tl_services_bxi
+					}
+					if = {
+						limit = { has_variable = tl_services_bpe }
+						remove_variable = tl_services_bpe
+					}
+					if = {
+						limit = { has_variable = tl_services_bxe }
+						remove_variable = tl_services_bxe
+					}
+					if = {
+						limit = { has_variable = tl_services_spu }
+						remove_variable = tl_services_spu
+					}
+					if = {
+						limit = { has_variable = tl_services_spx }
+						remove_variable = tl_services_spx
+					}
+					if = {
+						limit = { has_variable = tl_services_spn }
+						remove_variable = tl_services_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_transportation_ga }
@@ -1403,32 +1531,40 @@ tl_scan_begin = {
 					remove_variable = tl_transportation_sa
 				}
 				if = {
-					limit = { has_variable = tl_transportation_bpi }
-					remove_variable = tl_transportation_bpi
-				}
-				if = {
-					limit = { has_variable = tl_transportation_bxi }
-					remove_variable = tl_transportation_bxi
-				}
-				if = {
-					limit = { has_variable = tl_transportation_bpe }
-					remove_variable = tl_transportation_bpe
-				}
-				if = {
-					limit = { has_variable = tl_transportation_bxe }
-					remove_variable = tl_transportation_bxe
-				}
-				if = {
-					limit = { has_variable = tl_transportation_spu }
-					remove_variable = tl_transportation_spu
-				}
-				if = {
-					limit = { has_variable = tl_transportation_spx }
-					remove_variable = tl_transportation_spx
-				}
-				if = {
-					limit = { has_variable = tl_transportation_spn }
-					remove_variable = tl_transportation_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:transportation }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:transportation } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_transportation_bpi }
+						remove_variable = tl_transportation_bpi
+					}
+					if = {
+						limit = { has_variable = tl_transportation_bxi }
+						remove_variable = tl_transportation_bxi
+					}
+					if = {
+						limit = { has_variable = tl_transportation_bpe }
+						remove_variable = tl_transportation_bpe
+					}
+					if = {
+						limit = { has_variable = tl_transportation_bxe }
+						remove_variable = tl_transportation_bxe
+					}
+					if = {
+						limit = { has_variable = tl_transportation_spu }
+						remove_variable = tl_transportation_spu
+					}
+					if = {
+						limit = { has_variable = tl_transportation_spx }
+						remove_variable = tl_transportation_spx
+					}
+					if = {
+						limit = { has_variable = tl_transportation_spn }
+						remove_variable = tl_transportation_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_electricity_ga }
@@ -1443,32 +1579,40 @@ tl_scan_begin = {
 					remove_variable = tl_electricity_sa
 				}
 				if = {
-					limit = { has_variable = tl_electricity_bpi }
-					remove_variable = tl_electricity_bpi
-				}
-				if = {
-					limit = { has_variable = tl_electricity_bxi }
-					remove_variable = tl_electricity_bxi
-				}
-				if = {
-					limit = { has_variable = tl_electricity_bpe }
-					remove_variable = tl_electricity_bpe
-				}
-				if = {
-					limit = { has_variable = tl_electricity_bxe }
-					remove_variable = tl_electricity_bxe
-				}
-				if = {
-					limit = { has_variable = tl_electricity_spu }
-					remove_variable = tl_electricity_spu
-				}
-				if = {
-					limit = { has_variable = tl_electricity_spx }
-					remove_variable = tl_electricity_spx
-				}
-				if = {
-					limit = { has_variable = tl_electricity_spn }
-					remove_variable = tl_electricity_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:electricity }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:electricity } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_electricity_bpi }
+						remove_variable = tl_electricity_bpi
+					}
+					if = {
+						limit = { has_variable = tl_electricity_bxi }
+						remove_variable = tl_electricity_bxi
+					}
+					if = {
+						limit = { has_variable = tl_electricity_bpe }
+						remove_variable = tl_electricity_bpe
+					}
+					if = {
+						limit = { has_variable = tl_electricity_bxe }
+						remove_variable = tl_electricity_bxe
+					}
+					if = {
+						limit = { has_variable = tl_electricity_spu }
+						remove_variable = tl_electricity_spu
+					}
+					if = {
+						limit = { has_variable = tl_electricity_spx }
+						remove_variable = tl_electricity_spx
+					}
+					if = {
+						limit = { has_variable = tl_electricity_spn }
+						remove_variable = tl_electricity_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_merchant_marine_ga }
@@ -1483,32 +1627,40 @@ tl_scan_begin = {
 					remove_variable = tl_merchant_marine_sa
 				}
 				if = {
-					limit = { has_variable = tl_merchant_marine_bpi }
-					remove_variable = tl_merchant_marine_bpi
-				}
-				if = {
-					limit = { has_variable = tl_merchant_marine_bxi }
-					remove_variable = tl_merchant_marine_bxi
-				}
-				if = {
-					limit = { has_variable = tl_merchant_marine_bpe }
-					remove_variable = tl_merchant_marine_bpe
-				}
-				if = {
-					limit = { has_variable = tl_merchant_marine_bxe }
-					remove_variable = tl_merchant_marine_bxe
-				}
-				if = {
-					limit = { has_variable = tl_merchant_marine_spu }
-					remove_variable = tl_merchant_marine_spu
-				}
-				if = {
-					limit = { has_variable = tl_merchant_marine_spx }
-					remove_variable = tl_merchant_marine_spx
-				}
-				if = {
-					limit = { has_variable = tl_merchant_marine_spn }
-					remove_variable = tl_merchant_marine_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:merchant_marine }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:merchant_marine } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_bpi }
+						remove_variable = tl_merchant_marine_bpi
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_bxi }
+						remove_variable = tl_merchant_marine_bxi
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_bpe }
+						remove_variable = tl_merchant_marine_bpe
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_bxe }
+						remove_variable = tl_merchant_marine_bxe
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_spu }
+						remove_variable = tl_merchant_marine_spu
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_spx }
+						remove_variable = tl_merchant_marine_spx
+					}
+					if = {
+						limit = { has_variable = tl_merchant_marine_spn }
+						remove_variable = tl_merchant_marine_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_clippers_ga }
@@ -1523,32 +1675,40 @@ tl_scan_begin = {
 					remove_variable = tl_clippers_sa
 				}
 				if = {
-					limit = { has_variable = tl_clippers_bpi }
-					remove_variable = tl_clippers_bpi
-				}
-				if = {
-					limit = { has_variable = tl_clippers_bxi }
-					remove_variable = tl_clippers_bxi
-				}
-				if = {
-					limit = { has_variable = tl_clippers_bpe }
-					remove_variable = tl_clippers_bpe
-				}
-				if = {
-					limit = { has_variable = tl_clippers_bxe }
-					remove_variable = tl_clippers_bxe
-				}
-				if = {
-					limit = { has_variable = tl_clippers_spu }
-					remove_variable = tl_clippers_spu
-				}
-				if = {
-					limit = { has_variable = tl_clippers_spx }
-					remove_variable = tl_clippers_spx
-				}
-				if = {
-					limit = { has_variable = tl_clippers_spn }
-					remove_variable = tl_clippers_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:clippers }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:clippers } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_clippers_bpi }
+						remove_variable = tl_clippers_bpi
+					}
+					if = {
+						limit = { has_variable = tl_clippers_bxi }
+						remove_variable = tl_clippers_bxi
+					}
+					if = {
+						limit = { has_variable = tl_clippers_bpe }
+						remove_variable = tl_clippers_bpe
+					}
+					if = {
+						limit = { has_variable = tl_clippers_bxe }
+						remove_variable = tl_clippers_bxe
+					}
+					if = {
+						limit = { has_variable = tl_clippers_spu }
+						remove_variable = tl_clippers_spu
+					}
+					if = {
+						limit = { has_variable = tl_clippers_spx }
+						remove_variable = tl_clippers_spx
+					}
+					if = {
+						limit = { has_variable = tl_clippers_spn }
+						remove_variable = tl_clippers_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_steamers_ga }
@@ -1563,32 +1723,40 @@ tl_scan_begin = {
 					remove_variable = tl_steamers_sa
 				}
 				if = {
-					limit = { has_variable = tl_steamers_bpi }
-					remove_variable = tl_steamers_bpi
-				}
-				if = {
-					limit = { has_variable = tl_steamers_bxi }
-					remove_variable = tl_steamers_bxi
-				}
-				if = {
-					limit = { has_variable = tl_steamers_bpe }
-					remove_variable = tl_steamers_bpe
-				}
-				if = {
-					limit = { has_variable = tl_steamers_bxe }
-					remove_variable = tl_steamers_bxe
-				}
-				if = {
-					limit = { has_variable = tl_steamers_spu }
-					remove_variable = tl_steamers_spu
-				}
-				if = {
-					limit = { has_variable = tl_steamers_spx }
-					remove_variable = tl_steamers_spx
-				}
-				if = {
-					limit = { has_variable = tl_steamers_spn }
-					remove_variable = tl_steamers_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:steamers }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:steamers } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_steamers_bpi }
+						remove_variable = tl_steamers_bpi
+					}
+					if = {
+						limit = { has_variable = tl_steamers_bxi }
+						remove_variable = tl_steamers_bxi
+					}
+					if = {
+						limit = { has_variable = tl_steamers_bpe }
+						remove_variable = tl_steamers_bpe
+					}
+					if = {
+						limit = { has_variable = tl_steamers_bxe }
+						remove_variable = tl_steamers_bxe
+					}
+					if = {
+						limit = { has_variable = tl_steamers_spu }
+						remove_variable = tl_steamers_spu
+					}
+					if = {
+						limit = { has_variable = tl_steamers_spx }
+						remove_variable = tl_steamers_spx
+					}
+					if = {
+						limit = { has_variable = tl_steamers_spn }
+						remove_variable = tl_steamers_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_silk_ga }
@@ -1603,32 +1771,40 @@ tl_scan_begin = {
 					remove_variable = tl_silk_sa
 				}
 				if = {
-					limit = { has_variable = tl_silk_bpi }
-					remove_variable = tl_silk_bpi
-				}
-				if = {
-					limit = { has_variable = tl_silk_bxi }
-					remove_variable = tl_silk_bxi
-				}
-				if = {
-					limit = { has_variable = tl_silk_bpe }
-					remove_variable = tl_silk_bpe
-				}
-				if = {
-					limit = { has_variable = tl_silk_bxe }
-					remove_variable = tl_silk_bxe
-				}
-				if = {
-					limit = { has_variable = tl_silk_spu }
-					remove_variable = tl_silk_spu
-				}
-				if = {
-					limit = { has_variable = tl_silk_spx }
-					remove_variable = tl_silk_spx
-				}
-				if = {
-					limit = { has_variable = tl_silk_spn }
-					remove_variable = tl_silk_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:silk }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:silk } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_silk_bpi }
+						remove_variable = tl_silk_bpi
+					}
+					if = {
+						limit = { has_variable = tl_silk_bxi }
+						remove_variable = tl_silk_bxi
+					}
+					if = {
+						limit = { has_variable = tl_silk_bpe }
+						remove_variable = tl_silk_bpe
+					}
+					if = {
+						limit = { has_variable = tl_silk_bxe }
+						remove_variable = tl_silk_bxe
+					}
+					if = {
+						limit = { has_variable = tl_silk_spu }
+						remove_variable = tl_silk_spu
+					}
+					if = {
+						limit = { has_variable = tl_silk_spx }
+						remove_variable = tl_silk_spx
+					}
+					if = {
+						limit = { has_variable = tl_silk_spn }
+						remove_variable = tl_silk_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_dye_ga }
@@ -1643,32 +1819,40 @@ tl_scan_begin = {
 					remove_variable = tl_dye_sa
 				}
 				if = {
-					limit = { has_variable = tl_dye_bpi }
-					remove_variable = tl_dye_bpi
-				}
-				if = {
-					limit = { has_variable = tl_dye_bxi }
-					remove_variable = tl_dye_bxi
-				}
-				if = {
-					limit = { has_variable = tl_dye_bpe }
-					remove_variable = tl_dye_bpe
-				}
-				if = {
-					limit = { has_variable = tl_dye_bxe }
-					remove_variable = tl_dye_bxe
-				}
-				if = {
-					limit = { has_variable = tl_dye_spu }
-					remove_variable = tl_dye_spu
-				}
-				if = {
-					limit = { has_variable = tl_dye_spx }
-					remove_variable = tl_dye_spx
-				}
-				if = {
-					limit = { has_variable = tl_dye_spn }
-					remove_variable = tl_dye_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:dye }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:dye } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_dye_bpi }
+						remove_variable = tl_dye_bpi
+					}
+					if = {
+						limit = { has_variable = tl_dye_bxi }
+						remove_variable = tl_dye_bxi
+					}
+					if = {
+						limit = { has_variable = tl_dye_bpe }
+						remove_variable = tl_dye_bpe
+					}
+					if = {
+						limit = { has_variable = tl_dye_bxe }
+						remove_variable = tl_dye_bxe
+					}
+					if = {
+						limit = { has_variable = tl_dye_spu }
+						remove_variable = tl_dye_spu
+					}
+					if = {
+						limit = { has_variable = tl_dye_spx }
+						remove_variable = tl_dye_spx
+					}
+					if = {
+						limit = { has_variable = tl_dye_spn }
+						remove_variable = tl_dye_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_sulfur_ga }
@@ -1683,32 +1867,40 @@ tl_scan_begin = {
 					remove_variable = tl_sulfur_sa
 				}
 				if = {
-					limit = { has_variable = tl_sulfur_bpi }
-					remove_variable = tl_sulfur_bpi
-				}
-				if = {
-					limit = { has_variable = tl_sulfur_bxi }
-					remove_variable = tl_sulfur_bxi
-				}
-				if = {
-					limit = { has_variable = tl_sulfur_bpe }
-					remove_variable = tl_sulfur_bpe
-				}
-				if = {
-					limit = { has_variable = tl_sulfur_bxe }
-					remove_variable = tl_sulfur_bxe
-				}
-				if = {
-					limit = { has_variable = tl_sulfur_spu }
-					remove_variable = tl_sulfur_spu
-				}
-				if = {
-					limit = { has_variable = tl_sulfur_spx }
-					remove_variable = tl_sulfur_spx
-				}
-				if = {
-					limit = { has_variable = tl_sulfur_spn }
-					remove_variable = tl_sulfur_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:sulfur }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:sulfur } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_bpi }
+						remove_variable = tl_sulfur_bpi
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_bxi }
+						remove_variable = tl_sulfur_bxi
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_bpe }
+						remove_variable = tl_sulfur_bpe
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_bxe }
+						remove_variable = tl_sulfur_bxe
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_spu }
+						remove_variable = tl_sulfur_spu
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_spx }
+						remove_variable = tl_sulfur_spx
+					}
+					if = {
+						limit = { has_variable = tl_sulfur_spn }
+						remove_variable = tl_sulfur_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_coal_ga }
@@ -1723,32 +1915,40 @@ tl_scan_begin = {
 					remove_variable = tl_coal_sa
 				}
 				if = {
-					limit = { has_variable = tl_coal_bpi }
-					remove_variable = tl_coal_bpi
-				}
-				if = {
-					limit = { has_variable = tl_coal_bxi }
-					remove_variable = tl_coal_bxi
-				}
-				if = {
-					limit = { has_variable = tl_coal_bpe }
-					remove_variable = tl_coal_bpe
-				}
-				if = {
-					limit = { has_variable = tl_coal_bxe }
-					remove_variable = tl_coal_bxe
-				}
-				if = {
-					limit = { has_variable = tl_coal_spu }
-					remove_variable = tl_coal_spu
-				}
-				if = {
-					limit = { has_variable = tl_coal_spx }
-					remove_variable = tl_coal_spx
-				}
-				if = {
-					limit = { has_variable = tl_coal_spn }
-					remove_variable = tl_coal_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:coal }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:coal } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_coal_bpi }
+						remove_variable = tl_coal_bpi
+					}
+					if = {
+						limit = { has_variable = tl_coal_bxi }
+						remove_variable = tl_coal_bxi
+					}
+					if = {
+						limit = { has_variable = tl_coal_bpe }
+						remove_variable = tl_coal_bpe
+					}
+					if = {
+						limit = { has_variable = tl_coal_bxe }
+						remove_variable = tl_coal_bxe
+					}
+					if = {
+						limit = { has_variable = tl_coal_spu }
+						remove_variable = tl_coal_spu
+					}
+					if = {
+						limit = { has_variable = tl_coal_spx }
+						remove_variable = tl_coal_spx
+					}
+					if = {
+						limit = { has_variable = tl_coal_spn }
+						remove_variable = tl_coal_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_iron_ga }
@@ -1763,32 +1963,40 @@ tl_scan_begin = {
 					remove_variable = tl_iron_sa
 				}
 				if = {
-					limit = { has_variable = tl_iron_bpi }
-					remove_variable = tl_iron_bpi
-				}
-				if = {
-					limit = { has_variable = tl_iron_bxi }
-					remove_variable = tl_iron_bxi
-				}
-				if = {
-					limit = { has_variable = tl_iron_bpe }
-					remove_variable = tl_iron_bpe
-				}
-				if = {
-					limit = { has_variable = tl_iron_bxe }
-					remove_variable = tl_iron_bxe
-				}
-				if = {
-					limit = { has_variable = tl_iron_spu }
-					remove_variable = tl_iron_spu
-				}
-				if = {
-					limit = { has_variable = tl_iron_spx }
-					remove_variable = tl_iron_spx
-				}
-				if = {
-					limit = { has_variable = tl_iron_spn }
-					remove_variable = tl_iron_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:iron }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:iron } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_iron_bpi }
+						remove_variable = tl_iron_bpi
+					}
+					if = {
+						limit = { has_variable = tl_iron_bxi }
+						remove_variable = tl_iron_bxi
+					}
+					if = {
+						limit = { has_variable = tl_iron_bpe }
+						remove_variable = tl_iron_bpe
+					}
+					if = {
+						limit = { has_variable = tl_iron_bxe }
+						remove_variable = tl_iron_bxe
+					}
+					if = {
+						limit = { has_variable = tl_iron_spu }
+						remove_variable = tl_iron_spu
+					}
+					if = {
+						limit = { has_variable = tl_iron_spx }
+						remove_variable = tl_iron_spx
+					}
+					if = {
+						limit = { has_variable = tl_iron_spn }
+						remove_variable = tl_iron_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_lead_ga }
@@ -1803,32 +2011,40 @@ tl_scan_begin = {
 					remove_variable = tl_lead_sa
 				}
 				if = {
-					limit = { has_variable = tl_lead_bpi }
-					remove_variable = tl_lead_bpi
-				}
-				if = {
-					limit = { has_variable = tl_lead_bxi }
-					remove_variable = tl_lead_bxi
-				}
-				if = {
-					limit = { has_variable = tl_lead_bpe }
-					remove_variable = tl_lead_bpe
-				}
-				if = {
-					limit = { has_variable = tl_lead_bxe }
-					remove_variable = tl_lead_bxe
-				}
-				if = {
-					limit = { has_variable = tl_lead_spu }
-					remove_variable = tl_lead_spu
-				}
-				if = {
-					limit = { has_variable = tl_lead_spx }
-					remove_variable = tl_lead_spx
-				}
-				if = {
-					limit = { has_variable = tl_lead_spn }
-					remove_variable = tl_lead_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:lead }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:lead } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_lead_bpi }
+						remove_variable = tl_lead_bpi
+					}
+					if = {
+						limit = { has_variable = tl_lead_bxi }
+						remove_variable = tl_lead_bxi
+					}
+					if = {
+						limit = { has_variable = tl_lead_bpe }
+						remove_variable = tl_lead_bpe
+					}
+					if = {
+						limit = { has_variable = tl_lead_bxe }
+						remove_variable = tl_lead_bxe
+					}
+					if = {
+						limit = { has_variable = tl_lead_spu }
+						remove_variable = tl_lead_spu
+					}
+					if = {
+						limit = { has_variable = tl_lead_spx }
+						remove_variable = tl_lead_spx
+					}
+					if = {
+						limit = { has_variable = tl_lead_spn }
+						remove_variable = tl_lead_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_copper_ga }
@@ -1843,32 +2059,40 @@ tl_scan_begin = {
 					remove_variable = tl_copper_sa
 				}
 				if = {
-					limit = { has_variable = tl_copper_bpi }
-					remove_variable = tl_copper_bpi
-				}
-				if = {
-					limit = { has_variable = tl_copper_bxi }
-					remove_variable = tl_copper_bxi
-				}
-				if = {
-					limit = { has_variable = tl_copper_bpe }
-					remove_variable = tl_copper_bpe
-				}
-				if = {
-					limit = { has_variable = tl_copper_bxe }
-					remove_variable = tl_copper_bxe
-				}
-				if = {
-					limit = { has_variable = tl_copper_spu }
-					remove_variable = tl_copper_spu
-				}
-				if = {
-					limit = { has_variable = tl_copper_spx }
-					remove_variable = tl_copper_spx
-				}
-				if = {
-					limit = { has_variable = tl_copper_spn }
-					remove_variable = tl_copper_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:copper }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:copper } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_copper_bpi }
+						remove_variable = tl_copper_bpi
+					}
+					if = {
+						limit = { has_variable = tl_copper_bxi }
+						remove_variable = tl_copper_bxi
+					}
+					if = {
+						limit = { has_variable = tl_copper_bpe }
+						remove_variable = tl_copper_bpe
+					}
+					if = {
+						limit = { has_variable = tl_copper_bxe }
+						remove_variable = tl_copper_bxe
+					}
+					if = {
+						limit = { has_variable = tl_copper_spu }
+						remove_variable = tl_copper_spu
+					}
+					if = {
+						limit = { has_variable = tl_copper_spx }
+						remove_variable = tl_copper_spx
+					}
+					if = {
+						limit = { has_variable = tl_copper_spn }
+						remove_variable = tl_copper_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_hardwood_ga }
@@ -1883,32 +2107,40 @@ tl_scan_begin = {
 					remove_variable = tl_hardwood_sa
 				}
 				if = {
-					limit = { has_variable = tl_hardwood_bpi }
-					remove_variable = tl_hardwood_bpi
-				}
-				if = {
-					limit = { has_variable = tl_hardwood_bxi }
-					remove_variable = tl_hardwood_bxi
-				}
-				if = {
-					limit = { has_variable = tl_hardwood_bpe }
-					remove_variable = tl_hardwood_bpe
-				}
-				if = {
-					limit = { has_variable = tl_hardwood_bxe }
-					remove_variable = tl_hardwood_bxe
-				}
-				if = {
-					limit = { has_variable = tl_hardwood_spu }
-					remove_variable = tl_hardwood_spu
-				}
-				if = {
-					limit = { has_variable = tl_hardwood_spx }
-					remove_variable = tl_hardwood_spx
-				}
-				if = {
-					limit = { has_variable = tl_hardwood_spn }
-					remove_variable = tl_hardwood_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:hardwood }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:hardwood } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_bpi }
+						remove_variable = tl_hardwood_bpi
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_bxi }
+						remove_variable = tl_hardwood_bxi
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_bpe }
+						remove_variable = tl_hardwood_bpe
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_bxe }
+						remove_variable = tl_hardwood_bxe
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_spu }
+						remove_variable = tl_hardwood_spu
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_spx }
+						remove_variable = tl_hardwood_spx
+					}
+					if = {
+						limit = { has_variable = tl_hardwood_spn }
+						remove_variable = tl_hardwood_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_rubber_ga }
@@ -1923,32 +2155,40 @@ tl_scan_begin = {
 					remove_variable = tl_rubber_sa
 				}
 				if = {
-					limit = { has_variable = tl_rubber_bpi }
-					remove_variable = tl_rubber_bpi
-				}
-				if = {
-					limit = { has_variable = tl_rubber_bxi }
-					remove_variable = tl_rubber_bxi
-				}
-				if = {
-					limit = { has_variable = tl_rubber_bpe }
-					remove_variable = tl_rubber_bpe
-				}
-				if = {
-					limit = { has_variable = tl_rubber_bxe }
-					remove_variable = tl_rubber_bxe
-				}
-				if = {
-					limit = { has_variable = tl_rubber_spu }
-					remove_variable = tl_rubber_spu
-				}
-				if = {
-					limit = { has_variable = tl_rubber_spx }
-					remove_variable = tl_rubber_spx
-				}
-				if = {
-					limit = { has_variable = tl_rubber_spn }
-					remove_variable = tl_rubber_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:rubber }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:rubber } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_rubber_bpi }
+						remove_variable = tl_rubber_bpi
+					}
+					if = {
+						limit = { has_variable = tl_rubber_bxi }
+						remove_variable = tl_rubber_bxi
+					}
+					if = {
+						limit = { has_variable = tl_rubber_bpe }
+						remove_variable = tl_rubber_bpe
+					}
+					if = {
+						limit = { has_variable = tl_rubber_bxe }
+						remove_variable = tl_rubber_bxe
+					}
+					if = {
+						limit = { has_variable = tl_rubber_spu }
+						remove_variable = tl_rubber_spu
+					}
+					if = {
+						limit = { has_variable = tl_rubber_spx }
+						remove_variable = tl_rubber_spx
+					}
+					if = {
+						limit = { has_variable = tl_rubber_spn }
+						remove_variable = tl_rubber_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_oil_ga }
@@ -1963,32 +2203,40 @@ tl_scan_begin = {
 					remove_variable = tl_oil_sa
 				}
 				if = {
-					limit = { has_variable = tl_oil_bpi }
-					remove_variable = tl_oil_bpi
-				}
-				if = {
-					limit = { has_variable = tl_oil_bxi }
-					remove_variable = tl_oil_bxi
-				}
-				if = {
-					limit = { has_variable = tl_oil_bpe }
-					remove_variable = tl_oil_bpe
-				}
-				if = {
-					limit = { has_variable = tl_oil_bxe }
-					remove_variable = tl_oil_bxe
-				}
-				if = {
-					limit = { has_variable = tl_oil_spu }
-					remove_variable = tl_oil_spu
-				}
-				if = {
-					limit = { has_variable = tl_oil_spx }
-					remove_variable = tl_oil_spx
-				}
-				if = {
-					limit = { has_variable = tl_oil_spn }
-					remove_variable = tl_oil_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:oil }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:oil } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_oil_bpi }
+						remove_variable = tl_oil_bpi
+					}
+					if = {
+						limit = { has_variable = tl_oil_bxi }
+						remove_variable = tl_oil_bxi
+					}
+					if = {
+						limit = { has_variable = tl_oil_bpe }
+						remove_variable = tl_oil_bpe
+					}
+					if = {
+						limit = { has_variable = tl_oil_bxe }
+						remove_variable = tl_oil_bxe
+					}
+					if = {
+						limit = { has_variable = tl_oil_spu }
+						remove_variable = tl_oil_spu
+					}
+					if = {
+						limit = { has_variable = tl_oil_spx }
+						remove_variable = tl_oil_spx
+					}
+					if = {
+						limit = { has_variable = tl_oil_spn }
+						remove_variable = tl_oil_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_engines_ga }
@@ -2003,32 +2251,40 @@ tl_scan_begin = {
 					remove_variable = tl_engines_sa
 				}
 				if = {
-					limit = { has_variable = tl_engines_bpi }
-					remove_variable = tl_engines_bpi
-				}
-				if = {
-					limit = { has_variable = tl_engines_bxi }
-					remove_variable = tl_engines_bxi
-				}
-				if = {
-					limit = { has_variable = tl_engines_bpe }
-					remove_variable = tl_engines_bpe
-				}
-				if = {
-					limit = { has_variable = tl_engines_bxe }
-					remove_variable = tl_engines_bxe
-				}
-				if = {
-					limit = { has_variable = tl_engines_spu }
-					remove_variable = tl_engines_spu
-				}
-				if = {
-					limit = { has_variable = tl_engines_spx }
-					remove_variable = tl_engines_spx
-				}
-				if = {
-					limit = { has_variable = tl_engines_spn }
-					remove_variable = tl_engines_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:engines }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:engines } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_engines_bpi }
+						remove_variable = tl_engines_bpi
+					}
+					if = {
+						limit = { has_variable = tl_engines_bxi }
+						remove_variable = tl_engines_bxi
+					}
+					if = {
+						limit = { has_variable = tl_engines_bpe }
+						remove_variable = tl_engines_bpe
+					}
+					if = {
+						limit = { has_variable = tl_engines_bxe }
+						remove_variable = tl_engines_bxe
+					}
+					if = {
+						limit = { has_variable = tl_engines_spu }
+						remove_variable = tl_engines_spu
+					}
+					if = {
+						limit = { has_variable = tl_engines_spx }
+						remove_variable = tl_engines_spx
+					}
+					if = {
+						limit = { has_variable = tl_engines_spn }
+						remove_variable = tl_engines_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_steel_ga }
@@ -2043,32 +2299,40 @@ tl_scan_begin = {
 					remove_variable = tl_steel_sa
 				}
 				if = {
-					limit = { has_variable = tl_steel_bpi }
-					remove_variable = tl_steel_bpi
-				}
-				if = {
-					limit = { has_variable = tl_steel_bxi }
-					remove_variable = tl_steel_bxi
-				}
-				if = {
-					limit = { has_variable = tl_steel_bpe }
-					remove_variable = tl_steel_bpe
-				}
-				if = {
-					limit = { has_variable = tl_steel_bxe }
-					remove_variable = tl_steel_bxe
-				}
-				if = {
-					limit = { has_variable = tl_steel_spu }
-					remove_variable = tl_steel_spu
-				}
-				if = {
-					limit = { has_variable = tl_steel_spx }
-					remove_variable = tl_steel_spx
-				}
-				if = {
-					limit = { has_variable = tl_steel_spn }
-					remove_variable = tl_steel_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:steel }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:steel } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_steel_bpi }
+						remove_variable = tl_steel_bpi
+					}
+					if = {
+						limit = { has_variable = tl_steel_bxi }
+						remove_variable = tl_steel_bxi
+					}
+					if = {
+						limit = { has_variable = tl_steel_bpe }
+						remove_variable = tl_steel_bpe
+					}
+					if = {
+						limit = { has_variable = tl_steel_bxe }
+						remove_variable = tl_steel_bxe
+					}
+					if = {
+						limit = { has_variable = tl_steel_spu }
+						remove_variable = tl_steel_spu
+					}
+					if = {
+						limit = { has_variable = tl_steel_spx }
+						remove_variable = tl_steel_spx
+					}
+					if = {
+						limit = { has_variable = tl_steel_spn }
+						remove_variable = tl_steel_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_glass_ga }
@@ -2083,32 +2347,40 @@ tl_scan_begin = {
 					remove_variable = tl_glass_sa
 				}
 				if = {
-					limit = { has_variable = tl_glass_bpi }
-					remove_variable = tl_glass_bpi
-				}
-				if = {
-					limit = { has_variable = tl_glass_bxi }
-					remove_variable = tl_glass_bxi
-				}
-				if = {
-					limit = { has_variable = tl_glass_bpe }
-					remove_variable = tl_glass_bpe
-				}
-				if = {
-					limit = { has_variable = tl_glass_bxe }
-					remove_variable = tl_glass_bxe
-				}
-				if = {
-					limit = { has_variable = tl_glass_spu }
-					remove_variable = tl_glass_spu
-				}
-				if = {
-					limit = { has_variable = tl_glass_spx }
-					remove_variable = tl_glass_spx
-				}
-				if = {
-					limit = { has_variable = tl_glass_spn }
-					remove_variable = tl_glass_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:glass }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:glass } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_glass_bpi }
+						remove_variable = tl_glass_bpi
+					}
+					if = {
+						limit = { has_variable = tl_glass_bxi }
+						remove_variable = tl_glass_bxi
+					}
+					if = {
+						limit = { has_variable = tl_glass_bpe }
+						remove_variable = tl_glass_bpe
+					}
+					if = {
+						limit = { has_variable = tl_glass_bxe }
+						remove_variable = tl_glass_bxe
+					}
+					if = {
+						limit = { has_variable = tl_glass_spu }
+						remove_variable = tl_glass_spu
+					}
+					if = {
+						limit = { has_variable = tl_glass_spx }
+						remove_variable = tl_glass_spx
+					}
+					if = {
+						limit = { has_variable = tl_glass_spn }
+						remove_variable = tl_glass_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_fertilizer_ga }
@@ -2123,32 +2395,40 @@ tl_scan_begin = {
 					remove_variable = tl_fertilizer_sa
 				}
 				if = {
-					limit = { has_variable = tl_fertilizer_bpi }
-					remove_variable = tl_fertilizer_bpi
-				}
-				if = {
-					limit = { has_variable = tl_fertilizer_bxi }
-					remove_variable = tl_fertilizer_bxi
-				}
-				if = {
-					limit = { has_variable = tl_fertilizer_bpe }
-					remove_variable = tl_fertilizer_bpe
-				}
-				if = {
-					limit = { has_variable = tl_fertilizer_bxe }
-					remove_variable = tl_fertilizer_bxe
-				}
-				if = {
-					limit = { has_variable = tl_fertilizer_spu }
-					remove_variable = tl_fertilizer_spu
-				}
-				if = {
-					limit = { has_variable = tl_fertilizer_spx }
-					remove_variable = tl_fertilizer_spx
-				}
-				if = {
-					limit = { has_variable = tl_fertilizer_spn }
-					remove_variable = tl_fertilizer_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:fertilizer }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:fertilizer } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_bpi }
+						remove_variable = tl_fertilizer_bpi
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_bxi }
+						remove_variable = tl_fertilizer_bxi
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_bpe }
+						remove_variable = tl_fertilizer_bpe
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_bxe }
+						remove_variable = tl_fertilizer_bxe
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_spu }
+						remove_variable = tl_fertilizer_spu
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_spx }
+						remove_variable = tl_fertilizer_spx
+					}
+					if = {
+						limit = { has_variable = tl_fertilizer_spn }
+						remove_variable = tl_fertilizer_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_tools_ga }
@@ -2163,32 +2443,40 @@ tl_scan_begin = {
 					remove_variable = tl_tools_sa
 				}
 				if = {
-					limit = { has_variable = tl_tools_bpi }
-					remove_variable = tl_tools_bpi
-				}
-				if = {
-					limit = { has_variable = tl_tools_bxi }
-					remove_variable = tl_tools_bxi
-				}
-				if = {
-					limit = { has_variable = tl_tools_bpe }
-					remove_variable = tl_tools_bpe
-				}
-				if = {
-					limit = { has_variable = tl_tools_bxe }
-					remove_variable = tl_tools_bxe
-				}
-				if = {
-					limit = { has_variable = tl_tools_spu }
-					remove_variable = tl_tools_spu
-				}
-				if = {
-					limit = { has_variable = tl_tools_spx }
-					remove_variable = tl_tools_spx
-				}
-				if = {
-					limit = { has_variable = tl_tools_spn }
-					remove_variable = tl_tools_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:tools }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:tools } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_tools_bpi }
+						remove_variable = tl_tools_bpi
+					}
+					if = {
+						limit = { has_variable = tl_tools_bxi }
+						remove_variable = tl_tools_bxi
+					}
+					if = {
+						limit = { has_variable = tl_tools_bpe }
+						remove_variable = tl_tools_bpe
+					}
+					if = {
+						limit = { has_variable = tl_tools_bxe }
+						remove_variable = tl_tools_bxe
+					}
+					if = {
+						limit = { has_variable = tl_tools_spu }
+						remove_variable = tl_tools_spu
+					}
+					if = {
+						limit = { has_variable = tl_tools_spx }
+						remove_variable = tl_tools_spx
+					}
+					if = {
+						limit = { has_variable = tl_tools_spn }
+						remove_variable = tl_tools_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_explosives_ga }
@@ -2203,32 +2491,40 @@ tl_scan_begin = {
 					remove_variable = tl_explosives_sa
 				}
 				if = {
-					limit = { has_variable = tl_explosives_bpi }
-					remove_variable = tl_explosives_bpi
-				}
-				if = {
-					limit = { has_variable = tl_explosives_bxi }
-					remove_variable = tl_explosives_bxi
-				}
-				if = {
-					limit = { has_variable = tl_explosives_bpe }
-					remove_variable = tl_explosives_bpe
-				}
-				if = {
-					limit = { has_variable = tl_explosives_bxe }
-					remove_variable = tl_explosives_bxe
-				}
-				if = {
-					limit = { has_variable = tl_explosives_spu }
-					remove_variable = tl_explosives_spu
-				}
-				if = {
-					limit = { has_variable = tl_explosives_spx }
-					remove_variable = tl_explosives_spx
-				}
-				if = {
-					limit = { has_variable = tl_explosives_spn }
-					remove_variable = tl_explosives_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:explosives }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:explosives } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_explosives_bpi }
+						remove_variable = tl_explosives_bpi
+					}
+					if = {
+						limit = { has_variable = tl_explosives_bxi }
+						remove_variable = tl_explosives_bxi
+					}
+					if = {
+						limit = { has_variable = tl_explosives_bpe }
+						remove_variable = tl_explosives_bpe
+					}
+					if = {
+						limit = { has_variable = tl_explosives_bxe }
+						remove_variable = tl_explosives_bxe
+					}
+					if = {
+						limit = { has_variable = tl_explosives_spu }
+						remove_variable = tl_explosives_spu
+					}
+					if = {
+						limit = { has_variable = tl_explosives_spx }
+						remove_variable = tl_explosives_spx
+					}
+					if = {
+						limit = { has_variable = tl_explosives_spn }
+						remove_variable = tl_explosives_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_porcelain_ga }
@@ -2243,32 +2539,40 @@ tl_scan_begin = {
 					remove_variable = tl_porcelain_sa
 				}
 				if = {
-					limit = { has_variable = tl_porcelain_bpi }
-					remove_variable = tl_porcelain_bpi
-				}
-				if = {
-					limit = { has_variable = tl_porcelain_bxi }
-					remove_variable = tl_porcelain_bxi
-				}
-				if = {
-					limit = { has_variable = tl_porcelain_bpe }
-					remove_variable = tl_porcelain_bpe
-				}
-				if = {
-					limit = { has_variable = tl_porcelain_bxe }
-					remove_variable = tl_porcelain_bxe
-				}
-				if = {
-					limit = { has_variable = tl_porcelain_spu }
-					remove_variable = tl_porcelain_spu
-				}
-				if = {
-					limit = { has_variable = tl_porcelain_spx }
-					remove_variable = tl_porcelain_spx
-				}
-				if = {
-					limit = { has_variable = tl_porcelain_spn }
-					remove_variable = tl_porcelain_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:porcelain }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:porcelain } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_bpi }
+						remove_variable = tl_porcelain_bpi
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_bxi }
+						remove_variable = tl_porcelain_bxi
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_bpe }
+						remove_variable = tl_porcelain_bpe
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_bxe }
+						remove_variable = tl_porcelain_bxe
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_spu }
+						remove_variable = tl_porcelain_spu
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_spx }
+						remove_variable = tl_porcelain_spx
+					}
+					if = {
+						limit = { has_variable = tl_porcelain_spn }
+						remove_variable = tl_porcelain_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_meat_ga }
@@ -2283,32 +2587,40 @@ tl_scan_begin = {
 					remove_variable = tl_meat_sa
 				}
 				if = {
-					limit = { has_variable = tl_meat_bpi }
-					remove_variable = tl_meat_bpi
-				}
-				if = {
-					limit = { has_variable = tl_meat_bxi }
-					remove_variable = tl_meat_bxi
-				}
-				if = {
-					limit = { has_variable = tl_meat_bpe }
-					remove_variable = tl_meat_bpe
-				}
-				if = {
-					limit = { has_variable = tl_meat_bxe }
-					remove_variable = tl_meat_bxe
-				}
-				if = {
-					limit = { has_variable = tl_meat_spu }
-					remove_variable = tl_meat_spu
-				}
-				if = {
-					limit = { has_variable = tl_meat_spx }
-					remove_variable = tl_meat_spx
-				}
-				if = {
-					limit = { has_variable = tl_meat_spn }
-					remove_variable = tl_meat_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:meat }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:meat } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_meat_bpi }
+						remove_variable = tl_meat_bpi
+					}
+					if = {
+						limit = { has_variable = tl_meat_bxi }
+						remove_variable = tl_meat_bxi
+					}
+					if = {
+						limit = { has_variable = tl_meat_bpe }
+						remove_variable = tl_meat_bpe
+					}
+					if = {
+						limit = { has_variable = tl_meat_bxe }
+						remove_variable = tl_meat_bxe
+					}
+					if = {
+						limit = { has_variable = tl_meat_spu }
+						remove_variable = tl_meat_spu
+					}
+					if = {
+						limit = { has_variable = tl_meat_spx }
+						remove_variable = tl_meat_spx
+					}
+					if = {
+						limit = { has_variable = tl_meat_spn }
+						remove_variable = tl_meat_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_fruit_ga }
@@ -2323,32 +2635,40 @@ tl_scan_begin = {
 					remove_variable = tl_fruit_sa
 				}
 				if = {
-					limit = { has_variable = tl_fruit_bpi }
-					remove_variable = tl_fruit_bpi
-				}
-				if = {
-					limit = { has_variable = tl_fruit_bxi }
-					remove_variable = tl_fruit_bxi
-				}
-				if = {
-					limit = { has_variable = tl_fruit_bpe }
-					remove_variable = tl_fruit_bpe
-				}
-				if = {
-					limit = { has_variable = tl_fruit_bxe }
-					remove_variable = tl_fruit_bxe
-				}
-				if = {
-					limit = { has_variable = tl_fruit_spu }
-					remove_variable = tl_fruit_spu
-				}
-				if = {
-					limit = { has_variable = tl_fruit_spx }
-					remove_variable = tl_fruit_spx
-				}
-				if = {
-					limit = { has_variable = tl_fruit_spn }
-					remove_variable = tl_fruit_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:fruit }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:fruit } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_fruit_bpi }
+						remove_variable = tl_fruit_bpi
+					}
+					if = {
+						limit = { has_variable = tl_fruit_bxi }
+						remove_variable = tl_fruit_bxi
+					}
+					if = {
+						limit = { has_variable = tl_fruit_bpe }
+						remove_variable = tl_fruit_bpe
+					}
+					if = {
+						limit = { has_variable = tl_fruit_bxe }
+						remove_variable = tl_fruit_bxe
+					}
+					if = {
+						limit = { has_variable = tl_fruit_spu }
+						remove_variable = tl_fruit_spu
+					}
+					if = {
+						limit = { has_variable = tl_fruit_spx }
+						remove_variable = tl_fruit_spx
+					}
+					if = {
+						limit = { has_variable = tl_fruit_spn }
+						remove_variable = tl_fruit_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_liquor_ga }
@@ -2363,32 +2683,40 @@ tl_scan_begin = {
 					remove_variable = tl_liquor_sa
 				}
 				if = {
-					limit = { has_variable = tl_liquor_bpi }
-					remove_variable = tl_liquor_bpi
-				}
-				if = {
-					limit = { has_variable = tl_liquor_bxi }
-					remove_variable = tl_liquor_bxi
-				}
-				if = {
-					limit = { has_variable = tl_liquor_bpe }
-					remove_variable = tl_liquor_bpe
-				}
-				if = {
-					limit = { has_variable = tl_liquor_bxe }
-					remove_variable = tl_liquor_bxe
-				}
-				if = {
-					limit = { has_variable = tl_liquor_spu }
-					remove_variable = tl_liquor_spu
-				}
-				if = {
-					limit = { has_variable = tl_liquor_spx }
-					remove_variable = tl_liquor_spx
-				}
-				if = {
-					limit = { has_variable = tl_liquor_spn }
-					remove_variable = tl_liquor_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:liquor }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:liquor } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_liquor_bpi }
+						remove_variable = tl_liquor_bpi
+					}
+					if = {
+						limit = { has_variable = tl_liquor_bxi }
+						remove_variable = tl_liquor_bxi
+					}
+					if = {
+						limit = { has_variable = tl_liquor_bpe }
+						remove_variable = tl_liquor_bpe
+					}
+					if = {
+						limit = { has_variable = tl_liquor_bxe }
+						remove_variable = tl_liquor_bxe
+					}
+					if = {
+						limit = { has_variable = tl_liquor_spu }
+						remove_variable = tl_liquor_spu
+					}
+					if = {
+						limit = { has_variable = tl_liquor_spx }
+						remove_variable = tl_liquor_spx
+					}
+					if = {
+						limit = { has_variable = tl_liquor_spn }
+						remove_variable = tl_liquor_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_wine_ga }
@@ -2403,32 +2731,40 @@ tl_scan_begin = {
 					remove_variable = tl_wine_sa
 				}
 				if = {
-					limit = { has_variable = tl_wine_bpi }
-					remove_variable = tl_wine_bpi
-				}
-				if = {
-					limit = { has_variable = tl_wine_bxi }
-					remove_variable = tl_wine_bxi
-				}
-				if = {
-					limit = { has_variable = tl_wine_bpe }
-					remove_variable = tl_wine_bpe
-				}
-				if = {
-					limit = { has_variable = tl_wine_bxe }
-					remove_variable = tl_wine_bxe
-				}
-				if = {
-					limit = { has_variable = tl_wine_spu }
-					remove_variable = tl_wine_spu
-				}
-				if = {
-					limit = { has_variable = tl_wine_spx }
-					remove_variable = tl_wine_spx
-				}
-				if = {
-					limit = { has_variable = tl_wine_spn }
-					remove_variable = tl_wine_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:wine }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:wine } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_wine_bpi }
+						remove_variable = tl_wine_bpi
+					}
+					if = {
+						limit = { has_variable = tl_wine_bxi }
+						remove_variable = tl_wine_bxi
+					}
+					if = {
+						limit = { has_variable = tl_wine_bpe }
+						remove_variable = tl_wine_bpe
+					}
+					if = {
+						limit = { has_variable = tl_wine_bxe }
+						remove_variable = tl_wine_bxe
+					}
+					if = {
+						limit = { has_variable = tl_wine_spu }
+						remove_variable = tl_wine_spu
+					}
+					if = {
+						limit = { has_variable = tl_wine_spx }
+						remove_variable = tl_wine_spx
+					}
+					if = {
+						limit = { has_variable = tl_wine_spn }
+						remove_variable = tl_wine_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_tea_ga }
@@ -2443,32 +2779,40 @@ tl_scan_begin = {
 					remove_variable = tl_tea_sa
 				}
 				if = {
-					limit = { has_variable = tl_tea_bpi }
-					remove_variable = tl_tea_bpi
-				}
-				if = {
-					limit = { has_variable = tl_tea_bxi }
-					remove_variable = tl_tea_bxi
-				}
-				if = {
-					limit = { has_variable = tl_tea_bpe }
-					remove_variable = tl_tea_bpe
-				}
-				if = {
-					limit = { has_variable = tl_tea_bxe }
-					remove_variable = tl_tea_bxe
-				}
-				if = {
-					limit = { has_variable = tl_tea_spu }
-					remove_variable = tl_tea_spu
-				}
-				if = {
-					limit = { has_variable = tl_tea_spx }
-					remove_variable = tl_tea_spx
-				}
-				if = {
-					limit = { has_variable = tl_tea_spn }
-					remove_variable = tl_tea_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:tea }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:tea } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_tea_bpi }
+						remove_variable = tl_tea_bpi
+					}
+					if = {
+						limit = { has_variable = tl_tea_bxi }
+						remove_variable = tl_tea_bxi
+					}
+					if = {
+						limit = { has_variable = tl_tea_bpe }
+						remove_variable = tl_tea_bpe
+					}
+					if = {
+						limit = { has_variable = tl_tea_bxe }
+						remove_variable = tl_tea_bxe
+					}
+					if = {
+						limit = { has_variable = tl_tea_spu }
+						remove_variable = tl_tea_spu
+					}
+					if = {
+						limit = { has_variable = tl_tea_spx }
+						remove_variable = tl_tea_spx
+					}
+					if = {
+						limit = { has_variable = tl_tea_spn }
+						remove_variable = tl_tea_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_coffee_ga }
@@ -2483,32 +2827,40 @@ tl_scan_begin = {
 					remove_variable = tl_coffee_sa
 				}
 				if = {
-					limit = { has_variable = tl_coffee_bpi }
-					remove_variable = tl_coffee_bpi
-				}
-				if = {
-					limit = { has_variable = tl_coffee_bxi }
-					remove_variable = tl_coffee_bxi
-				}
-				if = {
-					limit = { has_variable = tl_coffee_bpe }
-					remove_variable = tl_coffee_bpe
-				}
-				if = {
-					limit = { has_variable = tl_coffee_bxe }
-					remove_variable = tl_coffee_bxe
-				}
-				if = {
-					limit = { has_variable = tl_coffee_spu }
-					remove_variable = tl_coffee_spu
-				}
-				if = {
-					limit = { has_variable = tl_coffee_spx }
-					remove_variable = tl_coffee_spx
-				}
-				if = {
-					limit = { has_variable = tl_coffee_spn }
-					remove_variable = tl_coffee_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:coffee }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:coffee } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_coffee_bpi }
+						remove_variable = tl_coffee_bpi
+					}
+					if = {
+						limit = { has_variable = tl_coffee_bxi }
+						remove_variable = tl_coffee_bxi
+					}
+					if = {
+						limit = { has_variable = tl_coffee_bpe }
+						remove_variable = tl_coffee_bpe
+					}
+					if = {
+						limit = { has_variable = tl_coffee_bxe }
+						remove_variable = tl_coffee_bxe
+					}
+					if = {
+						limit = { has_variable = tl_coffee_spu }
+						remove_variable = tl_coffee_spu
+					}
+					if = {
+						limit = { has_variable = tl_coffee_spx }
+						remove_variable = tl_coffee_spx
+					}
+					if = {
+						limit = { has_variable = tl_coffee_spn }
+						remove_variable = tl_coffee_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_sugar_ga }
@@ -2523,32 +2875,40 @@ tl_scan_begin = {
 					remove_variable = tl_sugar_sa
 				}
 				if = {
-					limit = { has_variable = tl_sugar_bpi }
-					remove_variable = tl_sugar_bpi
-				}
-				if = {
-					limit = { has_variable = tl_sugar_bxi }
-					remove_variable = tl_sugar_bxi
-				}
-				if = {
-					limit = { has_variable = tl_sugar_bpe }
-					remove_variable = tl_sugar_bpe
-				}
-				if = {
-					limit = { has_variable = tl_sugar_bxe }
-					remove_variable = tl_sugar_bxe
-				}
-				if = {
-					limit = { has_variable = tl_sugar_spu }
-					remove_variable = tl_sugar_spu
-				}
-				if = {
-					limit = { has_variable = tl_sugar_spx }
-					remove_variable = tl_sugar_spx
-				}
-				if = {
-					limit = { has_variable = tl_sugar_spn }
-					remove_variable = tl_sugar_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:sugar }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:sugar } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_sugar_bpi }
+						remove_variable = tl_sugar_bpi
+					}
+					if = {
+						limit = { has_variable = tl_sugar_bxi }
+						remove_variable = tl_sugar_bxi
+					}
+					if = {
+						limit = { has_variable = tl_sugar_bpe }
+						remove_variable = tl_sugar_bpe
+					}
+					if = {
+						limit = { has_variable = tl_sugar_bxe }
+						remove_variable = tl_sugar_bxe
+					}
+					if = {
+						limit = { has_variable = tl_sugar_spu }
+						remove_variable = tl_sugar_spu
+					}
+					if = {
+						limit = { has_variable = tl_sugar_spx }
+						remove_variable = tl_sugar_spx
+					}
+					if = {
+						limit = { has_variable = tl_sugar_spn }
+						remove_variable = tl_sugar_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_tobacco_ga }
@@ -2563,32 +2923,40 @@ tl_scan_begin = {
 					remove_variable = tl_tobacco_sa
 				}
 				if = {
-					limit = { has_variable = tl_tobacco_bpi }
-					remove_variable = tl_tobacco_bpi
-				}
-				if = {
-					limit = { has_variable = tl_tobacco_bxi }
-					remove_variable = tl_tobacco_bxi
-				}
-				if = {
-					limit = { has_variable = tl_tobacco_bpe }
-					remove_variable = tl_tobacco_bpe
-				}
-				if = {
-					limit = { has_variable = tl_tobacco_bxe }
-					remove_variable = tl_tobacco_bxe
-				}
-				if = {
-					limit = { has_variable = tl_tobacco_spu }
-					remove_variable = tl_tobacco_spu
-				}
-				if = {
-					limit = { has_variable = tl_tobacco_spx }
-					remove_variable = tl_tobacco_spx
-				}
-				if = {
-					limit = { has_variable = tl_tobacco_spn }
-					remove_variable = tl_tobacco_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:tobacco }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:tobacco } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_bpi }
+						remove_variable = tl_tobacco_bpi
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_bxi }
+						remove_variable = tl_tobacco_bxi
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_bpe }
+						remove_variable = tl_tobacco_bpe
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_bxe }
+						remove_variable = tl_tobacco_bxe
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_spu }
+						remove_variable = tl_tobacco_spu
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_spx }
+						remove_variable = tl_tobacco_spx
+					}
+					if = {
+						limit = { has_variable = tl_tobacco_spn }
+						remove_variable = tl_tobacco_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_opium_ga }
@@ -2603,32 +2971,40 @@ tl_scan_begin = {
 					remove_variable = tl_opium_sa
 				}
 				if = {
-					limit = { has_variable = tl_opium_bpi }
-					remove_variable = tl_opium_bpi
-				}
-				if = {
-					limit = { has_variable = tl_opium_bxi }
-					remove_variable = tl_opium_bxi
-				}
-				if = {
-					limit = { has_variable = tl_opium_bpe }
-					remove_variable = tl_opium_bpe
-				}
-				if = {
-					limit = { has_variable = tl_opium_bxe }
-					remove_variable = tl_opium_bxe
-				}
-				if = {
-					limit = { has_variable = tl_opium_spu }
-					remove_variable = tl_opium_spu
-				}
-				if = {
-					limit = { has_variable = tl_opium_spx }
-					remove_variable = tl_opium_spx
-				}
-				if = {
-					limit = { has_variable = tl_opium_spn }
-					remove_variable = tl_opium_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:opium }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:opium } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_opium_bpi }
+						remove_variable = tl_opium_bpi
+					}
+					if = {
+						limit = { has_variable = tl_opium_bxi }
+						remove_variable = tl_opium_bxi
+					}
+					if = {
+						limit = { has_variable = tl_opium_bpe }
+						remove_variable = tl_opium_bpe
+					}
+					if = {
+						limit = { has_variable = tl_opium_bxe }
+						remove_variable = tl_opium_bxe
+					}
+					if = {
+						limit = { has_variable = tl_opium_spu }
+						remove_variable = tl_opium_spu
+					}
+					if = {
+						limit = { has_variable = tl_opium_spx }
+						remove_variable = tl_opium_spx
+					}
+					if = {
+						limit = { has_variable = tl_opium_spn }
+						remove_variable = tl_opium_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_automobiles_ga }
@@ -2643,32 +3019,40 @@ tl_scan_begin = {
 					remove_variable = tl_automobiles_sa
 				}
 				if = {
-					limit = { has_variable = tl_automobiles_bpi }
-					remove_variable = tl_automobiles_bpi
-				}
-				if = {
-					limit = { has_variable = tl_automobiles_bxi }
-					remove_variable = tl_automobiles_bxi
-				}
-				if = {
-					limit = { has_variable = tl_automobiles_bpe }
-					remove_variable = tl_automobiles_bpe
-				}
-				if = {
-					limit = { has_variable = tl_automobiles_bxe }
-					remove_variable = tl_automobiles_bxe
-				}
-				if = {
-					limit = { has_variable = tl_automobiles_spu }
-					remove_variable = tl_automobiles_spu
-				}
-				if = {
-					limit = { has_variable = tl_automobiles_spx }
-					remove_variable = tl_automobiles_spx
-				}
-				if = {
-					limit = { has_variable = tl_automobiles_spn }
-					remove_variable = tl_automobiles_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:automobiles }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:automobiles } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_bpi }
+						remove_variable = tl_automobiles_bpi
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_bxi }
+						remove_variable = tl_automobiles_bxi
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_bpe }
+						remove_variable = tl_automobiles_bpe
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_bxe }
+						remove_variable = tl_automobiles_bxe
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_spu }
+						remove_variable = tl_automobiles_spu
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_spx }
+						remove_variable = tl_automobiles_spx
+					}
+					if = {
+						limit = { has_variable = tl_automobiles_spn }
+						remove_variable = tl_automobiles_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_telephones_ga }
@@ -2683,32 +3067,40 @@ tl_scan_begin = {
 					remove_variable = tl_telephones_sa
 				}
 				if = {
-					limit = { has_variable = tl_telephones_bpi }
-					remove_variable = tl_telephones_bpi
-				}
-				if = {
-					limit = { has_variable = tl_telephones_bxi }
-					remove_variable = tl_telephones_bxi
-				}
-				if = {
-					limit = { has_variable = tl_telephones_bpe }
-					remove_variable = tl_telephones_bpe
-				}
-				if = {
-					limit = { has_variable = tl_telephones_bxe }
-					remove_variable = tl_telephones_bxe
-				}
-				if = {
-					limit = { has_variable = tl_telephones_spu }
-					remove_variable = tl_telephones_spu
-				}
-				if = {
-					limit = { has_variable = tl_telephones_spx }
-					remove_variable = tl_telephones_spx
-				}
-				if = {
-					limit = { has_variable = tl_telephones_spn }
-					remove_variable = tl_telephones_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:telephones }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:telephones } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_telephones_bpi }
+						remove_variable = tl_telephones_bpi
+					}
+					if = {
+						limit = { has_variable = tl_telephones_bxi }
+						remove_variable = tl_telephones_bxi
+					}
+					if = {
+						limit = { has_variable = tl_telephones_bpe }
+						remove_variable = tl_telephones_bpe
+					}
+					if = {
+						limit = { has_variable = tl_telephones_bxe }
+						remove_variable = tl_telephones_bxe
+					}
+					if = {
+						limit = { has_variable = tl_telephones_spu }
+						remove_variable = tl_telephones_spu
+					}
+					if = {
+						limit = { has_variable = tl_telephones_spx }
+						remove_variable = tl_telephones_spx
+					}
+					if = {
+						limit = { has_variable = tl_telephones_spn }
+						remove_variable = tl_telephones_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_radios_ga }
@@ -2723,32 +3115,40 @@ tl_scan_begin = {
 					remove_variable = tl_radios_sa
 				}
 				if = {
-					limit = { has_variable = tl_radios_bpi }
-					remove_variable = tl_radios_bpi
-				}
-				if = {
-					limit = { has_variable = tl_radios_bxi }
-					remove_variable = tl_radios_bxi
-				}
-				if = {
-					limit = { has_variable = tl_radios_bpe }
-					remove_variable = tl_radios_bpe
-				}
-				if = {
-					limit = { has_variable = tl_radios_bxe }
-					remove_variable = tl_radios_bxe
-				}
-				if = {
-					limit = { has_variable = tl_radios_spu }
-					remove_variable = tl_radios_spu
-				}
-				if = {
-					limit = { has_variable = tl_radios_spx }
-					remove_variable = tl_radios_spx
-				}
-				if = {
-					limit = { has_variable = tl_radios_spn }
-					remove_variable = tl_radios_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:radios }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:radios } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_radios_bpi }
+						remove_variable = tl_radios_bpi
+					}
+					if = {
+						limit = { has_variable = tl_radios_bxi }
+						remove_variable = tl_radios_bxi
+					}
+					if = {
+						limit = { has_variable = tl_radios_bpe }
+						remove_variable = tl_radios_bpe
+					}
+					if = {
+						limit = { has_variable = tl_radios_bxe }
+						remove_variable = tl_radios_bxe
+					}
+					if = {
+						limit = { has_variable = tl_radios_spu }
+						remove_variable = tl_radios_spu
+					}
+					if = {
+						limit = { has_variable = tl_radios_spx }
+						remove_variable = tl_radios_spx
+					}
+					if = {
+						limit = { has_variable = tl_radios_spn }
+						remove_variable = tl_radios_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_luxury_clothes_ga }
@@ -2763,32 +3163,40 @@ tl_scan_begin = {
 					remove_variable = tl_luxury_clothes_sa
 				}
 				if = {
-					limit = { has_variable = tl_luxury_clothes_bpi }
-					remove_variable = tl_luxury_clothes_bpi
-				}
-				if = {
-					limit = { has_variable = tl_luxury_clothes_bxi }
-					remove_variable = tl_luxury_clothes_bxi
-				}
-				if = {
-					limit = { has_variable = tl_luxury_clothes_bpe }
-					remove_variable = tl_luxury_clothes_bpe
-				}
-				if = {
-					limit = { has_variable = tl_luxury_clothes_bxe }
-					remove_variable = tl_luxury_clothes_bxe
-				}
-				if = {
-					limit = { has_variable = tl_luxury_clothes_spu }
-					remove_variable = tl_luxury_clothes_spu
-				}
-				if = {
-					limit = { has_variable = tl_luxury_clothes_spx }
-					remove_variable = tl_luxury_clothes_spx
-				}
-				if = {
-					limit = { has_variable = tl_luxury_clothes_spn }
-					remove_variable = tl_luxury_clothes_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:luxury_clothes }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:luxury_clothes } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_bpi }
+						remove_variable = tl_luxury_clothes_bpi
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_bxi }
+						remove_variable = tl_luxury_clothes_bxi
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_bpe }
+						remove_variable = tl_luxury_clothes_bpe
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_bxe }
+						remove_variable = tl_luxury_clothes_bxe
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_spu }
+						remove_variable = tl_luxury_clothes_spu
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_spx }
+						remove_variable = tl_luxury_clothes_spx
+					}
+					if = {
+						limit = { has_variable = tl_luxury_clothes_spn }
+						remove_variable = tl_luxury_clothes_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_luxury_furniture_ga }
@@ -2803,32 +3211,40 @@ tl_scan_begin = {
 					remove_variable = tl_luxury_furniture_sa
 				}
 				if = {
-					limit = { has_variable = tl_luxury_furniture_bpi }
-					remove_variable = tl_luxury_furniture_bpi
-				}
-				if = {
-					limit = { has_variable = tl_luxury_furniture_bxi }
-					remove_variable = tl_luxury_furniture_bxi
-				}
-				if = {
-					limit = { has_variable = tl_luxury_furniture_bpe }
-					remove_variable = tl_luxury_furniture_bpe
-				}
-				if = {
-					limit = { has_variable = tl_luxury_furniture_bxe }
-					remove_variable = tl_luxury_furniture_bxe
-				}
-				if = {
-					limit = { has_variable = tl_luxury_furniture_spu }
-					remove_variable = tl_luxury_furniture_spu
-				}
-				if = {
-					limit = { has_variable = tl_luxury_furniture_spx }
-					remove_variable = tl_luxury_furniture_spx
-				}
-				if = {
-					limit = { has_variable = tl_luxury_furniture_spn }
-					remove_variable = tl_luxury_furniture_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:luxury_furniture }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:luxury_furniture } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_bpi }
+						remove_variable = tl_luxury_furniture_bpi
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_bxi }
+						remove_variable = tl_luxury_furniture_bxi
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_bpe }
+						remove_variable = tl_luxury_furniture_bpe
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_bxe }
+						remove_variable = tl_luxury_furniture_bxe
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_spu }
+						remove_variable = tl_luxury_furniture_spu
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_spx }
+						remove_variable = tl_luxury_furniture_spx
+					}
+					if = {
+						limit = { has_variable = tl_luxury_furniture_spn }
+						remove_variable = tl_luxury_furniture_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_gold_ga }
@@ -2843,32 +3259,40 @@ tl_scan_begin = {
 					remove_variable = tl_gold_sa
 				}
 				if = {
-					limit = { has_variable = tl_gold_bpi }
-					remove_variable = tl_gold_bpi
-				}
-				if = {
-					limit = { has_variable = tl_gold_bxi }
-					remove_variable = tl_gold_bxi
-				}
-				if = {
-					limit = { has_variable = tl_gold_bpe }
-					remove_variable = tl_gold_bpe
-				}
-				if = {
-					limit = { has_variable = tl_gold_bxe }
-					remove_variable = tl_gold_bxe
-				}
-				if = {
-					limit = { has_variable = tl_gold_spu }
-					remove_variable = tl_gold_spu
-				}
-				if = {
-					limit = { has_variable = tl_gold_spx }
-					remove_variable = tl_gold_spx
-				}
-				if = {
-					limit = { has_variable = tl_gold_spn }
-					remove_variable = tl_gold_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:gold }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:gold } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_gold_bpi }
+						remove_variable = tl_gold_bpi
+					}
+					if = {
+						limit = { has_variable = tl_gold_bxi }
+						remove_variable = tl_gold_bxi
+					}
+					if = {
+						limit = { has_variable = tl_gold_bpe }
+						remove_variable = tl_gold_bpe
+					}
+					if = {
+						limit = { has_variable = tl_gold_bxe }
+						remove_variable = tl_gold_bxe
+					}
+					if = {
+						limit = { has_variable = tl_gold_spu }
+						remove_variable = tl_gold_spu
+					}
+					if = {
+						limit = { has_variable = tl_gold_spx }
+						remove_variable = tl_gold_spx
+					}
+					if = {
+						limit = { has_variable = tl_gold_spn }
+						remove_variable = tl_gold_spn
+					}
 				}
 				if = {
 					limit = { has_variable = tl_fine_art_ga }
@@ -2883,32 +3307,40 @@ tl_scan_begin = {
 					remove_variable = tl_fine_art_sa
 				}
 				if = {
-					limit = { has_variable = tl_fine_art_bpi }
-					remove_variable = tl_fine_art_bpi
-				}
-				if = {
-					limit = { has_variable = tl_fine_art_bxi }
-					remove_variable = tl_fine_art_bxi
-				}
-				if = {
-					limit = { has_variable = tl_fine_art_bpe }
-					remove_variable = tl_fine_art_bpe
-				}
-				if = {
-					limit = { has_variable = tl_fine_art_bxe }
-					remove_variable = tl_fine_art_bxe
-				}
-				if = {
-					limit = { has_variable = tl_fine_art_spu }
-					remove_variable = tl_fine_art_spu
-				}
-				if = {
-					limit = { has_variable = tl_fine_art_spx }
-					remove_variable = tl_fine_art_spx
-				}
-				if = {
-					limit = { has_variable = tl_fine_art_spn }
-					remove_variable = tl_fine_art_spn
+					limit = {
+						OR = {
+							is_target_in_variable_list = { name = tl_watch_p target = g:fine_art }
+							NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:fine_art } }
+						}
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_bpi }
+						remove_variable = tl_fine_art_bpi
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_bxi }
+						remove_variable = tl_fine_art_bxi
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_bpe }
+						remove_variable = tl_fine_art_bpe
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_bxe }
+						remove_variable = tl_fine_art_bxe
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_spu }
+						remove_variable = tl_fine_art_spu
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_spx }
+						remove_variable = tl_fine_art_spx
+					}
+					if = {
+						limit = { has_variable = tl_fine_art_spn }
+						remove_variable = tl_fine_art_spn
+					}
 				}
 				set_variable = { name = tl_hub_nh value = 0 }
 				if = {
