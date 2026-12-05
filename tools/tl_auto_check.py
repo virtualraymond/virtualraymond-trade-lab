@@ -1,27 +1,36 @@
 #!/usr/bin/env python3
-"""Replay the automatic-changes rules (S3 3.8.0, rehearsal) from the game log and confirm every weekly pick.
+"""Replay the automatic-changes rules (S3 3.8.0 rehearsal, S3 3.9.0 live) from the game log and confirm every weekly pick.
 
 Reads `tl AUTO` (one per weekly check) and `tl AUTOC` (one per step-1 candidate: a Go import card with Net >= 0 and treasury >= 0,
-IsValid target, not muted, market owner) lines, and `tli WEEK` lines for the law / market-owner pause. For every week it recomputes:
-  candidate reason r: 1 changed in the last 26 weeks (chg = weeks since the last import level change),
+IsValid target, not muted, market owner) lines, `tli WEEK` lines for the law / market-owner pause, and (S3 3.9.0) `tl AUTOAPPLY`,
+`tl AUTOKILL` and `tl LVL` lines. For every week it recomputes:
+  candidate reason r: 5 you changed an automatic change back: auto never steps this good in this direction again (k = lock bits, 1 toward
+                        subsidies, 2 toward tariffs; S3 3.9.0),
+                      1 changed in the last 26 weeks (chg = weeks since the last import level change),
                       2 a finished check said "no effect" / "costs money" for a step in the same direction < 52 weeks ago (nl = weeks since, nd = its direction),
-                      3 a rehearsal pick on this good < 26 weeks ago (virtual lock; replayed from earlier AUTO picks),
+                      3 a pick on this good < 26 weeks ago (rehearsal or live; replayed from earlier AUTO picks),
                       4 not the same target at the previous scan (hold = the remembered gen x 10 + target, logged as read before the update),
                       0 eligible;
   the pick: best Net among r = 0, ties to the first good in the list (AUTOC lines come in list order);
-  why: 5 mode not rehearsal, 4 paused (wk < pause), 3 four open, 0 pick, 2 some candidate only waits for the hold, 1 otherwise;
-  open: virtual picks younger than 26 weeks (after the pick of this week).
+  why: 5 mode not rehearsal / live (or switched off by the kill switch this week), 4 paused (wk < pause), 3 four open, 0 pick,
+       2 some candidate only waits for the hold, 1 otherwise;
+  open: picks younger than 26 weeks (after the pick of this week);
+  kill switch: ks = consecutive checks with open automatic evaluations (na > 0) whose summed Net per week anet < -4 x mat; at 2 a live
+       save switches off (AUTOKILL live, logged mode 0, why 5, ks 0).
+Live (mode 2) picks: exactly one AUTOAPPLY with the pick's good, from and level in the same check, and the next `tl LVL` line of that good's
+imports must show from -> level (the weekly level check of the following week). Rehearsal / off weeks must have no AUTOAPPLY.
 Step 1 itself (which cards qualify) is not in the log in full; the checker only confirms w >= 0, a >= 0 and to != L for every logged candidate.
-After a save reload (the scan number goes back) the virtual locks of the reloaded save are unknown to the checker until it has seen 26
+After a save reload (the scan number goes back) the locks of the reloaded save are unknown to the checker until it has seen 26
 continuous weeks or an AUTOINIT line; r = 3 / open are then accepted as logged and counted as "unverified".
 
-Usage: python tools/tl_auto_check.py [LOG ...]   (default: logs/tl_capture.log)
+Usage: python tools/tl_auto_check.py [LOG ...]   (default: logs/tl_capture.log; several logs oldest first, e.g. debug.5.log .. debug.log)
        python tools/tl_auto_check.py --selftest
 """
 import os, re, sys
 
 LOGDIR = os.path.expanduser(r"~/OneDrive/Documents/Paradox Interactive/Victoria 3/logs")
-LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|WEEK) ([A-Z][a-z]+ \d+, \d+) (.*)$")
+LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|AUTOAPPLY|AUTOKILL|WEEK|LVL) ([A-Z][a-z]+ \d+, \d+) (.*)$")
+LVL = re.compile(r"^(\w+) imp (-?\d+) -> (-?\d+)")
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
 LOCK_WK, NOFX_WK, MAX_OPEN, PAUSE_WK = 26, 52, 4, 4
 
@@ -31,9 +40,11 @@ def kv(t):
 
 
 def check(paths):
-    weeks = []           # (date, auto kv, [(good, kv)], init_seen)
+    weeks = []           # (date, auto kv, [(good, kv)], init_seen, [applies], kill_line, index)
     tliweek = {}         # date -> kv of tli WEEK
-    cands, init = [], False
+    lvls = []            # (index, date, good, from, to) import level changes seen by the weekly level check
+    cands, init, applies, kill = [], False, [], None
+    n = 0
     for p in paths:
         for raw in open(p, encoding="utf-8", errors="replace"):
             if " tl" not in raw:
@@ -41,30 +52,41 @@ def check(paths):
             m = LINE.search(raw.rstrip())
             if not m:
                 continue
+            n += 1
             src, tag, date, rest = m.groups()
             if src == "tli":
                 if tag == "WEEK":
                     tliweek[date] = kv(rest)
                 continue
-            if tag == "AUTOINIT":
+            if tag == "LVL":
+                lm = LVL.match(rest)
+                if lm:
+                    lvls.append((n, date, lm.group(1), int(lm.group(2)), int(lm.group(3))))
+            elif tag == "AUTOINIT":
                 init = True
             elif tag == "AUTOC":
                 g = rest.split(" ", 1)[0]
                 cands.append((g, kv(rest)))
+            elif tag == "AUTOAPPLY":
+                applies.append((rest.split(" ", 1)[0], kv(rest)))
+            elif tag == "AUTOKILL":
+                kill = date + " " + rest
             elif tag == "AUTO":
                 a = kv(rest)
-                weeks.append((date, a, [c for c in cands if c[1].get("gen") == a.get("gen")], init))
-                cands, init = [], False
-    st = dict(weeks=0, picks=0, bad=0, unverified=0, cand=0)
+                weeks.append((date, a, [c for c in cands if c[1].get("gen") == a.get("gen")], init,
+                              [x for x in applies if x[1].get("gen") == a.get("gen")], kill, n))
+                cands, init, applies, kill = [], False, [], None
+    st = dict(weeks=0, picks=0, bad=0, unverified=0, cand=0, applied=0, lvl_ok=0, lvl_pending=0, kills=0)
     msgs = []
-    vlock = {}           # good -> (wk, target) of rehearsal picks
+    vlock = {}           # good -> (wk, target) of picks (rehearsal and live)
     known = False
     since = 0            # continuous weeks seen since the last reload
     last_gen = None
-    for date, a, cs, init_seen in weeks:
+    prev_ks = None
+    for date, a, cs, init_seen, aps, kill, idx in weeks:
         gen, wk = int(a["gen"]), int(a["wk"])
         if last_gen is not None and gen <= last_gen:      # reload: the save's locks are unknown
-            vlock, known, since = {}, False, 0
+            vlock, known, since, prev_ks = {}, False, 0, None
         if init_seen:
             vlock, known = {}, True
         last_gen = gen
@@ -75,6 +97,24 @@ def check(paths):
         bad = []
         vlock = {g: v for g, v in vlock.items() if wk - v[0] < LOCK_WK}
         md = int(a["mode"])
+        # kill switch (runs before the decision; a live save it switches off logs mode 0)
+        killed = bool(kill and kill.startswith(date) and "live: switched off" in kill)
+        if "na" in a:
+            cond = a["na"] > 0 and a["anet"] < -4 * a["mat"]
+            if prev_ks is not None:
+                exp_ks = prev_ks + 1 if cond else 0
+                if killed:
+                    st["kills"] += 1
+                    if exp_ks < 2:
+                        bad.append("switched off with ks %d (expected 2 in a row)" % exp_ks)
+                    exp_ks = 0
+                    if md != 0:
+                        bad.append("switched off but mode=%d" % md)
+                elif exp_ks >= 2 and md == 2:
+                    bad.append("ks reached %d in live mode but no switch-off" % exp_ks)
+                if int(a["ks"]) != exp_ks:
+                    bad.append("ks=%d, expected %d" % (int(a["ks"]), exp_ks))
+            prev_ks = int(a["ks"])
         best, pick, nh = -1.0, 0, 0
         order = []
         for g, c in cs:
@@ -85,7 +125,10 @@ def check(paths):
             to, L = int(c["to"]), int(c["L"])
             d = 1 if to > L else 2
             chg, nl, nd = int(c["chg"]), int(c["nl"]), int(c["nd"])
-            if 0 <= chg < LOCK_WK:
+            k = int(c.get("k", 0))
+            if (k // d) % 2 == 1:
+                r = 5
+            elif 0 <= chg < LOCK_WK:
                 r = 1
             elif nl >= 0 and nl < NOFX_WK and nd == d:
                 r = 2
@@ -106,7 +149,7 @@ def check(paths):
             if r == 0 and c["w"] > best:
                 best, pick = c["w"], g
         n_open = len(vlock)
-        if md != 1:
+        if md not in (1, 2):
             why = 5
         elif wk < int(a["pause"]):
             why = 4
@@ -123,7 +166,7 @@ def check(paths):
             st["unverified"] += 1
         if why != int(a["why"]):
             bad.append("why=%d, expected %d" % (int(a["why"]), why))
-        if md == 1 and int(a["n1"]) != len(cs):
+        if (md in (1, 2) or killed) and int(a["n1"]) != len(cs):
             bad.append("n1=%d but %d AUTOC lines" % (int(a["n1"]), len(cs)))
         tw = tliweek.get(date)
         if tw and (tw.get("lawchg") == 1 or tw.get("ownchg") == 1) and int(a["pause"]) != wk + PAUSE_WK:
@@ -134,6 +177,24 @@ def check(paths):
             vlock[pick] = (wk, int(c["to"]))
             if int(a["to"]) != int(c["to"]) or int(a["from"]) != int(c["L"]) or abs(a["net"] - c["w"]) > 0.02:
                 bad.append("pick fields differ from %s's candidate line" % pick)
+        # S3 3.9.0 live apply
+        if why == 0 and md == 2:
+            if len(aps) != 1:
+                bad.append("live pick but %d AUTOAPPLY lines" % len(aps))
+            else:
+                g, x = aps[0]
+                st["applied"] += 1
+                if g != pick or int(x["from"]) != int(a["from"]) or int(x["lvl"]) != int(a["to"]):
+                    bad.append("AUTOAPPLY %s %d -> %d differs from the pick %s %d -> %d" % (g, int(x["from"]), int(x["lvl"]), pick, int(a["from"]), int(a["to"])))
+                nxt = [v for v in lvls if v[0] > idx and v[2] == g]
+                if not nxt:
+                    st["lvl_pending"] += 1
+                elif (nxt[0][3], nxt[0][4]) != (int(x["from"]), int(x["lvl"])):
+                    bad.append("after AUTOAPPLY %s %d -> %d the next level check saw %d -> %d (%s)" % (g, int(x["from"]), int(x["lvl"]), nxt[0][3], nxt[0][4], nxt[0][1]))
+                else:
+                    st["lvl_ok"] += 1
+        elif aps:
+            bad.append("AUTOAPPLY although mode=%d why=%d" % (md, why))
         exp_open = len(vlock)
         if known and int(a["open"]) != exp_open:
             bad.append("open=%d, expected %d" % (int(a["open"]), exp_open))
@@ -156,10 +217,12 @@ def main(argv):
     st, msgs, weeks = check(paths)
     for m in msgs[:60]:
         print(m)
-    for date, a, cs, _ in weeks[-8:]:
-        print("%s why=%d pick=%s candidates=%s" % (date, int(a["why"]), a.get("_pick") or "-", ",".join("%s:r%d" % (g, int(c["r"])) for g, c in cs) or "-"))
-    print("weeks %d, picks %d, candidates %d, mismatches %d, unverified (after a reload) %d" % (
-        st["weeks"], st["picks"], st["cand"], st["bad"], st["unverified"]))
+    for w in weeks[-8:]:
+        date, a, cs = w[0], w[1], w[2]
+        print("%s mode=%d why=%d pick=%s candidates=%s" % (date, int(a["mode"]), int(a["why"]), a.get("_pick") or "-",
+                                                         ",".join("%s:r%d" % (g, int(c["r"])) for g, c in cs) or "-"))
+    print("weeks %d, picks %d (applied live %d: level confirmed %d, not yet checked %d), switched off %d, candidates %d, mismatches %d, unverified (after a reload) %d" % (
+        st["weeks"], st["picks"], st["applied"], st["lvl_ok"], st["lvl_pending"], st["kills"], st["cand"], st["bad"], st["unverified"]))
     return 1 if st["bad"] else 0
 
 
@@ -168,37 +231,45 @@ def selftest():
     D = ["January %d, 1850" % d for d in range(1, 29)]
     L, gen, wk = [], 100, 500
 
-    def week(i, cands, why, pick=0, frm=0, to=0, net=0.0, op=0, pause=0, mode=1, n1=None):
+    def week(i, cands, why, pick=0, frm=0, to=0, net=0.0, op=0, pause=0, mode=1, n1=None, ks=0, anet=0.0, na=0):
         g_, w_ = gen + i, wk + i
         out = []
         for g, c in cands:
-            out.append("[x]: tl AUTOC %s %s gen=%d L=%d to=%d w=%.2f a=%.2f r=%d chg=%d nl=%d nd=%d dir=%d hold=%d" % (
+            out.append("[x]: tl AUTOC %s %s gen=%d L=%d to=%d w=%.2f a=%.2f r=%d chg=%d nl=%d nd=%d dir=%d hold=%d k=%d" % (
                 D[i], g, g_, c["L"], c["to"], c["w"], c.get("a", 5.0), c["r"], c.get("chg", -1), c.get("nl", -1), c.get("nd", 0),
-                1 if c["to"] > c["L"] else 2, c.get("hold", -1)))
-        out.append("[x]: tl AUTO %s mode=%d gen=%d wk=%d why=%d pick=%d from=%d to=%d net=%.2f tre=1.00 best=%d n1=%d nlock=0 nhold=0 open=%d pause=%d mat=1.00 ks=0" % (
-            D[i], mode, g_, w_, why, pick, frm, to, net, pick, len(cands) if n1 is None else n1, op, pause))
+                1 if c["to"] > c["L"] else 2, c.get("hold", -1), c.get("k", 0)))
+        if mode == 2 and why == 0:
+            out.append("[x]: tl AUTOAPPLY %s %s i from=%d lvl=%d gen=%d net=%.2f tre=1.00" % (D[i], cands[pick - 1][0], frm, to, g_, net))
+        out.append("[x]: tl AUTO %s mode=%d gen=%d wk=%d why=%d pick=%d from=%d to=%d net=%.2f tre=1.00 best=%d n1=%d nlock=0 nhold=0 open=%d pause=%d mat=1.00 ks=%d anet=%.2f na=%d" % (
+            D[i], mode, g_, w_, why, pick, frm, to, net, pick, len(cands) if n1 is None else n1, op, pause, ks, anet, na))
         return out
 
     L.append("[x]: tl AUTOINIT %s set=16" % D[0])
     # week 0: two candidates, both first seen -> hold
     L += week(0, [("ammunition", dict(L=5, to=4, w=150, r=4)), ("paper", dict(L=4, to=3, w=90, r=4))], why=2)
-    # week 1: both held -> ammunition (higher Net) picked
+    # week 1: both held -> ammunition (higher Net) picked (rehearsal)
     L += week(1, [("ammunition", dict(L=5, to=4, w=150, r=0, hold=(gen + 0) * 10 + 4)), ("paper", dict(L=4, to=3, w=90, r=0, hold=(gen + 0) * 10 + 3))],
               why=0, pick=1, frm=5, to=4, net=150, op=1)
-    # week 2: ammunition locked by its virtual pick, paper eligible and picked; iron changed 3 weeks ago; tools has a no-effect lock in the same direction
+    # week 2 (live from here): ammunition locked by its pick, paper eligible and applied; iron changed 3 weeks ago; tools has a no-effect lock;
+    # glass was changed back by the player after an automatic step toward tariffs (k = 2)
+    L.append("[x]: tl AUTOLIVE %s set=32" % D[2])
     L += week(2, [("ammunition", dict(L=5, to=4, w=150, r=3, hold=(gen + 1) * 10 + 4)), ("paper", dict(L=4, to=3, w=90, r=0, hold=(gen + 1) * 10 + 3)),
-                  ("iron", dict(L=4, to=3, w=500, r=1, chg=3)), ("tools", dict(L=5, to=4, w=40, r=2, nl=10, nd=2))], why=0, pick=2, frm=4, to=3, net=90, op=2)
-    # week 3: law change -> paused
-    L.append("[x]: tli WEEK %s I 0.4.0 wk=9 law=1 lawchg=1 owner=1 ownchg=0 open=0" % D[3])
-    L += week(3, [], why=4, pause=wk + 3 + 4, op=2)
-    # week 4: switched off
-    L += week(4, [], why=5, mode=0, op=2, pause=wk + 3 + 4, n1=0)
+                  ("iron", dict(L=4, to=3, w=500, r=1, chg=3)), ("tools", dict(L=5, to=4, w=40, r=2, nl=10, nd=2)),
+                  ("glass", dict(L=5, to=3, w=900, r=5, k=2, hold=(gen + 1) * 10 + 3))], why=0, pick=2, frm=4, to=3, net=90, op=2, mode=2)
+    # week 3: the weekly level check sees paper 4 -> 3; law change -> paused; the open automatic change loses money (first check)
+    L.append("[x]: tl LVL %s paper imp 4 -> 3" % D[3])
+    L.append("[x]: tl AUTOSEEN %s paper 4 -> 3" % D[3])
+    L.append("[x]: tli WEEK %s I 0.5.0 wk=9 law=1 lawchg=1 owner=1 ownchg=0 open=0" % D[3])
+    L += week(3, [], why=4, pause=wk + 3 + 4, op=2, mode=2, ks=1, anet=-9.0, na=1)
+    # week 4: second losing check -> switched off
+    L.append("[x]: tl AUTOKILL %s live: switched off (net=-9.00 limit=-4.00 open=1)" % D[4])
+    L += week(4, [], why=5, mode=0, op=2, pause=wk + 3 + 4, n1=0, ks=0, anet=-9.0, na=1)
     good = "\n".join(L) + "\n"
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
         fh.write(good)
     st, msgs, _ = check([fh.name])
     os.unlink(fh.name)
-    ok = st["weeks"] == 5 and st["picks"] == 2 and st["bad"] == 0
+    ok = st["weeks"] == 5 and st["picks"] == 2 and st["bad"] == 0 and st["applied"] == 1 and st["lvl_ok"] == 1 and st["kills"] == 1
     if not ok:
         print(st, msgs)
     # broken variants must be caught
@@ -206,14 +277,22 @@ def selftest():
         good.replace("ammunition gen=%d L=5 to=4 w=150.00 a=5.00 r=3" % (gen + 2), "ammunition gen=%d L=5 to=4 w=150.00 a=5.00 r=0" % (gen + 2)),   # lock ignored
         good.replace("tl AUTO %s mode=1 gen=%d wk=%d why=2" % (D[0], gen, wk), "tl AUTO %s mode=1 gen=%d wk=%d why=1" % (D[0], gen, wk)),   # wrong reason
         good.replace("pause=%d mat" % (wk + 7), "pause=0 mat", 1),                                                                       # pause missing
+        good.replace("glass gen=%d L=5 to=3 w=900.00 a=5.00 r=5" % (gen + 2), "glass gen=%d L=5 to=3 w=900.00 a=5.00 r=0" % (gen + 2)),        # reversal lock ignored
+        good.replace("AUTOAPPLY %s paper i from=4 lvl=3" % D[2], "AUTOAPPLY %s paper i from=4 lvl=2" % D[2]),                              # applied the wrong level
+        good.replace("tl LVL %s paper imp 4 -> 3" % D[3], "tl LVL %s paper imp 4 -> 2" % D[3]),                                           # level did not become the target
+        good.replace("[x]: tl AUTOAPPLY %s paper i from=4 lvl=3 gen=%d net=90.00 tre=1.00\n" % (D[2], gen + 2), ""),                          # live pick not applied
+        good.replace("[x]: tl AUTOKILL %s live: switched off (net=-9.00 limit=-4.00 open=1)\n" % D[4], ""),                               # kill switch missing
     ]
     caught = 0
-    for b in broken:
+    for i, b in enumerate(broken):
+        assert b != good, i
         with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
             fh.write(b)
         s2, m2, _ = check([fh.name])
         os.unlink(fh.name)
         caught += 1 if s2["bad"] > 0 else 0
+        if s2["bad"] == 0:
+            print("not caught: variant", i)
     ok = ok and caught == len(broken)
     print("SELFTEST", "PASSED" if ok else "FAILED", "(broken variants caught %d of %d)" % (caught, len(broken)))
     return 0 if ok else 1

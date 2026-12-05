@@ -14,7 +14,7 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
-BUILD = "I 0.4.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.5.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -153,10 +153,11 @@ SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr
          "st", "si", "sn", "wt", "wi", "wn", "pb", "pn", "d",   # display: since / this week treasury, industry, net; price before / now
          "pk", "pt", "pw", "py",   # S3 3.6.0 Trade Lab prediction frozen at the change (see tli_pred)
          "at", "an"] + CKF + [      # S3 3.6.0 treasury / net per week since the change (st / wk, sn / wk) for the comparison
-         "sw", "oc", "cf"]         # S3 3.7.0 settled weeks, other changes while open, pre-3.7 marker (weeks tracked before 3.7.0, 0 = new)
+         "sw", "oc", "cf",         # S3 3.7.0 settled weeks, other changes while open, pre-3.7 marker (weeks tracked before 3.7.0, 0 = new)
+         "au"]                     # S3 3.9.0 1 = the change was made by Trade Lab's automatic changes (card shows "Auto")
 HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
-         "at"] + CKF + ["sw", "oc", "cf"]   # S3 3.7.0; history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
-EXTF = CKF + ["sw", "oc", "cf"]   # S3 3.7.0 fields copied slot -> history
+         "at"] + CKF + ["sw", "oc", "cf", "au"]   # S3 3.7.0; au S3 3.9.0; history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
+EXTF = CKF + ["sw", "oc", "cf", "au"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0)
 MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
 MIG_H = ("pk", "pt", "pw", "py", "an")
 PREDF = ("pk", "pt", "pw", "py")
@@ -453,12 +454,12 @@ def eff_hist_push():
         w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
     w.l(sv("tli_h0_end", "var:tli_end"))
     # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
-    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s %s sw=%s oc=%s cf=%s"' % (
+    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s %s sw=%s oc=%s cf=%s au=%s"' % (
         D, V("tli_h0_d", "|0"), V("tli_h0_g", "|0"), V("tli_h0_o", "|0"), V("tli_h0_n", "|0"), V("tli_h0_wk", "|0"),
         V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
         V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1"),
         V("tli_h0_at", "|2"), " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF),
-        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0")))
+        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0"), V("tli_h0_au", "|0")))
     # S3 3.8.0: a full import check that ended "no effect" (tag 1) or "costs money" (tag 3) blocks automatic steps in the same direction on that good
     # for 52 weeks: tli_<g>_nl = tl_wk x 10 + direction (1 toward subsidies, 2 toward tariffs); read by Trade Lab's tl_fx34
     w.l(sv("tli_cnl", 0))
@@ -533,6 +534,7 @@ def eff_open():
     w.l(sv("tli_x_law", "var:tli_lawchg"))
     w.l(sv("tli_x_nb", "var:tli_b_nb"))
     w.l(sv("tli_x_d", "var:tli_dd"))
+    w.l(sv("tli_x_au", "var:tli_b_au"))   # S3 3.9.0 automatic change marker (Trade Lab tl_<g>_aud, set by its level check this week)
     w.l(sv("tli_x_oc", "var:tli_decn"))   # S3 3.7.0 (cf stays 0: a new slot has every checkpoint)
     for f in ("i0", "l0", "p0") + PREDF:
         w.l(sv("tli_x_" + f, "var:tli_b_" + f))
@@ -652,14 +654,19 @@ def dir_block(w, g, X):
     w.l(sv("tli_o", "var:%s%s" % (P, X["il"])))
     w.l(sv("tli_n", "var:%s" % X["lv"]))
     pred_copy(w, g, X)
+    w.l(sv("tli_b_au", 0))
+    if X["d"] == 0:
+        w.iff("has_variable = tl_%s_aud" % g)
+        w.l(sv("tli_b_au", 1))
+        w.c()
     w.l("tli_open = yes")
     w.l(sv(SL, "var:tli_k"))
     w.l("tli_fx01 = yes")   # S3 3.7.0: every other open slot counts this change (reserved name, hot-reloads)
     w.l(cv("tli_decn", 1))
-    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s"' % (
+    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s au=%s"' % (
         D, g, X["tok"], V("tli_o", "|0"), V("tli_n", "|0"), V("tli_k", "|0"), V(RN, "|0"),
         V("tli_b_i0", "|3"), V("tli_b_l0", "|3"), V("tli_b_p0", "|5"), V("tli_lawchg", "|0"),
-        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0")))   # x_oc = the new slot's starting count (tli_decn was already advanced)
+        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0"), V("tli_b_au", "|0")))   # x_oc = the new slot's starting count (tli_decn was already advanced)
     w.c()
     # ---- weekly update of this good's open slot in this direction
     w.o("if")
@@ -786,6 +793,15 @@ def eff_week():
         w.l(sv(P + "at", "var:%stre" % P))
         w.l("change_variable = { name = %sat divide = var:%swk }" % (P, P))
         w.c()
+        w.c()
+    # S3 3.9.0: slots and history rows written before have no automatic-change marker: au 0 (made by the player)
+    for k in range(1, NS + 1):
+        w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_au }" % (k, k))
+        w.l(sv("tli_s%d_au" % k, 0))
+        w.c()
+    for h in range(NH):
+        w.iff("has_variable = tli_h%d_g NOT = { has_variable = tli_h%d_au }" % (h, h))
+        w.l(sv("tli_h%d_au" % h, 0))
         w.c()
     # slots and history rows written before I 0.2.0 have no direction: they are imports
     for k in range(1, NS + 1):
@@ -1256,7 +1272,7 @@ def card(vis, body, tip=None):
             ind(body) + "\n}")
 
 def header(P, tagkey):
-    LOC[P + "head"] = "#b %s#! %s" % (name_of(P + "g"), dirword(P + "d", "col"))
+    LOC[P + "head"] = "#b %s#! %s[SelectLocalization(%s, 'tli_auto', 'tli_empty')]" % (name_of(P + "g"), dirword(P + "d", "col"), EQ(P + "au", 1))
     return ("widget = {\n\tsize = { 488 26 }\n" + ind(tb(P + "head", "auto")) + "\n" +
             ind(tb(tagkey, "auto", align="right|nobaseline", anchor="right")) + "\n}")
 
@@ -1414,6 +1430,7 @@ def hist_block(h):
     return card(GT(P + "g", "0.5"), body, P + "tip")
 
 LOC["tli_empty"] = ""
+LOC["tli_auto"] = " #grey · Auto#!"   # S3 3.9.0: made by Trade Lab's automatic changes
 LOC["tli_law_note"] = "#grey . A law change reset this level.#!"
 LOC["tli_end1"] = ", changed again"
 LOC["tli_end2"] = ", cut short"

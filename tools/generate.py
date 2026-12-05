@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.8.0 06:48"
+BUILD = "S3 3.9.0 07:10"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -98,6 +98,9 @@ class Out:
     def c(self):
         self.d -= 1
         self.l("}")
+    def iff(self, cond):   # S3 3.9.0 (as in tli_gen.py): open "if = { limit = { cond }"; close with c()
+        self.o("if")
+        self.l("limit = { %s }" % cond)
     def text(self):
         assert self.d == 0, self.d
         return "\n".join(self.s) + "\n"
@@ -247,6 +250,10 @@ def level_block(w, g, kind, s):
     trig = "%s_tariff_level" % kind
     var, chg = "tl_%s_%sl" % (g, s), "tl_%s_%s_chg" % (g, s)
     w.l("# %s %s" % (g, kind))
+    if s == "i":   # S3 3.9.0: this week's "the change was the automatic one" marker (read by tli DEC in the same pulse)
+        w.iff("has_variable = tl_%s_aud" % g)
+        w.l("remove_variable = tl_%s_aud" % g)
+        w.c()
     w.l(sv("tl_lv", -1))
     w.o("capital")
     w.o("sg:%s" % g)
@@ -267,6 +274,8 @@ def level_block(w, g, kind, s):
     w.l("var:%s != var:tl_lv" % var)
     w.c()
     w.l('debug_log = "tl LVL %s %s %s %s -> %s"' % (D, g, "imp" if s == "i" else "exp", V(var, "|0"), V("tl_lv", "|0")))
+    if s == "i":
+        auto_seen_block(w, g, var)
     w.l(sv(chg, "var:tl_wk"))
     if not PROD:
         # S3 3.3.2 `tl FCAST` (main build only): the player changed this level; tl_fx27 looks this good x direction up in the forecast table of the last scan
@@ -283,6 +292,43 @@ def level_block(w, g, kind, s):
         w.l("tl_fx27 = yes")
     w.c()
     w.l(sv(var, "var:tl_lv"))
+
+def auto_seen_block(w, g, var):
+    """S3 3.9.0: an import level change of a good that Trade Lab changed automatically (tl_<g>_aua = week x 1000 + state x 100 + from x 10 + to;
+    state 1 applied, not yet seen; 2 seen). The first change from -> to after the apply is the automatic one: state 2 and the marker tl_<g>_aud
+    (the tracker tags its evaluation "Auto"). Any other change, at any time later, was made by someone else: automatic steps in that direction
+    on this good are locked for good (tl_<g>_auk bit 1 toward subsidies, 2 toward tariffs; player list tl_au_klist; Settings can clear it)."""
+    A = "tl_%s_aua" % g
+    w.o("if")
+    w.l("limit = { has_variable = %s }" % A)
+    w.l("set_variable = { name = tl_au_vs value = { value = var:%s modulo = 1000 } }" % A)
+    w.l("set_variable = { name = tl_au_vf value = { value = var:tl_au_vs divide = 10 floor = yes modulo = 10 } }")
+    w.l("set_variable = { name = tl_au_vt value = { value = var:tl_au_vs modulo = 10 } }")
+    w.l("set_variable = { name = tl_au_vs value = { value = var:tl_au_vs divide = 100 floor = yes } }")
+    w.o("if")
+    w.l("limit = { var:tl_au_vs = 1 var:%s = var:tl_au_vf var:tl_lv = var:tl_au_vt }" % var)
+    w.l("change_variable = { name = %s add = 100 }" % A)
+    w.l(sv("tl_%s_aud" % g, 1))
+    w.l('debug_log = "tl AUTOSEEN %s %s %s -> %s"' % (D, g, V("tl_au_vf", "|0"), V("tl_au_vt", "|0")))
+    w.c()
+    w.o("else")
+    w.l(sv("tl_au_vd", 2))
+    w.iff("var:tl_au_vt > var:tl_au_vf")
+    w.l(sv("tl_au_vd", 1))
+    w.c()
+    w.iff("NOT = { has_variable = tl_%s_auk }" % g)
+    w.l(sv("tl_%s_auk" % g, 0))
+    w.c()
+    w.l("set_variable = { name = tl_au_vb value = { value = var:tl_%s_auk divide = var:tl_au_vd floor = yes modulo = 2 } }" % g)
+    w.iff("var:tl_au_vb = 0")
+    w.l("change_variable = { name = tl_%s_auk add = var:tl_au_vd }" % g)
+    w.c()
+    w.l("add_to_variable_list = { name = tl_au_klist target = g:%s }" % g)
+    w.l("remove_variable = %s" % A)
+    w.l('debug_log = "tl AUTOLOCK %s %s auto=%s -> %s now=%s -> %s dir=%s k=%s"' % (
+        D, g, V("tl_au_vf", "|0"), V("tl_au_vt", "|0"), V(var, "|0"), V("tl_lv", "|0"), V("tl_au_vd", "|0"), V("tl_%s_auk" % g, "|0")))
+    w.c()
+    w.c()
 
 def owner_law_chain(w):
     """Market-wide tariff/subvention revenue uses the MARKET OWNER's trade-policy law (acceptance evidence, Ukraine non-owner run).
@@ -2234,7 +2280,7 @@ files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
 # Decoded with floor / modulo (script-value syntax as in _dig). Called from sgui tl_set_chip with var:tl_int_lvl = chip number. Applies at the next weekly scan
 # (tl_adv_run is not re-run from a click: it would clear the stale marks of clicked levels, and it must not run while a scan is rewriting the per-good inputs).
 _w = Out()
-_w.l("# tl_settings_apply: var:tl_int_lvl 1..4 cost cap 0.5 / 1 / 2 / 5 %, 5 toggle Raise, 6 toggle export advice, 7 automatic changes off, 8 automatic changes rehearsal (S3 3.8.0)")
+_w.l("# tl_settings_apply: var:tl_int_lvl 1..4 cost cap 0.5 / 1 / 2 / 5 %, 5 toggle Raise, 6 toggle export advice, 7 automatic changes off, 8 rehearsal (S3 3.8.0), 9 live safe only, 10 clear the reversal locks (S3 3.9.0)")
 _w.o("tl_settings_apply")
 _w.o("if")
 _w.l("limit = { NOT = { has_variable = tl_set } }")
@@ -2263,15 +2309,36 @@ for _k, _dv, _b in ((5, 4, 4), (6, 8, 8)):
     _w.c()
     _w.c()
 # S3 3.8.0 automatic changes: mode bits 16 x mode (0 off, 1 rehearsal; live modes are not reachable in this build). A click also marks the save as having stored a mode.
+# S3 3.9.0: chip 9 live (safe only) = mode 2; any mode chip also sets tl_au_m2 (the one-time move to live never overrides a choice) and clears the
+# "switched themselves off" notice. Chip 10 clears the reversal locks ("Auto won't touch").
 _w.o("if")
-_w.l("limit = { var:tl_int_lvl >= 7 var:tl_int_lvl <= 8 }")
+_w.l("limit = { var:tl_int_lvl >= 7 var:tl_int_lvl <= 9 }")
 _w.l("set_variable = { name = tl_int_dir value = { value = var:tl_set divide = 16 floor = yes modulo = 4 } }")
 _w.l("change_variable = { name = tl_set subtract = { value = var:tl_int_dir multiply = 16 } }")
 _w.o("if")
 _w.l("limit = { var:tl_int_lvl = 8 }")
 _w.l("change_variable = { name = tl_set add = 16 }")
 _w.c()
+_w.o("if")
+_w.l("limit = { var:tl_int_lvl = 9 }")
+_w.l("change_variable = { name = tl_set add = 32 }")
+_w.c()
 _w.l(sv("tl_au_init", 1))
+_w.l(sv("tl_au_m2", 1))
+_w.o("if")
+_w.l("limit = { has_variable = tl_au_killed }")
+_w.l("remove_variable = tl_au_killed")
+_w.c()
+_w.c()
+_w.o("if")
+_w.l("limit = { var:tl_int_lvl = 10 }")
+for _g in ALL:
+    _w.o("if")
+    _w.l("limit = { has_variable = tl_%s_auk }" % _g)
+    _w.l("remove_variable = tl_%s_auk" % _g)
+    _w.c()
+_w.l("clear_variable_list = tl_au_klist")
+_w.l('debug_log = "tl AUTOUNLOCK %s"' % D)
 _w.c()
 # S2 2.7.2 Apply (Raymond, Dec 4 2026: "buttons next to each worth a try to let me implement their advice"). Chip k = 1000 + 2 x (index in ALL) + (0 import,
 # 1 export). Applies the persisted recommendation (pack rec digit) only while the pack is a live Try (cell code 2..23, not stale), with the game's own effect
@@ -2738,6 +2805,7 @@ def _ors(xs):
 RAISE_ON = AND(SETSET, _ors([AND(ge(SETV, 16 * m + lo), lt(SETV, 16 * m + lo + 4)) for m in range(4) for lo in (4, 12)]))
 EXP_OFF = AND(SETSET, _ors([AND(ge(SETV, 16 * m + 8), lt(SETV, 16 * m + 16)) for m in range(4)]))
 AUTO_REH = AND(SETSET, AND(ge(SETV, 16), lt(SETV, 32)))   # auto mode 1 (rehearsal)
+AUTO_LIVE = AND(SETSET, AND(ge(SETV, 32), lt(SETV, 48)))  # auto mode 2 (live, safe only; S3 3.9.0)
 def cap_is(c):   # cap code c: tl_set mod 4 = c
     e = _ors([eq(SETV, c + 4 * j) for j in range(16)])
     return OR(NOT(SETSET), e) if c == 0 else AND(SETSET, e)
@@ -3219,10 +3287,23 @@ _s_set += chip(300, 5, "[%s]" % SEL(RAISE_ON, Q("Suggest raising tariffs: on"), 
                "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=34, fs=18)
 _s_set += chip(300, 6, "[%s]" % SEL(EXP_OFF, Q("Advice on exports: off"), Q("Advice on exports: on")),
                "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=34, fs=18)
-_s_set += tb("Automatic changes: [%s]" % SEL(AUTO_REH, Q("Rehearsal (shows what it would do, changes nothing)"), Q("Off")), ind="\t")   # S3 3.8.0
+_s_set += tb("Automatic changes: [%s]" % SEL(AUTO_LIVE, Q("On (safe changes only, at most one a week). Press Off to stop; changes already made stay and keep being checked."),
+                                             SEL(AUTO_REH, Q("Rehearsal (shows what it would do, changes nothing)"), Q("Off"))), ind="\t")   # S3 3.8.0 / 3.9.0
+_s_set += tb("#N Automatic changes switched themselves off: changes so far are losing money#!", isset("tl_au_killed"), ind="\t")
 _s_set += ["\tflowcontainer = {", "\t\tspacing = 3"]
-_s_set += chip(110, 7, "Off", "Trade Lab makes no automatic changes and shows none. Applies at the next weekly check.", NOT(AUTO_REH), h=34, fs=18)
+_s_set += chip(110, 7, "Off", "Trade Lab makes no automatic changes. Changes already made stay and keep being checked. Applies at the next weekly check.", AND(NOT(AUTO_REH), NOT(AUTO_LIVE)), h=34, fs=18)
 _s_set += chip(150, 8, "Rehearsal", "Each week Trade Lab picks the one change it would make on its own and shows it on the Your changes tab. It changes nothing. Applies at the next weekly check.", AUTO_REH, h=34, fs=18)
+_s_set += chip(200, 9, "Live (safe only)", "At most one change a week: only an import change marked Saves money now that was the advice two weeks in a row. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check.", AUTO_LIVE, h=34, fs=18)
+_s_set += ["\t}"]
+# S3 3.9.0 reversal locks: goods whose automatic change was changed again by someone else
+_au_k, _au_kc = [], None
+for _g in ALL:
+    _c = AND(isset("tl_%s_auk" % _g), gt(val("tl_%s_auk" % _g), "0.5"))
+    _au_k.append(SEL(_c, Q("  \u2022 " + ENAME[_g]), Q("")))
+    _au_kc = _c if _au_kc is None else OR(_au_kc, _c)
+_s_set += tb("Auto won't touch:[%s]" % "][".join(_au_k), _au_kc, ind="\t")
+_s_set += ["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % _au_kc, "\t\tspacing = 3"]
+_s_set += chip(260, 10, "Clear: let auto touch them again", "You changed these goods back after an automatic change, so Trade Lab no longer changes them on its own in that direction. Clearing the list lets it again. Applies at the next weekly check.", "Not(%s)" % _au_kc, h=34, fs=18)
 _s_set += ["\t}"]
 _s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show detailed numbers")),
                "The numbers behind the advice, for checking it. Not needed to use Trade Lab.", _DET, h=34, fs=18, click="GetVariableSystem.Toggle('tl_details')")
@@ -3262,7 +3343,8 @@ files["gui/tl_widgets.gui"] = (
 + _hdr + "\n}\n")
 
 AU_GOODS = ALL
-AU_LV = ["max tariffs", "high tariffs", "low tariffs", "no tariffs or subsidies", "low subsidies", "high subsidies", "max subsidies"]
+# S3 3.9.0 plain names in _LVKEY order 0..6 (the game: Maximum Tariffs ... No Tariffs or Subventions ... Maximum Subventions)
+AU_LV = ["maximum tariffs", "high tariffs", "low tariffs", "no tariff or subsidy", "low subsidies", "high subsidies", "maximum subsidies"]
 AU_REASON = {1: "no safe card", 2: "waiting a second week to confirm", 3: "limit of 4 open", 4: "paused after a law change", 5: "switched off"}
 AU_LOCK_WK, AU_NOFX_WK, AU_MAX_OPEN, AU_PAUSE_WK = 26, 52, 4, 4
 
@@ -3279,18 +3361,27 @@ for _i, _t in enumerate(AU_LV):
     AU_LOCD["tl_au_lv%d" % _i] = _t
 for _k, _t in AU_REASON.items():
     AU_LOCD["tl_au_r%d" % _k] = _t
-AU_LOCD["tl_au_l0"] = "#grey Auto (rehearsal) would change: %s imports, %s → %s#!" % (
-    _pchain("tl_au_pg", [(i + 1, g) for i, g in enumerate(AU_GOODS)], "tl_au_q"),
-    _pchain("tl_au_pf", [(i, "tl_au_lv%d" % i) for i in range(7)], "tl_au_q"), _pchain("tl_au_pt", [(i, "tl_au_lv%d" % i) for i in range(7)], "tl_au_q"))
-AU_LOCD["tl_au_l1"] = "#grey Auto (rehearsal): nothing to change this week (%s)#!" % _pchain("tl_au_why", [(k, "tl_au_r%d" % k) for k in sorted(AU_REASON)], "tl_au_q")
-AU_LOCD["tl_au_line"] = "[SelectLocalization(%s, 'tl_au_l0', 'tl_au_l1')]" % _peq("tl_au_why", 0)
+_AU_G = _pchain("tl_au_pg", [(i + 1, g) for i, g in enumerate(AU_GOODS)], "tl_au_q")
+_AU_F = _pchain("tl_au_pf", [(i, "tl_au_lv%d" % i) for i in range(7)], "tl_au_q")
+_AU_T = _pchain("tl_au_pt", [(i, "tl_au_lv%d" % i) for i in range(7)], "tl_au_q")
+_AU_R = _pchain("tl_au_why", [(k, "tl_au_r%d" % k) for k in sorted(AU_REASON)], "tl_au_q")
+# S3 3.9.0: rehearsal (mode 1) and live (mode 2) wording; off (why 5) and the kill switch get their own sentence
+AU_LOCD["tl_au_l0"] = "#grey Auto (rehearsal) would change: %s imports: %s → %s#!" % (_AU_G, _AU_F, _AU_T)
+AU_LOCD["tl_au_l1"] = "#grey Auto (rehearsal): nothing to change this week (%s)#!" % _AU_R
+AU_LOCD["tl_au_l2"] = "#grey Auto changed: %s imports: %s → %s#!" % (_AU_G, _AU_F, _AU_T)
+AU_LOCD["tl_au_l3"] = "#grey Auto: nothing to change this week (%s)#!" % _AU_R
+AU_LOCD["tl_au_l4"] = "#grey Automatic changes are off (Settings).#!"
+AU_LOCD["tl_au_l5"] = "#N Automatic changes switched themselves off: changes so far are losing money#!"
+AU_LOCD["tl_au_line"] = ("[SelectLocalization(GetPlayer.MakeScope.Var('tl_au_killed').IsSet, 'tl_au_l5', SelectLocalization(%s, 'tl_au_l4', "
+                         "SelectLocalization(%s, SelectLocalization(%s, 'tl_au_l2', 'tl_au_l0'), SelectLocalization(%s, 'tl_au_l3', 'tl_au_l1'))))]"
+                         % (_peq("tl_au_why", 5), _peq("tl_au_why", 0), _peq("tl_au_md", 2), _peq("tl_au_md", 2)))
 AU_LOC = "".join(' %s:0 "%s"\n' % (k, v.replace('"', '\\"')) for k, v in AU_LOCD.items())
 
 # ---------------- localization ----------------
 files["localization/english/tl_l_english.yml"] = (
     "l_english:\n"
     " je_tl_lab:0 \"Trade Lab\"\n"
-    " je_tl_lab_reason:0 \"Trade Lab only changes a tariff or subsidy when you press Apply. Build %s.\"\n" % BUILD + TT_LOC + CT_LOC + AU_LOC)
+    " je_tl_lab_reason:0 \"Trade Lab changes a tariff or subsidy when you press Apply, or on its own (at most one import change a week) while Automatic changes are on in Settings. Build %s.\"\n" % BUILD + TT_LOC + CT_LOC + AU_LOC)
 
 # ---------------- repo docs ----------------
 files["README.md"] = """# Trade Lab
@@ -3335,10 +3426,13 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Prediction: at a detected import change `tli_pred` freezes Trade Lab's card for that good (pack `tl_<g>_api` code -> target level, `ani` treasury/week, `vwi` net/week, `vyi` 13-week import change) into slot fields pk/pt/pw/py (pk 0 no card, 1 Go, 2 Test, 3 card said another level). Keep `tli_gen.CODE_LVL` equal to `V2_CODE_LVL` (asserted).
 - Logs: `tli DEC / W / CKPT / HIST / WEEK / SCAN` (tl_capture.py captures them). Checks: `python tools/tli_check.py <log>` (script vs offline math, 0 mismatches), `python tools/tli_score.py <log>` (predicted vs measured), oracle `python tools/tl_track.py --impact`.
 
-## Automatic changes (S3 3.8.0, REHEARSAL only)
-- `tl_fx35` (end of `tl_adv_run`): each published scan picks the one import change it would make; it never calls set_import/export_tariff_level. Mode = 16 x mode bits of `tl_set` (0 off, 1 rehearsal; live modes 2/3 not reachable). First run sets mode 1 once (`tl_au_init`). Settings chips 7 Off / 8 Rehearsal.
-- Rules and codes: see the comment above `gen_auto` in generate.py. State: `tl_<g>_auh` (two-week hold), `tl_<g>_auv` (virtual 26-week lock), `tli_<g>_nl` (52-week no-effect lock, written by the tracker), globals `tl_au_*`.
-- Logs `tl AUTO` / `tl AUTOC` / `tl AUTOINIT` / `tl AUTOKILL`; replay: `python tools/tl_auto_check.py <log>` (0 mismatches), `--selftest`.
+## Automatic changes (S3 3.8.0 rehearsal, S3 3.9.0 live)
+- `tl_fx35` (end of `tl_adv_run`): each published scan picks at most one import change. Mode = floor(`tl_set` / 16) mod 4: 0 off, 1 rehearsal (decides, changes nothing), 2 live safe only (calls set_import_tariff_level like the Apply button and marks the card stale). Mode 3 (experiments) is not built: it acts as off. Settings chips 7 Off / 8 Rehearsal / 9 Live / 10 clear the reversal locks.
+- One-time flags: `tl_au_init` (first run: mode 1), `tl_au_m2` (3.9.0 first run: a stored mode 1 becomes 2; any mode chip sets it so the choice sticks). Rehearsal's virtual locks (`tl_<g>_auv`) carry over as real 26-week locks.
+- `tl_<g>_aua` = week x 1000 + state x 100 + from x 10 + to (state 1 applied, 2 seen by the weekly level check). The level check (`auto_seen_block`) sets `tl_<g>_aud` for the tracker (tli DEC `au=1`, card "Auto") or, on any other change, locks the direction for good (`tl_<g>_auk` bits 1 toward subsidies / 2 toward tariffs, list `tl_au_klist`, AUTOC r=5). An apply not seen a week later is dropped (AUTOFAIL).
+- Kill switch: sum of tracker slot `an` over open slots with `au` = 1 below -4 x materiality at 2 checks in a row: live -> off, `tl_au_killed` (cleared by any mode chip).
+- Rules and codes: see the comment above `gen_auto` in generate.py. State: `tl_<g>_auh` (two-week hold), `tl_<g>_auv` (26-week lock), `tli_<g>_nl` (52-week no-effect lock, written by the tracker), globals `tl_au_*`.
+- Logs `tl AUTO` / `AUTOC` / `AUTOINIT` / `AUTOLIVE` / `AUTOAPPLY` / `AUTOSEEN` / `AUTOLOCK` / `AUTOFAIL` / `AUTOKILL` / `AUTOUNLOCK`; replay: `python tools/tl_auto_check.py <logs>` (0 mismatches; give debug.5.log .. debug.log oldest first, the log rotates quickly), `--selftest`.
 - `tl_fx34` is used by the v2 IR (tools/tl_v2_ir.py): grep the generated tl_effects.txt, not only generate.py, before taking a stub. Free: tl_fx36..40.
 """
 
@@ -5053,7 +5147,7 @@ files["common/scripted_effects/tl_effects.txt"] += (
     "\n# ======== Stage 2 step 3: advisor (tl_adv_run; generated by gen_adv in tools/generate.py) ========\n" + gen_adv() + "\n" + _ADV_ALL_TXT + "\n" + gen_adv_run() +
     "\n# ======== S3 3.3.2 / 3.4.0: v2 engine (tl_fx07..tl_fx29; IR procs of tools/tl_v2_ir.py + hand-written effects); drives the import cards ========\n" + V2I.build_text() + "\n" + _V2_EFF_TXT)
 
-# ---------------- S3 3.8.0: automatic changes, REHEARSAL only (design https://claude.ai/artifact/W7nir2BHwddzaT17d5xt8d section 4, Build B) ----------------
+# ---------------- S3 3.8.0 / 3.9.0: automatic changes, rehearsal and live (design https://claude.ai/artifact/W7nir2BHwddzaT17d5xt8d section 4, Build B) ----------------
 # tl_fx35 runs at the end of tl_adv_run (once per published, non-stale scan; after the advisor wrote the cards and after this week's tracker run in tl_week).
 # It decides every week which single import change it WOULD make and never calls set_import_tariff_level / set_export_tariff_level (rehearsal).
 # Mode = floor(tl_set / 16) mod 4: 0 off, 1 rehearsal (2 live safe, 3 live safe + experiments are NOT reachable in this build: any mode other than 1 acts as off).
@@ -5095,7 +5189,30 @@ def gen_auto():
     w.l('debug_log = "tl AUTOINIT %s set=%s"' % (D, V("tl_set", "|0")))
     w.c()
     w.c()
+    # S3 3.9.0: once per save, a stored mode 1 (rehearsal, set by 3.8.0) becomes mode 2 (live, safe only). Any mode chip also sets tl_au_m2, so a later choice sticks.
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tl_au_m2 } }")
+    w.l(sv("tl_au_m2", 1))
+    w.o("if")
+    w.l("limit = { var:tl_set >= 16 var:tl_set < 32 }")
+    w.l(cv("tl_set", 16))
+    w.l('debug_log = "tl AUTOLIVE %s set=%s"' % (D, V("tl_set", "|0")))
+    w.c()
+    w.c()
     w.l("set_variable = { name = tl_au_md value = { value = var:tl_set divide = 16 floor = yes modulo = 4 } }")
+    # S3 3.9.0: an automatic change still "applied, not seen" a week later did not take (the level check saw no change from -> to): forget it (its 26-week lock stays)
+    for g in AU_GOODS:
+        A = "tl_%s_aua" % g
+        w.o("if")
+        w.l("limit = { has_variable = %s }" % A)
+        w.l("set_variable = { name = tl_au_t value = { value = var:%s modulo = 1000 divide = 100 floor = yes } }" % A)
+        w.l("set_variable = { name = tl_au_u value = { value = var:%s divide = 1000 floor = yes } }" % A)
+        w.o("if")
+        w.l("limit = { var:tl_au_t = 1 var:tl_au_u < var:tl_wk }")
+        w.l('debug_log = "tl AUTOFAIL %s %s aua=%s il=%s"' % (D, g, V(A, "|0"), V("tl_%s_il" % g, "|0")))
+        w.l("remove_variable = %s" % A)
+        w.c()
+        w.c()
     # pause after a trade law or market owner change (the tracker flags them in tli_week, which runs before this scan in the same week)
     w.o("if")
     w.o("limit")
@@ -5132,7 +5249,7 @@ def gen_auto():
     w.l(sv("tl_au_best", -1))
     w.l("set_variable = { name = tl_au_prev value = { value = var:tl_scan_run subtract = 1 } }")
     w.o("if")
-    w.l("limit = { var:tl_au_md = 1 }")
+    w.l("limit = { var:tl_au_md >= 1 var:tl_au_md <= 2 }")
     for gi, g in enumerate(AU_GOODS):
         P = "tl_%s_" % g
         w.l(sv("tl_au_ok", 0))
@@ -5193,7 +5310,17 @@ def gen_auto():
         w.l("limit = { has_variable = %sauh }" % P)
         w.l(sv("tl_au_hp", "var:%sauh" % P))
         w.c()
+        w.l(sv("tl_au_k", 0))
         w.o("if")
+        w.l("limit = { has_variable = %sauk }" % P)
+        w.l(sv("tl_au_k", "var:%sauk" % P))
+        w.c()
+        w.l("set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }")
+        w.o("if")
+        w.l("limit = { var:tl_au_kb = 1 }")
+        w.l(sv("tl_au_r", 5))
+        w.c()
+        w.o("else_if")
         w.l("limit = { var:tl_au_x >= 0 var:tl_au_x < %d }" % AU_LOCK_WK)
         w.l(sv("tl_au_r", 1))
         w.c()
@@ -5227,19 +5354,65 @@ def gen_auto():
         w.l(sv("tl_au_pn", "var:%svwi" % P))
         w.l(sv("tl_au_pa", "var:%sani" % P))
         w.c()
-        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s"' % (
+        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s k=%s"' % (
             D, g, V("tl_scan_run", "|0"), V(P + "il", "|0"), V("tl_au_l", "|0"), V(P + "vwi", "|2"), V(P + "ani", "|2"), V("tl_au_r", "|0"),
-            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0")))
+            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0"), V("tl_au_k", "|0")))
         w.c()
         w.o("else_if")
         w.l("limit = { has_variable = %sauh }" % P)
         w.l("remove_variable = %sauh" % P)
         w.c()
     w.c()  # mode 1
+    # kill switch, before the decision so a switched-off week applies nothing (S3 3.9.0 live: mode -> off; rehearsal has no real automatic change open)
+    w.l(sv("tl_au_mat", 1))
+    w.o("if")
+    w.l("limit = { has_variable = tl_inc }")
+    w.l("set_variable = { name = tl_au_t value = { value = var:tl_inc multiply = 0.0002 } }")
+    w.o("if")
+    w.l("limit = { var:tl_au_t > 1 }")
+    w.l(sv("tl_au_mat", "var:tl_au_t"))
+    w.c()
+    w.c()
+    # S3 3.9.0: measured Net per week (tracker slot field an) summed over the open evaluations of automatic changes (au = 1), from the first tracked week on
+    w.l(sv("tl_au_net", 0))
+    w.l(sv("tl_au_na", 0))
+    for k in range(1, tli_gen.NS + 1):
+        Q_ = "tli_s%d_" % k
+        w.o("if")
+        w.l("limit = { has_variable = %sg has_variable = %sau has_variable = %san var:%sg > 0 var:%sau = 1 }" % (Q_, Q_, Q_, Q_, Q_))
+        w.l(cv("tl_au_net", "var:%san" % Q_))
+        w.l(cv("tl_au_na", 1))
+        w.c()
+    w.l("set_variable = { name = tl_au_t value = { value = var:tl_au_mat multiply = -4 } }")
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tl_au_ks } }")
+    w.l(sv("tl_au_ks", 0))
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_au_na > 0 var:tl_au_net < var:tl_au_t }")
+    w.l(cv("tl_au_ks", 1))
+    w.c()
+    w.o("else")
+    w.l(sv("tl_au_ks", 0))
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tl_au_ks >= 2 }")
+    w.o("if")
+    w.l("limit = { var:tl_au_md = 2 }")
+    w.l("change_variable = { name = tl_set subtract = 32 }")
+    w.l(sv("tl_au_md", 0))
+    w.l(sv("tl_au_killed", 1))
+    w.l(sv("tl_au_ks", 0))
+    w.l('debug_log = "tl AUTOKILL %s live: switched off (net=%s limit=%s open=%s)"' % (D, V("tl_au_net", "|2"), V("tl_au_t", "|2"), V("tl_au_na", "|0")))
+    w.c()
+    w.o("else")
+    w.l('debug_log = "tl AUTOKILL %s not live: would switch off (net=%s limit=%s)"' % (D, V("tl_au_net", "|2"), V("tl_au_t", "|2")))
+    w.c()
+    w.c()
     # decide
     w.l(sv("tl_au_bg", "var:tl_au_pg"))   # best surviving candidate before the caps (log / checker)
     w.o("if")
-    w.l("limit = { NOT = { var:tl_au_md = 1 } }")
+    w.l("limit = { OR = { var:tl_au_md < 1 var:tl_au_md > 2 } }")
     w.l(sv("tl_au_why", 5))
     w.c()
     w.o("else_if")
@@ -5262,6 +5435,22 @@ def gen_auto():
         w.l("limit = { has_variable = %sauh }" % P)
         w.l("remove_variable = %sauh" % P)
         w.c()
+        # S3 3.9.0 live (mode 2): the same game effect as the Apply button, then the card goes stale (as after Apply) until the next weekly check
+        w.o("if")
+        w.l("limit = { var:tl_au_md = 2 }")
+        for lv in range(7):
+            w.o("if" if lv == 0 else "else_if")
+            w.l("limit = { var:tl_au_pt = %d }" % lv)
+            w.l("set_import_tariff_level = { goods = g:%s level = %s }" % (g, _LVKEY[lv]))
+            w.c()
+        w.o("if")
+        w.l("limit = { var:%sapi < 100000000000 }" % P)
+        w.l("change_variable = { name = %sapi add = 100000000000 }" % P)
+        w.c()
+        w.l("set_variable = { name = %saua value = { value = var:tl_wk multiply = 1000 add = 100 add = { value = var:tl_au_pf multiply = 10 } add = var:tl_au_pt } }" % P)
+        w.l('debug_log = "tl AUTOAPPLY %s %s i from=%s lvl=%s gen=%s net=%s tre=%s"' % (
+            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_pn", "|2"), V("tl_au_pa", "|2")))
+        w.c()
         w.c()
     w.l(cv("tl_au_open", 1))
     w.c()
@@ -5276,37 +5465,10 @@ def gen_auto():
     w.l("limit = { var:tl_au_why > 0 }")
     w.l(sv("tl_au_pg", 0))
     w.c()
-    # kill switch (rehearsal: no real auto change is open, so the measured sum is 0)
-    w.l(sv("tl_au_mat", 1))
-    w.o("if")
-    w.l("limit = { has_variable = tl_inc }")
-    w.l("set_variable = { name = tl_au_t value = { value = var:tl_inc multiply = 0.0002 } }")
-    w.o("if")
-    w.l("limit = { var:tl_au_t > 1 }")
-    w.l(sv("tl_au_mat", "var:tl_au_t"))
-    w.c()
-    w.c()
-    w.l(sv("tl_au_net", 0))
-    w.l("set_variable = { name = tl_au_t value = { value = var:tl_au_mat multiply = -4 } }")
-    w.o("if")
-    w.l("limit = { NOT = { has_variable = tl_au_ks } }")
-    w.l(sv("tl_au_ks", 0))
-    w.c()
-    w.o("if")
-    w.l("limit = { var:tl_au_net < var:tl_au_t }")
-    w.l(cv("tl_au_ks", 1))
-    w.c()
-    w.o("else")
-    w.l(sv("tl_au_ks", 0))
-    w.c()
-    w.o("if")
-    w.l("limit = { var:tl_au_ks >= 2 }")
-    w.l('debug_log = "tl AUTOKILL %s rehearsal: would switch off (net=%s limit=%s)"' % (D, V("tl_au_net", "|2"), V("tl_au_t", "|2")))
-    w.c()
-    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s"' % (
+    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s"' % (
         D, V("tl_au_md", "|0"), V("tl_scan_run", "|0"), V("tl_wk", "|0"), V("tl_au_why", "|0"), V("tl_au_pg", "|0"), V("tl_au_pf", "|0"), V("tl_au_pt", "|0"),
         V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_au_bg", "|0"), V("tl_au_n1", "|0"), V("tl_au_nl", "|0"), V("tl_au_nh", "|0"),
-        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0")))
+        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0")))
     w.c()
     w.c()
     return w.text()
