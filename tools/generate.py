@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.12 15:25"
+BUILD = "S3 3.14.13 15:50"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -860,7 +860,7 @@ def _begin(w):
     for v in ("tl_rec1", "tl_rec2", "tl_rec3") + tuple("tl_rec3_" + n for n in REC3_NAMES):
         w.l(sv(v, 0))
     for g in ALL:  # G accumulators: removed (not zeroed) to save variable slots
-        for a in ("ga", "ca", "sa"):
+        for a in ("ga", "ca", "sa") + SPVARS:   # S3 3.14.13: pass-through sums are G-scan sums over every good: always reset
             w.o("if")
             w.l("limit = { has_variable = tl_%s_%s }" % (g, a))
             w.l("remove_variable = tl_%s_%s" % (g, a))
@@ -873,7 +873,7 @@ def _begin(w):
         w.l("NOT = { is_target_in_global_variable_list = { name = tl_watch target = g:%s } }" % g)
         w.c()
         w.c()
-        for a in HUBVARS + SPVARS:
+        for a in HUBVARS:
             w.o("if")
             w.l("limit = { has_variable = tl_%s_%s }" % (g, a))
             w.l("remove_variable = tl_%s_%s" % (g, a))
@@ -3660,7 +3660,7 @@ def gen_des():
         P = "tl_%s_" % g
         w.o("if")
         w.o("limit")
-        w.l("is_target_in_global_variable_list = { name = tl_watch target = g:%s }" % g)
+        w.l("is_target_in_variable_list = { name = tl_watch_p target = g:%s }" % g)   # S3 3.14.13: goods read in detail this week
         w.o("market")
         w.l("exists = mg:%s" % g)
         w.c()
@@ -5159,7 +5159,7 @@ def gen_adv_all():
         a_val = fnum(round(DESIRE_K / (0.25 * float(PRICE[g])), 5))
         w.o("if")
         w.o("limit")
-        w.l("is_target_in_global_variable_list = { name = tl_watch target = g:%s }" % g)
+        w.l("is_target_in_variable_list = { name = tl_watch_p target = g:%s }" % g)   # S3 3.14.13 (owner, perf): advice only for goods read in detail this week
         w.l("has_variable = %sil" % P)
         w.l("has_variable = %sel" % P)
         w.l("has_variable = %svi" % P)
@@ -5277,6 +5277,24 @@ def gen_adv_all():
                 w.l("limit = { var:tl_ar_pass = 2 }")
                 w.l(sv("%sape" % P, V2_PAUSE_E))
                 w.c()
+        w.c()
+        # S3 3.14.13: a watched good not read this week keeps last week's card (packs untouched); pass 2 counts it for the tab counts
+        w.o("else_if")
+        w.o("limit")
+        w.l("is_target_in_global_variable_list = { name = tl_watch target = g:%s }" % g)
+        w.l("has_variable = %srd" % P)
+        w.c()
+        w.o("if")
+        w.l("limit = { var:tl_ar_pass = 2 has_variable = %sapi }" % P)
+        w.o("if")
+        w.l("limit = { var:%sapi >= %d var:%sapi < %d }" % (P, 2 * _E9, P, 24 * _E9))
+        w.l(cv("tl_v2_ny", 1))
+        w.c()
+        w.o("else_if")
+        w.l("limit = { var:%sapi >= %d var:%sapi < %d }" % (P, 25 * _E9, P, 26 * _E9))
+        w.l(cv("tl_v2_nx", 1))
+        w.c()
+        w.c()
         w.c()
         w.o("else")
         w.o("if")
