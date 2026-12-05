@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.7.3 18:10"
+BUILD = "S2 2.7.4 18:14"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2018,16 +2018,24 @@ for _d in "ie":
     if _d == "e":
         _body = "SelectLocalization(%s, 'tl_tt_expoff', %s)" % (EXPOFF_L, _body)
     _k("tl_tt_" + _d, "[%s][AddLocalizationIf(%s, 'tl_tt_late')]" % (_body, AND(_SCAN, _geq(_AGE, 3))))
-    _k("tl_tt_rec_" + _d, "#b Trade Lab: change to [%s]#!\\n[SelectLocalization(%s, 'tl_tt_cost_%s', SelectLocalization(%s, 'tl_tt_earn_%s', 'tl_tt_free_%s'))][AddLocalizationIf(%s, 'tl_tt_g')]\\n[SelectLocalization(%s, 'tl_tt_sure', 'tl_tt_maybe')]" % (
-        ELVL(_rec), LT(_n0, -0.5), _d, GE(_n0, 0.5), _d, _d, GE(SLOT["ghi"], 0.5), EQ(_ms, 1)))
+    _k("tl_tt_rec_" + _d, "#b Trade Lab: change to#! [SelectLocalization(%s, 'tl_tt_lvt_%s', SelectLocalization(%s, 'tl_tt_lvn_%s', 'tl_tt_lvs_%s'))]\\n[SelectLocalization(%s, 'tl_tt_cost_%s', SelectLocalization(%s, 'tl_tt_earn_%s', 'tl_tt_free_%s'))][AddLocalizationIf(%s, 'tl_tt_g')]\\n[SelectLocalization(%s, 'tl_tt_sure', 'tl_tt_maybe')]" % (
+        LT(_rec, 3), _d, EQ(_rec, 3), _d, _d, LT(_n0, -0.5), _d, GE(_n0, 0.5), _d, _d, GE(SLOT["ghi"], 0.5), EQ(_ms, 1)))
+    _radj = SELL(_rec, {0: "max", 1: "high", 2: "low", 4: "low", 5: "high", 6: "max"}, "")
+    _dw = "#blue import#!" if _d == "i" else "#purple export#!"
+    _k("tl_tt_lvt_" + _d, "[%s] %s #gold tariff#!" % (_radj, _dw))
+    _k("tl_tt_lvn_" + _d, "no %s #gold tariff#! or #cyan subvention#!" % _dw)
+    _k("tl_tt_lvs_" + _d, "[%s] %s #cyan subvention#!" % (_radj, _dw))
     _k("tl_tt_cost_" + _d, "It costs the treasury about @money![%s|0] a week. [SelectLocalization(%s, 'tl_tt_never', 'tl_tt_need_%s')]" % (_mul(_n0, -1), LT(_x, 0), _d))
     _k("tl_tt_need_" + _d, "It pays for itself if %s grow by about [%s|0] a week or more." % (_nm, SV(_x)))
     _k("tl_tt_earn_" + _d, "It brings in about @money![%s|0] a week. [SelectLocalization(%s, 'tl_tt_alls_%s', 'tl_tt_tol_%s')]" % (SV(_n0), LT(_x, 0), _d, _d))
     _k("tl_tt_tol_" + _d, "It stays worth it unless %s drop by more than [%s|0] a week." % (_nm, SV(_x)))
     _k("tl_tt_alls_" + _d, "It stays worth it even if all %s stop." % _nm)
     _k("tl_tt_free_" + _d, "It costs nothing today, because you %s almost none right now." % ("import" if _d == "i" else "export"))
-    _k("tl_tt_trap_" + _d, "#b Trade Lab: keep it as it is#!\\n[SelectLocalization(%s, 'tl_tt_trapadd', SelectLocalization(%s, 'tl_tt_trapraise', 'tl_tt_trapcut'))] would show about @money![%s|0] a week more, but your government and army would pay more for what they buy: overall you could lose up to @money![%s|0] a week.\\nHow sure: fairly sure." % (
-        EQ(_L, 3), LT(_L, 3), SV(_n0), SV(_x)))
+    _k("tl_tt_trap_" + _d, "#b Trade Lab: keep it as it is#!\\n[SelectLocalization(%s, 'tl_tt_trapadd_%s', SelectLocalization(%s, 'tl_tt_trapraise_%s', 'tl_tt_trapcut_%s'))] would show about @money![%s|0] a week more, but your government and army would pay more for what they buy: overall you could lose up to @money![%s|0] a week.\\nHow sure: fairly sure." % (
+        EQ(_L, 3), _d, LT(_L, 3), _d, _d, SV(_n0), SV(_x)))
+    _k("tl_tt_trapadd_" + _d, "Adding an %s #gold tariff#!" % _dw)
+    _k("tl_tt_trapraise_" + _d, "A higher %s #gold tariff#!" % _dw)
+    _k("tl_tt_trapcut_" + _d, "Cutting the %s #cyan subvention#!" % _dw)
 _k("tl_tt_trapadd", "Adding a tariff")
 _k("tl_tt_trapraise", "A higher tariff")
 _k("tl_tt_trapcut", "Cutting the subsidy")
@@ -2429,23 +2437,52 @@ def why_lines(P, d):
     o += tb("It costs nothing today, because you %s almost none right now." % ("import" if d == "i" else "export"), AND(NOT(neg), NOT(pos)))
     o += tb("Your government and army use about [%s|0] a week." % val(P + "G"), AND(isset(P + "G"), gt(val(P + "G"), "0.5")))
     return o
+# S2 2.7.4 (Raymond: "there are 2x2 of import/export x tariff/subvention ... use color on those words"): game terms, coloured.
+# Colour codes are kept out of Select_CString literals: one textbox per kind (tariff / none / subvention), the adjective is plain text.
+CW_DIR = {"i": "#blue import#!", "e": "#purple export#!"}
+CW_DIRS = {"i": "#blue imports#!", "e": "#purple exports#!"}
+CW_T, CW_S = "#gold tariff#!", "#cyan subvention#!"
+ADJ = {0: "max", 1: "high", 2: "low", 4: "low", 5: "high", 6: "max"}
+def lvl_phrase(d, kind, adj):
+    if kind == "t": return "%s %s %s" % (adj, CW_DIR[d], CW_T)
+    if kind == "s": return "%s %s %s" % (adj, CW_DIR[d], CW_S)
+    return "no %s %s or %s" % (CW_DIR[d], CW_T, CW_S)
+def adj_of_var(v):
+    return SEL(lt(v, "0.5"), Q("max"), SEL(lt(v, "1.5"), Q("high"), SEL(lt(v, "3"), Q("low"), SEL(lt(v, "4.5"), Q("low"), SEL(lt(v, "5.5"), Q("high"), Q("max"))))))
+_IV_ADJ = [(c, ADJ[(c - 2) // 2 if c < 8 else ((c - 6) // 2 if c < 18 else (c - 10) // 2)]) for c in range(2, 24) if not 12 <= c <= 13]
+_IV_ADJ = [iv for i, iv in enumerate(_IV_ADJ) if i == 0 or iv[1] != _IV_ADJ[i - 1][1]]
+def lines_by_kind(d, prefix, var=None, pk=None, P=None):
+    """three textboxes (tariff / none / subvention); the level comes from a level variable (var) or from the pack's cell code (pk)."""
+    o = []
+    if var is not None:
+        lv = val(var)
+        conds = {"t": lt(lv, "2.5"), "n": AND(gt(lv, "2.5"), lt(lv, "3.5")), "s": gt(lv, "3.5")}
+        adj = "[%s]" % adj_of_var(lv)
+    else:
+        conds = {"t": lt(pk, "12000000000"), "n": AND(ge(pk, "12000000000"), lt(pk, "14000000000")), "s": ge(pk, "14000000000")}
+        adj = "[%s]" % _ptree(pk, _IV_ADJ, 0, len(_IV_ADJ))
+    for k in ("t", "n", "s"):
+        o += tb(prefix + lvl_phrase(d, k, adj) + ".", conds[k])
+    return o
 _tries, _traps = [], []
 for _d in "ie":
-    _dn = "imports" if _d == "i" else "exports"
+    _dn = CW_DIRS[_d]
     for _g in ALL:
         _P = "tl_%s_" % _g
         _pk = val(_P + "ap" + _d)
-        _body = tb("#b %s %s#!" % (ENAME[_g], _dn))
-        _body += tb("Do: change from [%s] to [%s]." % (eli_lvl(_P + ("il" if _d == "i" else "el")), _ptree(_pk, _IV_TGT, 0, len(_IV_TGT))))
+        _body = tb("#b %s#! %s" % (ENAME[_g], _dn))
+        _body += lines_by_kind(_d, "Now: ", var=_P + ("il" if _d == "i" else "el"))
+        _body += lines_by_kind(_d, "Do: change to ", pk=_pk)
         _body += why_lines(_P, _d)
         _body += tb("[%s]" % _ptree(_pk, _IV_SURE, 0, len(_IV_SURE)))
         _body += ["\t\t" + l for l in chip(200, 1000 + 2 * ALL.index(_g) + (0 if _d == "i" else 1), "Apply this change",
                   "Sets this level for you now, the same as clicking it on the tariff bar. You can change it back on the tariff bar.", "GetVariableSystem.Exists('tl_never')", h=34, fs=18)]
         _tries += card(code_in(_P, _d, 2, 24), _body)
         _L = val(_P + ("il" if _d == "i" else "el"))
-        _head = SEL(eq(_L, 3), Q("do not add a tariff"), SEL(lt(_L, 3), Q("do not raise the tariff"), Q("do not cut the subsidy")))
         _n0, _w = val(_P + "an" + _d), val(_P + "ax" + _d)
-        _tb = tb("#b %s %s: [%s]#!" % (ENAME[_g], _dn, _head))
+        _tb = tb("#b %s#! %s: do not add an %s %s." % (ENAME[_g], _dn, CW_DIR[_d], CW_T), AND(gt(_L, "2.5"), lt(_L, "3.5")))
+        _tb += tb("#b %s#! %s: do not raise the %s %s." % (ENAME[_g], _dn, CW_DIR[_d], CW_T), lt(_L, "2.5"))
+        _tb += tb("#b %s#! %s: do not cut the %s %s." % (ENAME[_g], _dn, CW_DIR[_d], CW_S), gt(_L, "3.5"))
         _gok = AND(isset(_P + "G"), gt(val(_P + "G"), "0.5"))
         _tb += tb("The game would show about @money![%s|0] a week more. But your government and army use about [%s|0] a week and would pay more for it, so overall you could lose up to @money![%s|0] a week." % (_n0, val(_P + "G"), _w), _gok)
         _tb += tb("The game would show about @money![%s|0] a week more, but overall you could lose up to @money![%s|0] a week." % (_n0, _w), NOT(_gok))
