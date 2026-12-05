@@ -62750,48 +62750,12 @@ tl_adv_run = {
 			remove_variable = tl_ae_v2_f7
 		}
 		if = {
-			limit = { has_variable = tl_ae_v2_fB2 }
-			remove_variable = tl_ae_v2_fB2
-		}
-		if = {
 			limit = { has_variable = tl_ae_v2_fD }
 			remove_variable = tl_ae_v2_fD
 		}
 		if = {
 			limit = { has_variable = tl_ae_v2_fDs }
 			remove_variable = tl_ae_v2_fDs
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fI2 }
-			remove_variable = tl_ae_v2_fI2
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fIh }
-			remove_variable = tl_ae_v2_fIh
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fIm }
-			remove_variable = tl_ae_v2_fIm
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fIm2 }
-			remove_variable = tl_ae_v2_fIm2
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fIr }
-			remove_variable = tl_ae_v2_fIr
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fIt }
-			remove_variable = tl_ae_v2_fIt
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fSm }
-			remove_variable = tl_ae_v2_fSm
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fSt }
-			remove_variable = tl_ae_v2_fSt
 		}
 		if = {
 			limit = { has_variable = tl_ae_v2_fa }
@@ -62802,20 +62766,8 @@ tl_adv_run = {
 			remove_variable = tl_ae_v2_fb
 		}
 		if = {
-			limit = { has_variable = tl_ae_v2_fbd }
-			remove_variable = tl_ae_v2_fbd
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fbt }
-			remove_variable = tl_ae_v2_fbt
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fc }
-			remove_variable = tl_ae_v2_fc
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fdS }
-			remove_variable = tl_ae_v2_fdS
+			limit = { has_variable = tl_ae_v2_fbw }
+			remove_variable = tl_ae_v2_fbw
 		}
 		if = {
 			limit = { has_variable = tl_ae_v2_fe0 }
@@ -62842,10 +62794,6 @@ tl_adv_run = {
 			remove_variable = tl_ae_v2_ffr
 		}
 		if = {
-			limit = { has_variable = tl_ae_v2_fhm }
-			remove_variable = tl_ae_v2_fhm
-		}
-		if = {
 			limit = { has_variable = tl_ae_v2_fl }
 			remove_variable = tl_ae_v2_fl
 		}
@@ -62854,48 +62802,12 @@ tl_adv_run = {
 			remove_variable = tl_ae_v2_flt
 		}
 		if = {
-			limit = { has_variable = tl_ae_v2_fpk }
-			remove_variable = tl_ae_v2_fpk
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fpr }
-			remove_variable = tl_ae_v2_fpr
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fpt }
-			remove_variable = tl_ae_v2_fpt
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fq }
-			remove_variable = tl_ae_v2_fq
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fqr }
-			remove_variable = tl_ae_v2_fqr
-		}
-		if = {
 			limit = { has_variable = tl_ae_v2_fsc }
 			remove_variable = tl_ae_v2_fsc
 		}
 		if = {
-			limit = { has_variable = tl_ae_v2_fsl }
-			remove_variable = tl_ae_v2_fsl
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fsm }
-			remove_variable = tl_ae_v2_fsm
-		}
-		if = {
 			limit = { has_variable = tl_ae_v2_fsp }
 			remove_variable = tl_ae_v2_fsp
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fsr }
-			remove_variable = tl_ae_v2_fsr
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fss }
-			remove_variable = tl_ae_v2_fss
 		}
 		if = {
 			limit = { has_variable = tl_ae_v2_fsv }
@@ -62910,20 +62822,8 @@ tl_adv_run = {
 			remove_variable = tl_ae_v2_fw0
 		}
 		if = {
-			limit = { has_variable = tl_ae_v2_fw1 }
-			remove_variable = tl_ae_v2_fw1
-		}
-		if = {
 			limit = { has_variable = tl_ae_v2_fw2 }
 			remove_variable = tl_ae_v2_fw2
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fwm }
-			remove_variable = tl_ae_v2_fwm
-		}
-		if = {
-			limit = { has_variable = tl_ae_v2_fx }
-			remove_variable = tl_ae_v2_fx
 		}
 		if = {
 			limit = { has_variable = tl_ae_v2_g0 }
@@ -63716,6 +63616,78 @@ tl_adv_run = {
 		if = {
 			limit = { has_variable = tl_ae_v2_ys }
 			remove_variable = tl_ae_v2_ys
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zS }
+			remove_variable = tl_ae_v2_zS
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zdf }
+			remove_variable = tl_ae_v2_zdf
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zh }
+			remove_variable = tl_ae_v2_zh
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zhi }
+			remove_variable = tl_ae_v2_zhi
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zj }
+			remove_variable = tl_ae_v2_zj
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zjt }
+			remove_variable = tl_ae_v2_zjt
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zk }
+			remove_variable = tl_ae_v2_zk
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zlo }
+			remove_variable = tl_ae_v2_zlo
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zm }
+			remove_variable = tl_ae_v2_zm
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zmo }
+			remove_variable = tl_ae_v2_zmo
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zn }
+			remove_variable = tl_ae_v2_zn
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zsB }
+			remove_variable = tl_ae_v2_zsB
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zsD }
+			remove_variable = tl_ae_v2_zsD
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zsS }
+			remove_variable = tl_ae_v2_zsS
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zsp }
+			remove_variable = tl_ae_v2_zsp
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zth }
+			remove_variable = tl_ae_v2_zth
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zw }
+			remove_variable = tl_ae_v2_zw
+		}
+		if = {
+			limit = { has_variable = tl_ae_v2_zy }
+			remove_variable = tl_ae_v2_zy
 		}
 		if = {
 			limit = { has_variable = tl_pmn }
@@ -64681,6 +64653,132 @@ tl_fx14 = {
 	}
 }
 
+# tl_fx37 (review H04 forecast v3): revenue change per unit after v2_zj lots more (v2_zmo 0) or fewer (v2_zmo 1) are imported, from the price curves at that lot count, x 100. out v2_zk
+tl_fx37 = {
+	set_variable = { name = tl_ae_v2_zjt value = var:tl_ae_v2_zj }
+	change_variable = { name = tl_ae_v2_zjt multiply = var:tl_ae_v2_tq }
+	if = {
+		limit = {
+			var:tl_ae_v2_zmo = 0
+		}
+		set_variable = { name = tl_ae_v2_y value = var:tl_ae_v2_zjt }
+	}
+	else = {
+		set_variable = { name = tl_ae_v2_zS value = var:tl_ae_Sl }
+		change_variable = { name = tl_ae_v2_zS subtract = var:tl_ae_v2_zjt }
+		if = {
+			limit = {
+				var:tl_ae_v2_zS < 1
+			}
+			set_variable = { name = tl_ae_v2_zS value = 1 }
+		}
+		set_variable = { name = tl_ae_v2_y value = var:tl_ae_v2_zS }
+		change_variable = { name = tl_ae_v2_y subtract = var:tl_ae_Sl }
+	}
+	if = {
+		limit = {
+			var:tl_ae_B > 0
+		}
+		tl_fx08 = yes
+		set_variable = { name = tl_ae_v2_zh value = var:tl_ae_v2_dp }
+	}
+	else = {
+		set_variable = { name = tl_ae_v2_gB value = var:tl_ae_B }
+		set_variable = { name = tl_ae_v2_gS value = var:tl_ae_Sl }
+		change_variable = { name = tl_ae_v2_gS add = var:tl_ae_v2_y }
+		tl_fx07 = yes
+		set_variable = { name = tl_ae_v2_zh value = var:tl_ae_v2_gv }
+		change_variable = { name = tl_ae_v2_zh subtract = var:tl_ae_v2_g0 }
+		change_variable = { name = tl_ae_v2_zh multiply = var:tl_ae_v2_bp0 }
+		change_variable = { name = tl_ae_v2_zh multiply = 100 }
+	}
+	set_variable = { name = tl_ae_v2_zw value = 0 }
+	if = {
+		limit = {
+			var:tl_ae_v2_zmo = 0
+		}
+		if = {
+			limit = {
+				var:tl_ae_v2_pin > 0
+			}
+			set_variable = { name = tl_ae_v2_zsB value = var:tl_ae_B }
+			set_variable = { name = tl_ae_v2_zsS value = var:tl_ae_Sl }
+			set_variable = { name = tl_ae_v2_zsD value = var:tl_ae_dirE }
+			set_variable = { name = tl_ae_v2_zsp value = var:tl_ae_v2_bp0 }
+			set_variable = { name = tl_ae_v2_zy value = var:tl_ae_v2_zjt }
+			if = {
+				limit = {
+					var:tl_ae_v2_zmo = 1
+				}
+				if = {
+					limit = {
+						var:tl_ae_v2_zy > var:tl_ae_v2_I
+					}
+					set_variable = { name = tl_ae_v2_zy value = var:tl_ae_v2_I }
+				}
+				change_variable = { name = tl_ae_v2_zy multiply = -1 }
+			}
+			set_variable = { name = tl_ae_B value = var:tl_ae_v2_I }
+			set_variable = { name = tl_ae_Sl value = var:tl_ae_v2_E }
+			set_variable = { name = tl_ae_dirE value = 1 }
+			set_variable = { name = tl_ae_v2_bp0 value = var:tl_ae_v2_fbw }
+			set_variable = { name = tl_ae_v2_y value = var:tl_ae_v2_zy }
+			tl_fx08 = yes
+			set_variable = { name = tl_ae_v2_zw value = var:tl_ae_v2_dp }
+			set_variable = { name = tl_ae_B value = var:tl_ae_v2_zsB }
+			set_variable = { name = tl_ae_Sl value = var:tl_ae_v2_zsS }
+			set_variable = { name = tl_ae_dirE value = var:tl_ae_v2_zsD }
+			set_variable = { name = tl_ae_v2_bp0 value = var:tl_ae_v2_zsp }
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				var:tl_ae_v2_fsw = 1
+			}
+			set_variable = { name = tl_ae_v2_zsB value = var:tl_ae_B }
+			set_variable = { name = tl_ae_v2_zsS value = var:tl_ae_Sl }
+			set_variable = { name = tl_ae_v2_zsD value = var:tl_ae_dirE }
+			set_variable = { name = tl_ae_v2_zsp value = var:tl_ae_v2_bp0 }
+			set_variable = { name = tl_ae_v2_zy value = var:tl_ae_v2_zjt }
+			if = {
+				limit = {
+					var:tl_ae_v2_zmo = 1
+				}
+				if = {
+					limit = {
+						var:tl_ae_v2_zy > var:tl_ae_v2_I
+					}
+					set_variable = { name = tl_ae_v2_zy value = var:tl_ae_v2_I }
+				}
+				change_variable = { name = tl_ae_v2_zy multiply = -1 }
+			}
+			set_variable = { name = tl_ae_B value = var:tl_ae_v2_I }
+			set_variable = { name = tl_ae_Sl value = var:tl_ae_v2_E }
+			set_variable = { name = tl_ae_dirE value = 1 }
+			set_variable = { name = tl_ae_v2_bp0 value = var:tl_ae_v2_fbw }
+			set_variable = { name = tl_ae_v2_y value = var:tl_ae_v2_zy }
+			tl_fx08 = yes
+			set_variable = { name = tl_ae_v2_zw value = var:tl_ae_v2_dp }
+			set_variable = { name = tl_ae_B value = var:tl_ae_v2_zsB }
+			set_variable = { name = tl_ae_Sl value = var:tl_ae_v2_zsS }
+			set_variable = { name = tl_ae_dirE value = var:tl_ae_v2_zsD }
+			set_variable = { name = tl_ae_v2_bp0 value = var:tl_ae_v2_zsp }
+		}
+	}
+	if = {
+		limit = {
+			var:tl_ae_v2_zmo = 0
+		}
+		set_variable = { name = tl_ae_v2_zk value = var:tl_ae_v2_zw }
+		change_variable = { name = tl_ae_v2_zk subtract = var:tl_ae_v2_zh }
+	}
+	else = {
+		set_variable = { name = tl_ae_v2_zk value = var:tl_ae_v2_zh }
+		change_variable = { name = tl_ae_v2_zk subtract = var:tl_ae_v2_zw }
+	}
+}
+
 # tl_fx32 (S3 3.5.0 forecast v3): whole lots an import gains within 13 weeks at candidate rate v2_r1. out v2_fl, v2_y = lots x tq
 tl_fx32 = {
 	set_variable = { name = tl_ae_v2_fb value = 0 }
@@ -64733,22 +64831,7 @@ tl_fx32 = {
 			var:tl_ae_v2_fD >= 50
 			var:tl_ae_v2_hok = 1
 		}
-		set_variable = { name = tl_ae_v2_fq value = var:tl_ae_v2_fD }
-		change_variable = { name = tl_ae_v2_fq subtract = 50 }
-		change_variable = { name = tl_ae_v2_fq divide = var:tl_ae_v2_tq }
-		if = {
-			limit = {
-				var:tl_ae_v2_fsl > 0
-				var:tl_ae_v2_fq < var:tl_ae_v2_fsm
-			}
-			set_variable = { name = tl_ae_v2_fl value = var:tl_ae_v2_fq }
-			change_variable = { name = tl_ae_v2_fl divide = var:tl_ae_v2_fsl }
-			set_variable = { name = tl_ae_v2_fl value = { value = var:tl_ae_v2_fl floor = yes } }
-			change_variable = { name = tl_ae_v2_fl add = 1 }
-		}
-		else = {
-			set_variable = { name = tl_ae_v2_fl value = 10000 }
-		}
+		set_variable = { name = tl_ae_v2_fl value = 10000 }
 		if = {
 			limit = {
 				var:tl_ae_v2_fl > var:tl_ae_v2_fsp
@@ -64784,6 +64867,326 @@ tl_fx32 = {
 					set_variable = { name = tl_ae_v2_fl value = var:tl_ae_v2_fsc }
 				}
 			}
+		}
+		if = {
+			limit = {
+				var:tl_ae_v2_fl >= 1
+			}
+			set_variable = { name = tl_ae_v2_zth value = var:tl_ae_v2_fD }
+			change_variable = { name = tl_ae_v2_zth subtract = 50 }
+			change_variable = { name = tl_ae_v2_zth multiply = 100 }
+			change_variable = { name = tl_ae_v2_zth divide = var:tl_ae_v2_tq }
+			set_variable = { name = tl_ae_v2_zlo value = 0 }
+			set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_fl }
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+			change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+			if = {
+				limit = {
+					var:tl_ae_v2_zdf > 1
+				}
+				set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+				change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+				set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+				set_variable = { name = tl_ae_v2_zmo value = 0 }
+				tl_fx37 = yes
+				if = {
+					limit = {
+						var:tl_ae_v2_zk <= var:tl_ae_v2_zth
+					}
+					set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+				}
+				else = {
+					set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+				}
+			}
+			set_variable = { name = tl_ae_v2_fl value = var:tl_ae_v2_zhi }
 		}
 	}
 	set_variable = { name = tl_ae_v2_y value = var:tl_ae_v2_fl }
@@ -64965,18 +65368,29 @@ tl_fx34 = {
 	change_variable = { name = tl_ae_v2_fD multiply = var:tl_ae_v2_tq }
 	change_variable = { name = tl_ae_v2_fD add = var:tl_ae_v2_fb }
 	set_variable = { name = tl_ae_v2_sall value = 0 }
-	set_variable = { name = tl_ae_v2_y value = 0 }
+	set_variable = { name = tl_ae_v2_zn value = 0 }
 	if = {
 		limit = {
 			var:tl_ae_v2_fD < 25
 		}
+		set_variable = { name = tl_ae_v2_zm value = var:tl_ae_v2_flt }
+		set_variable = { name = tl_ae_v2_zm value = { value = var:tl_ae_v2_zm floor = yes } }
+		set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zm }
+		if = {
+			limit = {
+				var:tl_ae_v2_zj < 1
+			}
+			set_variable = { name = tl_ae_v2_zj value = 1 }
+		}
+		set_variable = { name = tl_ae_v2_zmo value = 1 }
+		tl_fx37 = yes
 		if = {
 			limit = {
 				NOT = {
 					AND = {
 						var:tl_ae_v2_r1 < 0
 						OR = {
-							var:tl_ae_v2_fss <= 0
+							var:tl_ae_v2_zk <= 0
 							var:tl_ae_v2_fsw = 0
 						}
 					}
@@ -64984,57 +65398,518 @@ tl_fx34 = {
 			}
 			if = {
 				limit = {
-					var:tl_ae_v2_fss <= 0
+					var:tl_ae_v2_zk <= 0
 				}
 				set_variable = { name = tl_ae_v2_sall value = 1 }
 			}
 			else = {
-				set_variable = { name = tl_ae_v2_fq value = var:tl_ae_v2_fD }
-				change_variable = { name = tl_ae_v2_fq multiply = -1 }
-				change_variable = { name = tl_ae_v2_fq add = 25 }
-				change_variable = { name = tl_ae_v2_fq divide = var:tl_ae_v2_tq }
-				change_variable = { name = tl_ae_v2_fq multiply = 1000 }
+				set_variable = { name = tl_ae_v2_zth value = var:tl_ae_v2_fD }
+				change_variable = { name = tl_ae_v2_zth multiply = -1 }
+				change_variable = { name = tl_ae_v2_zth add = 25 }
+				change_variable = { name = tl_ae_v2_zth multiply = 100 }
+				change_variable = { name = tl_ae_v2_zth divide = var:tl_ae_v2_tq }
+				set_variable = { name = tl_ae_v2_zlo value = 0 }
+				set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zm }
+				change_variable = { name = tl_ae_v2_zhi add = 1 }
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
 				if = {
 					limit = {
-						var:tl_ae_v2_flt <= 0
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				set_variable = { name = tl_ae_v2_zdf value = var:tl_ae_v2_zhi }
+				change_variable = { name = tl_ae_v2_zdf subtract = var:tl_ae_v2_zlo }
+				if = {
+					limit = {
+						var:tl_ae_v2_zdf > 1
+					}
+					set_variable = { name = tl_ae_v2_zj value = var:tl_ae_v2_zlo }
+					change_variable = { name = tl_ae_v2_zj add = var:tl_ae_v2_zhi }
+					change_variable = { name = tl_ae_v2_zj multiply = 0.5 }
+					set_variable = { name = tl_ae_v2_zj value = { value = var:tl_ae_v2_zj floor = yes } }
+					set_variable = { name = tl_ae_v2_zmo value = 1 }
+					tl_fx37 = yes
+					if = {
+						limit = {
+							var:tl_ae_v2_zk >= var:tl_ae_v2_zth
+						}
+						set_variable = { name = tl_ae_v2_zhi value = var:tl_ae_v2_zj }
+					}
+					else = {
+						set_variable = { name = tl_ae_v2_zlo value = var:tl_ae_v2_zj }
+					}
+				}
+				if = {
+					limit = {
+						var:tl_ae_v2_zhi >= var:tl_ae_v2_flt
 					}
 					set_variable = { name = tl_ae_v2_sall value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_ae_v2_fqr value = var:tl_ae_v2_fq }
-					change_variable = { name = tl_ae_v2_fqr divide = var:tl_ae_v2_flt }
-					if = {
-						limit = {
-							var:tl_ae_v2_fqr >= var:tl_ae_v2_fss
-						}
-						set_variable = { name = tl_ae_v2_sall value = 1 }
-					}
-					else = {
-						set_variable = { name = tl_ae_v2_fx value = var:tl_ae_v2_fq }
-						change_variable = { name = tl_ae_v2_fx divide = var:tl_ae_v2_fss }
-						set_variable = { name = tl_ae_v2_fc value = { value = var:tl_ae_v2_fx floor = yes } }
-						if = {
-							limit = {
-								var:tl_ae_v2_fc < var:tl_ae_v2_fx
-							}
-							change_variable = { name = tl_ae_v2_fc add = 1 }
-						}
-						if = {
-							limit = {
-								var:tl_ae_v2_fc >= var:tl_ae_v2_flt
-							}
-							set_variable = { name = tl_ae_v2_sall value = 1 }
-						}
-						else = {
-							set_variable = { name = tl_ae_v2_y value = var:tl_ae_v2_fc }
-							change_variable = { name = tl_ae_v2_y multiply = var:tl_ae_v2_tq }
-							change_variable = { name = tl_ae_v2_y multiply = -1 }
-						}
-					}
+					set_variable = { name = tl_ae_v2_zn value = var:tl_ae_v2_zhi }
 				}
 			}
 		}
 	}
+	set_variable = { name = tl_ae_v2_y value = var:tl_ae_v2_zn }
+	change_variable = { name = tl_ae_v2_y multiply = var:tl_ae_v2_tq }
+	change_variable = { name = tl_ae_v2_y multiply = -1 }
 	if = {
 		limit = {
 			var:tl_ae_v2_sall = 1
@@ -66520,141 +67395,17 @@ tl_fx30 = {
 	}
 }
 
-# tl_fx31 (S3 3.5.0 forecast v3): per-good constants (slope per lot, speed, free capacity, weakest other trade at the hub)
+# tl_fx31 (S3 3.5.0 forecast v3): per-good constants (world price factor, speed, free capacity, weakest other trade at the hub)
 tl_fx31 = {
-	set_variable = { name = tl_ae_v2_gB value = var:tl_ae_B }
-	set_variable = { name = tl_ae_v2_gS value = var:tl_ae_Sl }
-	change_variable = { name = tl_ae_v2_gS add = var:tl_ae_v2_tq }
-	tl_fx07 = yes
-	set_variable = { name = tl_ae_v2_fhm value = var:tl_ae_v2_g0 }
-	change_variable = { name = tl_ae_v2_fhm subtract = var:tl_ae_v2_gv }
-	change_variable = { name = tl_ae_v2_fhm multiply = var:tl_ae_v2_bp0 }
-	set_variable = { name = tl_ae_v2_fSt value = var:tl_ae_Sl }
-	change_variable = { name = tl_ae_v2_fSt add = var:tl_ae_v2_tq }
-	set_variable = { name = tl_ae_v2_fB2 value = var:tl_ae_B }
-	change_variable = { name = tl_ae_v2_fB2 multiply = 2 }
-	set_variable = { name = tl_ae_v2_fbt value = var:tl_ae_v2_bp0 }
-	change_variable = { name = tl_ae_v2_fbt multiply = var:tl_ae_v2_tq }
-	if = {
-		limit = {
-			var:tl_ae_Sl > var:tl_ae_v2_Bh
-			var:tl_ae_v2_fSt < var:tl_ae_B
-		}
-		set_variable = { name = tl_ae_v2_fhm value = var:tl_ae_v2_fbt }
-		change_variable = { name = tl_ae_v2_fhm divide = var:tl_ae_Sl }
-		set_variable = { name = tl_ae_t0 value = var:tl_ae_B }
-		change_variable = { name = tl_ae_t0 divide = var:tl_ae_v2_fSt }
-		change_variable = { name = tl_ae_v2_fhm multiply = var:tl_ae_t0 }
-	}
-	else = {
-		if = {
-			limit = {
-				var:tl_ae_B > 0
-				var:tl_ae_Sl >= var:tl_ae_B
-				var:tl_ae_v2_fSt < var:tl_ae_v2_fB2
-			}
-			set_variable = { name = tl_ae_v2_fhm value = var:tl_ae_v2_fbt }
-			change_variable = { name = tl_ae_v2_fhm divide = var:tl_ae_B }
-		}
-	}
 	set_variable = { name = tl_ae_v2_gB value = var:tl_ae_v2_I }
 	set_variable = { name = tl_ae_v2_gS value = var:tl_ae_v2_E }
 	tl_fx07 = yes
 	set_variable = { name = tl_ae_v2_fw0 value = var:tl_ae_v2_gv }
 	change_variable = { name = tl_ae_v2_fw0 multiply = 0.75 }
 	change_variable = { name = tl_ae_v2_fw0 add = 1 }
-	set_variable = { name = tl_ae_v2_gB value = var:tl_ae_v2_I }
-	change_variable = { name = tl_ae_v2_gB add = var:tl_ae_v2_tq }
-	set_variable = { name = tl_ae_v2_gS value = var:tl_ae_v2_E }
-	tl_fx07 = yes
-	set_variable = { name = tl_ae_v2_fw1 value = var:tl_ae_v2_gv }
-	change_variable = { name = tl_ae_v2_fw1 multiply = 0.75 }
-	change_variable = { name = tl_ae_v2_fw1 add = 1 }
-	set_variable = { name = tl_ae_v2_fpr value = var:tl_ae_v2_fw1 }
-	change_variable = { name = tl_ae_v2_fpr subtract = var:tl_ae_v2_fw0 }
-	change_variable = { name = tl_ae_v2_fpr divide = var:tl_ae_v2_fw0 }
-	change_variable = { name = tl_ae_v2_fpr multiply = var:tl_ae_v2_pin }
-	set_variable = { name = tl_ae_v2_fIt value = var:tl_ae_v2_I }
-	change_variable = { name = tl_ae_v2_fIt add = var:tl_ae_v2_tq }
-	set_variable = { name = tl_ae_v2_fIh value = var:tl_ae_v2_fIt }
-	change_variable = { name = tl_ae_v2_fIh multiply = 0.5 }
-	set_variable = { name = tl_ae_v2_fI2 value = var:tl_ae_v2_I }
-	change_variable = { name = tl_ae_v2_fI2 multiply = 2 }
-	set_variable = { name = tl_ae_v2_fpt value = var:tl_ae_v2_pin }
-	change_variable = { name = tl_ae_v2_fpt multiply = 0.75 }
-	change_variable = { name = tl_ae_v2_fpt multiply = var:tl_ae_v2_tq }
-	if = {
-		limit = {
-			var:tl_ae_v2_E > var:tl_ae_v2_fIh
-			var:tl_ae_v2_E < var:tl_ae_v2_I
-		}
-		set_variable = { name = tl_ae_v2_fpr value = var:tl_ae_v2_fpt }
-		change_variable = { name = tl_ae_v2_fpr divide = var:tl_ae_v2_E }
-		change_variable = { name = tl_ae_v2_fpr divide = var:tl_ae_v2_fw0 }
-	}
-	else = {
-		if = {
-			limit = {
-				var:tl_ae_v2_I > 0
-				var:tl_ae_v2_E >= var:tl_ae_v2_fIt
-				var:tl_ae_v2_E < var:tl_ae_v2_fI2
-			}
-			set_variable = { name = tl_ae_v2_fpr value = var:tl_ae_v2_fpt }
-			change_variable = { name = tl_ae_v2_fpr divide = var:tl_ae_v2_I }
-			set_variable = { name = tl_ae_t0 value = var:tl_ae_v2_E }
-			change_variable = { name = tl_ae_t0 divide = var:tl_ae_v2_fIt }
-			change_variable = { name = tl_ae_v2_fpr multiply = var:tl_ae_t0 }
-			change_variable = { name = tl_ae_v2_fpr divide = var:tl_ae_v2_fw0 }
-		}
-	}
-	set_variable = { name = tl_ae_v2_fsl value = var:tl_ae_v2_fhm }
-	change_variable = { name = tl_ae_v2_fsl add = var:tl_ae_v2_fpr }
-	set_variable = { name = tl_ae_v2_fSm value = var:tl_ae_Sl }
-	change_variable = { name = tl_ae_v2_fSm subtract = var:tl_ae_v2_tq }
-	if = {
-		limit = {
-			var:tl_ae_v2_fSm < 1
-		}
-		set_variable = { name = tl_ae_v2_fSm value = 1 }
-	}
-	set_variable = { name = tl_ae_v2_fdS value = var:tl_ae_Sl }
-	change_variable = { name = tl_ae_v2_fdS subtract = var:tl_ae_v2_fSm }
-	set_variable = { name = tl_ae_v2_gB value = var:tl_ae_B }
-	set_variable = { name = tl_ae_v2_gS value = var:tl_ae_v2_fSm }
-	tl_fx07 = yes
-	set_variable = { name = tl_ae_v2_fss value = var:tl_ae_v2_gv }
-	change_variable = { name = tl_ae_v2_fss subtract = var:tl_ae_v2_g0 }
-	change_variable = { name = tl_ae_v2_fss multiply = var:tl_ae_v2_bp0 }
-	change_variable = { name = tl_ae_v2_fss multiply = 1000 }
-	set_variable = { name = tl_ae_v2_fbd value = var:tl_ae_v2_bp0 }
-	change_variable = { name = tl_ae_v2_fbd multiply = var:tl_ae_v2_fdS }
-	change_variable = { name = tl_ae_v2_fbd multiply = 1000 }
-	if = {
-		limit = {
-			var:tl_ae_v2_fSm > var:tl_ae_v2_Bh
-			var:tl_ae_Sl > var:tl_ae_v2_Bh
-			var:tl_ae_Sl < var:tl_ae_B
-			var:tl_ae_v2_fSm < var:tl_ae_B
-		}
-		set_variable = { name = tl_ae_v2_fss value = var:tl_ae_v2_fbd }
-		set_variable = { name = tl_ae_t0 value = var:tl_ae_B }
-		change_variable = { name = tl_ae_t0 divide = var:tl_ae_Sl }
-		change_variable = { name = tl_ae_v2_fss multiply = var:tl_ae_t0 }
-		change_variable = { name = tl_ae_v2_fss divide = var:tl_ae_v2_fSm }
-	}
-	else = {
-		if = {
-			limit = {
-				var:tl_ae_B > 0
-				var:tl_ae_v2_fSm >= var:tl_ae_B
-				var:tl_ae_Sl >= var:tl_ae_B
-				var:tl_ae_Sl < var:tl_ae_v2_fB2
-				var:tl_ae_v2_fSm < var:tl_ae_v2_fB2
-			}
-			set_variable = { name = tl_ae_v2_fss value = var:tl_ae_v2_fbd }
-			change_variable = { name = tl_ae_v2_fss divide = var:tl_ae_B }
-		}
-	}
+	set_variable = { name = tl_ae_v2_fbw value = var:tl_ae_v2_pin }
+	change_variable = { name = tl_ae_v2_fbw multiply = 0.75 }
+	change_variable = { name = tl_ae_v2_fbw divide = var:tl_ae_v2_fw0 }
 	set_variable = { name = tl_ae_v2_fsw value = 0 }
 	if = {
 		limit = {
@@ -66664,54 +67415,6 @@ tl_fx31 = {
 		}
 		set_variable = { name = tl_ae_v2_fsw value = 1 }
 	}
-	set_variable = { name = tl_ae_v2_fIm value = var:tl_ae_v2_I }
-	change_variable = { name = tl_ae_v2_fIm subtract = var:tl_ae_v2_tq }
-	set_variable = { name = tl_ae_v2_fIr value = var:tl_ae_v2_I }
-	change_variable = { name = tl_ae_v2_fIr multiply = 0.5 }
-	set_variable = { name = tl_ae_v2_fIm2 value = var:tl_ae_v2_fIm }
-	change_variable = { name = tl_ae_v2_fIm2 multiply = 2 }
-	if = {
-		limit = {
-			var:tl_ae_v2_fsw = 1
-		}
-		set_variable = { name = tl_ae_v2_gB value = var:tl_ae_v2_fIm }
-		set_variable = { name = tl_ae_v2_gS value = var:tl_ae_v2_E }
-		tl_fx07 = yes
-		set_variable = { name = tl_ae_v2_fwm value = var:tl_ae_v2_gv }
-		change_variable = { name = tl_ae_v2_fwm multiply = 0.75 }
-		change_variable = { name = tl_ae_v2_fwm add = 1 }
-		set_variable = { name = tl_ae_v2_fsr value = var:tl_ae_v2_fw0 }
-		change_variable = { name = tl_ae_v2_fsr subtract = var:tl_ae_v2_fwm }
-		change_variable = { name = tl_ae_v2_fsr multiply = var:tl_ae_v2_pin }
-		change_variable = { name = tl_ae_v2_fsr multiply = 1000 }
-		change_variable = { name = tl_ae_v2_fsr divide = var:tl_ae_v2_fw0 }
-		set_variable = { name = tl_ae_v2_fpk value = var:tl_ae_v2_fpt }
-		change_variable = { name = tl_ae_v2_fpk multiply = 1000 }
-		if = {
-			limit = {
-				var:tl_ae_v2_E > var:tl_ae_v2_fIr
-				var:tl_ae_v2_E < var:tl_ae_v2_fIm
-			}
-			set_variable = { name = tl_ae_v2_fsr value = var:tl_ae_v2_fpk }
-			change_variable = { name = tl_ae_v2_fsr divide = var:tl_ae_v2_E }
-			change_variable = { name = tl_ae_v2_fsr divide = var:tl_ae_v2_fw0 }
-		}
-		else = {
-			if = {
-				limit = {
-					var:tl_ae_v2_E >= var:tl_ae_v2_I
-					var:tl_ae_v2_E < var:tl_ae_v2_fIm2
-				}
-				set_variable = { name = tl_ae_v2_fsr value = var:tl_ae_v2_fpk }
-				change_variable = { name = tl_ae_v2_fsr divide = var:tl_ae_v2_fIm }
-				set_variable = { name = tl_ae_t0 value = var:tl_ae_v2_E }
-				change_variable = { name = tl_ae_t0 divide = var:tl_ae_v2_I }
-				change_variable = { name = tl_ae_v2_fsr multiply = var:tl_ae_t0 }
-				change_variable = { name = tl_ae_v2_fsr divide = var:tl_ae_v2_fw0 }
-			}
-		}
-		change_variable = { name = tl_ae_v2_fss add = var:tl_ae_v2_fsr }
-	}
 	set_variable = { name = tl_ae_v2_flt value = var:tl_ae_V0 }
 	change_variable = { name = tl_ae_v2_flt divide = var:tl_ae_v2_tq }
 	set_variable = { name = tl_ae_v2_fsp value = var:tl_ae_v2_cap }
@@ -66720,8 +67423,6 @@ tl_fx31 = {
 	set_variable = { name = tl_ae_v2_ffr value = var:tl_ae_v2_cap }
 	change_variable = { name = tl_ae_v2_ffr subtract = var:tl_ae_v2_capu }
 	set_variable = { name = tl_ae_v2_ffl value = { value = var:tl_ae_v2_ffr floor = yes } }
-	set_variable = { name = tl_ae_v2_fsm value = var:tl_ae_v2_fsl }
-	change_variable = { name = tl_ae_v2_fsm multiply = 10000 }
 	set_variable = { name = tl_ae_v2_wok value = 0 }
 	set_variable = { name = tl_ae_v2_wk value = 0 }
 	if = {
@@ -81915,8 +82616,6 @@ tl_gsplit = {
 tl_fx27 = {
 }
 tl_fx28 = {
-}
-tl_fx37 = {
 }
 tl_fx38 = {
 }
