@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.5.2 00:50"
+BUILD = "S3 3.6.0 23:45"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -3258,6 +3258,12 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - error.log is rewritten on every hot reload (compare timestamps, not size). Ignore jomini "set but never used / used but never set" lint.
 - Commit messages: write a BOM-free UTF-8 file and `git commit -F` (PowerShell `Set-Content` adds a BOM).
 - Workflow that worked: grep + read line ranges of generate.py (≈160 KB), patch it with a small Python script (`newline=''`), run the generator, check error.log after the reload, commit main + prod build + prod commit + push in one go.
+
+## Decision impact tracker ("Your changes", merged S3 3.6.0; was the standalone mod trade_lab_impact)
+- Source: `tools/tli_gen.py`, imported by generate.py (which writes its files). Every name keeps the `tli_` prefix and the journal entry key stays `je_tli_changes`, so saves from the standalone mod load unchanged. Never run the standalone mod together with Trade Lab (same names).
+- It measures every import/export level change for 13 weeks against a 4-scan baseline; HUD host is vanilla `topbar_rank` (Trade Lab owns tick_of_day_icon, SCSAB owns pause_border). Reserved stubs for restart-free bodies: effects `tli_fx01..20`, values `tli_svx02..10` (svx01 = exports reader), triggers `tli_trx01..10`.
+- Prediction: at a detected import change `tli_pred` freezes Trade Lab's card for that good (pack `tl_<g>_api` code -> target level, `ani` treasury/week, `vwi` net/week, `vyi` 13-week import change) into slot fields pk/pt/pw/py (pk 0 no card, 1 Go, 2 Test, 3 card said another level). Keep `tli_gen.CODE_LVL` equal to `V2_CODE_LVL` (asserted).
+- Logs: `tli DEC / W / HIST / WEEK / SCAN` (tl_capture.py captures them). Checks: `python tools/tli_check.py <log>` (script vs offline math, 0 mismatches), `python tools/tli_score.py <log>` (predicted vs measured), oracle `python tools/tl_track.py --impact`.
 """
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"
@@ -4986,6 +4992,13 @@ def finish(rel, text):
     if PROD and rel.endswith((".txt", ".gui")):
         text = "".join(l for l in text.splitlines(True) if "debug_log" not in l)
     return text
+
+# ---------------- S3 3.6.0: decision impact tracker "Your changes" (was the standalone mod Trade Lab Impact, tools/tli_gen.py) ----------------
+import tli_gen
+assert tli_gen.CODE_LVL == V2_CODE_LVL, "tli_pred decodes Trade Lab card codes: keep tli_gen.CODE_LVL in step with V2_CODE_LVL"
+for _rel, _txt in tli_gen.files.items():
+    assert _rel not in files, _rel
+    files[_rel] = _txt
 
 nvars_note = None
 for rel in sorted(files):
