@@ -10755,6 +10755,7 @@ tl_scan_end = {
 			else = {
 			}
 			tl_des_log = yes
+			tl_adv_run = yes
 			if = {
 				limit = { has_variable = tl_scan_go }
 				remove_variable = tl_scan_go

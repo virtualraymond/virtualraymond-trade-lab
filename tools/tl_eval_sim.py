@@ -108,6 +108,81 @@ def run_k(p, mode):
     return s.getf("kk"), int(s.getf("kflag")), s
 
 
+ADV_K = 8   # sorted cost slots of the cap pass (generate.py ADV_K must match)
+
+
+def scorecard_script(inputs, mode):
+    """Mirror of the in-game scorecard pass (generate.py: tl_adv_pick / tl_adv_cap / tl_fx01 / tl_fx06): pass 1 evaluates every candidate
+    and inserts the cost -n0 of each Test n0 < 0 candidate into a sorted array of ADV_K slots; the cap pass admits slots while the running sum
+    stays <= cap x income (T = largest admitted cost, tie = admitted slots equal to T); pass 2 (candidates grouped imports first, list order
+    kept) demotes the rest to Avoid 'over cap' (40 + plausibility) and tracks the best candidate per direction.
+    -> dict(codes=[final code per candidate in list order], rec_i, rec_e (1-based index, 0 = Hold), cap_n, cap_m, hid)"""
+    cands = inputs["candidates"]
+    res = []
+    for cd in cands:
+        inp = dict(cd["inputs"])
+        inp["raise_on"] = inputs["raise_on"]
+        s = run_candidate(inp, mode)
+        res.append(dict(dir=inp.get("direction", "i"), posture=int(s.getf("posture")), code=int(s.getf("code")), pl=int(s.getf("pl")),
+                        n0=s.getf("n0"), recm=int(s.getf("recm")), revs=int(s.getf("revs")), raise_on=inp["raise_on"]))
+    arr, mtot, hid = [], 0, 0
+    for r in res:
+        if r["posture"] == 3 and r["n0"] < 0:
+            mtot += 1
+            arr.append(-r["n0"])
+            arr.sort()
+            arr = arr[:ADV_K]
+        if r["revs"] == 1 and r["raise_on"] == 0:
+            hid += 1
+    budget = round(inputs["cap"] * inputs["income"], 5)
+    run, n, T, tie, stop = 0.0, 0, -1.0, 0, False
+    for c in arr:
+        if stop:
+            break
+        if run + c <= budget + 1e-9:
+            run += c
+            n += 1
+            tie = tie + 1 if c == T else 1
+            T = c
+        else:
+            stop = True
+    out = dict(codes=[None] * len(res), rec_i=0, rec_e=0, cap_n=n, cap_m=mtot, hid=hid)
+    for d in ("i", "e"):
+        bkey, bn0, bidx = 99, 0.0, 0
+        for idx, r in enumerate(res):
+            if r["dir"] != d:
+                continue
+            post, code = r["posture"], r["code"]
+            if post == 3 and r["n0"] < 0:
+                cost = -r["n0"]
+                if cost < T:
+                    ok = True
+                elif cost == T and tie > 0:
+                    tie -= 1
+                    ok = True
+                else:
+                    ok = False
+                if not ok:
+                    post, code = 4, 40 + r["pl"]
+            out["codes"][idx] = code
+            tier = 0 if (r["recm"] == 1 and post in (2, 3)) else 1
+            key = tier * 10 + {2: 0, 3: 1, 4: 2, 1: 3, 0: 4}[post]
+            if key < bkey or (key == bkey and r["n0"] > bn0):
+                bkey, bn0, bidx = key, r["n0"], idx + 1
+        out["rec_" + d] = bidx if bkey < 10 else 0
+    return out
+
+
+def scorecard_expect(case):
+    """expected block of a scorecard case in the same terms (ids -> list positions)."""
+    ids = [cd["id"] for cd in case["inputs"]["candidates"]]
+    e = case["expected"]
+    return dict(codes=[e["codes"][i] for i in ids],
+                rec_i=0 if e["rec_i"] == "Hold" else ids.index(e["rec_i"]) + 1,
+                rec_e=0 if e["rec_e"] == "Hold" else ids.index(e["rec_e"]) + 1,
+                cap_n=e["cap_n"], cap_m=e["cap_m"], hid=e["hidden_rev"])
+
+
 def fmt(v, dec):
     return ("%." + str(dec) + "f") % v
 
@@ -127,8 +202,12 @@ def self_lines(cases, mode, run_id=1):
         elif t == "k":
             kk, fl, _ = run_k(c["inputs"], mode)
             out.append("tl SELF %s k=%s flag=%d run=%d" % (cid, fmt(kk, 4), fl, run_id))
-        else:
-            out.append("tl SELF %s skip=step3 run=%d" % (cid, run_id))
+        else:   # scorecard
+            r = scorecard_script(c["inputs"], mode)
+            for k, code in enumerate(r["codes"], 1):
+                out.append("tl SELF %s#%d code=%d run=%d" % (cid, k, code, run_id))
+            out.append("tl SELF %s rec_i=%d rec_e=%d cap_n=%d cap_m=%d hid=%d run=%d" % (
+                cid, r["rec_i"], r["rec_e"], r["cap_n"], r["cap_m"], r["hid"], run_id))
     return out
 
 
@@ -178,6 +257,12 @@ def run_all(mode, verbose=False):
                            ("flag", e["flag"], {1: "measured", 2: "last known", 3: "split unverified"}[fl],
                             0.0 if e["flag"] == {1: "measured", 2: "last known", 3: "split unverified"}[fl] else float("inf"), 0.0,
                             e["flag"] == {1: "measured", 2: "last known", 3: "split unverified"}[fl])])
+        elif t == "scorecard":
+            n += 1
+            got, want = scorecard_script(c["inputs"], mode), scorecard_expect(c)
+            for k in ("codes", "rec_i", "rec_e", "cap_n", "cap_m", "hid"):
+                if got[k] != want[k]:
+                    fails.append((c["id"], k, want[k], got[k], 0))
     return n, worst, fails, anchor, stat
 
 
@@ -281,7 +366,7 @@ def main(argv):
     rc = 0
     for m in modes:
         n, worst, fails, anchor, stat = run_all(m, verbose)
-        print("== CFixedPoint mode: %s  | %d cases run (41 candidate + 5 solver + 6 k; 7 scorecard cases skipped = step 3)" % (m, n))
+        print("== CFixedPoint mode: %s  | %d cases run (candidate + solver + k + scorecard)" % (m, n))
         print("   anchor S2-001 x* = %.5f (oracle 396.0425, spec 396 +- 1)" % anchor)
         print("   worst error per field (abs; tol; case; want; got):")
         for k in sorted(worst):

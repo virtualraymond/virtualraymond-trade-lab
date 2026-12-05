@@ -706,6 +706,7 @@ def _eval():
     b += S("blk", 0)
     b += IF(EQ("valid", 0), S("blk", 1)) + IF(EQ("owner", 0), S("blk", 1)) + IF(EQ("muted", 1), S("blk", 1))
     b += IF(AND(GT("shortage", 0), OR(AND(EQ("dirE", 0), LT("sd", 0)), AND(EQ("dirE", 1), GT("sd", 0)))), S("blk", 1))
+    b += S("nofx", 0) + IF(EQ("r1", "r0"), S("nofx", 1))   # S2 2.3: an unchanged rate has no fiscal effect
     b += S("recm", 0)
     b += IF(EQ("verb", 1), S("recm", 1)) + IF(AND(EQ("verb", 2), EQ("dirE", 0)), S("recm", 1)) + IF(AND(EQ("verb", 3), EQ("raise_on", 1)), S("recm", 1))
     b += S("revs", 0)
@@ -717,7 +718,8 @@ def _eval():
                  IF(EQ("pl", 1), S("posture", 2), IF(EQ("pl", 2), S("posture", 3), S("posture", 4))),
                  IF(AND(EQ("xpok", 1), OR(EQ("pl", 1), EQ("pl", 2))), S("posture", 3), S("posture", 4))))
     b += IF(EQ("unk", 1), S("posture", 0) + S("pl", 0),
-            IF(EQ("blk", 1), S("posture", 1) + S("pl", 0), pos))
+            IF(EQ("blk", 1), S("posture", 1) + S("pl", 0),
+               IF(EQ("nofx", 1), S("posture", 4) + S("pl", 0), pos)))
     b += S("code", ("+", ("*", "posture", 10), "pl"))
     # 'none' bit mask for the log: 1 x_c, 2 x_p, 4 d1, 8 rev_best, 16 dprice
     b += S("nonem", 0)
