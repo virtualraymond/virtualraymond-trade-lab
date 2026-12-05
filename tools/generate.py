@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.7 13:30"
+BUILD = "S3 3.14.8 13:50"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -377,7 +377,7 @@ def gen_week():
         w.l(sv(v, 0))
         w.c()
     w.l(cv("tl_wk", 1))
-    for v in ("tl_e_lvl", "tl_e_nomg", "tl_wn"):
+    for v in ("tl_e_lvl", "tl_e_nomg", "tl_wn", "tl_nsh"):   # S3 3.14.8: + short goods
         w.l(sv(v, 0))
     # ---- one-shot (step 3 / v1.2): shed the export rings + export mean so existing saves free their variables ----
     w.o("if")
@@ -504,10 +504,10 @@ def gen_week():
     w.c()
     w.o("if")
     w.l("limit = { has_variable = tl_not_owner }")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=no watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=no watched=%s age=%s short=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0")))
     w.c()
     w.o("else")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s short=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0")))
     w.c()
     w.l("tli_week = yes")   # S3 3.6.0: decision impact tracker (tools/tli_gen.py); its own journal entry is gone
     w.c()  # if is_player
@@ -539,12 +539,21 @@ def good_block(w, g):
     w.l(sv(P + "imp", "tl_v_imports"))
     w.l(sv(P + "exp", "tl_v_exports"))
     w.l(sv(P + "pd", "tl_v_pricier"))
+    # S3 3.14.8 (owner): every tradeable good is watched (a card or a reason line for every good, shortages included);
+    # goods without traded_quantity (services, transportation, electricity, gold) keep the old rule. tl_nsh counts short goods.
+    if float(TQ[g]) > 0:
+        w.o("if")
+        w.l("limit = { tl_v_shortage_ratio > 0 }")
+        w.l(cv("tl_nsh", 1))
+        w.c()
     w.o("if")
     w.o("limit")
     w.o("OR")
     w.l("scope:tl_mg = { tl_is_gov_good = yes }")
     w.l("AND = { has_variable = %sG var:%sG > 0 }" % (P, P))
     w.l("is_target_in_global_variable_list = { name = tl_pinned target = g:%s }" % g)
+    if float(TQ[g]) > 0:
+        w.l("always = yes")
     w.c()
     w.c()
     w.l("add_to_global_variable_list = { name = tl_watch target = g:%s }" % g)
