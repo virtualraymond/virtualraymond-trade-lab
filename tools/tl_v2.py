@@ -10,6 +10,7 @@ Symbols (one good, one direction 'i' import or 'e' export, one candidate level):
 
 Run `python tools/tl_v2.py` for the self-tests.
 """
+import math
 import random
 import sys
 
@@ -84,6 +85,94 @@ def y_est_export(B, S, D, P0):
     elif D < 0:
         y = min(y, 0.0)
     return y
+
+
+# ---------------------------------------------------------------------------
+# S3 3.5.0 forecast v3: import growth toward a subvention (replaces y_est for imports when the change gives traders
+# more per unit, D > 0).  Rules from the game files (Victoria 3 1.15.3), validated offline on the UK run with
+# tools/tl_world_model.import_ceiling + tools/tl_forecast_check.py.  Demand is taken exactly as it is at decision time
+# (owner decision 2026-12-05: no demand range, no buy-order history).
+#   desirability D = revenue per unit x traded quantity + 100 x subvention - 25 x tariff        (00_ai.txt:1127, 1129)
+#   a trade grows only while D >= 50                                                           (00_ai.txt:1119)
+#   home market price offset 0.75 x clamp((buy - sell) / min(buy, sell), -1, 1)                (00_defines.txt:418-419)
+#   world price = base x (1 + 0.75 x clamp((I - E) / min(I, E), -1, 1)) x (1 + 0.2 x monopoly share)  (00_defines.txt:418, 717)
+#   hub import price = world price / (1 + 0.25 x relative advantage)                            (00_defines.txt:464)
+#     -> k = world price / (base x wf(I, E)) is kept fixed, so the hub import price moves in proportion to wf; the monopoly
+#        factor and the advantage cancel: rise per lot = pin x (wf(I + tq, E) / wf(I, E) - 1), wf = 1 + 0.75 x clamp(..) >= 0.25.
+#        World imports I as read from the game already include its inherent demand.
+#   hub full: a new lot must have D >= 2 x D of the trade it replaces (stickiness 2.0)           (00_ai.txt:1116)
+#   speed: one adjustment per Trade Center level (= 10 capacity) per week                     (production_methods/11_private_infrastructure.txt:361)
+# ---------------------------------------------------------------------------
+FC_GROW = 50.0        # 00_ai.txt:1119 increase threshold of desirability
+FC_SUBV = 100.0       # 00_ai.txt:1127 desirability per 1.0 subvention
+FC_TARIFF = 25.0      # 00_ai.txt:1129 desirability per 1.0 tariff (subtracted)
+FC_STICKY = 2.0       # 00_ai.txt:1116 a swap needs twice the desirability of the replaced trade
+FC_WEEKS = 13         # the card's horizon
+FC_ROOM_MAX = 10000   # lots of room when the revenue does not fall with volume (slope <= 0) or falls very slowly; keeps the script numbers small
+                      # (speed cap/10 x 13 is below it for any hub under 7,600 capacity)
+
+
+def fc_slope(P0, tq, B, S, I, E, pin):
+    """Fall of the import revenue per unit when one more lot (tq units) is imported:
+    home price falls (sell orders + tq) plus the hub import price rises (world imports + tq, k and advantage fixed)."""
+    home = BAND * P0 * (g(B, S) - g(B, S + tq))
+    wf0 = 1.0 + BAND * g(I, E)
+    wf1 = 1.0 + BAND * g(I + tq, E)
+    return home + pin * ((wf1 - wf0) / wf0)
+
+
+def fc_hub_table(trades):
+    """trades: list of (id, hub, D) of the watched trades with volume > 0 (D = revenue x tq at the trade's best hub).
+    Returns {hub: [lowest D, id of lowest, second lowest D, count]} built in list order (strict < keeps the first)."""
+    t = {}
+    for tid, hub, d in trades:
+        e = t.setdefault(hub, [0.0, 0, 0.0, 0])
+        if e[3] == 0 or d < e[0]:
+            if e[3] >= 1:
+                e[2] = e[0]
+            e[0], e[1] = d, tid
+        elif e[3] == 1 or d < e[2]:
+            e[2] = d
+        e[3] += 1
+    return t
+
+
+def fc_weakest(table, hub, myid):
+    """Lowest D among the OTHER trades at the hub (None = no other trade known)."""
+    e = table.get(hub)
+    if e is None:
+        return None
+    if e[1] == myid:
+        return e[2] if e[3] >= 2 else None
+    return e[0] if e[3] >= 1 else None
+
+
+def forecast_v3(rev1, r1, P0, tq, B, S, fc):
+    """Lots (whole traded-quantity steps) an import can gain within FC_WEEKS weeks after the change.
+    rev1 trader revenue per unit after the change, r1 signed rate after the change (tariff +, subvention -).
+    fc: I, E world imports / exports, pin hub import price now, hok hub known, cap / capu hub capacity / used, weak (None or
+    lowest D of the other trades at the hub). Returns (lots, reason)."""
+    tq = tq if tq and tq > 0 else 1.0
+    bonus = FC_SUBV * max(-r1, 0.0) - FC_TARIFF * max(r1, 0.0)
+    d = rev1 * tq + bonus
+    if d < FC_GROW:
+        return 0, "desirability under 50"
+    if not fc.get('hok'):
+        return 0, "hub unknown"
+    sl = fc_slope(P0, tq, B, S, fc['I'], fc['E'], fc['pin'])
+    if sl > 0:
+        room = min(math.floor((d - FC_GROW) / tq / sl) + 1, FC_ROOM_MAX)
+    else:
+        room = FC_ROOM_MAX
+    speed = math.floor(fc['cap'] / 10.0 * FC_WEEKS)
+    lots = min(room, speed)
+    free = fc['cap'] - fc['capu']
+    if free >= 1:
+        return min(lots, math.floor(free)), "free capacity"
+    w = fc.get('weak')
+    if w is None or d < FC_STICKY * max(w, 0.0):
+        return 0, "hub full"
+    return lots, "hub full, swap allowed"
 
 
 def ramp_share(week):
@@ -178,7 +267,14 @@ def classify(inp):
     if inp.get('price_off_formula') or inp.get('hub_switch'):
         d = out("cannot_say", 2, reason="price or hub does not follow the model")
         return _fmt(d)
-    if traded:
+    fc = inp.get('fc')
+    if direction == 'i' and D > 0 and fc is not None:
+        # S3 3.5.0 forecast v3 (imports toward subvention): whole lots within 13 weeks at today's demand
+        lots, why = forecast_v3(e1, r1, P0, tq, B, S, fc)
+        y = float(lots * tq)
+        ex['fc_lots'], ex['fc_why'] = lots, why
+    elif traded:
+        # exports, changes toward tariff, and SELFCHK lines of builds before S3 3.5.0 (no fc inputs): v2 heading volume
         y = _round_to_tq(est(B, S, D, P0), tq)
         y = max(y, -V0)
     else:
@@ -466,7 +562,7 @@ def evaluate_good(inp):
         ci = dict(inp)
         ci['r0'] = r0
         cl = classify(dict(dir=inp['dir'], P0=P0, B=B, S=S, V0=inp['V0'], tq=inp['tq'], r0=r0, r1=r1,
-                           e0=inp['e0'], sh=inp['sh'], price_off_formula=off))
+                           e0=inp['e0'], sh=inp['sh'], price_off_formula=off, fc=inp.get('fc')))
         if cl['row'] == 1:
             continue          # same rate as now: not a candidate
         anyvalid[grp] = True
@@ -708,6 +804,77 @@ def _selftest():
             r2 = evaluate_good(i2)
             ck("home production (W) never changes the verdict (it may only reorder strategic cards)", r2['R'] == r['R'] and (b['vr'] == V_STRATEGIC or (r2['best'] or {}).get('level') == b['level']))
     ck("property test covers cards and reasons", any(c in counts for c in CARD_CODE.values()) and len(counts) >= 6, str(counts))
+
+    # ---- S3 3.5.0 forecast v3 ----
+    FC = dict(I=1000.0, E=1000.0, pin=40.0, hok=1, cap=200.0, capu=150.0, weak=None)
+    f3 = lambda rev1, r1=-0.25, P0=40.0, tq=5.0, B=10000.0, S=10000.0, **kw: forecast_v3(rev1, r1, P0, tq, B, S, dict(FC, **kw))[0]
+    ck("v3 under 50: no growth", f3(4.0, r1=0.0) == 0)                       # D = 20
+    ck("v3 subvention bonus counts", f3(4.0, r1=-0.5) > 0)                   # D = 20 + 50 = 70
+    ck("v3 tariff malus counts", f3(10.4, r1=0.1) == 0 and f3(10.6, r1=0.1) > 0)   # D = 52 - 2.5 = 49.5 no; 53 - 2.5 = 50.5 grows
+    ck("v3 D exactly 50 gives one lot", f3(10.0, r1=0.0) == 1)
+    ck("v3 hub unknown", f3(30.0, hok=0) == 0)
+    ck("v3 free capacity limits", f3(300.0, r1=-0.5, capu=197.0) == 3)
+    ck("v3 fractional free capacity = hub full", f3(300.0, capu=199.5) == 0)
+    ck("v3 hub full, no other trade", f3(300.0, capu=200.0) == 0)
+    ck("v3 hub full, weak trade allows swap", f3(300.0, capu=200.0, weak=100.0) > 0)
+    ck("v3 hub full, strong trade blocks", f3(30.0, r1=0.0, capu=200.0, weak=100.0) == 0)   # D 150 < 200
+    ck("v3 negative weakest counts as 0", f3(30.0, r1=0.0, capu=200.0, weak=-40.0) > 0)
+    ck("v3 speed = cap/10 per week", f3(1e4, r1=0.0, cap=20.0, capu=0.0, E=0.0, B=0.0) == 20)   # flat prices -> room max, speed 26, free 20
+    ck("v3 no capacity", f3(300.0, cap=0.0, capu=0.0) == 0)
+    ck("v3 slope flat -> speed limit", f3(300.0, B=100.0, S=10.0, I=10.0, E=0.0, cap=30.0, capu=0.0) == 30)
+    ck("v3 tiny tq", f3(5e6, tq=0.00001, r1=0.0) >= 0)
+    ck("v3 pin near the advantage pole", f3(300.0, pin=40.0 / (1 + 0.25 * -3.9)) >= 1)
+    ck("v3 slope value", abs(fc_slope(40, 5, 10000, 10000, 1000, 1000, 40) - (0.75 * 40 * (0 - g(10000, 10005)) + 40 * 0.75 * g(1005, 1000))) < 1e-9)
+    # room arithmetic against a step-by-step walk of the revenue
+    for _ in range(3000):
+        P0 = rng.choice([10.0, 20.0, 40.0, 75.0]); tq = rng.choice([1.0, 5.0, 10.0, 12.0])
+        B = rng.uniform(100, 20000); S = B * rng.uniform(0.3, 2.5); I = rng.uniform(0, 5000); E = rng.uniform(0, 5000)
+        pin = P0 * rng.uniform(0.5, 2.0); r1 = rng.choice([0.0, -0.25, -0.5, 0.1]); rev1 = rng.uniform(-5, 60)
+        fc = dict(I=I, E=E, pin=pin, hok=1, cap=1e6, capu=0.0, weak=None)
+        lots = forecast_v3(rev1, r1, P0, tq, B, S, fc)[0]
+        sl = fc_slope(P0, tq, B, S, I, E, pin)
+        bonus = 100 * max(-r1, 0) - 25 * max(r1, 0)
+        if rev1 * tq + bonus < 50:
+            ck("v3 walk zero", lots == 0)
+        elif sl > 0 and lots < FC_ROOM_MAX:
+            # the last lot still sees D >= 50, the next one would not
+            ck("v3 walk last lot", (rev1 - (lots - 1) * sl) * tq + bonus >= 50 - 1e-6 and (rev1 - lots * sl) * tq + bonus < 50 + 1e-6, str((rev1, sl, lots)))
+    # hub table: lowest D of the other trades = brute force
+    for _ in range(2000):
+        trades = [(rng.randrange(1, 30), rng.randrange(1, 4), rng.choice([rng.uniform(-50, 300), 50.0])) for _ in range(rng.randrange(0, 8))]
+        ids = {}
+        trades = [t for t in trades if not (t[0] in ids or ids.setdefault(t[0], 1) is None)]
+        tab = fc_hub_table(trades)
+        for hub in (1, 2, 3):
+            for myid in [t[0] for t in trades] + [99]:
+                want = [d for i, h, d in trades if h == hub and i != myid]
+                ck("v3 weakest other trade", fc_weakest(tab, hub, myid) == (min(want) if want else None))
+    # classify with fc: imports toward subvention use v3 (whole lots), y = 0 -> row 6 (traded) / reason 13 (not traded)
+    r = classify(dict(base, V0=1600.0, e0=9.0, r1=-0.25, fc=dict(FC)))
+    ck("v3 classify row 8 whole lots", r['row'] == 8 and r['y_est'] == r['fc_lots'] * 5 and r['y_est'] > 0, str(r))
+    r = classify(dict(base, V0=1600.0, e0=9.0, r1=-0.25, fc=dict(FC, capu=200.0)))
+    ck("v3 classify hub full -> row 6 nothing changes", r['row'] == 6 and r['y_est'] == 0, str(r))
+    r = classify(dict(base, V0=1600.0, e0=9.0, r1=0.1, fc=dict(FC)))
+    ck("v3 leaves the tariff side alone", r['row'] == 7 and 'fc_lots' not in r)
+    r = classify(dict(base, dir='e', V0=1600.0, e0=9.0, r1=-0.25, fc=dict(FC)))
+    ck("v3 leaves exports alone", 'fc_lots' not in r)
+    r = ev(V0=0.0, e0=0.5, rates=RT, L=3, fc=dict(FC, capu=200.0))
+    ck("v3 not traded, nothing grows -> reason 13", r['R'] == 13, str(r['R']))
+    # evaluate_good property test with fc on every input
+    for _ in range(3000):
+        inp = dict(dir=rng2.choice('ie'), P0=float(rng2.choice([10, 20, 40, 75])), B=rng2.uniform(300, 60000), V0=rng2.choice([0.0, rng2.uniform(0, 12000)]),
+                   tq=rng2.choice([1.0, 5.0, 10.0]), L=rng2.randrange(7), rates=RT, valid=[rng2.random() < 0.85 for _ in range(7)],
+                   e0=rng2.uniform(-12, 40), sh=rng2.choice([0.0, 0.0, rng2.uniform(0, 4)]), G=rng2.choice([0.0, rng2.uniform(0, 3000)]),
+                   Gc=0.0, Q=rng2.uniform(0, 4000), k=1.0, pm=None, tr=0.0, mat=rng2.choice([1.0, 25.0]), mp=None)
+        inp['S'] = inp['B'] * rng2.uniform(0.25, 2.6)
+        inp['fc'] = dict(I=rng2.uniform(0, 9000), E=rng2.uniform(0, 9000), pin=inp['P0'] * rng2.uniform(0.6, 1.6), hok=rng2.choice([1, 1, 0]),
+                         cap=rng2.choice([0.0, 50.0, 300.0]), capu=0.0, weak=rng2.choice([None, rng2.uniform(-20, 300)]))
+        inp['fc']['capu'] = inp['fc']['cap'] - rng2.choice([0.0, 0.5, 3.0, 40.0])
+        r = evaluate_good(inp)
+        ck("v3 R is a known code", r['R'] in REASON or r['R'] in CARD_CODE.values(), str(r['R']))
+        for l, m in r['cands'].items():
+            if inp['dir'] == 'i' and m['D'] > 0 and m['row'] in (6, 8, 10):
+                ck("v3 import growth is whole lots", abs(m['y_est'] / inp['tq'] - round(m['y_est'] / inp['tq'])) < 1e-9 and m['y_est'] >= 0)
 
     print(f"TL_V2 OK {n[0]} checks")
     return n[0]

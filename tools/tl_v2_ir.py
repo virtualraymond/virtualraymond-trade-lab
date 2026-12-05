@@ -14,6 +14,7 @@ Effect names (all are reserved stubs in generate.py, filled here):
   tl_fx10 classify (rows 1-11) tl_fx11 money + verdict                       tl_fx12 one candidate (+ bookkeeping)
   tl_fx13 the good x direction driver
   tl_fx14 y_est (rounded)      tl_fx15 / tl_fx16 / tl_fx17 copy the candidate into record b (best) / a (option a) / o (option b)
+  S3 3.5.0 forecast v3 (tl_v2.forecast_v3): tl_fx30 hub table of the weakest trades, tl_fx31 per-good forecast constants, tl_fx32 lots of one candidate
 """
 import os
 import random
@@ -25,7 +26,9 @@ from tl_eval_ir import S, IF, CALL, FLOOR, LT, LE, GT, GE, EQ, NE, AND, OR, NOT,
 import tl_v2 as V2
 
 FX = dict(g="tl_fx07", dpx="tl_fx08", scen="tl_fx09", classify="tl_fx10", money="tl_fx11", cand="tl_fx12", drive="tl_fx13",
-          yest="tl_fx14", cpb="tl_fx15", cpa="tl_fx16", cpo="tl_fx17", pre="tl_fx18")
+          yest="tl_fx14", cpb="tl_fx15", cpa="tl_fx16", cpo="tl_fx17", pre="tl_fx18",
+          fchub="tl_fx30", fcpre="tl_fx31", fccand="tl_fx32")
+HUBN = 6          # hub table size of generate.py (tl_hub1..6)
 
 # fields copied into the three records (b best, a option a, o option b); candidate fields are v2_c_<f>
 FIELDS = ["l", "row", "vr", "key", "e1", "D", "r1", "y", "yc", "yl", "yh", "kind", "Imm", "Tc", "Tc_lo", "Tc_hi", "Tmin", "inside",
@@ -125,7 +128,8 @@ def _classify():
     rows.append((EQ("v2_trd", 1), sub))
     rows.append((LE("v2_e1", 0), S("v2_row", 9) + S("v2_rate", 0.01)))
     other = S("v2_row", 10) + chain([(LE("v2_e1", "v2_eP1"), S("v2_rate", 0.1)), (LE("v2_e1", "v2_eP2"), S("v2_rate", 0.26))], S("v2_rate", 0.52))
-    body = CALL(FX["yest"]) + chain(rows, other)
+    # S3 3.5.0: imports toward subvention (D > 0) use forecast v3 (tl_fx32); exports and the tariff side keep y_est
+    body = IF(AND(EQ("dirE", 0), GT("v2_D", 0)), CALL(FX["fccand"]), CALL(FX["yest"])) + chain(rows, other)
     b += chain([(EQ("v2_r1", "r0"), S("v2_row", 1)), (EQ("v2_poff", 1), S("v2_row", 2))], body)
     return b
 
@@ -282,7 +286,74 @@ def _pre():
     pre += S("v2_tdp1", 0) + S("v2_tdp7", 0) + S("v2_tdp13", 0)
     pre += IF(NE("v2_tr", 0), S("v2_y", "v2_tr1") + CALL(FX["dpx"]) + S("v2_tdp1", "v2_dp") + S("v2_y", "v2_tr7") + CALL(FX["dpx"])
               + S("v2_tdp7", "v2_dp") + S("v2_y", "v2_tr13") + CALL(FX["dpx"]) + S("v2_tdp13", "v2_dp"))
+    pre += CALL(FX["fcpre"])
     return pre
+
+
+# ---------------------------------------------------------------------------
+# S3 3.5.0 forecast v3 (mirror of tl_v2.fc_hub_table / fc_weakest / fc_slope / forecast_v3; sources in tl_v2.py)
+# ---------------------------------------------------------------------------
+@proc(FX["fchub"], inputs=("v2_hv", "v2_hb", "v2_hid"))
+def _fchub():
+    """insert one watched trade (D = v2_hv, best hub v2_hb 1..6, id v2_hid) into the per-hub table: lowest v2_hm<k> (id v2_hi<k>),
+    second lowest v2_hn<k>, count v2_hc<k>. The caller zeroes the table at the start of a run."""
+    b = []
+    for k in range(1, HUBN + 1):
+        m, i, n, c = "v2_hm%d" % k, "v2_hi%d" % k, "v2_hn%d" % k, "v2_hc%d" % k
+        ins = chain([(OR(EQ(c, 0), LT("v2_hv", m)), IF(GE(c, 1), S(n, m)) + S(m, "v2_hv") + S(i, "v2_hid")),
+                     (OR(EQ(c, 1), LT("v2_hv", n)), S(n, "v2_hv"))], [])
+        b += IF(EQ("v2_hb", k), ins + S(c, ("+", c, 1)))
+    return b
+
+
+@proc(FX["fcpre"], inputs=("v2_I", "v2_E", "v2_pin", "v2_hok", "v2_cap", "v2_capu", "v2_hx", "v2_myid"))
+def _fcpre():
+    """per-good constants of forecast v3: slope per lot v2_fsl, speed v2_fsp (lots in 13 weeks), free capacity v2_ffr (whole v2_ffl),
+    weakest other trade at the hub v2_wk (v2_wok 1 = exists). Uses v2_g0, v2_bp0 (0.75 P0), v2_tq, B, Sl."""
+    # home price fall per lot: 0.75 P0 (g(B, S) - g(B, S + tq)). When S and S + tq sit in the same sloped part of g the difference is
+    # written out (B tq / (S (S + tq)), or tq / B): two 5-decimal g values would lose most digits of a small step (tq << S).
+    b = S("v2_gB", "B") + S("v2_gS", ("+", "Sl", "v2_tq")) + CALL(FX["g"]) + S("v2_fhm", ("*", ("-", "v2_g0", "v2_gv"), "v2_bp0"))
+    b += S("v2_fSt", ("+", "Sl", "v2_tq")) + S("v2_fB2", ("*", "B", 2)) + S("v2_fbt", ("*", "v2_bp0", "v2_tq"))
+    b += chain([(AND(GT("Sl", "v2_Bh"), LT("v2_fSt", "B")), S("v2_fhm", ("*", ("/", "v2_fbt", "Sl"), ("/", "B", "v2_fSt")))),
+                (AND(GT("B", 0), GE("Sl", "B"), LT("v2_fSt", "v2_fB2")), S("v2_fhm", ("/", "v2_fbt", "B")))], [])
+    # hub import price rise per lot: pin (wf(I + tq, E) / wf(I, E) - 1), wf = 1 + 0.75 g(I, E); same written-out differences
+    # (tq / E, or E tq / (I (I + tq))) when both points sit in one sloped part
+    b += S("v2_gB", "v2_I") + S("v2_gS", "v2_E") + CALL(FX["g"]) + S("v2_fw0", ("+", ("*", "v2_gv", V2.BAND), 1))
+    b += S("v2_gB", ("+", "v2_I", "v2_tq")) + S("v2_gS", "v2_E") + CALL(FX["g"]) + S("v2_fw1", ("+", ("*", "v2_gv", V2.BAND), 1))
+    b += S("v2_fpr", ("*", ("/", ("-", "v2_fw1", "v2_fw0"), "v2_fw0"), "v2_pin"))
+    b += S("v2_fIt", ("+", "v2_I", "v2_tq")) + S("v2_fIh", ("*", "v2_fIt", 0.5)) + S("v2_fI2", ("*", "v2_I", 2))
+    b += S("v2_fpt", ("*", ("*", "v2_pin", V2.BAND), "v2_tq"))
+    b += chain([(AND(GT("v2_E", "v2_fIh"), LT("v2_E", "v2_I")), S("v2_fpr", ("/", ("/", "v2_fpt", "v2_E"), "v2_fw0"))),
+                (AND(GT("v2_I", 0), GE("v2_E", "v2_fIt"), LT("v2_E", "v2_fI2")),
+                 S("v2_fpr", ("/", ("*", ("/", "v2_fpt", "v2_I"), ("/", "v2_E", "v2_fIt")), "v2_fw0")))], [])
+    b += S("v2_fsl", ("+", "v2_fhm", "v2_fpr"))
+    b += S("v2_fsp", ("*", "v2_cap", V2.FC_WEEKS / 10.0)) + FLOOR("v2_fsp", "v2_fsp")
+    b += S("v2_ffr", ("-", "v2_cap", "v2_capu")) + FLOOR("v2_ffl", "v2_ffr")
+    b += S("v2_fsm", ("*", "v2_fsl", V2.FC_ROOM_MAX))
+    b += S("v2_wok", 0) + S("v2_wk", 0)
+    for k in range(1, HUBN + 1):
+        m, i, n, c = "v2_hm%d" % k, "v2_hi%d" % k, "v2_hn%d" % k, "v2_hc%d" % k
+        b += IF(EQ("v2_hx", k), IF(EQ(i, "v2_myid"), IF(GE(c, 2), S("v2_wok", 1) + S("v2_wk", n)),
+                                   IF(GE(c, 1), S("v2_wok", 1) + S("v2_wk", m))))
+    b += S("v2_fw2", 0) + IF(GT("v2_wk", 0), S("v2_fw2", ("*", "v2_wk", V2.FC_STICKY)))
+    return b
+
+
+@proc(FX["fccand"], inputs=("v2_e1", "v2_r1"))
+def _fccand():
+    """forecast v3 of one candidate: whole lots within 13 weeks (v2_fl), volume v2_y = lots x tq"""
+    b = S("v2_fb", 0) + IF(LT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_SUBV))) + IF(GT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_TARIFF)))
+    b += S("v2_fD", ("*", "v2_e1", "v2_tq")) + S("v2_fD", ("+", "v2_fD", "v2_fb"))
+    b += S("v2_fl", 0)
+    room = S("v2_fq", ("/", ("-", "v2_fD", V2.FC_GROW), "v2_tq"))
+    room += IF(AND(GT("v2_fsl", 0), LT("v2_fq", "v2_fsm")), S("v2_fl", ("/", "v2_fq", "v2_fsl")) + FLOOR("v2_fl", "v2_fl") + S("v2_fl", ("+", "v2_fl", 1)),
+               S("v2_fl", V2.FC_ROOM_MAX))
+    room += IF(GT("v2_fl", "v2_fsp"), S("v2_fl", "v2_fsp"))
+    room += IF(GE("v2_ffr", 1), IF(GT("v2_fl", "v2_ffl"), S("v2_fl", "v2_ffl")),
+               IF(OR(EQ("v2_wok", 0), LT("v2_fD", "v2_fw2")), S("v2_fl", 0)))
+    b += IF(AND(GE("v2_fD", V2.FC_GROW), EQ("v2_hok", 1)), room)
+    b += S("v2_y", ("*", "v2_fl", "v2_tq"))
+    return b
 
 
 @proc(FX["drive"], inputs=())
@@ -328,7 +399,7 @@ def _trend():
     return b + IF(GE("v2_rn", 4), inner + steady)
 
 
-EMIT_ORDER = [FX[k] for k in ("g", "dpx", "scen", "yest", "classify", "money", "cpb", "cpa", "cpo", "cand", "pre", "drive")] + ["tl_fx26"]
+EMIT_ORDER = [FX[k] for k in ("g", "dpx", "scen", "yest", "fccand", "classify", "money", "cpb", "cpa", "cpo", "cand", "fchub", "fcpre", "pre", "drive")] + ["tl_fx26"]
 HEADERS = {
     FX["g"]: "tl_fx07 (v2 g): price offset g(B, S) as a fraction of the 0.75 band. in v2_gB v2_gS, out v2_gv",
     FX["dpx"]: "tl_fx08 (v2 dP): home price change for a volume change v2_y. in v2_y, out v2_dp",
@@ -341,6 +412,9 @@ HEADERS = {
     FX["cpo"]: "tl_fx17: copy the candidate into record o (option b of a two-option card)",
     FX["pre"]: "tl_fx18 (v2 prelude): per-good constants. in: the tl_ae_ inputs + v2_e0 v2_tq v2_pm v2_tr; out: v2_bp0 v2_g0 v2_poff v2_pc.. v2_u0 and the trend sums",
     FX["cand"]: "tl_fx12 (v2 candidate): classify + money + bookkeeping for level v2_l with rate v2_r1",
+    FX["fchub"]: "tl_fx30 (S3 3.5.0 forecast v3): insert one watched trade into the per-hub table of the weakest trades. in v2_hv v2_hb v2_hid",
+    FX["fcpre"]: "tl_fx31 (S3 3.5.0 forecast v3): per-good constants (slope per lot, speed, free capacity, weakest other trade at the hub)",
+    FX["fccand"]: "tl_fx32 (S3 3.5.0 forecast v3): whole lots an import gains within 13 weeks at candidate rate v2_r1. out v2_fl, v2_y = lots x tq",
     "tl_fx26": "tl_fx26 (v2 trend): steady 4-week volume trend of the imports ring. in v2_ra0..ra3 v2_rn. out v2_tr",
     FX["drive"]: "tl_fx13 (v2 driver): one good x one direction. out v2_R (reason or card code), records b/a/o, v2_optA/optB, v2_skey, v2_acost",
 }
@@ -387,8 +461,30 @@ def run_sim(inp, mode="trunc"):
     for l in range(7):
         sim.setv("v2_rt%d" % l, d['rates'][l])
         sim.setv("v2_vl%d" % l, 1 if d['valid'][l] else 0)
+    fc_sim_inputs(sim, d['fc'])
     sim.run(PROCS[FX["drive"]]["body"])
     return sim
+
+
+def fc_sim_inputs(sim, fc):
+    """forecast v3 inputs as generate.py sets them: the hub table (zeroed, then one tl_fx30 call per watched trade) and the per-good fields"""
+    for k in range(1, HUBN + 1):
+        for f in ("hm", "hi", "hn", "hc"):
+            sim.setv("v2_%s%d" % (f, k), 0)
+    for tid, hub, dd in fc.get('trades', []):
+        sim.setv("v2_hv", dd)
+        sim.setv("v2_hb", hub)
+        sim.setv("v2_hid", tid)
+        sim.run(PROCS[FX["fchub"]]["body"])
+    for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid"):
+        sim.setv("v2_" + n, fc.get(n, 0))
+
+
+def fc_oracle(fc):
+    """the oracle's fc dict: weakest other trade from the same trade list"""
+    o = dict(fc)
+    o['weak'] = V2.fc_weakest(V2.fc_hub_table(fc.get('trades', [])), fc.get('hx', 0), fc.get('myid', 0))
+    return o
 
 
 def sim_result(sim):
@@ -404,8 +500,10 @@ def _check_defined():
     errs = []
     base = {"P0", "P", "B", "Sl", "V0", "r0", "dirE", "shortage", "G", "Gc", "prod", "k", "shortage", "v2_tq", "v2_muted", "v2_e0ok", "v2_e0", "v2_xoff", "v2_chg", "v2_pm",
             "v2_tr", "v2_mat", "v2_L"} | {"v2_rt%d" % l for l in range(7)} | {"v2_vl%d" % l for l in range(7)}
+    base |= {"v2_" + n for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid")} | {"v2_%s%d" % (f, k) for f in ("hm", "hi", "hn", "hc") for k in range(1, HUBN + 1)}
     # the driver's shortage name: generate.py sets v2_shortage from tl_ae_shortage (kept separate so the oracle harness owns it)
     out, errors = ir.check_defined(FX["drive"], base)
+    out, errors = ir.check_defined(FX["fchub"], base | {"v2_hv", "v2_hb", "v2_hid"}, errors=errors)
     return errors
 
 
@@ -432,9 +530,28 @@ def _rand_inp(rng):
     tr = rng.choice([0.0, 0.0, rng.uniform(-1, 1) * tq1, rng.uniform(0, 1) * tq1])
     tr = max(tr, -V0 / 13.0)
     mp = P0 * (1 + 0.75 * V2.g(B, S) + (rng.uniform(-0.02, 0.02) if rng.random() > 0.05 else 0.08))
-    return dict(dir=d, P0=float(P0), mp=mp, B=B, S=S, V0=V0, tq=tq, L=L, rates=rates,
-                valid=[rng.random() < 0.85 for _ in range(7)], e0=e0, sh=sh, G=G, Gc=Gc, Q=rng.uniform(0, 4000), k=rng.choice([1.0, 0.7, 0.4]),
-                pm=pm, tr=tr, mat=rng.choice([1.0, 25.0, 760.0]), muted=rng.random() < 0.03, xoff=rng.random() < 0.05, chg=rng.random() < 0.03)
+    out = dict(dir=d, P0=float(P0), mp=mp, B=B, S=S, V0=V0, tq=tq, L=L, rates=rates,
+               valid=[rng.random() < 0.85 for _ in range(7)], e0=e0, sh=sh, G=G, Gc=Gc, Q=rng.uniform(0, 4000), k=rng.choice([1.0, 0.7, 0.4]),
+               pm=pm, tr=tr, mat=rng.choice([1.0, 25.0, 760.0]), muted=rng.random() < 0.03, xoff=rng.random() < 0.05, chg=rng.random() < 0.03)
+    out['fc'] = _rand_fc(random.Random(int(B * 1000)), float(P0))   # own stream: the v2 cases stay the ones of S3 3.4.x
+    return out
+
+
+def _rand_fc(rng, P0):
+    """forecast v3 inputs with the edge cases: hub full / fractional free capacity, no capacity, unknown hub, I or E zero, no other trade,
+    the hub import price near the advantage pole (adv -3.9)"""
+    cap = rng.choice([0.0, 10.0, 55.0, 300.0, 2000.0])
+    capu = max(cap - rng.choice([0.0, 0.0, 0.5, 1.0, 3.0, 40.0, cap]), 0.0)
+    trades = []
+    for tid in rng.sample(range(1, 12), rng.randrange(0, 7)):
+        trades.append((tid, rng.randrange(1, HUBN + 1), rng.choice([rng.uniform(-50, 300), 50.0, 0.0])))
+    pin = P0 * (rng.uniform(0.5, 2.0) if rng.random() > 0.05 else 1.0 / (1 + 0.25 * -3.9))
+    return dict(I=rng.choice([0.0, 1.0, rng.uniform(0, 9000)]), E=rng.choice([0.0, 1.0, rng.uniform(0, 9000)]), pin=pin, hok=rng.choice([1, 1, 1, 0]),
+                cap=cap, capu=capu, hx=rng.choice([0, 1, 2, 3]), myid=rng.randrange(1, 12), trades=trades)
+
+
+def _oin(inp):
+    return dict(inp, fc=fc_oracle(inp['fc']))
 
 
 def _close(a, b, tol=0.002, ab=0.06):
@@ -449,7 +566,7 @@ def compare(inp, mode="trunc"):
     """returns (kind, note): kind 'ok', 'num' (a money number differs more than the fixed-point tolerance) or 'struct'
     (verdict / levels differ).  A struct difference is 'border' when the simulator agrees with the oracle on a slightly nudged
     input (a threshold sits inside the 5-decimal rounding noise)."""
-    o = V2.evaluate_good(inp)
+    o = V2.evaluate_good(_oin(inp))
     sim = run_sim(inp, mode)
     r = sim_result(sim)
     if _same(o, r):
@@ -469,7 +586,7 @@ def compare(inp, mode="trunc"):
         n = dict(inp, B=inp['B'] * dB, G=inp['G'] * dG)
         if inp.get('e0') is not None:
             n['e0'] = inp['e0'] + de
-        if _same(V2.evaluate_good(n), r):
+        if _same(V2.evaluate_good(_oin(n)), r):
             return 'border', "R sim %s oracle %s" % (r['R'], o['R'])
     return 'struct', "R sim %s oracle %s opt %s/%s vs %s/%s" % (r['R'], o['R'], r['optA'], r['optB'], bool(o['opt_a']), bool(o['opt_b']))
 
@@ -494,11 +611,70 @@ def _trend_check(rng, n=400):
     return bad
 
 
+def fc_check(n=3000, seed=505, verbose=True):
+    """S3 3.5.0: forecast v3 alone (tl_fx30 table, tl_fx31 constants, tl_fx32 lots) against tl_v2.forecast_v3 on random and edge inputs.
+    A difference counts as 'border' when the oracle gives the simulator's lots for e1 nudged by +-0.0005 or for D nudged by +-0.0002
+    (a floor or the 50 line sits inside the 5-decimal rounding), and as 'round' when the room (lots until D falls to 50) differs by at
+    most 1 lot + 1 %: the slope per lot is a difference of two 5-decimal price offsets, so a small slope carries a relative error.
+    Returns (ok, border, round, bad, nonzero, max ops per good)."""
+    rng = random.Random(seed)
+    ok = border = rnd = bad = nz = 0
+    maxops = 0
+    for i in range(n):
+        P0 = float(rng.choice([10, 20, 40, 75, 100]))
+        tq = rng.choice([1.0, 5.0, 12.0, 20.0, 0.001, 0.00001]) if i % 7 else rng.choice([0.001, 0.00001])
+        B = rng.choice([0.0, 1.0, rng.uniform(0, 60000)])
+        S = rng.choice([0.0, 1.0, B * rng.uniform(0.2, 2.8) if B else rng.uniform(0, 50)])
+        fc = _rand_fc(rng, P0)
+        sim = ir.Sim()
+        for nm, x in (("B", B), ("Sl", S), ("P0", P0), ("v2_tq", tq)):
+            sim.setv(nm, x)
+        sim.setv("v2_bp0", P0 * 0.75)
+        sim.setv("v2_Bh", B * 0.5)
+        sim.setv("v2_gB", B)
+        sim.setv("v2_gS", S)
+        sim.run(PROCS[FX["g"]]["body"])
+        sim.v["v2_g0"] = sim.v["v2_gv"]
+        fc_sim_inputs(sim, fc)
+        n0 = sim.nops
+        sim.run(PROCS[FX["fcpre"]]["body"])
+        fo = fc_oracle(fc)
+        for r1 in (0.0, -0.125, -0.25, -0.5, -1.0, 0.1, 0.25):
+            bonus = 100 * max(-r1, 0) - 25 * max(r1, 0)
+            e1 = rng.choice([rng.uniform(-5, 80), rng.uniform(0, 8), (50.0 - bonus) / tq if tq >= 1 else rng.uniform(0, 5e6)])
+            if tq < 1 and abs(e1 * tq) > 2000:
+                e1 = 2000.0 / tq
+            sim.setv("v2_e1", e1)
+            sim.setv("v2_r1", r1)
+            sim.run(PROCS[FX["fccand"]]["body"])
+            got = int(round(sim.getf("v2_fl")))
+            want = V2.forecast_v3(e1, r1, P0, tq, B, S, fo)[0]
+            nz += want > 0
+            if got == want and abs(sim.getf("v2_y") - want * tq) <= 1e-5 * (1 + want):
+                ok += 1
+            elif got in [V2.forecast_v3(e1 + x, r1, P0, tq, B, S, fo)[0] for x in (0.0005, -0.0005, 0.0002 / tq, -0.0002 / tq,
+                                                                                         (int(e1 * tq * 1e5) / 1e5 - e1 * tq) / tq)]:
+                border += 1
+            elif got > 0 and want > 0 and abs(got - want) <= 1 + 0.01 * want:
+                rnd += 1
+            else:
+                bad += 1
+                if verbose and bad <= 5:
+                    print("FC MISMATCH sim %d oracle %d" % (got, want), dict(P0=P0, tq=tq, B=B, S=S, e1=e1, r1=r1, fc=fo, fsl=sim.getf("v2_fsl")))
+        maxops = max(maxops, sim.nops - n0)
+    if verbose:
+        print("TL_V2_IR forecast v3: %d candidates: ok %d, border %d, room rounding %d, bad %d; with growth %d; max ops per good (tl_fx31) %d" % (
+            n * 7, ok, border, rnd, bad, nz, maxops))
+    return ok, border, rnd, bad, nz, maxops
+
+
 def selftest(n=1500, seed=11, verbose=True):
     errs = _check_defined()
     assert not errs, errs[:5]
     tb = _trend_check(random.Random(seed))
     assert tb == 0, "trend mismatches %d" % tb
+    fbad = fc_check(verbose=verbose)[3]
+    assert fbad == 0, "forecast v3 mismatches %d" % fbad
     rng = random.Random(seed)
     cnt = {'ok': 0, 'border': 0, 'num': 0, 'struct': 0}
     kinds = {}
@@ -510,7 +686,7 @@ def selftest(n=1500, seed=11, verbose=True):
         if kind in ('num', 'struct') and shown < 5:
             shown += 1
             print("MISMATCH", kind, note, {k: inp[k] for k in ('dir', 'P0', 'B', 'S', 'V0', 'tq', 'L', 'e0', 'sh', 'G')})
-        r = V2.evaluate_good(inp)['R']
+        r = V2.evaluate_good(_oin(inp))['R']
         kinds[r] = kinds.get(r, 0) + 1
     if verbose:
         print("TL_V2_IR cases %d: %s; oracle R histogram %s" % (n, cnt, dict(sorted(kinds.items()))))

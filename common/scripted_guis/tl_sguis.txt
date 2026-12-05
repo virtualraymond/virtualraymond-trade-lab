@@ -3597,6 +3597,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_ammunition_tx value = scope:tx }
 			set_variable = { name = tl_ammunition_bsh value = scope:bsh }
 			set_variable = { name = tl_ammunition_pw value = scope:pw }
+			set_variable = { name = tl_ammunition_wim value = scope:wim }
+			set_variable = { name = tl_ammunition_wex value = scope:wex }
 			set_variable = { name = tl_ammunition_vi value = scope:v0 }
 			change_variable = { name = tl_ammunition_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_ammunition_vi add = { value = scope:v2 multiply = 4 } }
@@ -3620,6 +3622,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_small_arms_tx value = scope:tx }
 			set_variable = { name = tl_small_arms_bsh value = scope:bsh }
 			set_variable = { name = tl_small_arms_pw value = scope:pw }
+			set_variable = { name = tl_small_arms_wim value = scope:wim }
+			set_variable = { name = tl_small_arms_wex value = scope:wex }
 			set_variable = { name = tl_small_arms_vi value = scope:v0 }
 			change_variable = { name = tl_small_arms_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_small_arms_vi add = { value = scope:v2 multiply = 4 } }
@@ -3643,6 +3647,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_artillery_tx value = scope:tx }
 			set_variable = { name = tl_artillery_bsh value = scope:bsh }
 			set_variable = { name = tl_artillery_pw value = scope:pw }
+			set_variable = { name = tl_artillery_wim value = scope:wim }
+			set_variable = { name = tl_artillery_wex value = scope:wex }
 			set_variable = { name = tl_artillery_vi value = scope:v0 }
 			change_variable = { name = tl_artillery_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_artillery_vi add = { value = scope:v2 multiply = 4 } }
@@ -3666,6 +3672,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_tanks_tx value = scope:tx }
 			set_variable = { name = tl_tanks_bsh value = scope:bsh }
 			set_variable = { name = tl_tanks_pw value = scope:pw }
+			set_variable = { name = tl_tanks_wim value = scope:wim }
+			set_variable = { name = tl_tanks_wex value = scope:wex }
 			set_variable = { name = tl_tanks_vi value = scope:v0 }
 			change_variable = { name = tl_tanks_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_tanks_vi add = { value = scope:v2 multiply = 4 } }
@@ -3689,6 +3697,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_aeroplanes_tx value = scope:tx }
 			set_variable = { name = tl_aeroplanes_bsh value = scope:bsh }
 			set_variable = { name = tl_aeroplanes_pw value = scope:pw }
+			set_variable = { name = tl_aeroplanes_wim value = scope:wim }
+			set_variable = { name = tl_aeroplanes_wex value = scope:wex }
 			set_variable = { name = tl_aeroplanes_vi value = scope:v0 }
 			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_aeroplanes_vi add = { value = scope:v2 multiply = 4 } }
@@ -3712,6 +3722,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_manowars_tx value = scope:tx }
 			set_variable = { name = tl_manowars_bsh value = scope:bsh }
 			set_variable = { name = tl_manowars_pw value = scope:pw }
+			set_variable = { name = tl_manowars_wim value = scope:wim }
+			set_variable = { name = tl_manowars_wex value = scope:wex }
 			set_variable = { name = tl_manowars_vi value = scope:v0 }
 			change_variable = { name = tl_manowars_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_manowars_vi add = { value = scope:v2 multiply = 4 } }
@@ -3735,6 +3747,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_ironclads_tx value = scope:tx }
 			set_variable = { name = tl_ironclads_bsh value = scope:bsh }
 			set_variable = { name = tl_ironclads_pw value = scope:pw }
+			set_variable = { name = tl_ironclads_wim value = scope:wim }
+			set_variable = { name = tl_ironclads_wex value = scope:wex }
 			set_variable = { name = tl_ironclads_vi value = scope:v0 }
 			change_variable = { name = tl_ironclads_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_ironclads_vi add = { value = scope:v2 multiply = 4 } }
@@ -3758,6 +3772,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_grain_tx value = scope:tx }
 			set_variable = { name = tl_grain_bsh value = scope:bsh }
 			set_variable = { name = tl_grain_pw value = scope:pw }
+			set_variable = { name = tl_grain_wim value = scope:wim }
+			set_variable = { name = tl_grain_wex value = scope:wex }
 			set_variable = { name = tl_grain_vi value = scope:v0 }
 			change_variable = { name = tl_grain_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_grain_vi add = { value = scope:v2 multiply = 4 } }
@@ -3781,6 +3797,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_fish_tx value = scope:tx }
 			set_variable = { name = tl_fish_bsh value = scope:bsh }
 			set_variable = { name = tl_fish_pw value = scope:pw }
+			set_variable = { name = tl_fish_wim value = scope:wim }
+			set_variable = { name = tl_fish_wex value = scope:wex }
 			set_variable = { name = tl_fish_vi value = scope:v0 }
 			change_variable = { name = tl_fish_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_fish_vi add = { value = scope:v2 multiply = 4 } }
@@ -3804,6 +3822,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_fabric_tx value = scope:tx }
 			set_variable = { name = tl_fabric_bsh value = scope:bsh }
 			set_variable = { name = tl_fabric_pw value = scope:pw }
+			set_variable = { name = tl_fabric_wim value = scope:wim }
+			set_variable = { name = tl_fabric_wex value = scope:wex }
 			set_variable = { name = tl_fabric_vi value = scope:v0 }
 			change_variable = { name = tl_fabric_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_fabric_vi add = { value = scope:v2 multiply = 4 } }
@@ -3827,6 +3847,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_wood_tx value = scope:tx }
 			set_variable = { name = tl_wood_bsh value = scope:bsh }
 			set_variable = { name = tl_wood_pw value = scope:pw }
+			set_variable = { name = tl_wood_wim value = scope:wim }
+			set_variable = { name = tl_wood_wex value = scope:wex }
 			set_variable = { name = tl_wood_vi value = scope:v0 }
 			change_variable = { name = tl_wood_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_wood_vi add = { value = scope:v2 multiply = 4 } }
@@ -3850,6 +3872,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_groceries_tx value = scope:tx }
 			set_variable = { name = tl_groceries_bsh value = scope:bsh }
 			set_variable = { name = tl_groceries_pw value = scope:pw }
+			set_variable = { name = tl_groceries_wim value = scope:wim }
+			set_variable = { name = tl_groceries_wex value = scope:wex }
 			set_variable = { name = tl_groceries_vi value = scope:v0 }
 			change_variable = { name = tl_groceries_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_groceries_vi add = { value = scope:v2 multiply = 4 } }
@@ -3873,6 +3897,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_clothes_tx value = scope:tx }
 			set_variable = { name = tl_clothes_bsh value = scope:bsh }
 			set_variable = { name = tl_clothes_pw value = scope:pw }
+			set_variable = { name = tl_clothes_wim value = scope:wim }
+			set_variable = { name = tl_clothes_wex value = scope:wex }
 			set_variable = { name = tl_clothes_vi value = scope:v0 }
 			change_variable = { name = tl_clothes_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_clothes_vi add = { value = scope:v2 multiply = 4 } }
@@ -3896,6 +3922,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_furniture_tx value = scope:tx }
 			set_variable = { name = tl_furniture_bsh value = scope:bsh }
 			set_variable = { name = tl_furniture_pw value = scope:pw }
+			set_variable = { name = tl_furniture_wim value = scope:wim }
+			set_variable = { name = tl_furniture_wex value = scope:wex }
 			set_variable = { name = tl_furniture_vi value = scope:v0 }
 			change_variable = { name = tl_furniture_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_furniture_vi add = { value = scope:v2 multiply = 4 } }
@@ -3919,6 +3947,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_paper_tx value = scope:tx }
 			set_variable = { name = tl_paper_bsh value = scope:bsh }
 			set_variable = { name = tl_paper_pw value = scope:pw }
+			set_variable = { name = tl_paper_wim value = scope:wim }
+			set_variable = { name = tl_paper_wex value = scope:wex }
 			set_variable = { name = tl_paper_vi value = scope:v0 }
 			change_variable = { name = tl_paper_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_paper_vi add = { value = scope:v2 multiply = 4 } }
@@ -3942,6 +3972,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_services_tx value = scope:tx }
 			set_variable = { name = tl_services_bsh value = scope:bsh }
 			set_variable = { name = tl_services_pw value = scope:pw }
+			set_variable = { name = tl_services_wim value = scope:wim }
+			set_variable = { name = tl_services_wex value = scope:wex }
 			set_variable = { name = tl_services_vi value = scope:v0 }
 			change_variable = { name = tl_services_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_services_vi add = { value = scope:v2 multiply = 4 } }
@@ -3965,6 +3997,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_transportation_tx value = scope:tx }
 			set_variable = { name = tl_transportation_bsh value = scope:bsh }
 			set_variable = { name = tl_transportation_pw value = scope:pw }
+			set_variable = { name = tl_transportation_wim value = scope:wim }
+			set_variable = { name = tl_transportation_wex value = scope:wex }
 			set_variable = { name = tl_transportation_vi value = scope:v0 }
 			change_variable = { name = tl_transportation_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_transportation_vi add = { value = scope:v2 multiply = 4 } }
@@ -3988,6 +4022,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_electricity_tx value = scope:tx }
 			set_variable = { name = tl_electricity_bsh value = scope:bsh }
 			set_variable = { name = tl_electricity_pw value = scope:pw }
+			set_variable = { name = tl_electricity_wim value = scope:wim }
+			set_variable = { name = tl_electricity_wex value = scope:wex }
 			set_variable = { name = tl_electricity_vi value = scope:v0 }
 			change_variable = { name = tl_electricity_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_electricity_vi add = { value = scope:v2 multiply = 4 } }
@@ -4011,6 +4047,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_merchant_marine_tx value = scope:tx }
 			set_variable = { name = tl_merchant_marine_bsh value = scope:bsh }
 			set_variable = { name = tl_merchant_marine_pw value = scope:pw }
+			set_variable = { name = tl_merchant_marine_wim value = scope:wim }
+			set_variable = { name = tl_merchant_marine_wex value = scope:wex }
 			set_variable = { name = tl_merchant_marine_vi value = scope:v0 }
 			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_merchant_marine_vi add = { value = scope:v2 multiply = 4 } }
@@ -4034,6 +4072,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_clippers_tx value = scope:tx }
 			set_variable = { name = tl_clippers_bsh value = scope:bsh }
 			set_variable = { name = tl_clippers_pw value = scope:pw }
+			set_variable = { name = tl_clippers_wim value = scope:wim }
+			set_variable = { name = tl_clippers_wex value = scope:wex }
 			set_variable = { name = tl_clippers_vi value = scope:v0 }
 			change_variable = { name = tl_clippers_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_clippers_vi add = { value = scope:v2 multiply = 4 } }
@@ -4057,6 +4097,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_steamers_tx value = scope:tx }
 			set_variable = { name = tl_steamers_bsh value = scope:bsh }
 			set_variable = { name = tl_steamers_pw value = scope:pw }
+			set_variable = { name = tl_steamers_wim value = scope:wim }
+			set_variable = { name = tl_steamers_wex value = scope:wex }
 			set_variable = { name = tl_steamers_vi value = scope:v0 }
 			change_variable = { name = tl_steamers_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_steamers_vi add = { value = scope:v2 multiply = 4 } }
@@ -4080,6 +4122,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_silk_tx value = scope:tx }
 			set_variable = { name = tl_silk_bsh value = scope:bsh }
 			set_variable = { name = tl_silk_pw value = scope:pw }
+			set_variable = { name = tl_silk_wim value = scope:wim }
+			set_variable = { name = tl_silk_wex value = scope:wex }
 			set_variable = { name = tl_silk_vi value = scope:v0 }
 			change_variable = { name = tl_silk_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_silk_vi add = { value = scope:v2 multiply = 4 } }
@@ -4103,6 +4147,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_dye_tx value = scope:tx }
 			set_variable = { name = tl_dye_bsh value = scope:bsh }
 			set_variable = { name = tl_dye_pw value = scope:pw }
+			set_variable = { name = tl_dye_wim value = scope:wim }
+			set_variable = { name = tl_dye_wex value = scope:wex }
 			set_variable = { name = tl_dye_vi value = scope:v0 }
 			change_variable = { name = tl_dye_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_dye_vi add = { value = scope:v2 multiply = 4 } }
@@ -4126,6 +4172,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_sulfur_tx value = scope:tx }
 			set_variable = { name = tl_sulfur_bsh value = scope:bsh }
 			set_variable = { name = tl_sulfur_pw value = scope:pw }
+			set_variable = { name = tl_sulfur_wim value = scope:wim }
+			set_variable = { name = tl_sulfur_wex value = scope:wex }
 			set_variable = { name = tl_sulfur_vi value = scope:v0 }
 			change_variable = { name = tl_sulfur_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_sulfur_vi add = { value = scope:v2 multiply = 4 } }
@@ -4149,6 +4197,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_coal_tx value = scope:tx }
 			set_variable = { name = tl_coal_bsh value = scope:bsh }
 			set_variable = { name = tl_coal_pw value = scope:pw }
+			set_variable = { name = tl_coal_wim value = scope:wim }
+			set_variable = { name = tl_coal_wex value = scope:wex }
 			set_variable = { name = tl_coal_vi value = scope:v0 }
 			change_variable = { name = tl_coal_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_coal_vi add = { value = scope:v2 multiply = 4 } }
@@ -4172,6 +4222,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_iron_tx value = scope:tx }
 			set_variable = { name = tl_iron_bsh value = scope:bsh }
 			set_variable = { name = tl_iron_pw value = scope:pw }
+			set_variable = { name = tl_iron_wim value = scope:wim }
+			set_variable = { name = tl_iron_wex value = scope:wex }
 			set_variable = { name = tl_iron_vi value = scope:v0 }
 			change_variable = { name = tl_iron_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_iron_vi add = { value = scope:v2 multiply = 4 } }
@@ -4195,6 +4247,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_lead_tx value = scope:tx }
 			set_variable = { name = tl_lead_bsh value = scope:bsh }
 			set_variable = { name = tl_lead_pw value = scope:pw }
+			set_variable = { name = tl_lead_wim value = scope:wim }
+			set_variable = { name = tl_lead_wex value = scope:wex }
 			set_variable = { name = tl_lead_vi value = scope:v0 }
 			change_variable = { name = tl_lead_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_lead_vi add = { value = scope:v2 multiply = 4 } }
@@ -4218,6 +4272,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_copper_tx value = scope:tx }
 			set_variable = { name = tl_copper_bsh value = scope:bsh }
 			set_variable = { name = tl_copper_pw value = scope:pw }
+			set_variable = { name = tl_copper_wim value = scope:wim }
+			set_variable = { name = tl_copper_wex value = scope:wex }
 			set_variable = { name = tl_copper_vi value = scope:v0 }
 			change_variable = { name = tl_copper_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_copper_vi add = { value = scope:v2 multiply = 4 } }
@@ -4241,6 +4297,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_hardwood_tx value = scope:tx }
 			set_variable = { name = tl_hardwood_bsh value = scope:bsh }
 			set_variable = { name = tl_hardwood_pw value = scope:pw }
+			set_variable = { name = tl_hardwood_wim value = scope:wim }
+			set_variable = { name = tl_hardwood_wex value = scope:wex }
 			set_variable = { name = tl_hardwood_vi value = scope:v0 }
 			change_variable = { name = tl_hardwood_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_hardwood_vi add = { value = scope:v2 multiply = 4 } }
@@ -4264,6 +4322,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_rubber_tx value = scope:tx }
 			set_variable = { name = tl_rubber_bsh value = scope:bsh }
 			set_variable = { name = tl_rubber_pw value = scope:pw }
+			set_variable = { name = tl_rubber_wim value = scope:wim }
+			set_variable = { name = tl_rubber_wex value = scope:wex }
 			set_variable = { name = tl_rubber_vi value = scope:v0 }
 			change_variable = { name = tl_rubber_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_rubber_vi add = { value = scope:v2 multiply = 4 } }
@@ -4287,6 +4347,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_oil_tx value = scope:tx }
 			set_variable = { name = tl_oil_bsh value = scope:bsh }
 			set_variable = { name = tl_oil_pw value = scope:pw }
+			set_variable = { name = tl_oil_wim value = scope:wim }
+			set_variable = { name = tl_oil_wex value = scope:wex }
 			set_variable = { name = tl_oil_vi value = scope:v0 }
 			change_variable = { name = tl_oil_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_oil_vi add = { value = scope:v2 multiply = 4 } }
@@ -4310,6 +4372,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_engines_tx value = scope:tx }
 			set_variable = { name = tl_engines_bsh value = scope:bsh }
 			set_variable = { name = tl_engines_pw value = scope:pw }
+			set_variable = { name = tl_engines_wim value = scope:wim }
+			set_variable = { name = tl_engines_wex value = scope:wex }
 			set_variable = { name = tl_engines_vi value = scope:v0 }
 			change_variable = { name = tl_engines_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_engines_vi add = { value = scope:v2 multiply = 4 } }
@@ -4333,6 +4397,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_steel_tx value = scope:tx }
 			set_variable = { name = tl_steel_bsh value = scope:bsh }
 			set_variable = { name = tl_steel_pw value = scope:pw }
+			set_variable = { name = tl_steel_wim value = scope:wim }
+			set_variable = { name = tl_steel_wex value = scope:wex }
 			set_variable = { name = tl_steel_vi value = scope:v0 }
 			change_variable = { name = tl_steel_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_steel_vi add = { value = scope:v2 multiply = 4 } }
@@ -4356,6 +4422,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_glass_tx value = scope:tx }
 			set_variable = { name = tl_glass_bsh value = scope:bsh }
 			set_variable = { name = tl_glass_pw value = scope:pw }
+			set_variable = { name = tl_glass_wim value = scope:wim }
+			set_variable = { name = tl_glass_wex value = scope:wex }
 			set_variable = { name = tl_glass_vi value = scope:v0 }
 			change_variable = { name = tl_glass_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_glass_vi add = { value = scope:v2 multiply = 4 } }
@@ -4379,6 +4447,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_fertilizer_tx value = scope:tx }
 			set_variable = { name = tl_fertilizer_bsh value = scope:bsh }
 			set_variable = { name = tl_fertilizer_pw value = scope:pw }
+			set_variable = { name = tl_fertilizer_wim value = scope:wim }
+			set_variable = { name = tl_fertilizer_wex value = scope:wex }
 			set_variable = { name = tl_fertilizer_vi value = scope:v0 }
 			change_variable = { name = tl_fertilizer_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_fertilizer_vi add = { value = scope:v2 multiply = 4 } }
@@ -4402,6 +4472,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_tools_tx value = scope:tx }
 			set_variable = { name = tl_tools_bsh value = scope:bsh }
 			set_variable = { name = tl_tools_pw value = scope:pw }
+			set_variable = { name = tl_tools_wim value = scope:wim }
+			set_variable = { name = tl_tools_wex value = scope:wex }
 			set_variable = { name = tl_tools_vi value = scope:v0 }
 			change_variable = { name = tl_tools_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_tools_vi add = { value = scope:v2 multiply = 4 } }
@@ -4425,6 +4497,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_explosives_tx value = scope:tx }
 			set_variable = { name = tl_explosives_bsh value = scope:bsh }
 			set_variable = { name = tl_explosives_pw value = scope:pw }
+			set_variable = { name = tl_explosives_wim value = scope:wim }
+			set_variable = { name = tl_explosives_wex value = scope:wex }
 			set_variable = { name = tl_explosives_vi value = scope:v0 }
 			change_variable = { name = tl_explosives_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_explosives_vi add = { value = scope:v2 multiply = 4 } }
@@ -4448,6 +4522,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_porcelain_tx value = scope:tx }
 			set_variable = { name = tl_porcelain_bsh value = scope:bsh }
 			set_variable = { name = tl_porcelain_pw value = scope:pw }
+			set_variable = { name = tl_porcelain_wim value = scope:wim }
+			set_variable = { name = tl_porcelain_wex value = scope:wex }
 			set_variable = { name = tl_porcelain_vi value = scope:v0 }
 			change_variable = { name = tl_porcelain_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_porcelain_vi add = { value = scope:v2 multiply = 4 } }
@@ -4471,6 +4547,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_meat_tx value = scope:tx }
 			set_variable = { name = tl_meat_bsh value = scope:bsh }
 			set_variable = { name = tl_meat_pw value = scope:pw }
+			set_variable = { name = tl_meat_wim value = scope:wim }
+			set_variable = { name = tl_meat_wex value = scope:wex }
 			set_variable = { name = tl_meat_vi value = scope:v0 }
 			change_variable = { name = tl_meat_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_meat_vi add = { value = scope:v2 multiply = 4 } }
@@ -4494,6 +4572,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_fruit_tx value = scope:tx }
 			set_variable = { name = tl_fruit_bsh value = scope:bsh }
 			set_variable = { name = tl_fruit_pw value = scope:pw }
+			set_variable = { name = tl_fruit_wim value = scope:wim }
+			set_variable = { name = tl_fruit_wex value = scope:wex }
 			set_variable = { name = tl_fruit_vi value = scope:v0 }
 			change_variable = { name = tl_fruit_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_fruit_vi add = { value = scope:v2 multiply = 4 } }
@@ -4517,6 +4597,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_liquor_tx value = scope:tx }
 			set_variable = { name = tl_liquor_bsh value = scope:bsh }
 			set_variable = { name = tl_liquor_pw value = scope:pw }
+			set_variable = { name = tl_liquor_wim value = scope:wim }
+			set_variable = { name = tl_liquor_wex value = scope:wex }
 			set_variable = { name = tl_liquor_vi value = scope:v0 }
 			change_variable = { name = tl_liquor_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_liquor_vi add = { value = scope:v2 multiply = 4 } }
@@ -4540,6 +4622,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_wine_tx value = scope:tx }
 			set_variable = { name = tl_wine_bsh value = scope:bsh }
 			set_variable = { name = tl_wine_pw value = scope:pw }
+			set_variable = { name = tl_wine_wim value = scope:wim }
+			set_variable = { name = tl_wine_wex value = scope:wex }
 			set_variable = { name = tl_wine_vi value = scope:v0 }
 			change_variable = { name = tl_wine_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_wine_vi add = { value = scope:v2 multiply = 4 } }
@@ -4563,6 +4647,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_tea_tx value = scope:tx }
 			set_variable = { name = tl_tea_bsh value = scope:bsh }
 			set_variable = { name = tl_tea_pw value = scope:pw }
+			set_variable = { name = tl_tea_wim value = scope:wim }
+			set_variable = { name = tl_tea_wex value = scope:wex }
 			set_variable = { name = tl_tea_vi value = scope:v0 }
 			change_variable = { name = tl_tea_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_tea_vi add = { value = scope:v2 multiply = 4 } }
@@ -4586,6 +4672,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_coffee_tx value = scope:tx }
 			set_variable = { name = tl_coffee_bsh value = scope:bsh }
 			set_variable = { name = tl_coffee_pw value = scope:pw }
+			set_variable = { name = tl_coffee_wim value = scope:wim }
+			set_variable = { name = tl_coffee_wex value = scope:wex }
 			set_variable = { name = tl_coffee_vi value = scope:v0 }
 			change_variable = { name = tl_coffee_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_coffee_vi add = { value = scope:v2 multiply = 4 } }
@@ -4609,6 +4697,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_sugar_tx value = scope:tx }
 			set_variable = { name = tl_sugar_bsh value = scope:bsh }
 			set_variable = { name = tl_sugar_pw value = scope:pw }
+			set_variable = { name = tl_sugar_wim value = scope:wim }
+			set_variable = { name = tl_sugar_wex value = scope:wex }
 			set_variable = { name = tl_sugar_vi value = scope:v0 }
 			change_variable = { name = tl_sugar_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_sugar_vi add = { value = scope:v2 multiply = 4 } }
@@ -4632,6 +4722,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_tobacco_tx value = scope:tx }
 			set_variable = { name = tl_tobacco_bsh value = scope:bsh }
 			set_variable = { name = tl_tobacco_pw value = scope:pw }
+			set_variable = { name = tl_tobacco_wim value = scope:wim }
+			set_variable = { name = tl_tobacco_wex value = scope:wex }
 			set_variable = { name = tl_tobacco_vi value = scope:v0 }
 			change_variable = { name = tl_tobacco_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_tobacco_vi add = { value = scope:v2 multiply = 4 } }
@@ -4655,6 +4747,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_opium_tx value = scope:tx }
 			set_variable = { name = tl_opium_bsh value = scope:bsh }
 			set_variable = { name = tl_opium_pw value = scope:pw }
+			set_variable = { name = tl_opium_wim value = scope:wim }
+			set_variable = { name = tl_opium_wex value = scope:wex }
 			set_variable = { name = tl_opium_vi value = scope:v0 }
 			change_variable = { name = tl_opium_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_opium_vi add = { value = scope:v2 multiply = 4 } }
@@ -4678,6 +4772,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_automobiles_tx value = scope:tx }
 			set_variable = { name = tl_automobiles_bsh value = scope:bsh }
 			set_variable = { name = tl_automobiles_pw value = scope:pw }
+			set_variable = { name = tl_automobiles_wim value = scope:wim }
+			set_variable = { name = tl_automobiles_wex value = scope:wex }
 			set_variable = { name = tl_automobiles_vi value = scope:v0 }
 			change_variable = { name = tl_automobiles_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_automobiles_vi add = { value = scope:v2 multiply = 4 } }
@@ -4701,6 +4797,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_telephones_tx value = scope:tx }
 			set_variable = { name = tl_telephones_bsh value = scope:bsh }
 			set_variable = { name = tl_telephones_pw value = scope:pw }
+			set_variable = { name = tl_telephones_wim value = scope:wim }
+			set_variable = { name = tl_telephones_wex value = scope:wex }
 			set_variable = { name = tl_telephones_vi value = scope:v0 }
 			change_variable = { name = tl_telephones_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_telephones_vi add = { value = scope:v2 multiply = 4 } }
@@ -4724,6 +4822,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_radios_tx value = scope:tx }
 			set_variable = { name = tl_radios_bsh value = scope:bsh }
 			set_variable = { name = tl_radios_pw value = scope:pw }
+			set_variable = { name = tl_radios_wim value = scope:wim }
+			set_variable = { name = tl_radios_wex value = scope:wex }
 			set_variable = { name = tl_radios_vi value = scope:v0 }
 			change_variable = { name = tl_radios_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_radios_vi add = { value = scope:v2 multiply = 4 } }
@@ -4747,6 +4847,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_luxury_clothes_tx value = scope:tx }
 			set_variable = { name = tl_luxury_clothes_bsh value = scope:bsh }
 			set_variable = { name = tl_luxury_clothes_pw value = scope:pw }
+			set_variable = { name = tl_luxury_clothes_wim value = scope:wim }
+			set_variable = { name = tl_luxury_clothes_wex value = scope:wex }
 			set_variable = { name = tl_luxury_clothes_vi value = scope:v0 }
 			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_luxury_clothes_vi add = { value = scope:v2 multiply = 4 } }
@@ -4770,6 +4872,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_luxury_furniture_tx value = scope:tx }
 			set_variable = { name = tl_luxury_furniture_bsh value = scope:bsh }
 			set_variable = { name = tl_luxury_furniture_pw value = scope:pw }
+			set_variable = { name = tl_luxury_furniture_wim value = scope:wim }
+			set_variable = { name = tl_luxury_furniture_wex value = scope:wex }
 			set_variable = { name = tl_luxury_furniture_vi value = scope:v0 }
 			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_luxury_furniture_vi add = { value = scope:v2 multiply = 4 } }
@@ -4793,6 +4897,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_gold_tx value = scope:tx }
 			set_variable = { name = tl_gold_bsh value = scope:bsh }
 			set_variable = { name = tl_gold_pw value = scope:pw }
+			set_variable = { name = tl_gold_wim value = scope:wim }
+			set_variable = { name = tl_gold_wex value = scope:wex }
 			set_variable = { name = tl_gold_vi value = scope:v0 }
 			change_variable = { name = tl_gold_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_gold_vi add = { value = scope:v2 multiply = 4 } }
@@ -4816,6 +4922,8 @@ tl_bridge_good = {
 			set_variable = { name = tl_fine_art_tx value = scope:tx }
 			set_variable = { name = tl_fine_art_bsh value = scope:bsh }
 			set_variable = { name = tl_fine_art_pw value = scope:pw }
+			set_variable = { name = tl_fine_art_wim value = scope:wim }
+			set_variable = { name = tl_fine_art_wex value = scope:wex }
 			set_variable = { name = tl_fine_art_vi value = scope:v0 }
 			change_variable = { name = tl_fine_art_vi add = { value = scope:v1 multiply = 2 } }
 			change_variable = { name = tl_fine_art_vi add = { value = scope:v2 multiply = 4 } }
@@ -24172,7 +24280,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.3.2 21:17 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S3 3.5.0 22:51 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }

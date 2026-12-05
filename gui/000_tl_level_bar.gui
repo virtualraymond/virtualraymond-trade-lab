@@ -24,14 +24,6 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportTariffsMax(Goods.Self)))]"
-				icon = {
-					size = { 22 2 }
-					parentanchor = bottom|hcenter
-					alwaystransparent = yes
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf32'), '(CFixedPoint)0')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetExportTariffsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
-				}
 			}
 		}
 
@@ -53,14 +45,6 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportTariffsHigh(Goods.Self)))]"
-				icon = {
-					size = { 22 2 }
-					parentanchor = bottom|hcenter
-					alwaystransparent = yes
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf32'), '(CFixedPoint)1')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetExportTariffsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
-				}
 			}
 		}
 
@@ -82,14 +66,6 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportTariffsLow(Goods.Self)))]"
-				icon = {
-					size = { 22 2 }
-					parentanchor = bottom|hcenter
-					alwaystransparent = yes
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf32'), '(CFixedPoint)2')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetExportTariffsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
-				}
 			}
 		}
 
@@ -111,14 +87,6 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportTariffsNone(Goods.Self)))]"
-				icon = {
-					size = { 22 2 }
-					parentanchor = bottom|hcenter
-					alwaystransparent = yes
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf32'), '(CFixedPoint)3')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetExportTariffsNone(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
-				}
 			}
 		}
 
@@ -140,14 +108,6 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportSubventionsLow(Goods.Self)))]"
-				icon = {
-					size = { 22 2 }
-					parentanchor = bottom|hcenter
-					alwaystransparent = yes
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf32'), '(CFixedPoint)4')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetExportSubventionsLow(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
-				}
 			}
 		}
 
@@ -169,14 +129,6 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportSubventionsHigh(Goods.Self)))]"
-				icon = {
-					size = { 22 2 }
-					parentanchor = bottom|hcenter
-					alwaystransparent = yes
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf32'), '(CFixedPoint)5')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetExportSubventionsHigh(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
-				}
 			}
 		}
 
@@ -199,14 +151,6 @@ types tl_level_bar_types
 			}
 			blockoverride "is_clickable_alpha" {
 				alpha = "[TransparentIfFalse(IsValid( Goods.GetMarket.GetOwner.SetExportSubventionsMax(Goods.Self)))]"
-				icon = {
-					size = { 22 2 }
-					parentanchor = bottom|hcenter
-					alwaystransparent = yes
-					texture = "gfx/interface/backgrounds/white.dds"
-					color = { 1 0.85 0.2 1 }
-					visible = "[And(And(GreaterThan_CFixedPoint(Goods.MakeScope.ScriptValue('tl_sv_watched'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_gvf32'), '(CFixedPoint)6')), And(Not(EqualTo_CFixedPoint(Goods.MakeScope.ScriptValue('tl_svx12'), '(CFixedPoint)3')), And(IsValid( GetPlayer.SetExportSubventionsMax(Goods.Self) ), Goods.GetMarket.IsSame(GetPlayer.GetCapital.GetMarket))))]"
-				}
 			}
 		}
 

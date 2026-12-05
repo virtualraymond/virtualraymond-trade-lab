@@ -46,7 +46,7 @@ tl_sv_watched = {
 }
 
 # ======== Stage 2 step 4: per-good field readers for the level-bar marker (generated; GUI calls them on a goods scope) ========
-# packed advisor result (0 = none) of the goods scope, direction i
+# packed advisor result (0 = none) of the goods scope, direction i (S3 3.4.0: 0 until the first v2 scan of this build, has_variable tl_v2_on)
 tl_gvf01 = {
 	value = 0
 	if = {
@@ -54,7 +54,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ammunition_api }
+				limit = { has_variable = tl_ammunition_api has_variable = tl_v2_on }
 				add = var:tl_ammunition_api
 			}
 		}
@@ -64,7 +64,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_small_arms_api }
+				limit = { has_variable = tl_small_arms_api has_variable = tl_v2_on }
 				add = var:tl_small_arms_api
 			}
 		}
@@ -74,7 +74,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_artillery_api }
+				limit = { has_variable = tl_artillery_api has_variable = tl_v2_on }
 				add = var:tl_artillery_api
 			}
 		}
@@ -84,7 +84,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tanks_api }
+				limit = { has_variable = tl_tanks_api has_variable = tl_v2_on }
 				add = var:tl_tanks_api
 			}
 		}
@@ -94,7 +94,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_aeroplanes_api }
+				limit = { has_variable = tl_aeroplanes_api has_variable = tl_v2_on }
 				add = var:tl_aeroplanes_api
 			}
 		}
@@ -104,7 +104,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_manowars_api }
+				limit = { has_variable = tl_manowars_api has_variable = tl_v2_on }
 				add = var:tl_manowars_api
 			}
 		}
@@ -114,7 +114,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ironclads_api }
+				limit = { has_variable = tl_ironclads_api has_variable = tl_v2_on }
 				add = var:tl_ironclads_api
 			}
 		}
@@ -124,7 +124,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_grain_api }
+				limit = { has_variable = tl_grain_api has_variable = tl_v2_on }
 				add = var:tl_grain_api
 			}
 		}
@@ -134,7 +134,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fish_api }
+				limit = { has_variable = tl_fish_api has_variable = tl_v2_on }
 				add = var:tl_fish_api
 			}
 		}
@@ -144,7 +144,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fabric_api }
+				limit = { has_variable = tl_fabric_api has_variable = tl_v2_on }
 				add = var:tl_fabric_api
 			}
 		}
@@ -154,7 +154,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wood_api }
+				limit = { has_variable = tl_wood_api has_variable = tl_v2_on }
 				add = var:tl_wood_api
 			}
 		}
@@ -164,7 +164,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_groceries_api }
+				limit = { has_variable = tl_groceries_api has_variable = tl_v2_on }
 				add = var:tl_groceries_api
 			}
 		}
@@ -174,7 +174,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clothes_api }
+				limit = { has_variable = tl_clothes_api has_variable = tl_v2_on }
 				add = var:tl_clothes_api
 			}
 		}
@@ -184,7 +184,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_furniture_api }
+				limit = { has_variable = tl_furniture_api has_variable = tl_v2_on }
 				add = var:tl_furniture_api
 			}
 		}
@@ -194,7 +194,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_paper_api }
+				limit = { has_variable = tl_paper_api has_variable = tl_v2_on }
 				add = var:tl_paper_api
 			}
 		}
@@ -204,7 +204,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_services_api }
+				limit = { has_variable = tl_services_api has_variable = tl_v2_on }
 				add = var:tl_services_api
 			}
 		}
@@ -214,7 +214,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_transportation_api }
+				limit = { has_variable = tl_transportation_api has_variable = tl_v2_on }
 				add = var:tl_transportation_api
 			}
 		}
@@ -224,7 +224,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_electricity_api }
+				limit = { has_variable = tl_electricity_api has_variable = tl_v2_on }
 				add = var:tl_electricity_api
 			}
 		}
@@ -234,7 +234,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_merchant_marine_api }
+				limit = { has_variable = tl_merchant_marine_api has_variable = tl_v2_on }
 				add = var:tl_merchant_marine_api
 			}
 		}
@@ -244,7 +244,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clippers_api }
+				limit = { has_variable = tl_clippers_api has_variable = tl_v2_on }
 				add = var:tl_clippers_api
 			}
 		}
@@ -254,7 +254,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steamers_api }
+				limit = { has_variable = tl_steamers_api has_variable = tl_v2_on }
 				add = var:tl_steamers_api
 			}
 		}
@@ -264,7 +264,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_silk_api }
+				limit = { has_variable = tl_silk_api has_variable = tl_v2_on }
 				add = var:tl_silk_api
 			}
 		}
@@ -274,7 +274,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_dye_api }
+				limit = { has_variable = tl_dye_api has_variable = tl_v2_on }
 				add = var:tl_dye_api
 			}
 		}
@@ -284,7 +284,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sulfur_api }
+				limit = { has_variable = tl_sulfur_api has_variable = tl_v2_on }
 				add = var:tl_sulfur_api
 			}
 		}
@@ -294,7 +294,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coal_api }
+				limit = { has_variable = tl_coal_api has_variable = tl_v2_on }
 				add = var:tl_coal_api
 			}
 		}
@@ -304,7 +304,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_iron_api }
+				limit = { has_variable = tl_iron_api has_variable = tl_v2_on }
 				add = var:tl_iron_api
 			}
 		}
@@ -314,7 +314,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_lead_api }
+				limit = { has_variable = tl_lead_api has_variable = tl_v2_on }
 				add = var:tl_lead_api
 			}
 		}
@@ -324,7 +324,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_copper_api }
+				limit = { has_variable = tl_copper_api has_variable = tl_v2_on }
 				add = var:tl_copper_api
 			}
 		}
@@ -334,7 +334,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_hardwood_api }
+				limit = { has_variable = tl_hardwood_api has_variable = tl_v2_on }
 				add = var:tl_hardwood_api
 			}
 		}
@@ -344,7 +344,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_rubber_api }
+				limit = { has_variable = tl_rubber_api has_variable = tl_v2_on }
 				add = var:tl_rubber_api
 			}
 		}
@@ -354,7 +354,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_oil_api }
+				limit = { has_variable = tl_oil_api has_variable = tl_v2_on }
 				add = var:tl_oil_api
 			}
 		}
@@ -364,7 +364,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_engines_api }
+				limit = { has_variable = tl_engines_api has_variable = tl_v2_on }
 				add = var:tl_engines_api
 			}
 		}
@@ -374,7 +374,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steel_api }
+				limit = { has_variable = tl_steel_api has_variable = tl_v2_on }
 				add = var:tl_steel_api
 			}
 		}
@@ -384,7 +384,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_glass_api }
+				limit = { has_variable = tl_glass_api has_variable = tl_v2_on }
 				add = var:tl_glass_api
 			}
 		}
@@ -394,7 +394,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fertilizer_api }
+				limit = { has_variable = tl_fertilizer_api has_variable = tl_v2_on }
 				add = var:tl_fertilizer_api
 			}
 		}
@@ -404,7 +404,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tools_api }
+				limit = { has_variable = tl_tools_api has_variable = tl_v2_on }
 				add = var:tl_tools_api
 			}
 		}
@@ -414,7 +414,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_explosives_api }
+				limit = { has_variable = tl_explosives_api has_variable = tl_v2_on }
 				add = var:tl_explosives_api
 			}
 		}
@@ -424,7 +424,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_porcelain_api }
+				limit = { has_variable = tl_porcelain_api has_variable = tl_v2_on }
 				add = var:tl_porcelain_api
 			}
 		}
@@ -434,7 +434,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_meat_api }
+				limit = { has_variable = tl_meat_api has_variable = tl_v2_on }
 				add = var:tl_meat_api
 			}
 		}
@@ -444,7 +444,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fruit_api }
+				limit = { has_variable = tl_fruit_api has_variable = tl_v2_on }
 				add = var:tl_fruit_api
 			}
 		}
@@ -454,7 +454,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_liquor_api }
+				limit = { has_variable = tl_liquor_api has_variable = tl_v2_on }
 				add = var:tl_liquor_api
 			}
 		}
@@ -464,7 +464,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wine_api }
+				limit = { has_variable = tl_wine_api has_variable = tl_v2_on }
 				add = var:tl_wine_api
 			}
 		}
@@ -474,7 +474,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tea_api }
+				limit = { has_variable = tl_tea_api has_variable = tl_v2_on }
 				add = var:tl_tea_api
 			}
 		}
@@ -484,7 +484,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coffee_api }
+				limit = { has_variable = tl_coffee_api has_variable = tl_v2_on }
 				add = var:tl_coffee_api
 			}
 		}
@@ -494,7 +494,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sugar_api }
+				limit = { has_variable = tl_sugar_api has_variable = tl_v2_on }
 				add = var:tl_sugar_api
 			}
 		}
@@ -504,7 +504,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tobacco_api }
+				limit = { has_variable = tl_tobacco_api has_variable = tl_v2_on }
 				add = var:tl_tobacco_api
 			}
 		}
@@ -514,7 +514,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_opium_api }
+				limit = { has_variable = tl_opium_api has_variable = tl_v2_on }
 				add = var:tl_opium_api
 			}
 		}
@@ -524,7 +524,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_automobiles_api }
+				limit = { has_variable = tl_automobiles_api has_variable = tl_v2_on }
 				add = var:tl_automobiles_api
 			}
 		}
@@ -534,7 +534,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_telephones_api }
+				limit = { has_variable = tl_telephones_api has_variable = tl_v2_on }
 				add = var:tl_telephones_api
 			}
 		}
@@ -544,7 +544,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_radios_api }
+				limit = { has_variable = tl_radios_api has_variable = tl_v2_on }
 				add = var:tl_radios_api
 			}
 		}
@@ -554,7 +554,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_clothes_api }
+				limit = { has_variable = tl_luxury_clothes_api has_variable = tl_v2_on }
 				add = var:tl_luxury_clothes_api
 			}
 		}
@@ -564,7 +564,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_furniture_api }
+				limit = { has_variable = tl_luxury_furniture_api has_variable = tl_v2_on }
 				add = var:tl_luxury_furniture_api
 			}
 		}
@@ -574,7 +574,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_gold_api }
+				limit = { has_variable = tl_gold_api has_variable = tl_v2_on }
 				add = var:tl_gold_api
 			}
 		}
@@ -584,7 +584,7 @@ tl_gvf01 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fine_art_api }
+				limit = { has_variable = tl_fine_art_api has_variable = tl_v2_on }
 				add = var:tl_fine_art_api
 			}
 		}
@@ -4398,7 +4398,7 @@ tl_gvf14 = {
 		}
 	}
 }
-# bridged variable tl_<g>_mp
+# bridged variable tl_<g>_vwi
 tl_gvf07 = {
 	value = 0
 	if = {
@@ -4406,8 +4406,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ammunition_mp }
-				add = var:tl_ammunition_mp
+				limit = { has_variable = tl_ammunition_vwi }
+				add = var:tl_ammunition_vwi
 			}
 		}
 	}
@@ -4416,8 +4416,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_small_arms_mp }
-				add = var:tl_small_arms_mp
+				limit = { has_variable = tl_small_arms_vwi }
+				add = var:tl_small_arms_vwi
 			}
 		}
 	}
@@ -4426,8 +4426,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_artillery_mp }
-				add = var:tl_artillery_mp
+				limit = { has_variable = tl_artillery_vwi }
+				add = var:tl_artillery_vwi
 			}
 		}
 	}
@@ -4436,8 +4436,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tanks_mp }
-				add = var:tl_tanks_mp
+				limit = { has_variable = tl_tanks_vwi }
+				add = var:tl_tanks_vwi
 			}
 		}
 	}
@@ -4446,8 +4446,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_aeroplanes_mp }
-				add = var:tl_aeroplanes_mp
+				limit = { has_variable = tl_aeroplanes_vwi }
+				add = var:tl_aeroplanes_vwi
 			}
 		}
 	}
@@ -4456,8 +4456,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_manowars_mp }
-				add = var:tl_manowars_mp
+				limit = { has_variable = tl_manowars_vwi }
+				add = var:tl_manowars_vwi
 			}
 		}
 	}
@@ -4466,8 +4466,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ironclads_mp }
-				add = var:tl_ironclads_mp
+				limit = { has_variable = tl_ironclads_vwi }
+				add = var:tl_ironclads_vwi
 			}
 		}
 	}
@@ -4476,8 +4476,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_grain_mp }
-				add = var:tl_grain_mp
+				limit = { has_variable = tl_grain_vwi }
+				add = var:tl_grain_vwi
 			}
 		}
 	}
@@ -4486,8 +4486,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fish_mp }
-				add = var:tl_fish_mp
+				limit = { has_variable = tl_fish_vwi }
+				add = var:tl_fish_vwi
 			}
 		}
 	}
@@ -4496,8 +4496,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fabric_mp }
-				add = var:tl_fabric_mp
+				limit = { has_variable = tl_fabric_vwi }
+				add = var:tl_fabric_vwi
 			}
 		}
 	}
@@ -4506,8 +4506,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wood_mp }
-				add = var:tl_wood_mp
+				limit = { has_variable = tl_wood_vwi }
+				add = var:tl_wood_vwi
 			}
 		}
 	}
@@ -4516,8 +4516,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_groceries_mp }
-				add = var:tl_groceries_mp
+				limit = { has_variable = tl_groceries_vwi }
+				add = var:tl_groceries_vwi
 			}
 		}
 	}
@@ -4526,8 +4526,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clothes_mp }
-				add = var:tl_clothes_mp
+				limit = { has_variable = tl_clothes_vwi }
+				add = var:tl_clothes_vwi
 			}
 		}
 	}
@@ -4536,8 +4536,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_furniture_mp }
-				add = var:tl_furniture_mp
+				limit = { has_variable = tl_furniture_vwi }
+				add = var:tl_furniture_vwi
 			}
 		}
 	}
@@ -4546,8 +4546,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_paper_mp }
-				add = var:tl_paper_mp
+				limit = { has_variable = tl_paper_vwi }
+				add = var:tl_paper_vwi
 			}
 		}
 	}
@@ -4556,8 +4556,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_services_mp }
-				add = var:tl_services_mp
+				limit = { has_variable = tl_services_vwi }
+				add = var:tl_services_vwi
 			}
 		}
 	}
@@ -4566,8 +4566,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_transportation_mp }
-				add = var:tl_transportation_mp
+				limit = { has_variable = tl_transportation_vwi }
+				add = var:tl_transportation_vwi
 			}
 		}
 	}
@@ -4576,8 +4576,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_electricity_mp }
-				add = var:tl_electricity_mp
+				limit = { has_variable = tl_electricity_vwi }
+				add = var:tl_electricity_vwi
 			}
 		}
 	}
@@ -4586,8 +4586,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_merchant_marine_mp }
-				add = var:tl_merchant_marine_mp
+				limit = { has_variable = tl_merchant_marine_vwi }
+				add = var:tl_merchant_marine_vwi
 			}
 		}
 	}
@@ -4596,8 +4596,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clippers_mp }
-				add = var:tl_clippers_mp
+				limit = { has_variable = tl_clippers_vwi }
+				add = var:tl_clippers_vwi
 			}
 		}
 	}
@@ -4606,8 +4606,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steamers_mp }
-				add = var:tl_steamers_mp
+				limit = { has_variable = tl_steamers_vwi }
+				add = var:tl_steamers_vwi
 			}
 		}
 	}
@@ -4616,8 +4616,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_silk_mp }
-				add = var:tl_silk_mp
+				limit = { has_variable = tl_silk_vwi }
+				add = var:tl_silk_vwi
 			}
 		}
 	}
@@ -4626,8 +4626,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_dye_mp }
-				add = var:tl_dye_mp
+				limit = { has_variable = tl_dye_vwi }
+				add = var:tl_dye_vwi
 			}
 		}
 	}
@@ -4636,8 +4636,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sulfur_mp }
-				add = var:tl_sulfur_mp
+				limit = { has_variable = tl_sulfur_vwi }
+				add = var:tl_sulfur_vwi
 			}
 		}
 	}
@@ -4646,8 +4646,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coal_mp }
-				add = var:tl_coal_mp
+				limit = { has_variable = tl_coal_vwi }
+				add = var:tl_coal_vwi
 			}
 		}
 	}
@@ -4656,8 +4656,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_iron_mp }
-				add = var:tl_iron_mp
+				limit = { has_variable = tl_iron_vwi }
+				add = var:tl_iron_vwi
 			}
 		}
 	}
@@ -4666,8 +4666,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_lead_mp }
-				add = var:tl_lead_mp
+				limit = { has_variable = tl_lead_vwi }
+				add = var:tl_lead_vwi
 			}
 		}
 	}
@@ -4676,8 +4676,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_copper_mp }
-				add = var:tl_copper_mp
+				limit = { has_variable = tl_copper_vwi }
+				add = var:tl_copper_vwi
 			}
 		}
 	}
@@ -4686,8 +4686,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_hardwood_mp }
-				add = var:tl_hardwood_mp
+				limit = { has_variable = tl_hardwood_vwi }
+				add = var:tl_hardwood_vwi
 			}
 		}
 	}
@@ -4696,8 +4696,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_rubber_mp }
-				add = var:tl_rubber_mp
+				limit = { has_variable = tl_rubber_vwi }
+				add = var:tl_rubber_vwi
 			}
 		}
 	}
@@ -4706,8 +4706,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_oil_mp }
-				add = var:tl_oil_mp
+				limit = { has_variable = tl_oil_vwi }
+				add = var:tl_oil_vwi
 			}
 		}
 	}
@@ -4716,8 +4716,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_engines_mp }
-				add = var:tl_engines_mp
+				limit = { has_variable = tl_engines_vwi }
+				add = var:tl_engines_vwi
 			}
 		}
 	}
@@ -4726,8 +4726,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steel_mp }
-				add = var:tl_steel_mp
+				limit = { has_variable = tl_steel_vwi }
+				add = var:tl_steel_vwi
 			}
 		}
 	}
@@ -4736,8 +4736,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_glass_mp }
-				add = var:tl_glass_mp
+				limit = { has_variable = tl_glass_vwi }
+				add = var:tl_glass_vwi
 			}
 		}
 	}
@@ -4746,8 +4746,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fertilizer_mp }
-				add = var:tl_fertilizer_mp
+				limit = { has_variable = tl_fertilizer_vwi }
+				add = var:tl_fertilizer_vwi
 			}
 		}
 	}
@@ -4756,8 +4756,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tools_mp }
-				add = var:tl_tools_mp
+				limit = { has_variable = tl_tools_vwi }
+				add = var:tl_tools_vwi
 			}
 		}
 	}
@@ -4766,8 +4766,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_explosives_mp }
-				add = var:tl_explosives_mp
+				limit = { has_variable = tl_explosives_vwi }
+				add = var:tl_explosives_vwi
 			}
 		}
 	}
@@ -4776,8 +4776,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_porcelain_mp }
-				add = var:tl_porcelain_mp
+				limit = { has_variable = tl_porcelain_vwi }
+				add = var:tl_porcelain_vwi
 			}
 		}
 	}
@@ -4786,8 +4786,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_meat_mp }
-				add = var:tl_meat_mp
+				limit = { has_variable = tl_meat_vwi }
+				add = var:tl_meat_vwi
 			}
 		}
 	}
@@ -4796,8 +4796,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fruit_mp }
-				add = var:tl_fruit_mp
+				limit = { has_variable = tl_fruit_vwi }
+				add = var:tl_fruit_vwi
 			}
 		}
 	}
@@ -4806,8 +4806,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_liquor_mp }
-				add = var:tl_liquor_mp
+				limit = { has_variable = tl_liquor_vwi }
+				add = var:tl_liquor_vwi
 			}
 		}
 	}
@@ -4816,8 +4816,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wine_mp }
-				add = var:tl_wine_mp
+				limit = { has_variable = tl_wine_vwi }
+				add = var:tl_wine_vwi
 			}
 		}
 	}
@@ -4826,8 +4826,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tea_mp }
-				add = var:tl_tea_mp
+				limit = { has_variable = tl_tea_vwi }
+				add = var:tl_tea_vwi
 			}
 		}
 	}
@@ -4836,8 +4836,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coffee_mp }
-				add = var:tl_coffee_mp
+				limit = { has_variable = tl_coffee_vwi }
+				add = var:tl_coffee_vwi
 			}
 		}
 	}
@@ -4846,8 +4846,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sugar_mp }
-				add = var:tl_sugar_mp
+				limit = { has_variable = tl_sugar_vwi }
+				add = var:tl_sugar_vwi
 			}
 		}
 	}
@@ -4856,8 +4856,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tobacco_mp }
-				add = var:tl_tobacco_mp
+				limit = { has_variable = tl_tobacco_vwi }
+				add = var:tl_tobacco_vwi
 			}
 		}
 	}
@@ -4866,8 +4866,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_opium_mp }
-				add = var:tl_opium_mp
+				limit = { has_variable = tl_opium_vwi }
+				add = var:tl_opium_vwi
 			}
 		}
 	}
@@ -4876,8 +4876,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_automobiles_mp }
-				add = var:tl_automobiles_mp
+				limit = { has_variable = tl_automobiles_vwi }
+				add = var:tl_automobiles_vwi
 			}
 		}
 	}
@@ -4886,8 +4886,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_telephones_mp }
-				add = var:tl_telephones_mp
+				limit = { has_variable = tl_telephones_vwi }
+				add = var:tl_telephones_vwi
 			}
 		}
 	}
@@ -4896,8 +4896,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_radios_mp }
-				add = var:tl_radios_mp
+				limit = { has_variable = tl_radios_vwi }
+				add = var:tl_radios_vwi
 			}
 		}
 	}
@@ -4906,8 +4906,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_clothes_mp }
-				add = var:tl_luxury_clothes_mp
+				limit = { has_variable = tl_luxury_clothes_vwi }
+				add = var:tl_luxury_clothes_vwi
 			}
 		}
 	}
@@ -4916,8 +4916,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_furniture_mp }
-				add = var:tl_luxury_furniture_mp
+				limit = { has_variable = tl_luxury_furniture_vwi }
+				add = var:tl_luxury_furniture_vwi
 			}
 		}
 	}
@@ -4926,8 +4926,8 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_gold_mp }
-				add = var:tl_gold_mp
+				limit = { has_variable = tl_gold_vwi }
+				add = var:tl_gold_vwi
 			}
 		}
 	}
@@ -4936,13 +4936,13 @@ tl_gvf07 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fine_art_mp }
-				add = var:tl_fine_art_mp
+				limit = { has_variable = tl_fine_art_vwi }
+				add = var:tl_fine_art_vwi
 			}
 		}
 	}
 }
-# bridged variable tl_<g>_pw
+# bridged variable tl_<g>_vbi
 tl_gvf08 = {
 	value = 0
 	if = {
@@ -4950,8 +4950,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ammunition_pw }
-				add = var:tl_ammunition_pw
+				limit = { has_variable = tl_ammunition_vbi }
+				add = var:tl_ammunition_vbi
 			}
 		}
 	}
@@ -4960,8 +4960,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_small_arms_pw }
-				add = var:tl_small_arms_pw
+				limit = { has_variable = tl_small_arms_vbi }
+				add = var:tl_small_arms_vbi
 			}
 		}
 	}
@@ -4970,8 +4970,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_artillery_pw }
-				add = var:tl_artillery_pw
+				limit = { has_variable = tl_artillery_vbi }
+				add = var:tl_artillery_vbi
 			}
 		}
 	}
@@ -4980,8 +4980,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tanks_pw }
-				add = var:tl_tanks_pw
+				limit = { has_variable = tl_tanks_vbi }
+				add = var:tl_tanks_vbi
 			}
 		}
 	}
@@ -4990,8 +4990,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_aeroplanes_pw }
-				add = var:tl_aeroplanes_pw
+				limit = { has_variable = tl_aeroplanes_vbi }
+				add = var:tl_aeroplanes_vbi
 			}
 		}
 	}
@@ -5000,8 +5000,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_manowars_pw }
-				add = var:tl_manowars_pw
+				limit = { has_variable = tl_manowars_vbi }
+				add = var:tl_manowars_vbi
 			}
 		}
 	}
@@ -5010,8 +5010,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ironclads_pw }
-				add = var:tl_ironclads_pw
+				limit = { has_variable = tl_ironclads_vbi }
+				add = var:tl_ironclads_vbi
 			}
 		}
 	}
@@ -5020,8 +5020,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_grain_pw }
-				add = var:tl_grain_pw
+				limit = { has_variable = tl_grain_vbi }
+				add = var:tl_grain_vbi
 			}
 		}
 	}
@@ -5030,8 +5030,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fish_pw }
-				add = var:tl_fish_pw
+				limit = { has_variable = tl_fish_vbi }
+				add = var:tl_fish_vbi
 			}
 		}
 	}
@@ -5040,8 +5040,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fabric_pw }
-				add = var:tl_fabric_pw
+				limit = { has_variable = tl_fabric_vbi }
+				add = var:tl_fabric_vbi
 			}
 		}
 	}
@@ -5050,8 +5050,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wood_pw }
-				add = var:tl_wood_pw
+				limit = { has_variable = tl_wood_vbi }
+				add = var:tl_wood_vbi
 			}
 		}
 	}
@@ -5060,8 +5060,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_groceries_pw }
-				add = var:tl_groceries_pw
+				limit = { has_variable = tl_groceries_vbi }
+				add = var:tl_groceries_vbi
 			}
 		}
 	}
@@ -5070,8 +5070,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clothes_pw }
-				add = var:tl_clothes_pw
+				limit = { has_variable = tl_clothes_vbi }
+				add = var:tl_clothes_vbi
 			}
 		}
 	}
@@ -5080,8 +5080,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_furniture_pw }
-				add = var:tl_furniture_pw
+				limit = { has_variable = tl_furniture_vbi }
+				add = var:tl_furniture_vbi
 			}
 		}
 	}
@@ -5090,8 +5090,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_paper_pw }
-				add = var:tl_paper_pw
+				limit = { has_variable = tl_paper_vbi }
+				add = var:tl_paper_vbi
 			}
 		}
 	}
@@ -5100,8 +5100,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_services_pw }
-				add = var:tl_services_pw
+				limit = { has_variable = tl_services_vbi }
+				add = var:tl_services_vbi
 			}
 		}
 	}
@@ -5110,8 +5110,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_transportation_pw }
-				add = var:tl_transportation_pw
+				limit = { has_variable = tl_transportation_vbi }
+				add = var:tl_transportation_vbi
 			}
 		}
 	}
@@ -5120,8 +5120,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_electricity_pw }
-				add = var:tl_electricity_pw
+				limit = { has_variable = tl_electricity_vbi }
+				add = var:tl_electricity_vbi
 			}
 		}
 	}
@@ -5130,8 +5130,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_merchant_marine_pw }
-				add = var:tl_merchant_marine_pw
+				limit = { has_variable = tl_merchant_marine_vbi }
+				add = var:tl_merchant_marine_vbi
 			}
 		}
 	}
@@ -5140,8 +5140,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clippers_pw }
-				add = var:tl_clippers_pw
+				limit = { has_variable = tl_clippers_vbi }
+				add = var:tl_clippers_vbi
 			}
 		}
 	}
@@ -5150,8 +5150,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steamers_pw }
-				add = var:tl_steamers_pw
+				limit = { has_variable = tl_steamers_vbi }
+				add = var:tl_steamers_vbi
 			}
 		}
 	}
@@ -5160,8 +5160,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_silk_pw }
-				add = var:tl_silk_pw
+				limit = { has_variable = tl_silk_vbi }
+				add = var:tl_silk_vbi
 			}
 		}
 	}
@@ -5170,8 +5170,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_dye_pw }
-				add = var:tl_dye_pw
+				limit = { has_variable = tl_dye_vbi }
+				add = var:tl_dye_vbi
 			}
 		}
 	}
@@ -5180,8 +5180,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sulfur_pw }
-				add = var:tl_sulfur_pw
+				limit = { has_variable = tl_sulfur_vbi }
+				add = var:tl_sulfur_vbi
 			}
 		}
 	}
@@ -5190,8 +5190,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coal_pw }
-				add = var:tl_coal_pw
+				limit = { has_variable = tl_coal_vbi }
+				add = var:tl_coal_vbi
 			}
 		}
 	}
@@ -5200,8 +5200,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_iron_pw }
-				add = var:tl_iron_pw
+				limit = { has_variable = tl_iron_vbi }
+				add = var:tl_iron_vbi
 			}
 		}
 	}
@@ -5210,8 +5210,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_lead_pw }
-				add = var:tl_lead_pw
+				limit = { has_variable = tl_lead_vbi }
+				add = var:tl_lead_vbi
 			}
 		}
 	}
@@ -5220,8 +5220,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_copper_pw }
-				add = var:tl_copper_pw
+				limit = { has_variable = tl_copper_vbi }
+				add = var:tl_copper_vbi
 			}
 		}
 	}
@@ -5230,8 +5230,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_hardwood_pw }
-				add = var:tl_hardwood_pw
+				limit = { has_variable = tl_hardwood_vbi }
+				add = var:tl_hardwood_vbi
 			}
 		}
 	}
@@ -5240,8 +5240,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_rubber_pw }
-				add = var:tl_rubber_pw
+				limit = { has_variable = tl_rubber_vbi }
+				add = var:tl_rubber_vbi
 			}
 		}
 	}
@@ -5250,8 +5250,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_oil_pw }
-				add = var:tl_oil_pw
+				limit = { has_variable = tl_oil_vbi }
+				add = var:tl_oil_vbi
 			}
 		}
 	}
@@ -5260,8 +5260,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_engines_pw }
-				add = var:tl_engines_pw
+				limit = { has_variable = tl_engines_vbi }
+				add = var:tl_engines_vbi
 			}
 		}
 	}
@@ -5270,8 +5270,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steel_pw }
-				add = var:tl_steel_pw
+				limit = { has_variable = tl_steel_vbi }
+				add = var:tl_steel_vbi
 			}
 		}
 	}
@@ -5280,8 +5280,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_glass_pw }
-				add = var:tl_glass_pw
+				limit = { has_variable = tl_glass_vbi }
+				add = var:tl_glass_vbi
 			}
 		}
 	}
@@ -5290,8 +5290,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fertilizer_pw }
-				add = var:tl_fertilizer_pw
+				limit = { has_variable = tl_fertilizer_vbi }
+				add = var:tl_fertilizer_vbi
 			}
 		}
 	}
@@ -5300,8 +5300,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tools_pw }
-				add = var:tl_tools_pw
+				limit = { has_variable = tl_tools_vbi }
+				add = var:tl_tools_vbi
 			}
 		}
 	}
@@ -5310,8 +5310,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_explosives_pw }
-				add = var:tl_explosives_pw
+				limit = { has_variable = tl_explosives_vbi }
+				add = var:tl_explosives_vbi
 			}
 		}
 	}
@@ -5320,8 +5320,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_porcelain_pw }
-				add = var:tl_porcelain_pw
+				limit = { has_variable = tl_porcelain_vbi }
+				add = var:tl_porcelain_vbi
 			}
 		}
 	}
@@ -5330,8 +5330,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_meat_pw }
-				add = var:tl_meat_pw
+				limit = { has_variable = tl_meat_vbi }
+				add = var:tl_meat_vbi
 			}
 		}
 	}
@@ -5340,8 +5340,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fruit_pw }
-				add = var:tl_fruit_pw
+				limit = { has_variable = tl_fruit_vbi }
+				add = var:tl_fruit_vbi
 			}
 		}
 	}
@@ -5350,8 +5350,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_liquor_pw }
-				add = var:tl_liquor_pw
+				limit = { has_variable = tl_liquor_vbi }
+				add = var:tl_liquor_vbi
 			}
 		}
 	}
@@ -5360,8 +5360,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wine_pw }
-				add = var:tl_wine_pw
+				limit = { has_variable = tl_wine_vbi }
+				add = var:tl_wine_vbi
 			}
 		}
 	}
@@ -5370,8 +5370,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tea_pw }
-				add = var:tl_tea_pw
+				limit = { has_variable = tl_tea_vbi }
+				add = var:tl_tea_vbi
 			}
 		}
 	}
@@ -5380,8 +5380,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coffee_pw }
-				add = var:tl_coffee_pw
+				limit = { has_variable = tl_coffee_vbi }
+				add = var:tl_coffee_vbi
 			}
 		}
 	}
@@ -5390,8 +5390,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sugar_pw }
-				add = var:tl_sugar_pw
+				limit = { has_variable = tl_sugar_vbi }
+				add = var:tl_sugar_vbi
 			}
 		}
 	}
@@ -5400,8 +5400,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tobacco_pw }
-				add = var:tl_tobacco_pw
+				limit = { has_variable = tl_tobacco_vbi }
+				add = var:tl_tobacco_vbi
 			}
 		}
 	}
@@ -5410,8 +5410,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_opium_pw }
-				add = var:tl_opium_pw
+				limit = { has_variable = tl_opium_vbi }
+				add = var:tl_opium_vbi
 			}
 		}
 	}
@@ -5420,8 +5420,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_automobiles_pw }
-				add = var:tl_automobiles_pw
+				limit = { has_variable = tl_automobiles_vbi }
+				add = var:tl_automobiles_vbi
 			}
 		}
 	}
@@ -5430,8 +5430,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_telephones_pw }
-				add = var:tl_telephones_pw
+				limit = { has_variable = tl_telephones_vbi }
+				add = var:tl_telephones_vbi
 			}
 		}
 	}
@@ -5440,8 +5440,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_radios_pw }
-				add = var:tl_radios_pw
+				limit = { has_variable = tl_radios_vbi }
+				add = var:tl_radios_vbi
 			}
 		}
 	}
@@ -5450,8 +5450,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_clothes_pw }
-				add = var:tl_luxury_clothes_pw
+				limit = { has_variable = tl_luxury_clothes_vbi }
+				add = var:tl_luxury_clothes_vbi
 			}
 		}
 	}
@@ -5460,8 +5460,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_furniture_pw }
-				add = var:tl_luxury_furniture_pw
+				limit = { has_variable = tl_luxury_furniture_vbi }
+				add = var:tl_luxury_furniture_vbi
 			}
 		}
 	}
@@ -5470,8 +5470,8 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_gold_pw }
-				add = var:tl_gold_pw
+				limit = { has_variable = tl_gold_vbi }
+				add = var:tl_gold_vbi
 			}
 		}
 	}
@@ -5480,13 +5480,13 @@ tl_gvf08 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fine_art_pw }
-				add = var:tl_fine_art_pw
+				limit = { has_variable = tl_fine_art_vbi }
+				add = var:tl_fine_art_vbi
 			}
 		}
 	}
 }
-# bridged variable tl_<g>_imp
+# bridged variable tl_<g>_vpm
 tl_gvf09 = {
 	value = 0
 	if = {
@@ -5494,8 +5494,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ammunition_imp }
-				add = var:tl_ammunition_imp
+				limit = { has_variable = tl_ammunition_vpm }
+				add = var:tl_ammunition_vpm
 			}
 		}
 	}
@@ -5504,8 +5504,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_small_arms_imp }
-				add = var:tl_small_arms_imp
+				limit = { has_variable = tl_small_arms_vpm }
+				add = var:tl_small_arms_vpm
 			}
 		}
 	}
@@ -5514,8 +5514,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_artillery_imp }
-				add = var:tl_artillery_imp
+				limit = { has_variable = tl_artillery_vpm }
+				add = var:tl_artillery_vpm
 			}
 		}
 	}
@@ -5524,8 +5524,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tanks_imp }
-				add = var:tl_tanks_imp
+				limit = { has_variable = tl_tanks_vpm }
+				add = var:tl_tanks_vpm
 			}
 		}
 	}
@@ -5534,8 +5534,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_aeroplanes_imp }
-				add = var:tl_aeroplanes_imp
+				limit = { has_variable = tl_aeroplanes_vpm }
+				add = var:tl_aeroplanes_vpm
 			}
 		}
 	}
@@ -5544,8 +5544,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_manowars_imp }
-				add = var:tl_manowars_imp
+				limit = { has_variable = tl_manowars_vpm }
+				add = var:tl_manowars_vpm
 			}
 		}
 	}
@@ -5554,8 +5554,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ironclads_imp }
-				add = var:tl_ironclads_imp
+				limit = { has_variable = tl_ironclads_vpm }
+				add = var:tl_ironclads_vpm
 			}
 		}
 	}
@@ -5564,8 +5564,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_grain_imp }
-				add = var:tl_grain_imp
+				limit = { has_variable = tl_grain_vpm }
+				add = var:tl_grain_vpm
 			}
 		}
 	}
@@ -5574,8 +5574,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fish_imp }
-				add = var:tl_fish_imp
+				limit = { has_variable = tl_fish_vpm }
+				add = var:tl_fish_vpm
 			}
 		}
 	}
@@ -5584,8 +5584,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fabric_imp }
-				add = var:tl_fabric_imp
+				limit = { has_variable = tl_fabric_vpm }
+				add = var:tl_fabric_vpm
 			}
 		}
 	}
@@ -5594,8 +5594,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wood_imp }
-				add = var:tl_wood_imp
+				limit = { has_variable = tl_wood_vpm }
+				add = var:tl_wood_vpm
 			}
 		}
 	}
@@ -5604,8 +5604,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_groceries_imp }
-				add = var:tl_groceries_imp
+				limit = { has_variable = tl_groceries_vpm }
+				add = var:tl_groceries_vpm
 			}
 		}
 	}
@@ -5614,8 +5614,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clothes_imp }
-				add = var:tl_clothes_imp
+				limit = { has_variable = tl_clothes_vpm }
+				add = var:tl_clothes_vpm
 			}
 		}
 	}
@@ -5624,8 +5624,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_furniture_imp }
-				add = var:tl_furniture_imp
+				limit = { has_variable = tl_furniture_vpm }
+				add = var:tl_furniture_vpm
 			}
 		}
 	}
@@ -5634,8 +5634,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_paper_imp }
-				add = var:tl_paper_imp
+				limit = { has_variable = tl_paper_vpm }
+				add = var:tl_paper_vpm
 			}
 		}
 	}
@@ -5644,8 +5644,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_services_imp }
-				add = var:tl_services_imp
+				limit = { has_variable = tl_services_vpm }
+				add = var:tl_services_vpm
 			}
 		}
 	}
@@ -5654,8 +5654,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_transportation_imp }
-				add = var:tl_transportation_imp
+				limit = { has_variable = tl_transportation_vpm }
+				add = var:tl_transportation_vpm
 			}
 		}
 	}
@@ -5664,8 +5664,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_electricity_imp }
-				add = var:tl_electricity_imp
+				limit = { has_variable = tl_electricity_vpm }
+				add = var:tl_electricity_vpm
 			}
 		}
 	}
@@ -5674,8 +5674,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_merchant_marine_imp }
-				add = var:tl_merchant_marine_imp
+				limit = { has_variable = tl_merchant_marine_vpm }
+				add = var:tl_merchant_marine_vpm
 			}
 		}
 	}
@@ -5684,8 +5684,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clippers_imp }
-				add = var:tl_clippers_imp
+				limit = { has_variable = tl_clippers_vpm }
+				add = var:tl_clippers_vpm
 			}
 		}
 	}
@@ -5694,8 +5694,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steamers_imp }
-				add = var:tl_steamers_imp
+				limit = { has_variable = tl_steamers_vpm }
+				add = var:tl_steamers_vpm
 			}
 		}
 	}
@@ -5704,8 +5704,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_silk_imp }
-				add = var:tl_silk_imp
+				limit = { has_variable = tl_silk_vpm }
+				add = var:tl_silk_vpm
 			}
 		}
 	}
@@ -5714,8 +5714,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_dye_imp }
-				add = var:tl_dye_imp
+				limit = { has_variable = tl_dye_vpm }
+				add = var:tl_dye_vpm
 			}
 		}
 	}
@@ -5724,8 +5724,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sulfur_imp }
-				add = var:tl_sulfur_imp
+				limit = { has_variable = tl_sulfur_vpm }
+				add = var:tl_sulfur_vpm
 			}
 		}
 	}
@@ -5734,8 +5734,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coal_imp }
-				add = var:tl_coal_imp
+				limit = { has_variable = tl_coal_vpm }
+				add = var:tl_coal_vpm
 			}
 		}
 	}
@@ -5744,8 +5744,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_iron_imp }
-				add = var:tl_iron_imp
+				limit = { has_variable = tl_iron_vpm }
+				add = var:tl_iron_vpm
 			}
 		}
 	}
@@ -5754,8 +5754,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_lead_imp }
-				add = var:tl_lead_imp
+				limit = { has_variable = tl_lead_vpm }
+				add = var:tl_lead_vpm
 			}
 		}
 	}
@@ -5764,8 +5764,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_copper_imp }
-				add = var:tl_copper_imp
+				limit = { has_variable = tl_copper_vpm }
+				add = var:tl_copper_vpm
 			}
 		}
 	}
@@ -5774,8 +5774,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_hardwood_imp }
-				add = var:tl_hardwood_imp
+				limit = { has_variable = tl_hardwood_vpm }
+				add = var:tl_hardwood_vpm
 			}
 		}
 	}
@@ -5784,8 +5784,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_rubber_imp }
-				add = var:tl_rubber_imp
+				limit = { has_variable = tl_rubber_vpm }
+				add = var:tl_rubber_vpm
 			}
 		}
 	}
@@ -5794,8 +5794,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_oil_imp }
-				add = var:tl_oil_imp
+				limit = { has_variable = tl_oil_vpm }
+				add = var:tl_oil_vpm
 			}
 		}
 	}
@@ -5804,8 +5804,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_engines_imp }
-				add = var:tl_engines_imp
+				limit = { has_variable = tl_engines_vpm }
+				add = var:tl_engines_vpm
 			}
 		}
 	}
@@ -5814,8 +5814,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steel_imp }
-				add = var:tl_steel_imp
+				limit = { has_variable = tl_steel_vpm }
+				add = var:tl_steel_vpm
 			}
 		}
 	}
@@ -5824,8 +5824,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_glass_imp }
-				add = var:tl_glass_imp
+				limit = { has_variable = tl_glass_vpm }
+				add = var:tl_glass_vpm
 			}
 		}
 	}
@@ -5834,8 +5834,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fertilizer_imp }
-				add = var:tl_fertilizer_imp
+				limit = { has_variable = tl_fertilizer_vpm }
+				add = var:tl_fertilizer_vpm
 			}
 		}
 	}
@@ -5844,8 +5844,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tools_imp }
-				add = var:tl_tools_imp
+				limit = { has_variable = tl_tools_vpm }
+				add = var:tl_tools_vpm
 			}
 		}
 	}
@@ -5854,8 +5854,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_explosives_imp }
-				add = var:tl_explosives_imp
+				limit = { has_variable = tl_explosives_vpm }
+				add = var:tl_explosives_vpm
 			}
 		}
 	}
@@ -5864,8 +5864,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_porcelain_imp }
-				add = var:tl_porcelain_imp
+				limit = { has_variable = tl_porcelain_vpm }
+				add = var:tl_porcelain_vpm
 			}
 		}
 	}
@@ -5874,8 +5874,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_meat_imp }
-				add = var:tl_meat_imp
+				limit = { has_variable = tl_meat_vpm }
+				add = var:tl_meat_vpm
 			}
 		}
 	}
@@ -5884,8 +5884,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fruit_imp }
-				add = var:tl_fruit_imp
+				limit = { has_variable = tl_fruit_vpm }
+				add = var:tl_fruit_vpm
 			}
 		}
 	}
@@ -5894,8 +5894,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_liquor_imp }
-				add = var:tl_liquor_imp
+				limit = { has_variable = tl_liquor_vpm }
+				add = var:tl_liquor_vpm
 			}
 		}
 	}
@@ -5904,8 +5904,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wine_imp }
-				add = var:tl_wine_imp
+				limit = { has_variable = tl_wine_vpm }
+				add = var:tl_wine_vpm
 			}
 		}
 	}
@@ -5914,8 +5914,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tea_imp }
-				add = var:tl_tea_imp
+				limit = { has_variable = tl_tea_vpm }
+				add = var:tl_tea_vpm
 			}
 		}
 	}
@@ -5924,8 +5924,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coffee_imp }
-				add = var:tl_coffee_imp
+				limit = { has_variable = tl_coffee_vpm }
+				add = var:tl_coffee_vpm
 			}
 		}
 	}
@@ -5934,8 +5934,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sugar_imp }
-				add = var:tl_sugar_imp
+				limit = { has_variable = tl_sugar_vpm }
+				add = var:tl_sugar_vpm
 			}
 		}
 	}
@@ -5944,8 +5944,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tobacco_imp }
-				add = var:tl_tobacco_imp
+				limit = { has_variable = tl_tobacco_vpm }
+				add = var:tl_tobacco_vpm
 			}
 		}
 	}
@@ -5954,8 +5954,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_opium_imp }
-				add = var:tl_opium_imp
+				limit = { has_variable = tl_opium_vpm }
+				add = var:tl_opium_vpm
 			}
 		}
 	}
@@ -5964,8 +5964,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_automobiles_imp }
-				add = var:tl_automobiles_imp
+				limit = { has_variable = tl_automobiles_vpm }
+				add = var:tl_automobiles_vpm
 			}
 		}
 	}
@@ -5974,8 +5974,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_telephones_imp }
-				add = var:tl_telephones_imp
+				limit = { has_variable = tl_telephones_vpm }
+				add = var:tl_telephones_vpm
 			}
 		}
 	}
@@ -5984,8 +5984,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_radios_imp }
-				add = var:tl_radios_imp
+				limit = { has_variable = tl_radios_vpm }
+				add = var:tl_radios_vpm
 			}
 		}
 	}
@@ -5994,8 +5994,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_clothes_imp }
-				add = var:tl_luxury_clothes_imp
+				limit = { has_variable = tl_luxury_clothes_vpm }
+				add = var:tl_luxury_clothes_vpm
 			}
 		}
 	}
@@ -6004,8 +6004,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_furniture_imp }
-				add = var:tl_luxury_furniture_imp
+				limit = { has_variable = tl_luxury_furniture_vpm }
+				add = var:tl_luxury_furniture_vpm
 			}
 		}
 	}
@@ -6014,8 +6014,8 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_gold_imp }
-				add = var:tl_gold_imp
+				limit = { has_variable = tl_gold_vpm }
+				add = var:tl_gold_vpm
 			}
 		}
 	}
@@ -6024,13 +6024,13 @@ tl_gvf09 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fine_art_imp }
-				add = var:tl_fine_art_imp
+				limit = { has_variable = tl_fine_art_vpm }
+				add = var:tl_fine_art_vpm
 			}
 		}
 	}
 }
-# bridged variable tl_<g>_exp
+# bridged variable tl_<g>_vyi
 tl_gvf10 = {
 	value = 0
 	if = {
@@ -6038,8 +6038,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ammunition_exp }
-				add = var:tl_ammunition_exp
+				limit = { has_variable = tl_ammunition_vyi }
+				add = var:tl_ammunition_vyi
 			}
 		}
 	}
@@ -6048,8 +6048,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_small_arms_exp }
-				add = var:tl_small_arms_exp
+				limit = { has_variable = tl_small_arms_vyi }
+				add = var:tl_small_arms_vyi
 			}
 		}
 	}
@@ -6058,8 +6058,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_artillery_exp }
-				add = var:tl_artillery_exp
+				limit = { has_variable = tl_artillery_vyi }
+				add = var:tl_artillery_vyi
 			}
 		}
 	}
@@ -6068,8 +6068,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tanks_exp }
-				add = var:tl_tanks_exp
+				limit = { has_variable = tl_tanks_vyi }
+				add = var:tl_tanks_vyi
 			}
 		}
 	}
@@ -6078,8 +6078,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_aeroplanes_exp }
-				add = var:tl_aeroplanes_exp
+				limit = { has_variable = tl_aeroplanes_vyi }
+				add = var:tl_aeroplanes_vyi
 			}
 		}
 	}
@@ -6088,8 +6088,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_manowars_exp }
-				add = var:tl_manowars_exp
+				limit = { has_variable = tl_manowars_vyi }
+				add = var:tl_manowars_vyi
 			}
 		}
 	}
@@ -6098,8 +6098,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_ironclads_exp }
-				add = var:tl_ironclads_exp
+				limit = { has_variable = tl_ironclads_vyi }
+				add = var:tl_ironclads_vyi
 			}
 		}
 	}
@@ -6108,8 +6108,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_grain_exp }
-				add = var:tl_grain_exp
+				limit = { has_variable = tl_grain_vyi }
+				add = var:tl_grain_vyi
 			}
 		}
 	}
@@ -6118,8 +6118,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fish_exp }
-				add = var:tl_fish_exp
+				limit = { has_variable = tl_fish_vyi }
+				add = var:tl_fish_vyi
 			}
 		}
 	}
@@ -6128,8 +6128,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fabric_exp }
-				add = var:tl_fabric_exp
+				limit = { has_variable = tl_fabric_vyi }
+				add = var:tl_fabric_vyi
 			}
 		}
 	}
@@ -6138,8 +6138,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wood_exp }
-				add = var:tl_wood_exp
+				limit = { has_variable = tl_wood_vyi }
+				add = var:tl_wood_vyi
 			}
 		}
 	}
@@ -6148,8 +6148,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_groceries_exp }
-				add = var:tl_groceries_exp
+				limit = { has_variable = tl_groceries_vyi }
+				add = var:tl_groceries_vyi
 			}
 		}
 	}
@@ -6158,8 +6158,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clothes_exp }
-				add = var:tl_clothes_exp
+				limit = { has_variable = tl_clothes_vyi }
+				add = var:tl_clothes_vyi
 			}
 		}
 	}
@@ -6168,8 +6168,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_furniture_exp }
-				add = var:tl_furniture_exp
+				limit = { has_variable = tl_furniture_vyi }
+				add = var:tl_furniture_vyi
 			}
 		}
 	}
@@ -6178,8 +6178,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_paper_exp }
-				add = var:tl_paper_exp
+				limit = { has_variable = tl_paper_vyi }
+				add = var:tl_paper_vyi
 			}
 		}
 	}
@@ -6188,8 +6188,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_services_exp }
-				add = var:tl_services_exp
+				limit = { has_variable = tl_services_vyi }
+				add = var:tl_services_vyi
 			}
 		}
 	}
@@ -6198,8 +6198,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_transportation_exp }
-				add = var:tl_transportation_exp
+				limit = { has_variable = tl_transportation_vyi }
+				add = var:tl_transportation_vyi
 			}
 		}
 	}
@@ -6208,8 +6208,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_electricity_exp }
-				add = var:tl_electricity_exp
+				limit = { has_variable = tl_electricity_vyi }
+				add = var:tl_electricity_vyi
 			}
 		}
 	}
@@ -6218,8 +6218,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_merchant_marine_exp }
-				add = var:tl_merchant_marine_exp
+				limit = { has_variable = tl_merchant_marine_vyi }
+				add = var:tl_merchant_marine_vyi
 			}
 		}
 	}
@@ -6228,8 +6228,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_clippers_exp }
-				add = var:tl_clippers_exp
+				limit = { has_variable = tl_clippers_vyi }
+				add = var:tl_clippers_vyi
 			}
 		}
 	}
@@ -6238,8 +6238,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steamers_exp }
-				add = var:tl_steamers_exp
+				limit = { has_variable = tl_steamers_vyi }
+				add = var:tl_steamers_vyi
 			}
 		}
 	}
@@ -6248,8 +6248,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_silk_exp }
-				add = var:tl_silk_exp
+				limit = { has_variable = tl_silk_vyi }
+				add = var:tl_silk_vyi
 			}
 		}
 	}
@@ -6258,8 +6258,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_dye_exp }
-				add = var:tl_dye_exp
+				limit = { has_variable = tl_dye_vyi }
+				add = var:tl_dye_vyi
 			}
 		}
 	}
@@ -6268,8 +6268,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sulfur_exp }
-				add = var:tl_sulfur_exp
+				limit = { has_variable = tl_sulfur_vyi }
+				add = var:tl_sulfur_vyi
 			}
 		}
 	}
@@ -6278,8 +6278,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coal_exp }
-				add = var:tl_coal_exp
+				limit = { has_variable = tl_coal_vyi }
+				add = var:tl_coal_vyi
 			}
 		}
 	}
@@ -6288,8 +6288,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_iron_exp }
-				add = var:tl_iron_exp
+				limit = { has_variable = tl_iron_vyi }
+				add = var:tl_iron_vyi
 			}
 		}
 	}
@@ -6298,8 +6298,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_lead_exp }
-				add = var:tl_lead_exp
+				limit = { has_variable = tl_lead_vyi }
+				add = var:tl_lead_vyi
 			}
 		}
 	}
@@ -6308,8 +6308,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_copper_exp }
-				add = var:tl_copper_exp
+				limit = { has_variable = tl_copper_vyi }
+				add = var:tl_copper_vyi
 			}
 		}
 	}
@@ -6318,8 +6318,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_hardwood_exp }
-				add = var:tl_hardwood_exp
+				limit = { has_variable = tl_hardwood_vyi }
+				add = var:tl_hardwood_vyi
 			}
 		}
 	}
@@ -6328,8 +6328,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_rubber_exp }
-				add = var:tl_rubber_exp
+				limit = { has_variable = tl_rubber_vyi }
+				add = var:tl_rubber_vyi
 			}
 		}
 	}
@@ -6338,8 +6338,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_oil_exp }
-				add = var:tl_oil_exp
+				limit = { has_variable = tl_oil_vyi }
+				add = var:tl_oil_vyi
 			}
 		}
 	}
@@ -6348,8 +6348,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_engines_exp }
-				add = var:tl_engines_exp
+				limit = { has_variable = tl_engines_vyi }
+				add = var:tl_engines_vyi
 			}
 		}
 	}
@@ -6358,8 +6358,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_steel_exp }
-				add = var:tl_steel_exp
+				limit = { has_variable = tl_steel_vyi }
+				add = var:tl_steel_vyi
 			}
 		}
 	}
@@ -6368,8 +6368,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_glass_exp }
-				add = var:tl_glass_exp
+				limit = { has_variable = tl_glass_vyi }
+				add = var:tl_glass_vyi
 			}
 		}
 	}
@@ -6378,8 +6378,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fertilizer_exp }
-				add = var:tl_fertilizer_exp
+				limit = { has_variable = tl_fertilizer_vyi }
+				add = var:tl_fertilizer_vyi
 			}
 		}
 	}
@@ -6388,8 +6388,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tools_exp }
-				add = var:tl_tools_exp
+				limit = { has_variable = tl_tools_vyi }
+				add = var:tl_tools_vyi
 			}
 		}
 	}
@@ -6398,8 +6398,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_explosives_exp }
-				add = var:tl_explosives_exp
+				limit = { has_variable = tl_explosives_vyi }
+				add = var:tl_explosives_vyi
 			}
 		}
 	}
@@ -6408,8 +6408,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_porcelain_exp }
-				add = var:tl_porcelain_exp
+				limit = { has_variable = tl_porcelain_vyi }
+				add = var:tl_porcelain_vyi
 			}
 		}
 	}
@@ -6418,8 +6418,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_meat_exp }
-				add = var:tl_meat_exp
+				limit = { has_variable = tl_meat_vyi }
+				add = var:tl_meat_vyi
 			}
 		}
 	}
@@ -6428,8 +6428,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fruit_exp }
-				add = var:tl_fruit_exp
+				limit = { has_variable = tl_fruit_vyi }
+				add = var:tl_fruit_vyi
 			}
 		}
 	}
@@ -6438,8 +6438,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_liquor_exp }
-				add = var:tl_liquor_exp
+				limit = { has_variable = tl_liquor_vyi }
+				add = var:tl_liquor_vyi
 			}
 		}
 	}
@@ -6448,8 +6448,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_wine_exp }
-				add = var:tl_wine_exp
+				limit = { has_variable = tl_wine_vyi }
+				add = var:tl_wine_vyi
 			}
 		}
 	}
@@ -6458,8 +6458,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tea_exp }
-				add = var:tl_tea_exp
+				limit = { has_variable = tl_tea_vyi }
+				add = var:tl_tea_vyi
 			}
 		}
 	}
@@ -6468,8 +6468,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_coffee_exp }
-				add = var:tl_coffee_exp
+				limit = { has_variable = tl_coffee_vyi }
+				add = var:tl_coffee_vyi
 			}
 		}
 	}
@@ -6478,8 +6478,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_sugar_exp }
-				add = var:tl_sugar_exp
+				limit = { has_variable = tl_sugar_vyi }
+				add = var:tl_sugar_vyi
 			}
 		}
 	}
@@ -6488,8 +6488,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_tobacco_exp }
-				add = var:tl_tobacco_exp
+				limit = { has_variable = tl_tobacco_vyi }
+				add = var:tl_tobacco_vyi
 			}
 		}
 	}
@@ -6498,8 +6498,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_opium_exp }
-				add = var:tl_opium_exp
+				limit = { has_variable = tl_opium_vyi }
+				add = var:tl_opium_vyi
 			}
 		}
 	}
@@ -6508,8 +6508,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_automobiles_exp }
-				add = var:tl_automobiles_exp
+				limit = { has_variable = tl_automobiles_vyi }
+				add = var:tl_automobiles_vyi
 			}
 		}
 	}
@@ -6518,8 +6518,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_telephones_exp }
-				add = var:tl_telephones_exp
+				limit = { has_variable = tl_telephones_vyi }
+				add = var:tl_telephones_vyi
 			}
 		}
 	}
@@ -6528,8 +6528,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_radios_exp }
-				add = var:tl_radios_exp
+				limit = { has_variable = tl_radios_vyi }
+				add = var:tl_radios_vyi
 			}
 		}
 	}
@@ -6538,8 +6538,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_clothes_exp }
-				add = var:tl_luxury_clothes_exp
+				limit = { has_variable = tl_luxury_clothes_vyi }
+				add = var:tl_luxury_clothes_vyi
 			}
 		}
 	}
@@ -6548,8 +6548,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_luxury_furniture_exp }
-				add = var:tl_luxury_furniture_exp
+				limit = { has_variable = tl_luxury_furniture_vyi }
+				add = var:tl_luxury_furniture_vyi
 			}
 		}
 	}
@@ -6558,8 +6558,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_gold_exp }
-				add = var:tl_gold_exp
+				limit = { has_variable = tl_gold_vyi }
+				add = var:tl_gold_vyi
 			}
 		}
 	}
@@ -6568,8 +6568,8 @@ tl_gvf10 = {
 		every_country = {
 			limit = { is_player = yes }
 			if = {
-				limit = { has_variable = tl_fine_art_exp }
-				add = var:tl_fine_art_exp
+				limit = { has_variable = tl_fine_art_vyi }
+				add = var:tl_fine_art_vyi
 			}
 		}
 	}
