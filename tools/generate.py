@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.6.1 00:05"
+BUILD = "S3 3.6.2 06:10"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2358,6 +2358,7 @@ CARD_WORDS = dict(
     ph_cheap="Cheaper %s. Imports may grow.",
     ph_strat="Treasury pays so buyers get cheaper %s.",
     ph_start="Nobody imports this yet. A subsidy may start it.",
+    ph_start_rng="Nobody imports this yet. If traders start it, imports can reach up to %s in 13 weeks.",   # S3 3.6.2: X = yc (forecast v3 ceiling, or shortage gap)
     ph_short="Fills a shortage.",
     # S3 3.5.1 trap cards: the line that names the losing number (owner Dec 5 2026: a trap card showed a green Net and no reason)
     tr_tre="Treasury loses %s a week.",
@@ -2967,6 +2968,8 @@ def lines_by_kind(d, prefix, var=None, pk=None, P=None):
 #   Saves / trap, target None (from a subsidy): ph_sub_stop / ph_sub_shrink / ph_sub_hold
 #   Saves / trap, target a smaller subsidy: no phrase (none fits; line left out)
 #   Experiment / strategic, row 5: ph_short; row 10 with a subsidy target: ph_start; row 10 with a tariff / None target: no phrase (none fits)
+#   S3 3.6.2 (owner Dec 5 2026 "continue" = yes): row 10 with yc >= 2, any target: ph_start_rng with yc (the volume the card's Net already assumes);
+#   "up to", not "at least": the game picks goods with a random factor (00_ai.txt AUTONOMOUS_TRADE_RANDOM_FACTOR), so the floor is 0
 #   Experiment, row 8: ph_cheap_rng (yc >= 2) or ph_cheap; strategic, row 8: ph_strat
 V2ON = isset("tl_v2_on")
 def _pkin(pk, kind): return v2_in(lambda k: ge(pk, k), lambda k: lt(pk, k), kind)
@@ -3093,13 +3096,16 @@ for _g in ALL:
     # experiment card: tag by its Treasury number, numbers with "~"
     _b = _row1(_title, [(CWD["tag_saves"], ge(_St, "0")), (CWD["tag_ind"], lt(_St, "0"))]) + _change
     _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_cheap"] % _nml))),
-             OR(_r5, OR(AND(_r10, _subt), AND(NOT(_r10), lt(_vy, "2")))))
+             OR(_r5, OR(AND(_r10, AND(_subt, lt(_vy, "2"))), AND(NOT(_r10), lt(_vy, "2")))))
     _b += tb(CWD["ph_cheap_rng"] % (_nml, "[%s|D]" % _vy), AND(NOT(_r5), AND(NOT(_r10), ge(_vy, "2"))))
+    _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
     _b += _grid(_P, True) + _apply
     _tries += card(AND(_vis, AND(_pkin(_pk, "test"), NOT(_pkin(_pk, "strat")))), _b, _tip)
     # strategic card ("Costs money, strategic"): listed after the others
     _b = _row1(_title, [(CWD["tag_ind"], None)]) + _change
-    _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_strat"] % _nml))), OR(_r5, OR(NOT(_r10), _subt)))
+    _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_strat"] % _nml))),
+             OR(_r5, OR(NOT(_r10), AND(_subt, lt(_vy, "2")))))
+    _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
     _b += _grid(_P, True) + _apply
     _tries_s += card(AND(_vis, _pkin(_pk, "strat")), _b, _tip)
     # trap card (code 25): flag digit 4 / 5 = trade stops; target level in the shown digit
