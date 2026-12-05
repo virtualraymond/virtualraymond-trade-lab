@@ -122,6 +122,8 @@ def check(paths):
         for g, c in cs:
             st["cand"] += 1
             order.append(g)
+            if rv >= 3 and int(c.get("c", 2)) % 2 == 1:   # S3 3.11.1: Go cards only
+                bad.append("%s is a Test card (c=%d) but auto takes Go cards only" % (g, int(c["c"])))
             if c["w"] < 0 or (rv < 2 and c["a"] < 0) or int(c["to"]) == int(c["L"]):
                 bad.append("%s is not a step-1 candidate (w=%s a=%s L=%s to=%s)" % (g, c["w"], c["a"], int(c["L"]), int(c["to"])))
             to, L = int(c["to"]), int(c["L"])
@@ -319,6 +321,21 @@ def selftest():
     caught += (1 if res2[1] else 0) + (1 if res2[2] else 0)
     ok = ok and res2[0] == 0 and res2[1] > 0 and res2[2] > 0
     broken += ["v2 hold", "v2 kill mode"]
+    # S3 3.11.1 rules v3: a Test card (odd c) may not be a candidate
+    g3 = good2.replace("rv=2", "rv=3").replace("k=0", "k=0 c=4")
+    b3 = g3.replace("tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=4", "tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=5")
+    res3 = []
+    for txt in (g3, b3):
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s4, m4, _ = check([fh.name])
+        os.unlink(fh.name)
+        res3.append(s4["bad"])
+    if res3[0] != 0:
+        print("rules v3 good log:", res3[0])
+    caught += 1 if res3[1] else 0
+    ok = ok and res3[0] == 0 and res3[1] > 0
+    broken += ["v3 test card"]
     ok = ok and caught == len(broken)
     print("SELFTEST", "PASSED" if ok else "FAILED", "(broken variants caught %d of %d)" % (caught, len(broken)))
     return 0 if ok else 1

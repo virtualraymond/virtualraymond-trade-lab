@@ -19,7 +19,9 @@ def _lines(path):
 for ln in _lines(sys.argv[1] if len(sys.argv)>1 else M.LOG):
     t=ln.split(' ',1)[0]
     if t=='DES':
-        m=re.match(r"DES (\w+ \d+, \d+) (\w+) ([ie]) hub=(.*?) rev=",ln); des[pd(m.group(1))][(m.group(2),m.group(3),m.group(4))]=M.kv(ln[m.end()-4:])
+        m=re.match(r"DES (\w+ \d+, \d+) (\w+) ([ie]) hub=(.*?) rev=",ln)
+        if not m: continue
+        des[pd(m.group(1))][(m.group(2),m.group(3),m.group(4))]=M.kv(ln[m.end()-4:])
     elif t=='ROW':
         m=re.match(r"ROW (\w+ \d+, \d+) (\w+) ",ln)
         if m: row[m.group(2)][pd(m.group(1))]=M.kv(ln)
@@ -30,9 +32,13 @@ for ln in _lines(sys.argv[1] if len(sys.argv)>1 else M.LOG):
         if not m: continue
         k=M.kv(ln); g=m.group(2).lower(); d=pd(m.group(1)); top[g][d]=max(top[g][d],k.get('exp',0))
     elif t=='HUB':
-        m=re.match(r"HUB (\w+ \d+, \d+) \d+ (.*?) cap=(\d+)",ln); hub[(pd(m.group(1)),m.group(2))]=float(m.group(3))
+        m=re.match(r"HUB (\w+ \d+, \d+) \d+ (.*?) cap=(\d+)",ln)
+        if not m: continue
+        hub[(pd(m.group(1)),m.group(2))]=float(m.group(3))
     elif t=='FCAST':
-        m=re.match(r"FCAST (\w+ \d+, \d+) (\w+) (imp|exp) from=(\d) to=(\d).*yc=(-?[\d.]+)",ln); fc.append((pd(m.group(1)),m.group(1),m.group(2),float(m.group(6))))
+        m=re.match(r"FCAST (\w+ \d+, \d+) (\w+) (imp|exp) from=(\d) to=(\d).*yc=(-?[\d.]+)",ln)
+        if not m: continue
+        fc.append((pd(m.group(1)),m.group(1),m.group(2),float(m.group(6))))
 days=sorted(des)
 def last(dd,d):
     c=[x for x in dd if x<=d]; return dd[max(c)] if c else None
