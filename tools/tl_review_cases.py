@@ -328,5 +328,40 @@ check("Wlo glass: card numbers with the rule on are the same as with it off (W, 
 gi3, go3, grs3 = glass_case("400.0000", capu=40.0)     # free hub: the rule is off whatever the rival
 check("Wlo glass, a free hub (83 / 40) with a strong rival: Wlo absent, no replacement", go3["R"] == 51 and go3["best"]["repl"] == 0 and go3["best"]["Wlo"] is None and int(grs3["b"]["repl"]) == 0, (go3["R"], go3["best"]["Wlo"]))
 
+# ---- S3 3.14.6: HARD RULE, an import in shortage never moves toward tariffs / less subsidy (Qing, June 1, 1838 iron: R 51, bl 0 = max tariff, sh 0.11, price at the cap) ----
+IRON_JUN = ("tl SELFCHK June 1, 1838 iron i L=6 P0=40.00000 mp=70.00000 B=830.90938 S=369.80240 V0=10.00000 tq=5.00000 e0ok=1 e0=24.10937 sh=0.10990 G=512.46480 Gc=649.94100 Q=359.80240 k=1.00000 pm=-1.00000 tr=0.00000 mat=60.06167 xoff=0 muted=0 chg=0 vl=1111110 rt0=0.50000 rt1=0.25000 rt2=0.12500 rt3=0.00000 rt4=-0.05000 rt5=-0.10000 rt6=-0.20000 bud=15015.41848 nohub=0 fosh=0.00000 fI=505.00 fE=400.00 fpin=53.89063 fhok=1 fcap=288.00 fcapu=288.00 fwok=1 fwk=-42.3519 fsok=1 fstr=74.5888 | R=51 optA=0 optB=0 bl=0 brow=4 bvr=5 bImm=280.000 bTc=2140.000 bTmin=2140.000 bDn=80.000 bSett=80.000 bW=80.000 bbuy=0.000 bprod=0.000 btre=80.000 byc=-10.000 al=0 ol=0 skey=5400002140 bsh=0 sun=0 snone=4 brepl=0 bwlo=-999.000")
+IRON_MAY = ("tl SELFCHK May 25, 1838 iron i L=6 P0=40.00000 mp=64.00270 B=667.96484 S=371.07240 V0=10.00000 tq=5.00000 e0ok=1 e0=18.10087 sh=0.00000 G=511.90305 Gc=649.19200 Q=361.07240 k=1.00000 pm=-1.00000 tr=0.00000 mat=59.93950 xoff=0 muted=0 chg=0 vl=1111110 rt0=0.50000 rt1=0.25000 rt2=0.12500 rt3=0.00000 rt4=-0.05000 rt5=-0.10000 rt6=-0.20000 bud=14984.87680 nohub=0 fosh=0.00000 fI=515.00 fE=405.00 fpin=53.90183 fhok=1 fcap=288.00 fcapu=288.00 fwok=1 fwk=73.8193 fsok=1 fstr=140.6941 | R=54 optA=0 optB=0 bl=0 brow=4 bvr=2 bImm=280.000 bTc=-2356.045 bTmin=-4042.065 bDn=-762.172 bSett=-532.488 bW=-378.993 bbuy=-999.019 bprod=540.025 btre=80.000 byc=-10.000 al=0 ol=0 skey=2399997643 bsh=0 sun=0 snone=0 brepl=0 bwlo=-999.000")
+
+
+def both(line, dr="i", **kw):
+    _, _, _, ins, _ = chk.parse(line)
+    inp = dict(chk.to_input(dr, ins), **kw)
+    fc = dict(inp["fc"])
+    st, wk = fc.pop("strong"), fc.pop("weak")
+    tr = [(1, 1, 90.0), (3, 1, wk)] + ([(2, 1, st)] if st is not None else [])
+    rs = ir.sim_result(ir.run_sim(dict(inp, fc=dict(fc, trades=tr, hx=1, myid=1))))
+    return inp, v.evaluate_good(inp), rs
+
+
+def toward_tariff(inp, o, rs):
+    r0_ = inp["rates"][inp["L"]]
+    bo = o["best"] is not None and o["best"]["r1"] > r0_
+    bs = rs["R"] >= 51 and inp["rates"][int(round(rs["b"]["l"]))] > r0_
+    return bo, bs, any(m["r1"] > r0_ for m in o["cands"].values())
+
+
+ji, jo, jrs = both(IRON_JUN)
+check("shortage rule: June 1, 1838 iron (sh 0.11, L 6): no card toward tariff, no Go cut (oracle R %s, script R %s)" % (jo["R"], jrs["R"]),
+      jo["best"] is None and jo["R"] == 25 and jrs["R"] == 25 and not jo["cands"] and toward_tariff(ji, jo, jrs) == (False, False, False), (jo["R"], jrs["R"]))
+ji2, jo2, jrs2 = both(IRON_JUN, **{"L": 3})     # level 3 (rate 0): subsidy steps (4..6) stay candidates, tariff steps (0..2) do not
+check("shortage rule: same good from level 3 (candidates on both sides): the card, if any, is toward subsidy; no candidate toward tariff",
+      toward_tariff(ji2, jo2, jrs2) == (False, False, False) and set(jo2["cands"]) <= {4, 5, 6} and len(jo2["cands"]) > 0 and jo2["R"] == jrs2["R"], (jo2["R"], jrs2["R"], sorted(jo2["cands"])))
+mi, mo, mrs = both(IRON_MAY)
+check("shortage rule: May 25, 1838 iron (sh 0) unchanged: R 54, level 0, Trap, tariff candidates evaluated (oracle and script)",
+      mo["R"] == 54 and mo["best"]["level"] == 0 and mrs["R"] == 54 and int(round(mrs["b"]["l"])) == 0 and len(mo["cands"]) >= 4, (mo["R"], mrs["R"]))
+ei, eo_, ers = both(IRON_JUN, "e", L=3)
+check("shortage rule: an EXPORT with sh > 0 is untouched: candidates on both sides still evaluated, script agrees",
+      ei["dir"] == "e" and ei["sh"] > 0 and set(eo_["cands"]) == {0, 1, 2, 4, 5} and eo_["R"] == ers["R"], (eo_["R"], ers["R"], sorted(eo_["cands"])))
+
 print("TL_REVIEW_CASES %s (%d failed)" % ("PASSED" if not fails else "FAILED", len(fails)))
 sys.exit(1 if fails else 0)

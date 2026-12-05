@@ -816,6 +816,13 @@ def evaluate_good(inp):
             continue
         r1 = inp['rates'][l]
         grp = 'raise' if r1 < r0 else 'reduce'
+        # S3 3.14.6 HARD RULE (owner): an import in shortage never moves toward tariffs or less subsidy (r1 > r0). With the price at the cap
+        # _dpx sees no buyer loss, so the cut looks free although the good is short. Blocked levels are not candidates; reason 25.
+        if inp['dir'] == 'i' and inp['sh'] > 0 and r1 > r0:
+            anyvalid['reduce'] = True
+            rz['reduce'] = max(rz['reduce'], 25)
+            res['sh_block'] = res.get('sh_block', 0) + 1
+            continue
         ci = dict(inp)
         ci['r0'] = r0
         cl = classify(dict(dir=inp['dir'], P0=P0, B=B, S=S, V0=inp['V0'], tq=inp['tq'], r0=r0, r1=r1,

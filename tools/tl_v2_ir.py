@@ -543,7 +543,11 @@ def _drive():
     b += S("v2_anyr", 0) + S("v2_anyd", 0) + S("v2_optA", 0) + S("v2_optB", 0) + S("v2_skey", 0) + S("v2_acost", 0)
     loop = []
     for l in range(7):
-        loop += IF(AND(NE("v2_L", l), EQ("v2_vl%d" % l, 1)), S("v2_l", l) + S("v2_r1", "v2_rt%d" % l) + CALL(FX["cand"]))
+        # S3 3.14.6 HARD RULE: an import in shortage never moves toward tariffs / less subsidy (rate above the current one): not a candidate, reason 25
+        blk = AND(EQ("dirE", 0), GT("shortage", 0), GT("v2_rt%d" % l, "r0"))
+        loop += IF(AND(NE("v2_L", l), EQ("v2_vl%d" % l, 1)),
+                   IF(blk, S("v2_anyd", 1) + S("v2_rzd", 25),
+                      S("v2_l", l) + S("v2_r1", "v2_rt%d" % l) + CALL(FX["cand"])))
     # S3 3.12.0 (C01): a two-option card shows option a, so option a becomes the selected record b (level, verdict, money, key, cost)
     a2b = []
     for f in FIELDS:
@@ -1150,7 +1154,7 @@ def selftest(n=1500, seed=11, verbose=True):
     rng = random.Random(seed)
     cnt = {'ok': 0, 'border': 0, 'num': 0, 'struct': 0}
     kinds = {}
-    nrepl = nreplbest = 0
+    nrepl = nreplbest = nshrule = 0
     shown = 0
     for _ in range(n):
         inp = _rand_inp(rng)
@@ -1162,9 +1166,23 @@ def selftest(n=1500, seed=11, verbose=True):
         eo = V2.evaluate_good(_oin(inp))
         r = eo['R']
         kinds[r] = kinds.get(r, 0) + 1
+        if inp['dir'] == 'i' and inp['sh'] > 0:    # S3 3.14.6 hard rule: no candidate toward tariffs / less subsidy, on either side of the model
+            r0_ = inp['rates'][inp['L']]
+            vv = [inp['rates'][l_] for l_ in range(7) if l_ != inp['L'] and inp['valid'][l_] and not inp.get('muted') and not inp.get('chg') and inp['e0'] is not None]
+            if any(x > r0_ for x in vv) and any(x < r0_ for x in vv):
+                nshrule += 1
+                assert eo['best'] is None or eo['best']['r1'] <= r0_, "shortage rule: best toward tariff"
+                assert all(m['r1'] <= r0_ for m in eo['cands'].values()), "shortage rule: candidate toward tariff"
+                assert not any(m['r1'] > r0_ for m in eo['cands'].values())
+                if kind in ('ok', 'border'):
+                    rr = sim_result(run_sim(inp))
+                    if rr['R'] >= 51:
+                        assert inp['rates'][int(round(rr['b']['l']))] <= r0_, "shortage rule: script card toward tariff"
         nrepl += any(m.get('repl') for m in eo['cands'].values())
         nreplbest += bool(eo['best'] and eo['best'].get('repl'))
+    assert nshrule > 20, "the shortage rule was exercised in only %d cases" % nshrule
     if verbose:
+        print("TL_V2_IR shortage hard rule (S3 3.14.6): %d cases with sh > 0, candidates on both sides" % nshrule)
         print("TL_V2_IR cases %d: %s; oracle R histogram %s" % (n, cnt, dict(sorted(kinds.items()))))
         print("TL_V2_IR replacement risk (S3 3.14.1): %d of %d cases have a candidate with the low end lowered (repl = 1), %d of them on the shown card" % (nrepl, n, nreplbest))
     return cnt['num'] + cnt['struct']
