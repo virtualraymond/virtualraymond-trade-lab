@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.1.2 19:33"
+BUILD = "S3 3.2.0 19:47"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -398,19 +398,32 @@ def gen_week():
     # ---- scan request (consumed in step 2) ----
     w.l(cv("tl_scan_gen", 1))
     w.l(sv("tl_scan_due", "var:tl_scan_gen"))
-    # ---- S3 3.1.2 TEMPORARY PROBE (Stage A): which price / budget / construction readers work as values. Remove once Stage A logging is built. ----
-    if not PROD:
-        w.o("capital")
-        w.l("save_scope_as = tl_pst")
+    # ---- S3 3.2.0 A0: one-shot cleanup of the retired Stage A probe variables (tl_pr_*) ----
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tl_a0_clean } }")
+    w.l(sv("tl_a0_clean", 1))
+    for _v in ("iron", "tools", "wood", "ma", "con", "mil", "nfi", "inc"):
+        w.o("if")
+        w.l("limit = { has_variable = tl_pr_%s }" % _v)
+        w.l("remove_variable = tl_pr_%s" % _v)
         w.c()
-        for _g in ("iron", "tools", "wood"):
-            w.l("set_variable = { name = tl_pr_%s value = { value = 0 scope:tl_pst = { sg:%s = { add = state_goods_pricier } } } }" % (_g, _g))
-        w.l("set_variable = { name = tl_pr_ma value = { value = 0 scope:tl_pst = { add = market_access } } }")
-        w.l("set_variable = { name = tl_pr_con value = modifier:country_construction_add }")
-        w.l("set_variable = { name = tl_pr_mil value = military_expenses }")
-        w.l("set_variable = { name = tl_pr_nfi value = net_fixed_income }")
-        w.l("set_variable = { name = tl_pr_inc value = income }")
-        w.l('debug_log = "tl PROBE %s iron=%s tools=%s wood=%s ma=%s con=%s mil=%s nfi=%s inc=%s"' % (D, V("tl_pr_iron", "|4"), V("tl_pr_tools", "|4"), V("tl_pr_wood", "|4"), V("tl_pr_ma", "|4"), V("tl_pr_con", "|2"), V("tl_pr_mil", "|2"), V("tl_pr_nfi", "|2"), V("tl_pr_inc", "|2")))
+    w.c()
+    # ---- S3 3.2.0 A2: tl ECON weekly economy line (proven readers: modifier:country_construction_add, military_expenses, net_fixed_income, income).
+    # gspend / cspend = last published scanner totals tl_c1 (class 1 treasury goods spend) / tl_c2 (class 2 construction sector goods spend), units x price per week, gstarts-normalised (_publish).
+    if not PROD:
+        w.l("# tl ECON <date> con mil nfi inc (country readers, 2 decimals) gspend cspend (tl_c1 / tl_c2 published by the last scan; na if never published)")
+        w.l(sv("tl_ec_con", "modifier:country_construction_add"))
+        w.l(sv("tl_ec_mil", "military_expenses"))
+        w.l(sv("tl_ec_nfi", "net_fixed_income"))
+        w.l(sv("tl_ec_inc", "income"))
+        _ec = "tl ECON %s con=%s mil=%s nfi=%s inc=%s" % (D, V("tl_ec_con", "|2"), V("tl_ec_mil", "|2"), V("tl_ec_nfi", "|2"), V("tl_ec_inc", "|2"))
+        w.o("if")
+        w.l("limit = { has_variable = tl_c1 has_variable = tl_c2 }")
+        w.l('debug_log = "%s gspend=%s cspend=%s"' % (_ec, V("tl_c1", "|2"), V("tl_c2", "|2")))
+        w.c()
+        w.o("else")
+        w.l('debug_log = "%s gspend=na cspend=na"' % _ec)
+        w.c()
     # ---- WEEK line (age = weeks since the last completed scan, -1 = none yet) ----
     w.l(sv("tl_age", -1))
     w.o("if")
@@ -682,6 +695,15 @@ def sgui(name, body_fn, extra=""):
     w.c()
     return w.text()
 
+# S3 3.2.0 A1: per-good state-price scratch accumulators (class 1 + class 2 inputs), removed at scan begin and after the SPRICE log
+SPVARS = () if PROD else ("spu", "spx", "spn", "spm")   # main build only: the prod build strips debug_log, so it must not pay for the accumulation
+# S3 3.2.0 A3 (main build only): SCANCHK scanner check. Keys confirmed in GAME common/buildings: 07_government.txt:2 building_government_administration,
+# 13_construction.txt:3 building_construction_sector, 05_military.txt:3 building_barrack (the game key has no trailing s).
+CKTYPES = [("ga", "building_government_administration"), ("cs", "building_construction_sector"), ("ba", "building_barrack")]
+CKGOODS = ["iron", "tools", "wood", "paper", "fabric", "steel", "small_arms", "ammunition"]
+for _g in CKGOODS:
+    assert _g in ALL, _g
+
 def _begin(w):
     w.o("if")
     w.l("limit = { has_variable = tl_scan_due }")
@@ -699,7 +721,7 @@ def _begin(w):
     for v in ("tl_rec1", "tl_rec2", "tl_rec3") + tuple("tl_rec3_" + n for n in REC3_NAMES):
         w.l(sv(v, 0))
     for g in ALL:  # G accumulators: removed (not zeroed) to save variable slots
-        for a in ("ga", "ca", "sa") + HUBVARS:
+        for a in ("ga", "ca", "sa") + HUBVARS + SPVARS:
             w.o("if")
             w.l("limit = { has_variable = tl_%s_%s }" % (g, a))
             w.l("remove_variable = tl_%s_%s" % (g, a))
@@ -709,6 +731,11 @@ def _begin(w):
     w.l("limit = { has_variable = tl_scan_hubs }")
     w.l("remove_variable = tl_scan_hubs")
     w.c()
+    if not PROD:   # A3 SCANCHK accumulators: set to 0 here so unset prints as 0 and _g_add can use plain change_variable
+        for _k, _bt in CKTYPES:
+            w.l(sv("tl_ck%s_items" % _k, 0))
+            for _g in CKGOODS:
+                w.l(sv("tl_ck%s_%s" % (_k, _g), 0))
     w.c()
     # G widgets are gated on tl_scan_go, so every tl_g_add runs after this reset (race-free by construction)
     w.l(sv("tl_scan_go", "var:tl_scan_run"))
@@ -872,6 +899,17 @@ def _g_add(w):
     w.o("else")
     w.l(sv("tl_cls", 3))
     w.c()
+    if not PROD:   # A3 SCANCHK: per watched building type, items and units of the check goods (3 `if` tests per non-matching input)
+        for _i, (_k, _bt) in enumerate(CKTYPES):
+            w.o("if" if _i == 0 else "else_if")
+            w.l("limit = { scope:b = { is_building_type = %s } }" % _bt)
+            w.l(cv("tl_ck%s_items" % _k, 1))
+            for _j, _g in enumerate(CKGOODS):
+                w.o("if" if _j == 0 else "else_if")
+                w.l("limit = { scope:g = g:%s }" % _g)
+                w.l(cv("tl_ck%s_%s" % (_k, _g), "scope:v"))
+                w.c()
+            w.c()
     for g in ALL:
         P = "tl_%s_" % g
         w.o("if")
@@ -898,6 +936,32 @@ def _g_add(w):
             w.l(sv("%s%s" % (P, acc), "scope:v"))
             w.c()
             w.l("change_variable = { name = %s add = { value = scope:v multiply = var:tl_px } }" % rec)
+            w.c()
+        if not PROD:
+            # A1 SPRICE (class 1 + 2 only): units and units x (state-goods price offset of the building's state). Proven: building scope `state = { sg:<good> = { state_goods_pricier ...
+            # (GAME common/buildings/11_private_infrastructure.txt:321-323); value read through a saved state scope as proven by the Stage A probe.
+            w.o("if")
+            w.l("limit = { var:tl_cls < 3 }")
+            w.o("scope:b")
+            w.o("state")
+            w.l("save_scope_as = tl_bst")
+            w.c()
+            w.c()
+            w.o("if")
+            w.l("limit = { NOT = { has_variable = %sspn } }" % P)
+            for _a in SPVARS:
+                w.l(sv(P + _a, 0))
+            w.c()
+            w.o("if")
+            w.l("limit = { scope:tl_bst = { exists = sg:%s } }" % g)
+            w.l("set_variable = { name = tl_spo value = { value = 0 scope:tl_bst = { sg:%s = { add = state_goods_pricier } } } }" % g)
+            w.l(cv(P + "spu", "scope:v"))
+            w.l(cv(P + "spx", "{ value = scope:v multiply = var:tl_spo }"))
+            w.l(cv(P + "spn", 1))
+            w.c()
+            w.o("else")
+            w.l(cv(P + "spm", 1))
+            w.c()
             w.c()
         w.c()
     # REC3: class-3 value (units x price, same tl_px as tl_rec3) split by building type; accumulators guarded against unset (hot reload mid-scan)
@@ -1096,6 +1160,106 @@ def _publish(w):
     w.l('debug_log = "tl REC %s gen=%s gstarts=0 items=%s (G scan did not run; G not published)"' % (D, V("tl_scan_run", "|0"), V("tl_scan_items", "|0")))
     w.c()
 
+def _sprice(w):
+    """A1: one `tl SPRICE` line per watched good (state price the government pays vs the market offset), then drop the scratch for every good"""
+    w.l("# tl SPRICE <date> <good> sp=<spx/spu> mp=<tl_<g>_pd market offset> use=<spu> n=<spn> miss=<spm> p=<sp/mp clamped .25-1> praw=<unclamped> gst=<gstarts> (spu/spn/spm are raw sums over all gstarts passes)")
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.o("if")
+        w.l("limit = { is_target_in_global_variable_list = { name = tl_watch target = g:%s } }" % g)
+        w.l(sv("tl_sp_u", 0))
+        w.l(sv("tl_sp_n", 0))
+        w.l(sv("tl_sp_m", 0))
+        w.l(sv("tl_sp_mp", 0))
+        for _a, _s in (("spu", "tl_sp_u"), ("spn", "tl_sp_n"), ("spm", "tl_sp_m"), ("pd", "tl_sp_mp")):
+            w.o("if")
+            w.l("limit = { has_variable = %s%s }" % (P, _a))
+            w.l(sv(_s, "var:%s%s" % (P, _a)))
+            w.c()
+        _hd = "tl SPRICE %s %s" % (D, g)
+        _tl = "mp=%s use=%s n=%s miss=%s" % (V("tl_sp_mp", "|4"), V("tl_sp_u", "|2"), V("tl_sp_n", "|0"), V("tl_sp_m", "|0"))
+        w.o("if")
+        w.l("limit = { has_variable = %sspu var:tl_sp_u > 0 }" % P)
+        w.l(sv("tl_sp_sp", 0))
+        w.l("change_variable = { name = tl_sp_sp add = { value = var:%sspx divide = var:tl_sp_u } }" % P)
+        w.o("if")
+        w.o("limit")
+        w.l("var:tl_sp_mp < 0.05")
+        w.l("var:tl_sp_mp > -0.05")
+        w.c()
+        w.l('debug_log = "%s sp=%s %s p=na gst=%s"' % (_hd, V("tl_sp_sp", "|4"), _tl, V("tl_scan_gstarts", "|0")))
+        w.c()
+        w.o("else")
+        w.l(sv("tl_sp_raw", 0))
+        w.l("change_variable = { name = tl_sp_raw add = { value = var:tl_sp_sp divide = var:tl_sp_mp } }")
+        w.l(sv("tl_sp_p", "var:tl_sp_raw"))
+        w.o("if")
+        w.l("limit = { var:tl_sp_p < 0.25 }")
+        w.l(sv("tl_sp_p", 0.25))
+        w.c()
+        w.o("else_if")
+        w.l("limit = { var:tl_sp_p > 1 }")
+        w.l(sv("tl_sp_p", 1))
+        w.c()
+        w.l('debug_log = "%s sp=%s %s p=%s praw=%s gst=%s"' % (_hd, V("tl_sp_sp", "|4"), _tl, V("tl_sp_p", "|3"), V("tl_sp_raw", "|3"), V("tl_scan_gstarts", "|0")))
+        w.c()
+        w.c()
+        w.o("else")
+        w.l('debug_log = "%s sp=na mp=%s use=0 n=%s miss=%s p=na gst=%s"' % (_hd, V("tl_sp_mp", "|4"), V("tl_sp_n", "|0"), V("tl_sp_m", "|0"), V("tl_scan_gstarts", "|0")))
+        w.c()
+        w.c()
+        w.o("if")
+        w.l("limit = { has_variable = %sspn }" % P)
+        for _a in SPVARS:
+            w.l("remove_variable = %s%s" % (P, _a))
+        w.c()
+
+def _scanchk(w):
+    """A3 (main build only): one `tl SCANCHK` line per building type, then drop the accumulators"""
+    w.l("# tl SCANCHK <date> <type> items=<inputs counted> <good>=<units> ... gst=<gstarts> (raw sums over all gstarts passes)")
+    for _k, _bt in CKTYPES:
+        w.l('debug_log = "tl SCANCHK %s %s items=%s %s gst=%s"' % (
+            D, _bt, V("tl_ck%s_items" % _k, "|0"), " ".join("%s=%s" % (_g, V("tl_ck%s_%s" % (_k, _g), "|2")) for _g in CKGOODS), V("tl_scan_gstarts", "|0")))
+        w.l("remove_variable = tl_ck%s_items" % _k)
+        for _g in CKGOODS:
+            w.l("remove_variable = tl_ck%s_%s" % (_k, _g))
+
+def _subv(w):
+    """A4: weekly import + export subvention bill over all goods = sum of -rate x volume x base price where the current level is a subvention level (4..6).
+    rate from the existing tl_rate_imp / tl_rate_exp effects (level -> signed fraction, subvention negative); volume = tl_<g>_imp / tl_<g>_exp (this week's sample); price = base price."""
+    w.l("# tl SUBV <date> total=<sum_g sum_dir (-rate x volume x base price), pounds per week> n=<goods with a subvention bill> (rates and volumes of the last tl_week sample)")
+    w.l(sv("tl_sb_t", 0))
+    w.l(sv("tl_sb_n", 0))
+    w.o("if")
+    w.l("limit = { has_variable = tl_rate_ok has_variable = tl_bsi has_variable = tl_bse }")
+    w.o("if")
+    w.l("limit = { var:tl_rate_ok = 1 }")
+    for g in ALL:
+        P = "tl_%s_" % g
+        w.l(sv("tl_sb_g", 0))
+        for kind, lv, vol in (("imp", "il", "imp"), ("exp", "el", "exp")):
+            w.o("if")
+            w.o("limit")
+            w.l("has_variable = %s%s" % (P, lv))
+            w.l("has_variable = %s%s" % (P, vol))
+            w.l("var:%s%s >= 4" % (P, lv))
+            w.c()
+            w.l(sv("tl_cur_lvl", "var:%s%s" % (P, lv)))
+            w.l("tl_rate_%s = yes" % kind)
+            w.o("if")
+            w.l("limit = { var:tl_cur_rate < 0 }")
+            w.l("change_variable = { name = tl_sb_g add = { value = var:tl_cur_rate multiply = var:%s%s multiply = -%s } }" % (P, vol, PRICE[g]))
+            w.c()
+            w.c()
+        w.o("if")
+        w.l("limit = { var:tl_sb_g > 0 }")
+        w.l("change_variable = { name = tl_sb_t add = var:tl_sb_g }")
+        w.l(cv("tl_sb_n", 1))
+        w.c()
+    w.c()
+    w.c()
+    w.l('debug_log = "tl SUBV %s total=%s n=%s"' % (D, V("tl_sb_t", "|0"), V("tl_sb_n", "|0")))
+
 def _end(w):
     w.o("if")
     w.o("limit")
@@ -1104,6 +1268,10 @@ def _end(w):
     w.l("var:tl_scan_run = var:tl_scan_due")
     w.c()
     _publish(w)
+    if not PROD:   # Stage A logging (main build only)
+        _sprice(w)
+        _scanchk(w)
+        _subv(w)
     w.l("tl_des_log = yes")
     w.l("tl_adv_run = yes")
     for _f in ("tl_scan_go", "tl_scan_hubs"):

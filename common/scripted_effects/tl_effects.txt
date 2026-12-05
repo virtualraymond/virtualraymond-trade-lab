@@ -19824,6 +19824,42 @@ tl_week = {
 		}
 		change_variable = { name = tl_scan_gen add = 1 }
 		set_variable = { name = tl_scan_due value = var:tl_scan_gen }
+		if = {
+			limit = { NOT = { has_variable = tl_a0_clean } }
+			set_variable = { name = tl_a0_clean value = 1 }
+			if = {
+				limit = { has_variable = tl_pr_iron }
+				remove_variable = tl_pr_iron
+			}
+			if = {
+				limit = { has_variable = tl_pr_tools }
+				remove_variable = tl_pr_tools
+			}
+			if = {
+				limit = { has_variable = tl_pr_wood }
+				remove_variable = tl_pr_wood
+			}
+			if = {
+				limit = { has_variable = tl_pr_ma }
+				remove_variable = tl_pr_ma
+			}
+			if = {
+				limit = { has_variable = tl_pr_con }
+				remove_variable = tl_pr_con
+			}
+			if = {
+				limit = { has_variable = tl_pr_mil }
+				remove_variable = tl_pr_mil
+			}
+			if = {
+				limit = { has_variable = tl_pr_nfi }
+				remove_variable = tl_pr_nfi
+			}
+			if = {
+				limit = { has_variable = tl_pr_inc }
+				remove_variable = tl_pr_inc
+			}
+		}
 		set_variable = { name = tl_age value = -1 }
 		if = {
 			limit = { has_variable = tl_scan_done_wk }
