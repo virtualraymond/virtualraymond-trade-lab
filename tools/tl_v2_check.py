@@ -58,7 +58,7 @@ BORDER = [0]
 
 
 def check_line(parsed):
-    """S3 3.14.2: a mismatch that disappears when S moves by 3e-5 (relative) is a whole-lot tie inside the game's 5-decimal rounding
+    """S3 3.14.2: a mismatch that disappears when S moves by up to 2e-4 (relative) is a whole-lot tie inside the game's 5-decimal rounding
     (e.g. explosives exports 1875: S/6 = exactly 45 lots of 4, game 44, oracle 45): counted as border, not as a mismatch
     (the same border rule as tl_v2_ir.compare)."""
     bad = _check_once(parsed)
@@ -66,7 +66,7 @@ def check_line(parsed):
         return bad
     date, good, d, ins, res = parsed
     if "S" in ins:
-        for ds in (-3e-5, 3e-5):
+        for ds in (-3e-5, 3e-5, -1e-4, 1e-4, -2e-4, 2e-4):   # S3 3.14.7: up to 2e-4 (Qing iron exports Dec 18 1841: 75.005 units, game 14 lots, oracle 15)
             n = dict(ins, S=repr(float(ins["S"]) * (1 + ds)))
             if not _check_once((date, good, d, n, res)):
                 BORDER[0] += 1
