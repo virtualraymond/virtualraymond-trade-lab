@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.1 09:40"
+BUILD = "S3 3.14.2 10:30"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2498,7 +2498,11 @@ CARD_WORDS = dict(
     tr_gov=" The government buys %s and pays more.",
     tr_ind="Your industry loses more than the treasury gains.",
     tr_13="Treasury loses over the first 13 weeks.",
-    g_even="#grey about even#!",   # Net under a tenth of one of its three parts
+    g_even="#grey about even#!",
+    # S3 3.14.2: one grey line under the Net row of a card whose volume holds but whose low end the replacement rule lowered (tl_<g>_vwl = Net at the low end)
+    lo_imp="#grey If imports get pushed out by other trade: Net about#!",
+    lo_exp="#grey If exports get pushed out by other trade: Net about#!",   # exports have no cards yet (paused); kept so the wording is fixed
+    lo_wk="#grey a week#!",   # Net under a tenth of one of its three parts
     # the 2 x 2 grid
     g_tre="Treasury", g_buy="Buyers", g_pro="Producers", g_net="Net", g_week=" a week",
     # hover of a card
@@ -3218,6 +3222,17 @@ def _grid(P, est):
     even = OR(_under(St), OR(_under(buy), _under(prod)))
     return (["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_tre"], St, est) + _gcell(GW2, CWD["g_buy"], buy, est, wm=True) + ["\t\t}"]
             + ["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_pro"], prod, est, wm=True) + _gcell(GW2, CWD["g_net"], Wn, est, CWD["g_week"], even) + ["\t\t}"])
+def _lo_lines(P):
+    """S3 3.14.2: grey line under the Net row: the card's Net if the lots get pushed out by other trade (tl_<g>_vwl, only set on a row 6 card whose low end the
+    replacement rule lowered). Three copies (up / down / zero, like the grid cells); the number is the same coloured signed money as the card's Net."""
+    x = val(P + "vwl")
+    p, n, z = cw_signed(x, MUL(x, -1))
+    big, small = gt(x, "0.5"), lt(x, "-0.5")
+    c = isset(P + "vwl")
+    o = []
+    for txt, cc in ((p, big), (n, small), (z, AND(NOT(big), NOT(small)))):
+        o += tb("%s %s %s" % (CWD["lo_imp"], txt, CWD["lo_wk"]), AND(c, cc), fs=16)
+    return o
 def _rev_phrase(is_tar, stop, shrink):
     W = CWD
     return SEL(is_tar, SEL(stop, Q(W["ph_tar_stop"]), SEL(shrink, Q(W["ph_tar_shrink"]), Q(W["ph_tar_hold"]))),
@@ -3243,7 +3258,7 @@ for _g in ALL:
     # Go card ("Saves money now"): always toward tariff; numbers without "~"
     _b = _row1(_title, [(CWD["tag_saves"], None)]) + _change
     _b += tb("[%s]" % _rev_phrase(lt(_pk, "%d" % (8 * _E9)), _pkin(_pk, "stop"), _shrink), lt(_pk, "%d" % (14 * _E9)))
-    _b += _grid(_P, False) + _apply
+    _b += _grid(_P, False) + _lo_lines(_P) + _apply
     _tries += card(AND(_vis, _pkin(_pk, "go")), _b, _tip)
     # experiment card: tag by its Treasury number, numbers with "~"
     _b = _row1(_title, [(CWD["tag_saves"], ge(_St, "0")), (CWD["tag_ind"], lt(_St, "0"))]) + _change
@@ -3251,14 +3266,14 @@ for _g in ALL:
              OR(_r5, OR(AND(_r10, AND(_subt, lt(_vy, "2"))), AND(NOT(_r10), lt(_vy, "2")))))
     _b += tb(CWD["ph_cheap_rng"] % (_nml, "[%s|D]" % _vy), AND(NOT(_r5), AND(NOT(_r10), ge(_vy, "2"))))
     _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
-    _b += _grid(_P, True) + _apply
+    _b += _grid(_P, True) + _lo_lines(_P) + _apply
     _tries += card(AND(_vis, AND(_pkin(_pk, "test"), NOT(_pkin(_pk, "strat")))), _b, _tip)
     # strategic card ("Costs money, strategic"): listed after the others
     _b = _row1(_title, [(CWD["tag_short"], _pkin(_pk, "short")), (CWD["tag_ind"], NOT(_pkin(_pk, "short")))]) + _change
     _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_strat"] % _nml))),
              OR(_r5, OR(NOT(_r10), AND(_subt, lt(_vy, "2")))))
     _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
-    _b += _grid(_P, True) + _apply
+    _b += _grid(_P, True) + _lo_lines(_P) + _apply
     _tries_s += card(AND(_vis, _pkin(_pk, "strat")), _b, _tip)
     # trap card (code 25): flag digit 4 / 5 = trade stops; target level in the shown digit
     _tb = _row1(_title, [(CWD["tag_trap"], None)])
@@ -4575,7 +4590,7 @@ V2_STALE = 101000999977       # hold + stale digit (changed this week, v2 reason
 V2_BLOCK = 101077             # cm 10, cp 10 (posture 1 = blocked: not the market owner), code 0
 V2_PAUSE_E = 999977           # exports: rec 7, shown 7, cm 99, cp 99, code 0 (no advice)
 V2_KEEP = ("tl_v2_ny", "tl_v2_nx", "tl_v2_on")   # persistent: tab counts and the "v2 packs written" marker
-V2_UI_FIELDS = ("l", "row", "Imm", "Tc", "Dn", "Sett", "treasury", "W", "buyers", "yc")
+V2_UI_FIELDS = ("l", "row", "Imm", "Tc", "Dn", "Sett", "treasury", "W", "buyers", "yc", "repl", "Wlo")   # S3 3.14.2: repl, Wlo (display line under the Net row)
 V2_CLAMP = 2000000
 
 
@@ -4790,11 +4805,21 @@ def v2_ui_import(w, g, P):
     w.l(sv("%svti" % P, "var:tl_v2_streasury"))
     for n in ("ani", "axi", "vyi", "vwi", "vbi", "vti"):
         _v2_clamp(w, P + n)
+    # S3 3.14.2: Net at the low end (replacement rule fired on a row 6 card); display only. Set only while that holds, removed otherwise (like vpm / vsr)
+    w.o("if")
+    w.l("limit = { var:tl_v2_srow = 6 var:tl_v2_srepl = 1 }")
+    w.l(sv("%svwl" % P, "var:tl_v2_sWlo"))
+    _v2_clamp(w, P + "vwl")
+    w.c()
+    w.o("else_if")
+    w.l("limit = { has_variable = %svwl }" % P)
+    w.l("remove_variable = %svwl" % P)
+    w.c()
     w.c()
     w.o("else")
     w.l(sv("%sani" % P, 0))
     w.l(sv("%saxi" % P, 0))
-    for n in ("vyi", "vwi", "vbi", "vti"):
+    for n in ("vyi", "vwi", "vbi", "vti", "vwl"):
         w.o("if")
         w.l("limit = { has_variable = %s%s }" % (P, n))
         w.l("remove_variable = %s%s" % (P, n))
@@ -4959,10 +4984,23 @@ def _v2_insert(w, myid, gi):
 def _v2_logs(w, g, d):
     """main build: tl WHY (human line) and tl SELFCHK (everything tools/tl_v2_check.py needs to recompute the result)"""
     f = lambda n, k: V(n, "|%d" % k)
-    w.l('debug_log = "tl WHY %s %s %s R=%s row=%s vr=%s l=%s optA=%s optB=%s imm=%s tc=%s tmin=%s dn=%s sett=%s w=%s e0=%s p=%s reason_up=%s reason_dn=%s"' % (
-        D, g, d, f("tl_ae_v2_R", 0), f("tl_ae_v2_b_row", 0), f("tl_ae_v2_bvr", 0), f("tl_ae_v2_b_l", 0), f("tl_ae_v2_optA", 0), f("tl_ae_v2_optB", 0),
-        f("tl_ae_v2_b_Imm", 0), f("tl_ae_v2_b_Tc", 0), f("tl_ae_v2_b_Tmin", 0), f("tl_ae_v2_b_Dn", 0), f("tl_ae_v2_b_Sett", 0), f("tl_ae_v2_b_W", 0),
-        f("tl_ae_v2_e0", 3), f("tl_ae_v2_pm", 3), f("tl_ae_v2_rzr", 0), f("tl_ae_v2_rzd", 0)))
+    # S3 3.14.2: Wlo of the best card (present only on a row 6 card with the replacement rule); lgw = value or -999, lgk = 1 when present (display / log only)
+    w.l(sv("tl_ae_v2_lgw", -999))
+    w.l(sv("tl_ae_v2_lgk", 0))
+    w.o("if")
+    w.l("limit = { var:tl_ae_v2_R >= 51 var:tl_ae_v2_b_repl = 1 var:tl_ae_v2_b_row = 6 }")
+    w.l(sv("tl_ae_v2_lgw", "var:tl_ae_v2_b_Wlo"))
+    w.l(sv("tl_ae_v2_lgk", 1))
+    w.c()
+    for _have in (1, 0):
+        w.o("if" if _have else "else")
+        if _have:
+            w.l("limit = { var:tl_ae_v2_lgk = 1 }")
+        w.l('debug_log = "tl WHY %s %s %s R=%s row=%s vr=%s l=%s optA=%s optB=%s imm=%s tc=%s tmin=%s dn=%s sett=%s w=%s e0=%s p=%s reason_up=%s reason_dn=%s wlo=%s"' % (
+            D, g, d, f("tl_ae_v2_R", 0), f("tl_ae_v2_b_row", 0), f("tl_ae_v2_bvr", 0), f("tl_ae_v2_b_l", 0), f("tl_ae_v2_optA", 0), f("tl_ae_v2_optB", 0),
+            f("tl_ae_v2_b_Imm", 0), f("tl_ae_v2_b_Tc", 0), f("tl_ae_v2_b_Tmin", 0), f("tl_ae_v2_b_Dn", 0), f("tl_ae_v2_b_Sett", 0), f("tl_ae_v2_b_W", 0),
+            f("tl_ae_v2_e0", 3), f("tl_ae_v2_pm", 3), f("tl_ae_v2_rzr", 0), f("tl_ae_v2_rzd", 0), f("tl_ae_v2_lgw", 0) if _have else "na"))
+        w.c()
     rts = " ".join("rt%d=%s" % (l, f("tl_ae_v2_rt%d" % l, 5)) for l in range(7))
     vls = "".join(f("tl_ae_v2_vl%d" % l, 0) for l in range(7))
     ins = ("L=%s P0=%s mp=%s B=%s S=%s V0=%s tq=%s e0ok=%s e0=%s sh=%s G=%s Gc=%s Q=%s k=%s pm=%s tr=%s mat=%s xoff=%s muted=%s chg=%s vl=%s %s" % (
@@ -4984,6 +5022,7 @@ def _v2_logs(w, g, d):
         f("tl_ae_v2_skey", 0)))
     res += " bsh=%s sun=%s snone=%s" % (f("tl_ae_v2_bsh", 0), f("tl_ae_v2_b_sun", 0), f("tl_ae_v2_snone", 0))   # S3 3.12.0 shortage hint
     res += " brepl=%s" % f("tl_ae_v2_b_repl", 0)   # S3 3.14.1: the shown card's low end was lowered by the replacement risk (full hub, strong rival)
+    res += " bwlo=%s" % f("tl_ae_v2_lgw", 3)   # S3 3.14.2: Net at the low end of the best card (row 6 with the replacement rule), -999 = absent
     w.l('debug_log = "tl SELFCHK %s %s %s %s | %s"' % (D, g, d, ins, res))
 
 
@@ -5670,9 +5709,9 @@ if True:   # S3 3.3.2: the engine's scratch is removed again at the end of every
     _names -= _scr
     print("S3 3.3.2 v2 engine: persistent %d forecast table + %d pass-through rings (one per watched good) = %d at %s watched goods; scratch removed again: %d names" % (
         0 if PROD else len(FT_PERSIST), int(os.environ.get("TL_WATCHED", "32")), (0 if PROD else len(FT_PERSIST)) + int(os.environ.get("TL_WATCHED", "32")), os.environ.get("TL_WATCHED", "32"), _nscr))
-    _v2new = sorted(n for n in _names if re.search(r"_(vwi|vbi|vyi|vti|vpm)$", n)) + [n for n in V2_KEEP if n in _names]
-    print("S3 3.4.0 v2 import cards: new persistent names %d (per good vwi/vbi/vyi/vti/vpm: %d at %s watched, only while the good has a card / a measured pass-through) + globals %s" % (
-        len(_v2new), 5 * int(os.environ.get("TL_WATCHED", "32")), os.environ.get("TL_WATCHED", "32"), ", ".join(V2_KEEP)))
+    _v2new = sorted(n for n in _names if re.search(r"_(vwi|vbi|vyi|vti|vpm|vwl)$", n)) + [n for n in V2_KEEP if n in _names]
+    print("S3 3.4.0 v2 import cards: new persistent names %d (per good vwi/vbi/vyi/vti/vpm/vwl: %d at %s watched, only while the good has a card / a measured pass-through / a low-end Net, S3 3.14.2 added vwl) + globals %s" % (
+        len(_v2new), 6 * int(os.environ.get("TL_WATCHED", "32")), os.environ.get("TL_WATCHED", "32"), ", ".join(V2_KEEP)))
 _other = len(_names) - sum(len(v) for v in _per_good.values())
 _wmax = max(len(v) for v in _per_good.values())
 _always = set()

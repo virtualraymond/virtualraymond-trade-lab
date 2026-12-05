@@ -725,6 +725,17 @@ def money_candidate(c, r1, cl):
     out.update(yl=yl, yc=yc, yh=yh, kind=kind, Imm=Imm, Tc=Tc['c'], Tc_lo=Tc['lo'], Tc_hi=Tc['hi'], Tmin=Tmin,
                inside=inside, Dn=Dn, cost=max(-Dn, 0.0), Sett=Sett, buyers=buyers, producers=producers, treasury=treasury,
                W=buyers + producers + treasury, dps=dps_c, sh=sh, p_assumed=True)
+    # S3 3.14.2 Wlo (display / log / tracking only, never a decision): the card's Net (the same W = buyers + producers + treasury) at the LOW end of the
+    # range, for a row 6 (volume holds) card whose low end the replacement rule lowered (repl = 1): what the week looks like if the lots do get pushed out.
+    # Same pieces as W, evaluated at the low-end volume change yl: its steady price change scen(yl) dps, treasury = its steady weekly money.
+    out['Wlo'] = None
+    if row == 6 and repl == 1:
+        st_l, dps_l = sc['lo'][2], sc['lo'][3]
+        B1l = B + yl if d == 'e' else B
+        out['Wlo_buyers'] = -dps_l * B1l
+        out['Wlo_producers'] = dps_l * c.get('Q', 0.0)
+        out['Wlo_treasury'] = st_l
+        out['Wlo'] = out['Wlo_buyers'] + out['Wlo_producers'] + out['Wlo_treasury']
     # ---- verdict ----
     mat = c['mat']
     vr, reason = 0, 0
@@ -1158,6 +1169,16 @@ def _selftest():
     ck("repl: without a rival the cut saves", e_no['best'] is not None and e_no['best']['vr'] == V_SAVES and e_no['best']['repl'] == 0, str(e_no['R']))
     ck("repl: with a rival the cut is not Saves and Dn < 0", e_rv['cands'][3]['vr'] != V_SAVES and e_rv['cands'][3]['Dn'] < 0 and e_rv['cands'][3]['repl'] == 1, str(e_rv['cands'][3]['Dn']))
     ck("repl: the central forecast is the same", e_rv['cands'][3]['yc'] == e_no['cands'][3]['yc'] == 0 and e_rv['cands'][3]['Tc'] == e_no['cands'][3]['Tc'])
+    # S3 3.14.2 Wlo: the card's Net at the low end (display only): present only with repl = 1 on row 6, never changes W / the verdict / the key
+    c3r, c3n = e_rv['cands'][3], e_no['cands'][3]
+    ck("Wlo: absent without the rule (repl 0)", c3n['Wlo'] is None and all(m.get('Wlo') is None for m in e_no['cands'].values()))
+    ck("Wlo: present with repl 1 on row 6, parts add up, below W (the lots lost cost money)",
+       c3r['Wlo'] is not None and c3r['row'] == 6 and abs(c3r['Wlo'] - (c3r['Wlo_buyers'] + c3r['Wlo_producers'] + c3r['Wlo_treasury'])) < 1e-9 and c3r['Wlo'] < c3r['W'], str(c3r.get('Wlo')))
+    ck("Wlo: W, Tc, key and Dn are what they were without it", c3r['W'] == c3n['W'] and c3r['Tc'] == c3n['Tc'] and c3r['yc'] == 0)
+    _ym = dict(base_i, fc=dict(rf, strong=400.0), r1=0.0, mat=30.0, sh=0.0, G=113.0, Gc=0.0, Q=30.0, k=1.0, pm=None, tr=0.0)
+    _cl = classify(_ym)
+    _m = money_candidate(_ym, 0.0, _cl)
+    ck("Wlo: treasury part = steady week at yl (u1 x (V0 + yl) - u0 x V0)", abs(_m['Wlo_treasury'] - (_m['u1'] * (44.0 + _m['yl']) - _m['u0'] * 44.0)) < 1e-9 and _m['yl'] == -44.0)
     # classify with fc: imports toward subvention use v3 (whole lots), y = 0 -> row 6 (traded) / reason 13 (not traded)
     r = classify(dict(base, V0=1600.0, e0=9.0, r1=-0.25, fc=dict(FC)))
     ck("v3 classify row 8 whole lots", r['row'] == 8 and r['y_est'] == r['fc_lots'] * 5 and r['y_est'] > 0, str(r))

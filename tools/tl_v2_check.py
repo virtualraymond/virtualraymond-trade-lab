@@ -5,6 +5,7 @@ The main build logs, for every watched good x direction and every scan, the inpu
   tl SELFCHK <date> <good> <i|e> L=.. P0=.. mp=.. B=.. S=.. V0=.. tq=.. e0ok=.. e0=.. sh=.. G=.. Gc=.. Q=.. k=.. pm=.. tr=.. mat=.. xoff=.. muted=.. chg=..
              vl=<7 bits> rt0=.. .. rt6=.. | R=.. optA=.. optB=.. bl=.. brow=.. bvr=.. bImm=.. bTc=.. bTmin=.. bDn=.. bSett=.. bW=.. bbuy=.. bprod=.. btre=.. byc=.. al=.. ol=.. skey=..
 S3 3.14.1: the inputs add fsok=.. fstr=.. (strongest other watched trade at the hub, replacement risk; none = rule off), the results brepl=..
+S3 3.14.2: the results add bwlo=.. (the card's Net at the low end of the range, only on a row 6 card with the replacement rule; -999 = absent).
 This tool rebuilds the inputs, runs the oracle tl_v2.evaluate_good and compares the card code R, the level and the money numbers
 (tolerance: the game's fixed-point arithmetic keeps 5 decimals; numbers must agree within 1 % + 0.5 or a few thousandths of B x P0).
 Usage: python tl_v2_check.py <debug.log or a file of SELFCHK lines> [more files]      (exit 1 when a line disagrees)
@@ -95,6 +96,15 @@ def _check_once(parsed):
                          ("bprod", "producers"), ("btre", "treasury")):
             if key in res and not close(float(res[key]), b[fld], scale):
                 bad.append("%s game=%s oracle=%.3f" % (key, res[key], b[fld]))
+        if "bwlo" in res:     # S3 3.14.2: Net at the low end of the card (row 6 with the replacement rule); -999 = absent and must match an oracle None
+            gw, ow = float(res["bwlo"]), b.get("Wlo")
+            if abs(gw + 999.0) < 1e-6:
+                if ow is not None:
+                    bad.append("bwlo game=absent oracle=%.3f" % ow)
+            elif ow is None:
+                bad.append("bwlo game=%s oracle=absent" % res["bwlo"])
+            elif not close(gw, ow, scale):
+                bad.append("bwlo game=%s oracle=%.3f" % (res["bwlo"], ow))
         if int(float(res.get("optA", 0))) != (1 if r["opt_a"] is not None else 0) or int(float(res.get("optB", 0))) != (1 if r["opt_b"] is not None else 0):
             bad.append("options game=%s/%s oracle=%d/%d" % (res.get("optA"), res.get("optB"), r["opt_a"] is not None, r["opt_b"] is not None))
     return bad
@@ -138,6 +148,10 @@ def selftest():
     line = "tl SELFCHK 1836.1.1 opium i %s | %s" % (ins, res)
     parsed = parse(line)
     assert parsed and not check_line(parsed), check_line(parsed)
+    if b:   # S3 3.14.2: bwlo -999 = absent matches the oracle's None; a number where the oracle has none (and the reverse) is a mismatch
+        assert b.get("Wlo") is None
+        assert not check_line(parse(line + " bwlo=-999.000")), "absent Wlo must match"
+        assert check_line(parse(line + " bwlo=-3752.116")), "a Wlo the oracle does not have must be reported"
     bad = line.replace("R=%d" % r["R"], "R=11")
     assert check_line(parse(bad)), "a wrong R must be reported"
     print("TL_V2_CHECK selftest OK (card code %d)" % r["R"])

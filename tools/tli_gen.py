@@ -161,13 +161,15 @@ SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr
          "at", "an"] + CKF + [      # S3 3.6.0 treasury / net per week since the change (st / wk, sn / wk) for the comparison
          "sw", "oc", "cf",         # S3 3.7.0 settled weeks, other changes while open, pre-3.7 marker (weeks tracked before 3.7.0, 0 = new)
          "au",                     # S3 3.9.0 1 = the change was made by Trade Lab's automatic changes (card shows "Auto")
-         "og", "cl", "cn"]         # S3 3.10.0 origin (ORIGINS), the card's level (-1 none) and its predicted Net per week at the change
+         "og", "cl", "cn",         # S3 3.10.0 origin (ORIGINS), the card's level (-1 none) and its predicted Net per week at the change
+         "wl"]                     # S3 3.14.2 (Trade Lab I 0.8.0) the card's Net per week at the LOW end (tl_<g>_vwl, replacement rule), WL_NA = none; slot only (history unchanged)
 HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
          "at"] + CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0; au S3 3.9.0; history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
 EXTF = CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0)
 MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
 MIG_H = ("pk", "pt", "pw", "py", "an")
 PREDF = ("pk", "pt", "pw", "py")
+WL_NA = 9999999   # S3 3.14.2: "no low-end Net on the card" (money values are clamped to +-2,000,000 by Trade Lab)
 # S3 3.10.0 origin of a change (og): who made it. 0 unknown, 1 Auto (Trade Lab on its own), 2 Apply (you pressed Apply on Trade Lab's card),
 #   3 you set by hand exactly the level the card advised (pk 1 / 2), 4 you chose another level than the card (pk 3), 5 no card for it (pk 0; all exports).
 #   Trade Lab's calls = 1..3, your own calls = 4..5. cl / cn = the card's level and predicted Net per week (tl_<g>_vwi) at the change (-1 / 0 without a card).
@@ -594,7 +596,7 @@ def eff_open():
     w.l(sv("tli_x_nb", "var:tli_b_nb"))
     w.l(sv("tli_x_d", "var:tli_dd"))
     w.l(sv("tli_x_au", "var:tli_b_au"))
-    for f in ("og", "cl", "cn"):   # S3 3.10.0
+    for f in ("og", "cl", "cn", "wl"):   # S3 3.10.0; wl S3 3.14.2
         w.l(sv("tli_x_" + f, "var:tli_b_" + f))   # S3 3.9.0 automatic change marker (Trade Lab tl_<g>_aud, set by its level check this week)
     w.l(sv("tli_x_oc", "var:tli_decn"))   # S3 3.7.0 (cf stays 0: a new slot has every checkpoint)
     for f in ("i0", "l0", "p0") + PREDF:
@@ -623,6 +625,7 @@ def pred_copy(w, g, X):
     w.l(sv("tli_pa", -1))
     for f in ("pT", "pW", "pY"):
         w.l(sv("tli_" + f, 0))
+    w.l(sv("tli_pL", WL_NA))   # S3 3.14.2
     if X["d"] == 0:
         P = "tl_%s_" % g
         w.iff("has_variable = tl_v2_on has_variable = %sapi" % P)
@@ -632,6 +635,9 @@ def pred_copy(w, g, X):
             w.iff("has_variable = %s%s" % (P, n))
             w.l(sv("tli_" + f, "var:%s%s" % (P, n)))
             w.c()
+        w.iff("has_variable = %svwl" % P)   # S3 3.14.2: Net at the low end, only while the card has it
+        w.l(sv("tli_pL", "var:%svwl" % P))
+        w.c()
     w.l("tli_pred = yes")
 
 # Trade Lab card code (digits 1e9.. of tl_<g>_api, generate.py V2_CODE_LVL) -> target level; even = Go, odd = Test
@@ -644,6 +650,7 @@ def eff_pred():
     for f in PREDF:
         w.l(sv("tli_b_" + f, 0))
     w.l(sv("tli_pc", 0))
+    w.l(sv("tli_b_wl", WL_NA))   # S3 3.14.2
     w.l(sv("tli_pl", -1))
     w.o("if")
     w.l("limit = { var:tli_pa > 0 }")
@@ -663,6 +670,7 @@ def eff_pred():
     w.l(sv("tli_b_pt", "var:tli_pT"))
     w.l(sv("tli_b_pw", "var:tli_pW"))
     w.l(sv("tli_b_py", "var:tli_pY"))
+    w.l(sv("tli_b_wl", "var:tli_pL"))   # S3 3.14.2: frozen with the card, like pw
     w.c()
     w.o("else")
     w.l(sv("tli_b_pk", 3))
@@ -791,10 +799,16 @@ def dir_block(w, g, X):
     w.c()
     w.l("tli_fx01 = yes")   # S3 3.7.0: every other open slot counts this change (reserved name, hot-reloads)
     w.l(cv("tli_decn", 1))
-    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s au=%s og=%s cl=%s cn=%s"' % (
-        D, g, X["tok"], V("tli_o", "|0"), V("tli_n", "|0"), V("tli_k", "|0"), V(RN, "|0"),
-        V("tli_b_i0", "|3"), V("tli_b_l0", "|3"), V("tli_b_p0", "|5"), V("tli_lawchg", "|0"),
-        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0"), V("tli_b_au", "|0"), V("tli_b_og", "|0"), V("tli_b_cl", "|0"), V("tli_b_cn", "|2")))   # x_oc = the new slot's starting count (tli_decn was already advanced)
+    for _have in (1, 0):   # S3 3.14.2: wl = the slot's frozen low-end Net, or na (WL_NA)
+        w.o("if" if _have else "else")
+        if _have:
+            w.l("limit = { var:tli_x_wl < %d }" % WL_NA)
+        w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s au=%s og=%s cl=%s cn=%s wl=%s"' % (
+            D, g, X["tok"], V("tli_o", "|0"), V("tli_n", "|0"), V("tli_k", "|0"), V(RN, "|0"),
+            V("tli_b_i0", "|3"), V("tli_b_l0", "|3"), V("tli_b_p0", "|5"), V("tli_lawchg", "|0"),
+            V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0"), V("tli_b_au", "|0"), V("tli_b_og", "|0"), V("tli_b_cl", "|0"), V("tli_b_cn", "|2"),
+            V("tli_x_wl", "|2") if _have else "na"))   # x_oc = the new slot's starting count (tli_decn was already advanced)
+        w.c()
     w.c()
     # ---- weekly update of this good's open slot in this direction (I 0.6.2: only with a readable level; line 0 would read as a lost tariff)
     w.o("if")
@@ -1054,6 +1068,10 @@ def eff_week():
         w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_pk }" % (k, k))
         for f in MIG_S:
             w.l(sv("tli_s%d_%s" % (k, f), 0))
+        w.c()
+    for k in range(1, NS + 1):   # S3 3.14.2: slots open before the upgrade have no frozen low-end Net
+        w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_wl }" % (k, k))
+        w.l(sv("tli_s%d_wl" % k, WL_NA))
         w.c()
     for h in range(NH):
         w.iff("has_variable = tli_h%d_g NOT = { has_variable = tli_h%d_pk }" % (h, h))

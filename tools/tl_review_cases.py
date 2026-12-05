@@ -281,5 +281,52 @@ check("repl fixture: a free hub (55 / 40) with the same rival is unchanged: Save
 i4, o4, rs4, s4 = repl_case(" fsok=0 fstr=0.0000")
 check("repl fixture: fsok=0 (no other trade known) = rule off", i4["fc"]["strong"] is None and o4["R"] == 51)
 
+# ---- S3 3.14.2: Wlo, the card's Net at the low end (display only), the live glass case of 1 December 1872 (R 51, row 6, repl 1, yl -397.5, W +1987.5) ----
+# Measured afterwards in game: treasury +1997, buyers -10059, producers +3285 a week (net -4777; imports fell to 195 of 397.5).
+GL_LINE = ("tl SELFCHK December 1, 1872 glass i L=4 P0=40.00000 mp=64.69810 B=1517.18742 S=832.12400 V0=397.50000 tq=5.00000 e0ok=1 e0=11.78439 sh=0.00000 G=0.00000 "
+           "Gc=1467.00000 Q=434.62400 k=1.00000 pm=-1.00000 tr=0.00000 mat=82.21972 xoff=0 muted=0 chg=0 vl=0001011 rt0=0.50000 rt1=0.25000 rt2=0.12500 rt3=0.00000 "
+           "rt4=-0.12500 rt5=-0.25000 rt6=-0.50000 bud=4110.98635 nohub=0 fosh=0.00000 fI=517.50 fE=355.00 fpin=57.91371 fhok=1 fcap=83.00 fcapu=83.00 fwok=1 "
+           "fwk=25.2288 fsok=1 fstr=%s | R=51 optA=0 optB=0 bl=3 brow=6 bvr=5 bImm=1987.500 bTc=25837.500 bTmin=25837.500 bDn=1987.500 bSett=1987.500 "
+           "bW=1987.500 bbuy=0.000 bprod=0.000 btre=1987.500 byc=0.000 al=0 ol=0 skey=5400025837 bsh=0 sun=0 snone=0 brepl=1")
+
+
+def glass_case(fstr, capu=None):
+    line = GL_LINE % fstr
+    if capu is not None:
+        line = line.replace("fcapu=83.00", "fcapu=%.2f" % capu)
+    _, _, _, ins, _ = chk.parse(line)
+    inp = chk.to_input("i", ins)
+    o = v.evaluate_good(inp)
+    fc = dict(inp["fc"])
+    st, wk = fc.pop("strong"), fc.pop("weak")
+    tr = [(1, 1, 90.0), (3, 1, wk)] + ([(2, 1, st)] if st is not None else [])
+    rs = ir.sim_result(ir.run_sim(dict(inp, fc=dict(fc, trades=tr, hx=1, myid=1))))
+    return inp, o, rs
+
+
+gi, go, grs = glass_case("143.6017")
+gb = go["best"]
+check("Wlo glass: R 51, level 3, row 6, repl 1, yl -397.5, W +1987.5 (the live line)", go["R"] == 51 and gb["level"] == 3 and gb["row"] == 6 and gb["repl"] == 1 and gb["yl"] == -397.5 and abs(gb["W"] - 1987.5) < 1e-6,
+      (go["R"], gb["row"], gb["repl"], gb["yl"], gb["W"]))
+check("Wlo glass: Wlo is present and strongly negative (several thousand a week), treasury part +1987.5, buyers lose more than producers gain",
+      gb["Wlo"] is not None and gb["Wlo"] < -2000 and abs(gb["Wlo_treasury"] - 1987.5) < 1e-6 and gb["Wlo_buyers"] < -gb["Wlo_producers"] > -1e9 and gb["Wlo_producers"] > 0
+      and abs(gb["Wlo"] - (gb["Wlo_buyers"] + gb["Wlo_producers"] + gb["Wlo_treasury"])) < 1e-9, (gb.get("Wlo"), gb.get("Wlo_buyers"), gb.get("Wlo_producers"), gb.get("Wlo_treasury")))
+print("     glass Wlo %.1f = buyers %.1f + producers %.1f + treasury %.1f   (W %.1f)" % (gb["Wlo"], gb["Wlo_buyers"], gb["Wlo_producers"], gb["Wlo_treasury"], gb["W"]))
+check("Wlo glass: the script agrees (flag, row, Wlo within the usual tolerance)",
+      grs["R"] == 51 and int(grs["b"]["repl"]) == 1 and int(round(grs["b"]["row"])) == 6 and abs(grs["b"]["Wlo"] - gb["Wlo"]) <= 0.5 + 0.01 * abs(gb["Wlo"]) and abs(grs["b"]["W"] - gb["W"]) <= 1.0,
+      (grs["b"].get("Wlo"), gb["Wlo"]))
+check("Wlo glass: the tracker-side checker accepts the live line with the oracle's number and rejects a missing / wrong one",
+      not chk.check_line(chk.parse(GL_LINE % "143.6017" + " bwlo=%.3f" % gb["Wlo"])) and bool(chk.check_line(chk.parse(GL_LINE % "143.6017" + " bwlo=-999.000")))
+      and bool(chk.check_line(chk.parse(GL_LINE % "143.6017" + " bwlo=%.3f" % (gb["Wlo"] / 2)))))
+gi2, go2, grs2 = glass_case("60.0000")      # D after = (e0 - 5) x tq = 33.9: needs 67.8, so the rule is off
+gb2 = go2["best"]
+check("Wlo glass, fstr below 2 x D after (rule off): repl 0, Wlo absent (oracle and script reports 0 flag), card and W unchanged",
+      go2["R"] == 51 and gb2["repl"] == 0 and gb2["Wlo"] is None and gb2["level"] == gb["level"] and gb2["W"] == gb["W"] and gb2["vr"] == gb["vr"] and gb2["Tc"] == gb["Tc"] and gb2["Dn"] == gb["Dn"]
+      and int(grs2["b"]["repl"]) == 0, (go2["R"], gb2["repl"], gb2["Wlo"]))
+check("Wlo glass: card numbers with the rule on are the same as with it off (W, Tc, Dn, Sett, Imm, key, verdict, level)",
+      all(gb[k] == gb2[k] for k in ("W", "Tc", "Dn", "Sett", "Imm", "vr", "level", "key", "yc", "yh")) and gb["yl"] == -397.5 and gb2["yl"] == 0, ([k for k in ("W", "Tc", "Dn", "Sett", "Imm", "vr", "level", "key", "yc", "yh") if gb[k] != gb2[k]]))
+gi3, go3, grs3 = glass_case("400.0000", capu=40.0)     # free hub: the rule is off whatever the rival
+check("Wlo glass, a free hub (83 / 40) with a strong rival: Wlo absent, no replacement", go3["R"] == 51 and go3["best"]["repl"] == 0 and go3["best"]["Wlo"] is None and int(grs3["b"]["repl"]) == 0, (go3["R"], go3["best"]["Wlo"]))
+
 print("TL_REVIEW_CASES %s (%d failed)" % ("PASSED" if not fails else "FAILED", len(fails)))
 sys.exit(1 if fails else 0)
