@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.7 17:43"
+BUILD = "S2 2.7.1 17:48"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2222,10 +2222,15 @@ def acell(w, tip, expr):
 def muted_cond(P):
     p = val(P + "api")
     return AND(isset(P + "api"), AND(gt(p, "98999999999"), lt(p, "100000000000")))
-def chip(w, k, text, tip, hl, h=18, sg="tl_set_chip"):
-    return ["\t\ttl_chipbtn = {",
+def chip(w, k, text, tip, hl, h=18, sg="tl_set_chip", fs=None, click=None):
+    o = ["\t\ttl_chipbtn = {"]
+    if fs:
+        o.append("\t\t\tblockoverride \"chip_font\" { fontsize = %d }" % fs)
+    if click:
+        o.append("\t\t\tblockoverride \"chip_click\" { onclick = \"[%s]\" }" % click)
+    return o + [
             "\t\t\tblockoverride \"chip_size\" { size = { %d %d } }" % (w, h),
-            "\t\t\tblockoverride \"chip_click\" { onclick = \"[GetScriptedGui('%s').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)%d')).End)]\" }" % (sg, k),
+            ("\t\t\tblockoverride \"chip_click\" { onclick = \"[GetScriptedGui('%s').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)%d')).End)]\" }" % (sg, k)) if not click else "",
             "\t\t\tblockoverride \"chip_tip\" { raw_tooltip = \"%s\" }" % tip,
             "\t\t\tblockoverride \"chip_text\" { raw_text = \"%s\" }" % text,
             "\t\t\tblockoverride \"chip_hl\" { visible = \"[%s]\" }" % hl,
@@ -2377,12 +2382,12 @@ def code_in(P, d, lo, hi):
     return AND(NOT(EXP_OFF), e) if d == "e" else e
 def is_stale(P, d): return AND(AND(isset(P + "ap" + d), _SEEN(P)), gt(val(P + "ap" + d), "99999999999"))
 CW = 488   # text width inside a card (504 - 2 x 8 margin)
-def tb(text, cond=None, w=CW, ind="\t\t"):
+def tb(text, cond=None, w=CW, ind="\t\t", fs=17):
     o = [ind + "textbox = {"]
     if cond:
         o.append(ind + "\tvisible = \"[%s]\"" % cond)
     o += [ind + "\tminimumsize = { %d -1 }" % w, ind + "\tmaximumsize = { %d -1 }" % w, ind + "\tmultiline = yes", ind + "\tautoresize = yes",
-          ind + "\talign = left|nobaseline", ind + "\tfontsize = 13", ind + "\traw_text = \"%s\"" % text, ind + "}"]
+          ind + "\talign = left|nobaseline", ind + "\tfontsize = %d" % fs, ind + "\traw_text = \"%s\"" % text, ind + "}"]
     return o
 def card(cond, body):
     return (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % cond, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 2",
@@ -2439,45 +2444,61 @@ _any_chg = _chg_c[0]
 for _c in _chg_c[1:]: _any_chg = OR(_any_chg, _c)
 _any_mut = _mut_c[0]
 for _c in _mut_c[1:]: _any_mut = OR(_any_mut, _c)
+# S2 2.7.1 (Raymond, screenshot Dec 4 2026: "text is way too small ... segment them ... scroll or tabs"): regular text size (17, the
+# journal entry reason text) and four tabs. Tabs use the GUI variable system (GetVariableSystem.Set / HasValue: gui/diplomatic_overview.gui:900-913);
+# unset = first tab. Not saved with the game.
+_TV = "GetVariableSystem.HasValue('tl_tab', '%s')"
+TAB = {"try": OR(NOT("GetVariableSystem.Exists('tl_tab')"), _TV % "try"), "trap": _TV % "trap", "fine": _TV % "fine", "set": _TV % "set"}
+def section(cond, items):
+    return (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % cond, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 4", ""]
+            + ["\t" + l for l in items] + ["\t}"])
 _adv = []
-_adv += tb("I check your market once a week and suggest tariff and subsidy changes that should save or earn you money. Each suggestion is also marked in gold on that good's tariff bar.", ind="\t")
+_adv += tb("Tariff advice, checked once a week. Suggestions are also marked in gold on each tariff bar.", ind="\t")
 _adv += tb("Last checked: this week.", AND(isset("tl_scan_done_wk"), lt(_age, 1)), ind="\t")
 _adv += tb("Last checked: [%s|0] weeks ago." % _age, AND(isset("tl_scan_done_wk"), AND(ge(_age, 1), lt(_age, 3))), ind="\t")
 _adv += tb("Last checked: [%s|0] weeks ago. That is late: the weekly check may have stopped (try saving and loading)." % _age, AND(isset("tl_scan_done_wk"), ge(_age, 3)), ind="\t")
 _adv += tb("No check yet. The first one runs within a week.", NOT(isset("tl_scan_done_wk")), ind="\t")
 _adv += tb("You trade inside another country's market, so its tariffs apply to you. I have no advice while that is so.", isset("tl_not_owner"), ind="\t")
 _LIST = AND(_SCANNED, NOT(isset("tl_not_owner")))
-_adv += tb("#P Worth trying ([%s|0])#!" % _NTRY, AND(_LIST, gt(_NTRY, "0.5")), ind="\t")
-_adv += tb("Nothing worth trying this week.", AND(_LIST, lt(_NTRY, "0.5")), ind="\t")
-_adv += _tries
-_adv += tb("#N Traps: changes that look profitable but cost you ([%s|0])#!" % _NTRAP, AND(_LIST, gt(_NTRAP, "0.5")), ind="\t")
-_adv += _traps
-_adv += tb("#b Fine as they are:#![%s]" % "][".join(_names_fine), _LIST, ind="\t")
-_adv += tb("You changed these since the last check, so I will look again next week:[%s]" % "][".join(_names_chg), AND(_LIST, _any_chg), ind="\t")
-_adv += tb("Muted (no advice):[%s]" % "][".join(_names_mut), AND(_LIST, _any_mut), ind="\t")
-_adv += tb("[%s|0] tariff raises would earn money. Turn on Suggest raising tariffs below to see them." % val("tl_adv_hid"),
-           AND(_LIST, AND(isset("tl_adv_hid"), AND(gt(val("tl_adv_hid"), 0), NOT(RAISE_ON)))), ind="\t")
+_tabs = ["\tflowcontainer = {", "\t\tspacing = 3"]
+for _key, _lab, _tip in (("try", "Worth trying ([%s|0])" % _NTRY, "Changes worth trying this week."),
+                         ("trap", "Traps ([%s|0])" % _NTRAP, "Changes that look profitable in the game but cost you overall."),
+                         ("fine", "Fine", "Goods where no change is worth making."),
+                         ("set", "Settings", "Limits and options, and the detailed numbers.")):
+    _tabs += chip(123, 0, _lab, _tip, TAB[_key], h=30, fs=16, click="GetVariableSystem.Set('tl_tab', '%s')" % _key)
+_tabs += ["\t}"]
+_s_try = []
+_s_try += tb("Nothing worth trying this week.", AND(_LIST, lt(_NTRY, "0.5")), ind="\t")
+_s_try += _tries
+_s_trap = []
+_s_trap += tb("These changes would show more money in the game, but cost you more than they bring in. Leave them as they are.", AND(_LIST, gt(_NTRAP, "0.5")), ind="\t")
+_s_trap += tb("No traps this week.", AND(_LIST, lt(_NTRAP, "0.5")), ind="\t")
+_s_trap += _traps
+_s_fine = []
+_s_fine += tb("No change would earn or save you enough to matter for these goods:", _LIST, ind="\t")
+_s_fine += tb("[%s]" % "][".join(_names_fine), _LIST, ind="\t")
+_s_fine += tb("You changed these since the last check, so I will look again next week:[%s]" % "][".join(_names_chg), AND(_LIST, _any_chg), ind="\t")
+_s_fine += tb("Muted (no advice):[%s]" % "][".join(_names_mut), AND(_LIST, _any_mut), ind="\t")
+_s_fine += tb("[%s|0] tariff raises would earn money. Turn on Suggest raising tariffs in Settings to see them." % val("tl_adv_hid"),
+              AND(_LIST, AND(isset("tl_adv_hid"), AND(gt(val("tl_adv_hid"), 0), NOT(RAISE_ON)))), ind="\t")
 _DET = "GetVariableSystem.Exists('tl_details')"
-_set = ["\tflowcontainer = {", "\t\tspacing = 3"]
-_set += cell(150, "The most a suggested change may cost the treasury each week, as a share of your weekly income. Applies at the next weekly check.", static="raw_text = \"Most a try may cost per week:\"")
+_s_set = []
+_s_set += tb("The most a suggested change may cost the treasury each week, as a share of your weekly income:", ind="\t")
+_s_set += ["\tflowcontainer = {", "\t\tspacing = 3"]
 for _lab, _c, _k in (("0.5%", 1, 1), ("1%", 0, 2), ("2%", 2, 3), ("5%", 3, 4)):
-    _set += chip(34, _k, _lab, "At most %s of weekly income. Applies at the next weekly check." % _lab, cap_is(_c), h=20)
-_set += cell(60, "Share of your weekly income.", static="raw_text = \"of income\"")
-_set += ["\t}", "\tflowcontainer = {", "\t\tspacing = 3"]
-_set += chip(170, 5, "[%s]" % SEL(RAISE_ON, Q("Suggest raising tariffs: on"), Q("Suggest raising tariffs: off")),
-             "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=20)
-_set += chip(150, 6, "[%s]" % SEL(EXP_OFF, Q("Advice on exports: off"), Q("Advice on exports: on")),
-             "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=20)
-_set += ["\t\ttl_chipbtn = {",
-         "\t\t\tblockoverride \"chip_size\" { size = { 110 20 } }",
-         "\t\t\tblockoverride \"chip_click\" { onclick = \"[GetVariableSystem.Toggle('tl_details')]\" }",
-         "\t\t\tblockoverride \"chip_tip\" { raw_tooltip = \"The numbers behind the advice, for checking it. Not needed to use Trade Lab.\" }",
-         "\t\t\tblockoverride \"chip_text\" { raw_text = \"[%s]\" }" % SEL(_DET, Q("Hide details"), Q("Show details")),
-         "\t\t\tblockoverride \"chip_hl\" { visible = \"[%s]\" }" % _DET,
-         "\t\t}", "\t}"]
+    _s_set += chip(70, _k, _lab, "At most %s of weekly income. Applies at the next weekly check." % _lab, cap_is(_c), h=30, fs=16)
+_s_set += ["\t}"]
+_s_set += chip(300, 5, "[%s]" % SEL(RAISE_ON, Q("Suggest raising tariffs: on"), Q("Suggest raising tariffs: off")),
+               "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=30, fs=16)
+_s_set += chip(300, 6, "[%s]" % SEL(EXP_OFF, Q("Advice on exports: off"), Q("Advice on exports: on")),
+               "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=30, fs=16)
+_s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show detailed numbers")),
+               "The numbers behind the advice, for checking it. Not needed to use Trade Lab.", _DET, h=30, fs=16, click="GetVariableSystem.Toggle('tl_details')")
 _details = (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % _DET, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 1", ""]
             + _lines + [""] + _cols.splitlines() + [""] + _rows.splitlines() + _st_tail.splitlines() + ["\t}"])
-_hdr = "\n".join(_adv) + "\n\n\tdivider_clean = {}\n\n" + "\n".join(_set) + "\n\n" + "\n".join(_details)
+_s_set += _details
+_hdr = "\n".join(_adv + _tabs + ["", "\tdivider_clean = {}", ""] + section(AND(_LIST, TAB["try"]), _s_try) + section(AND(_LIST, TAB["trap"]), _s_trap)
+                 + section(AND(_LIST, TAB["fine"]), _s_fine) + section(TAB["set"], _s_set))
 
 files["gui/tl_widgets.gui"] = (
 "# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273; generated)\n"
@@ -2494,7 +2515,7 @@ files["gui/tl_widgets.gui"] = (
 "\ttype tl_chipbtn = button {\n\t\tblock \"chip_size\" { size = { 30 18 } }\n\t\tblock \"chip_click\" {}\n\t\tblock \"chip_tip\" {}\n\t\tusing = default_button_action\n\n"
 "\t\tbackground = {\n\t\t\tusing = paper_bg\n\t\t}\n\n"
 "\t\ticon = {\n\t\t\tsize = { 100% 100% }\n\t\t\talwaystransparent = yes\n\t\t\ttexture = \"gfx/interface/backgrounds/white.dds\"\n\t\t\tcolor = { 1 0.85 0.2 0.5 }\n\t\t\tblock \"chip_hl\" {}\n\t\t}\n\n"
-"\t\ttextbox = {\n\t\t\tparentanchor = center\n\t\t\tautoresize = yes\n\t\t\talign = center|nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"chip_text\" {}\n\t\t}\n\t}\n\n"
+"\t\ttextbox = {\n\t\t\tparentanchor = center\n\t\t\tautoresize = yes\n\t\t\talign = center|nobaseline\n\t\t\tblock \"chip_font\" { fontsize = 10 }\n\t\t\tblock \"chip_text\" {}\n\t\t}\n\t}\n\n"
 "\ttype tl_cell = widget {\n\t\tblock \"cell_size\" { size = { 30 16 } }\n\t\tblock \"cell_tip\" {}\n\n"
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_a\" {}\n\t\t\tblock \"cell_text_a\" {}\n\t\t}\n"
 "\t\ttextbox = {\n\t\t\tsize = { 100% 100% }\n\t\t\talign = nobaseline\n\t\t\tfontsize = 10\n\t\t\tblock \"cell_vis_b\" {}\n\t\t\tblock \"cell_text_b\" {}\n\t\t}\n\t}\n}\n\n"
@@ -2506,7 +2527,7 @@ files["gui/tl_widgets.gui"] = (
 files["localization/english/tl_l_english.yml"] = (
     "l_english:\n"
     " je_tl_lab:0 \"Trade Lab\"\n"
-    " je_tl_lab_reason:0 \"Read-only tariff and subvention observatory. Logs weekly levels and market samples; no gameplay effect. Build %s.\"\n" % BUILD + TT_LOC)
+    " je_tl_lab_reason:0 \"Advice only: Trade Lab never changes your tariffs or subsidies itself. Build %s.\"\n" % BUILD + TT_LOC)
 
 # ---------------- repo docs ----------------
 files["README.md"] = """# Trade Lab
