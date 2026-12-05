@@ -124,18 +124,18 @@ files["common/journal_entries/tli_journal.txt"] = """je_tli_changes = {
 	}
 	weight = 100
 	should_be_pinned_by_default_uninvolved_or_context = yes
-	on_weekly_pulse = {
-		effect = {
-			tli_week = yes
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			always = yes
 		}
-	}
-	widget = {
-		gui = "gui/tli_widgets.gui"
-		name = "tli_panel"
-		container = "custom_widget_container_4"
 	}
 }
 """
+# S3 3.6.0: "Your changes" is a tab of the Trade Lab entry (Raymond 2026-12-05 "okay"). The key je_tli_changes stays defined so saves made with
+# the standalone mod load; its hidden invalid outcome (vanilla pattern: common/journal_entries/00_abolish_monarchy.txt, flags = { hidden invalid_outcome })
+# removes the old entry quietly. tli_week now runs from Trade Lab's weekly pulse (tl_week), so it never runs twice in a week.
 
 # ---------------- script values: market-goods readers over the saved scope scope:tli_mg (Trade Lab tl_v_*, probe-proven) ----------------
 VALS = [("imports", "market_goods_imports"), ("buy_orders", "market_goods_buy_orders"),
@@ -149,8 +149,11 @@ files["common/script_values/tli_values.txt"] = (
 SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr",
          "wT", "wGv", "wB", "wPr", "imp", "pd", "ca", "lim", "dq1", "dq2", "dq3", "tag",
          "st", "si", "sn", "wt", "wi", "wn", "pb", "pn", "d",   # display: since / this week treasury, industry, net; price before / now
-         "pk", "pt", "pw", "py"]   # S3 3.6.0 Trade Lab prediction frozen at the change (see tli_pred)
-HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py"]
+         "pk", "pt", "pw", "py",   # S3 3.6.0 Trade Lab prediction frozen at the change (see tli_pred)
+         "at", "an"]               # S3 3.6.0 treasury / net per week since the change (st / wk, sn / wk) for the comparison
+HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an"]
+MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
+MIG_H = ("pk", "pt", "pw", "py", "an")
 PREDF = ("pk", "pt", "pw", "py")
 # pk: 0 Trade Lab had no card for this good (or exports, or the card is a trap / hold / muted / blocked), 1 Go card for exactly this level,
 #     2 Test card ("~" estimate) for exactly this level, 3 the card pointed to a different level (no prediction for what was done).
@@ -321,6 +324,9 @@ def eff_calc():
     w.l(cv("tli_x_wi", "var:tli_x_wPr"))
     w.l(sv("tli_x_wn", "var:tli_x_wt"))
     w.l(cv("tli_x_wn", "var:tli_x_wi"))
+    for f, src in (("at", "tli_x_st"), ("an", "tli_x_sn")):
+        w.l(sv("tli_x_" + f, "var:" + src))
+        w.l("change_variable = { name = tli_x_%s divide = var:tli_x_wk }" % f)   # wk >= 1 here (incremented at the top)
     for f, src in (("pb", "tli_x_p0"), ("pn", "tli_pd")):
         w.l(sv("tli_x_" + f, "var:" + src))
         w.l(cv("tli_x_" + f, 1))
@@ -405,6 +411,7 @@ def eff_hist_push():
     w.l(cv("tli_h0_ind", "var:tli_x_Pr"))
     w.l(sv("tli_h0_net", "var:tli_h0_tre"))
     w.l(cv("tli_h0_net", "var:tli_h0_ind"))
+    w.l(sv("tli_h0_an", "var:tli_x_an"))
     w.l(sv("tli_h0_end", "var:tli_end"))
     # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
     w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s"' % (
@@ -682,12 +689,12 @@ def eff_week():
     # slots and history rows written before S3 3.6.0 have no prediction: pk 0 (none)
     for k in range(1, NS + 1):
         w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_pk }" % (k, k))
-        for f in PREDF:
+        for f in MIG_S:
             w.l(sv("tli_s%d_%s" % (k, f), 0))
         w.c()
     for h in range(NH):
         w.iff("has_variable = tli_h%d_g NOT = { has_variable = tli_h%d_pk }" % (h, h))
-        for f in PREDF:
+        for f in MIG_H:
             w.l(sv("tli_h%d_%s" % (h, f), 0))
         w.c()
     # slots and history rows written before I 0.2.0 have no direction: they are imports
@@ -755,9 +762,6 @@ def eff_boot():
     w = Out()
     w.o("tli_boot")
     w.l(sv("tli_booted", 1))
-    w.iff("NOT = { has_journal_entry = je_tli_changes }")
-    w.l("add_journal_entry = { type = je_tli_changes }")
-    w.c()
     w.l('debug_log = "tli BOOT %s %s"' % (D, BUILD))
     w.c()
     return w.text()
@@ -1151,8 +1155,48 @@ def slot_block(k):
                 ind(cell(money(P + "wn_k", P + "wn", "#grey this week#!"), 258, P + "tip_wk")) + "\n}") + "\n" +
             ind(tb(P + "facts")) + "\n}")
     body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), grid,
-                      tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5))])
+                      tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), pred_block(P)])
     return card(GT(P + "g", "0.5"), body)
+
+# ---- S3 3.6.0: Trade Lab's prediction next to what really happened (mock-up approved by Raymond before loading) ----
+def HASPRED(P):
+    return OR(EQ(P + "pk", 1), EQ(P + "pk", 2))
+LOC["tli_tilde"] = "~ "
+def tilde(P):
+    return "[SelectLocalization(%s, 'tli_tilde', 'tli_empty')]" % EQ(P + "pk", 2)
+def money_in(key, var):
+    """inline money: '@arrow_up! #P @money![x|D]#!' / arrow_down red / grey 0 (same as money(), no label)"""
+    neg = "Multiply_CFixedPoint(%s, '(CFixedPoint)-1')" % JV(var)
+    LOC[key + "_p"] = "@arrow_up! #P @money![%s|D]#!" % JV(var)
+    LOC[key + "_n"] = "@arrow_down! #N @money![%s|D]#!" % neg
+    LOC[key + "_z"] = "#grey 0#!"
+    return "[SelectLocalization(%s, '%s_p', SelectLocalization(%s, '%s_n', '%s_z'))]" % (GT(var, "0.5"), key, LTq(var, "-0.5"), key, key)
+LOC["tli_said"] = "#grey Trade Lab said#!"
+LOC["tli_said_rough"] = "#grey Trade Lab said (rough)#!"
+LOC["tli_real"] = "#grey Real so far#!"
+LOC["tli_row_tre"] = "Treasury"
+LOC["tli_row_net"] = "#b Net#!"
+LOC["tli_row_imp"] = "Imports"
+LOC["tli_np_exp"] = "#grey Trade Lab gives no advice on exports, so there is no prediction to compare.#!"
+LOC["tli_np_other"] = "#grey Trade Lab suggested a different level, so there is no prediction to compare.#!"
+LOC["tli_np_none"] = "#grey Trade Lab had no advice for this good when you changed it, so there is no prediction to compare.#!"
+PW = (100, 198, 190)   # label, Trade Lab said, real so far (sum 488 = card text width)
+def pred_block(P):
+    LOC[P + "ph"] = "[SelectLocalization(%s, 'tli_said_rough', 'tli_said')]" % EQ(P + "pk", 2)
+    LOC[P + "pt_c"] = "%s%s a week" % (tilde(P), money_in(P + "pt_m", P + "pt"))
+    LOC[P + "at_c"] = "%s a week" % money_in(P + "at_m", P + "at")
+    LOC[P + "pw_c"] = "%s%s a week" % (tilde(P), money_in(P + "pw_m", P + "pw"))
+    LOC[P + "an_c"] = "%s a week" % money_in(P + "an_m", P + "an")
+    LOC[P + "py_c"] = "%s[%s|0+] in 13 weeks" % (tilde(P), JV(P + "py"))
+    LOC[P + "ry_c"] = "[Subtract_CFixedPoint(%s, %s)|0+] in [%s|0] weeks" % (JV(P + "imp"), JV(P + "i0"), JV(P + "wk"))
+    LOC[P + "np"] = "[SelectLocalization(%s, 'tli_np_exp', SelectLocalization(%s, 'tli_np_other', 'tli_np_none'))]" % (
+        EQ(P + "d", 1), EQ(P + "pk", 3))
+    def row(a, b, c):
+        return "flowcontainer = {\n" + "\n".join(ind(cell(x, wd)) for x, wd in zip((a, b, c), PW)) + "\n}"
+    table = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % HASPRED(P) +
+             "\n".join(ind(r) for r in (row("tli_empty", P + "ph", "tli_real"), row("tli_row_tre", P + "pt_c", P + "at_c"),
+                                         row("tli_row_net", P + "pw_c", P + "an_c"), row("tli_row_imp", P + "py_c", P + "ry_c"))) + "\n}")
+    return "\n".join([table, tb(P + "np", vis=NOT(HASPRED(P)))])
 
 def hist_block(h):
     P = "tli_h%d_" % h
@@ -1161,30 +1205,31 @@ def hist_block(h):
     LOC[P + "lvl"] = "%s → #b %s#! #grey · [%s|0] weeks%s#!" % (lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), LOC[P + "end"])
     LOC[P + "tip"] = ("After [%s|0] weeks. Treasury [%s|0+], industry [%s|0+].\\nPrice [%s|1] → [%s|1], %s [%s|0] → [%s|0]." % (
         JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
-    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), cell(money(P + "net_k", P + "net", "#b Net#!"), 488)])
+    LOC[P + "pline"] = "#grey Net a week: Trade Lab said#! %s%s #grey · real#! %s" % (
+        tilde(P), money_in(P + "pw_m", P + "pw"), money_in(P + "an_m", P + "an"))
+    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), cell(money(P + "net_k", P + "net", "#b Net#!"), 488),
+                      tb(P + "pline", vis=HASPRED(P))])
     return card(GT(P + "g", "0.5"), body, P + "tip")
 
 LOC["tli_empty"] = ""
 LOC["tli_law_note"] = "#grey . A law change reset this level.#!"
 LOC["tli_end1"] = ", changed again"
 LOC["tli_end2"] = ", cut short"
-LOC["tli_intro"] = "What really happened after each import or export change. Checked every week for %d weeks. Hover a card for details." % WEEKS
+LOC["tli_intro"] = "What really happened after each import or export change, next to what Trade Lab predicted. Checked every week for %d weeks. Hover a card for details." % WEEKS
 LOC["tli_none"] = "#grey No changes yet. Change an import or export tariff or subsidy and it shows up here the next week.#!"
 LOC["tli_hist_title"] = "#b Finished#!"
 _open_any = GT("tli_open_n", "0.5")
 _hist_any = GT("tli_h0_g", "0.5")
-files["gui/tli_widgets.gui"] = (
-    "# Trade Lab Impact journal panel (generated). Same design language as Trade Lab tl_scorecard (gui/tl_widgets.gui).\n"
-    "@tli_widget_width = 504\n\n"
-    "flowcontainer = {\n\tname = \"tli_panel\"\n\tdirection = vertical\n\tparentanchor = hcenter\n\tignoreinvisible = yes\n"
-    "\tvisible = \"[JournalEntry.GetCountry.IsValid]\"\n\tspacing = 3\n\tmargin = { 0 5 }\n\n\tdivider_clean = {}\n\n" +
+# S3 3.6.0: the panel body is the "Your changes" tab of Trade Lab (generate.py puts TAB_GUI in a tab section of gui/tl_widgets.gui,
+# which also defines @tli_widget_width). Card look unchanged from the standalone I 0.2.1.
+TAB_GUI = (
     ind(tb("tli_intro")) + "\n" +
     ind(tb("tli_none", vis=AND(NOT(_open_any), NOT(_hist_any)))) + "\n" +
     "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n" +
     "\n".join(ind(slot_block(k), 2) for k in range(1, NS + 1)) + "\n\t}\n" +
     "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n\t\tvisible = \"[%s]\"\n\t\tdivider_clean = {}\n" % _hist_any +
     ind(tb("tli_hist_title"), 2) + "\n" +
-    "\n".join(ind(hist_block(h), 2) for h in range(NH)) + "\n\t}\n}\n")
+    "\n".join(ind(hist_block(h), 2) for h in range(NH)) + "\n\t}\n")
 
 files["localization/english/tli_l_english.yml"] = "\n".join([
     "l_english:",
