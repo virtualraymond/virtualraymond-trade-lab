@@ -14509,6 +14509,7 @@ tl_intent = {
 		set_variable = { name = tl_int_lvl value = scope:lvl }
 		set_variable = { name = tl_int_wk value = var:tl_wk }
 		debug_log = "tl INTENT [TimeKeeper.GetCurrentDate.GetString] [SCOPE.sGoods('g').GetName] dir=[THIS.GetCountry.MakeScope.Var('tl_int_dir').GetValue|0] lvl=[THIS.GetCountry.MakeScope.Var('tl_int_lvl').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0]"
+		tl_stale_mark = yes
 	}
 }
 
@@ -14522,7 +14523,7 @@ tl_selftest = {
 		}
 		change_variable = { name = tl_st_run add = 1 }
 		set_variable = { name = tl_st_n value = 0 }
-		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S2 2.3 16:21 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
+		debug_log = "tl SELFBEGIN [TimeKeeper.GetCurrentDate.GetString] S2 2.4 16:33 run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]"
 		# ---- S2-001-anchor
 		set_variable = { name = tl_ae_B value = 45333 }
 		set_variable = { name = tl_ae_G value = 9000 }
@@ -18562,11 +18563,6 @@ tl_selftest = {
 		remove_variable = tl_sn_dv8
 		remove_variable = tl_sn_dv9
 		remove_variable = tl_sn_dv10
-		clear_variable_list = tl_gvt_list
-		g:paper = {
-			set_variable = { name = tl_gvt value = 7 }
-		}
-		add_to_variable_list = { name = tl_gvt_list target = g:paper }
 		debug_log = "tl SELFGV [TimeKeeper.GetCurrentDate.GetString] run=[THIS.GetCountry.MakeScope.Var('tl_st_run').GetValue|0] script=none proof=proven-none"
 		if = {
 			limit = { has_variable = tl_wk }

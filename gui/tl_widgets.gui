@@ -77,7 +77,7 @@ flowcontainer = {
 	divider_clean = {}
 
 	tl_row = {
-		blockoverride "row_text" { raw_text = "Trade Lab S2 2.3 16:21" }
+		blockoverride "row_text" { raw_text = "Trade Lab S2 2.4 16:33" }
 	}
 	tl_row = {
 		blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }
@@ -4963,40 +4963,12 @@ flowcontainer = {
 		blockoverride "row_visible" { visible = "[And(JournalEntry.GetCountry.MakeScope.Var('tl_st_n').IsSet, Not(JournalEntry.GetCountry.MakeScope.Var('tl_st_year').IsSet))]" }
 		blockoverride "row_text" { raw_text = "Self-test ran in week [JournalEntry.GetCountry.MakeScope.Var('tl_st_wk').GetValue|0] (run [JournalEntry.GetCountry.MakeScope.Var('tl_st_run').GetValue|0]): [JournalEntry.GetCountry.MakeScope.Var('tl_st_n').GetValue|0] cases logged. Judge them with tl_selfcheck.py" }
 	}
-	tl_row = {
-		blockoverride "row_visible" { visible = "[Not(JournalEntry.GetCountry.MakeScope.Var('tl_st_run').IsSet)]" }
-		blockoverride "row_text" { raw_text = "Goods-variable test: run the self-test first." }
-	}
-	tl_row = {
-		blockoverride "row_visible" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_gvt_r').IsSet]" }
-		blockoverride "row_tip" { raw_tooltip = "Script wrote tl_gvt = 7 on the paper goods scope and read it back in script." }
-		blockoverride "row_text" { raw_text = "GV test, script read of paper tl_gvt: [JournalEntry.GetCountry.MakeScope.Var('tl_gvt_r').GetValue|0]  (7 = OK, -1 = script could not read it)" }
-	}
-	flowcontainer = {
-		datamodel = "[JournalEntry.GetCountry.MakeScope.GetList('tl_gvt_list')]"
-		item = {
-			flowcontainer = {
-				direction = vertical
-				datacontext = "[Scope.GetGoods.WithMarketContext(GetPlayer.GetMarket.Self)]"
-					tl_row = {
-						blockoverride "row_visible" { visible = "[Goods.MakeScope.Var('tl_gvt').IsSet]" }
-						blockoverride "row_tip" { raw_tooltip = "Read from the paper goods scope by the GUI." }
-						blockoverride "row_text" { raw_text = "GV test, GUI read Goods.MakeScope.Var: paper tl_gvt = [Goods.MakeScope.Var('tl_gvt').GetValue|0]  (7 = OK)" }
-					}
-					tl_row = {
-						blockoverride "row_visible" { visible = "[Not(Goods.MakeScope.Var('tl_gvt').IsSet)]" }
-						blockoverride "row_tip" { raw_tooltip = "The GUI found no variable tl_gvt on the paper goods scope." }
-						blockoverride "row_text" { raw_text = "GV test, GUI read Goods.MakeScope.Var: paper tl_gvt is NOT SET on the goods scope  (FAIL)" }
-					}
-			}
-		}
-	}
 	button = {
 		size = { 260 26 }
 		parentanchor = hcenter
 		onclick = "[GetScriptedGui('tl_selftest').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		using = default_button_action
-		raw_tooltip = "Runs the Trade Lab candidate evaluator on 52 embedded test cases (41 candidate, 5 solver, 6 k) and writes one tl SELF line per case to the game log, plus tl SELFNUM (fixed-point precision and range) and tl SELFGV (goods-scope variable). No gameplay effect. Judge the log with tools tl_selfcheck.py."
+		raw_tooltip = "Runs the Trade Lab candidate evaluator on 52 embedded test cases (41 candidate, 5 solver, 6 k) and writes one tl SELF line per case to the game log, plus tl SELFNUM (fixed-point precision and range). No gameplay effect. Judge the log with tools tl_selfcheck.py."
 
 		background = {
 			using = paper_bg
