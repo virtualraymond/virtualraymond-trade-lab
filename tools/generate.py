@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.5 16:57"
+BUILD = "S2 2.5.1 16:58"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2145,7 +2145,7 @@ def cell(w, tip, cond=None, ta="", tb=DASH, static=None):
 
 # column widths (sum 504 <= 504). Cells use fontsize 10; each column = widest header/value text + >= 6 px gap. Age column dropped (the Last scan header row shows it).
 # S2 2.5: two advice columns (56 px) and a 14 px mute column added; the others narrowed so the table stays within the 504 px widget width.
-W = dict(mute=14, name=48, imp=52, exp=52, iadv=56, eadv=56, imw=36, exw=34, pd=24, tx=32, g=34, gso=20, sh=22, blk=24)
+W = dict(mute=14, name=48, imp=52, exp=52, iadv=56, eadv=56, imw=36, exw=34, pd=24, tx=30, g=40, gso=20, sh=18, blk=24)   # S2 2.5.1: G 34->40 ("1045 q2"), Nat 32->30, Sh 22->18
 assert sum(W.values()) <= 504, sum(W.values())
 
 TIP = {
@@ -2165,7 +2165,7 @@ TIP = {
  "eadv": "Advisor result for exports: verb, target level and Go (G) or Test (T), e.g. Try->S-Low T; Hold = no step recommended; stale = the level changed since the scan; muted = advice off for this good; a dash = no advice, or export advice is off in the settings. Hover the level-bar marker in the tariff panel for the full numbers. Estimated (uncalibrated advisor).",
  "age": "Weeks since the last completed scan (same value for every row, see the header).",
 }
-HDR = dict(mute="M", name="Good", imp="Imp lvl", exp="Exp lvl", iadv="Imp adv", eadv="Exp adv", imw="Imp/wk", exw="Exp/wk", pd="Px", tx="Nat/wk", g="G", gso="Gso", sh="Shrt", blk="Blk", age="Age")
+HDR = dict(mute="M", name="Good", imp="Imp lvl", exp="Exp lvl", iadv="Imp adv", eadv="Exp adv", imw="Imp/wk", exw="Exp/wk", pd="Px", tx="Nat", g="G", gso="Gso", sh="Sh", blk="Blk", age="Age")
 HDRTIP = dict(
     mute="Per-good mute button", iadv="Import advice. " + TIP["iadv"], eadv="Export advice. " + TIP["eadv"],
     name="Goods name", imp="Import level and rate. " + TIP["imp"], exp="Export level and rate. " + TIP["exp"],
@@ -2224,11 +2224,16 @@ def chip(w, k, text, tip, hl, h=18, sg="tl_set_chip"):
             "\t\t\tblockoverride \"chip_hl\" { visible = \"[%s]\" }" % hl,
             "\t\t}"]
 
+# S2 2.5.1: vanilla English names longer than ~9 characters clip in the 48-px Good column (Ammunition seen at 1920x1080)
+SHORTNAME = {"ammunition": "Ammo", "aeroplanes": "Planes", "transportation": "Transport", "electricity": "Electric",
+             "merchant_marine": "Merch.Mar.", "fertilizer": "Fertiliz.", "explosives": "Explosive", "automobiles": "Autos",
+             "telephones": "Phones", "luxury_clothes": "Lux.Cloth", "luxury_furniture": "Lux.Furn."}
+
 def good_row(g):
     P = "tl_%s_" % g
     o = ["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % gt(val(P + "rn"), 0), "\t\tspacing = 0"]
     o += chip(W["mute"], ALL.index(g), "m", TIP["mute"], muted_cond(P), h=16, sg="tl_mute_btn")
-    o += cell(W["name"], TIP["name"], static="text = \"%s\"" % g)
+    o += cell(W["name"], TIP["name"], static=("raw_text = \"%s\"" % SHORTNAME[g]) if g in SHORTNAME else ("text = \"%s\"" % g))
     for k, lv, rt, br in (("imp", "il", "ir", "bir"), ("exp", "el", "er", "ber")):
         o += ["\t\ttl_lvcell = {",
               "\t\t\tblockoverride \"cell_tip\" { raw_tooltip = \"%s\" }" % TIP[k],
