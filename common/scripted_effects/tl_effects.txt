@@ -23343,10 +23343,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.12.2 19:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.12.3 19:30 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.12.2 19:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.12.3 19:30 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0]"
 		}
 		tli_week = yes
 	}
@@ -23421,7 +23421,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.12.2 19:00"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.12.3 19:30"
 	tl_week = yes
 }
 
@@ -91561,7 +91561,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_ammunition_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -91674,7 +91674,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_small_arms_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -91787,7 +91787,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_artillery_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -91900,7 +91900,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tanks_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92013,7 +92013,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_aeroplanes_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92126,7 +92126,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_manowars_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92239,7 +92239,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_ironclads_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92352,7 +92352,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_grain_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92465,7 +92465,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fish_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92578,7 +92578,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fabric_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92691,7 +92691,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_wood_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92804,7 +92804,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_groceries_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -92917,7 +92917,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_clothes_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93030,7 +93030,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_furniture_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93143,7 +93143,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_paper_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93256,7 +93256,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_services_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93369,7 +93369,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_transportation_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93482,7 +93482,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_electricity_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93595,7 +93595,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_merchant_marine_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93708,7 +93708,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_clippers_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93821,7 +93821,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_steamers_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -93934,7 +93934,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_silk_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94047,7 +94047,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_dye_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94160,7 +94160,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_sulfur_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94273,7 +94273,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_coal_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94386,7 +94386,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_iron_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94499,7 +94499,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_lead_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94612,7 +94612,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_copper_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94725,7 +94725,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_hardwood_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94838,7 +94838,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_rubber_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -94951,7 +94951,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_oil_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95064,7 +95064,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_engines_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95177,7 +95177,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_steel_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95290,7 +95290,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_glass_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95403,7 +95403,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fertilizer_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95516,7 +95516,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tools_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95629,7 +95629,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_explosives_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95742,7 +95742,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_porcelain_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95855,7 +95855,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_meat_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -95968,7 +95968,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fruit_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96081,7 +96081,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_liquor_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96194,7 +96194,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_wine_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96307,7 +96307,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tea_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96420,7 +96420,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_coffee_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96533,7 +96533,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_sugar_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96646,7 +96646,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tobacco_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96759,7 +96759,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_opium_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96872,7 +96872,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_automobiles_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -96985,7 +96985,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_telephones_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -97098,7 +97098,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_radios_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -97211,7 +97211,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_luxury_clothes_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -97324,7 +97324,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_luxury_furniture_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -97437,7 +97437,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_gold_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -97550,7 +97550,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fine_art_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -100202,7 +100202,7 @@ tl_fx35 = {
 			limit = { var:tl_au_why > 0 }
 			set_variable = { name = tl_au_pg value = 0 }
 		}
-		debug_log = "tl AUTO [TimeKeeper.GetCurrentDate.GetString] mode=[THIS.GetCountry.MakeScope.Var('tl_au_md').GetValue|0] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] why=[THIS.GetCountry.MakeScope.Var('tl_au_why').GetValue|0] pick=[THIS.GetCountry.MakeScope.Var('tl_au_pg').GetValue|0] from=[THIS.GetCountry.MakeScope.Var('tl_au_pf').GetValue|0] to=[THIS.GetCountry.MakeScope.Var('tl_au_pt').GetValue|0] net=[THIS.GetCountry.MakeScope.Var('tl_au_pn').GetValue|2] tre=[THIS.GetCountry.MakeScope.Var('tl_au_pa').GetValue|2] best=[THIS.GetCountry.MakeScope.Var('tl_au_bg').GetValue|0] n1=[THIS.GetCountry.MakeScope.Var('tl_au_n1').GetValue|0] nlock=[THIS.GetCountry.MakeScope.Var('tl_au_nl').GetValue|0] nhold=[THIS.GetCountry.MakeScope.Var('tl_au_nh').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tl_au_open').GetValue|0] pause=[THIS.GetCountry.MakeScope.Var('tl_au_pause').GetValue|0] mat=[THIS.GetCountry.MakeScope.Var('tl_au_mat').GetValue|2] ks=[THIS.GetCountry.MakeScope.Var('tl_au_ks').GetValue|0] anet=[THIS.GetCountry.MakeScope.Var('tl_au_net').GetValue|2] na=[THIS.GetCountry.MakeScope.Var('tl_au_na').GetValue|0] rv=3"
+		debug_log = "tl AUTO [TimeKeeper.GetCurrentDate.GetString] mode=[THIS.GetCountry.MakeScope.Var('tl_au_md').GetValue|0] gen=[THIS.GetCountry.MakeScope.Var('tl_scan_run').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] why=[THIS.GetCountry.MakeScope.Var('tl_au_why').GetValue|0] pick=[THIS.GetCountry.MakeScope.Var('tl_au_pg').GetValue|0] from=[THIS.GetCountry.MakeScope.Var('tl_au_pf').GetValue|0] to=[THIS.GetCountry.MakeScope.Var('tl_au_pt').GetValue|0] net=[THIS.GetCountry.MakeScope.Var('tl_au_pn').GetValue|2] tre=[THIS.GetCountry.MakeScope.Var('tl_au_pa').GetValue|2] best=[THIS.GetCountry.MakeScope.Var('tl_au_bg').GetValue|0] n1=[THIS.GetCountry.MakeScope.Var('tl_au_n1').GetValue|0] nlock=[THIS.GetCountry.MakeScope.Var('tl_au_nl').GetValue|0] nhold=[THIS.GetCountry.MakeScope.Var('tl_au_nh').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tl_au_open').GetValue|0] pause=[THIS.GetCountry.MakeScope.Var('tl_au_pause').GetValue|0] mat=[THIS.GetCountry.MakeScope.Var('tl_au_mat').GetValue|2] ks=[THIS.GetCountry.MakeScope.Var('tl_au_ks').GetValue|0] anet=[THIS.GetCountry.MakeScope.Var('tl_au_net').GetValue|2] na=[THIS.GetCountry.MakeScope.Var('tl_au_na').GetValue|0] rv=4"
 	}
 }
 

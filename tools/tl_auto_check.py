@@ -122,7 +122,7 @@ def check(paths):
         for g, c in cs:
             st["cand"] += 1
             order.append(g)
-            if rv >= 3 and int(c.get("c", 2)) % 2 == 1:   # S3 3.11.1: Go cards only
+            if rv == 3 and int(c.get("c", 2)) % 2 == 1:   # S3 3.11.1: Go cards only (rules v3; v4 = 3.12.3 takes Test cards again)
                 bad.append("%s is a Test card (c=%d) but auto takes Go cards only" % (g, int(c["c"])))
             if c["w"] < 0 or (rv < 2 and c["a"] < 0) or int(c["to"]) == int(c["L"]):
                 bad.append("%s is not a step-1 candidate (w=%s a=%s L=%s to=%s)" % (g, c["w"], c["a"], int(c["L"]), int(c["to"])))
