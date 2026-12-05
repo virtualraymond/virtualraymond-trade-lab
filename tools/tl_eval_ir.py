@@ -737,13 +737,13 @@ def _eval():
               IF(EQ("mode", 1),
                  IF(EQ("pl", 1), S("posture", 2), IF(EQ("pl", 2), S("posture", 3), S("posture", 4))),
                  IF(AND(EQ("xpok", 1), OR(EQ("pl", 1), EQ("pl", 2))),
-                    IF(AND(EQ("ysok", 1), EQ("xcok", 1), GT("xc", "ys")), S("posture", 4), S("posture", 3)),   # SR15: cannot grow enough
+                    S("posture", 3),   # SR15 rejection removed in S3 3.1.1
                     S("posture", 4))))
     b += IF(EQ("unk", 1), S("posture", 0) + S("pl", 0),
             IF(EQ("blk", 1), S("posture", 1) + S("pl", 0),
                IF(EQ("nofx", 1), S("posture", 4) + S("pl", 0), pos)))
     b += S("code", ("+", ("*", "posture", 10), "pl"))
-    b += S("sc", "n0") + IF(EQ("ysok", 1), S("sc", "nets"))   # SR16 ranking score
+    b += S("sc", "n0")   # S3 3.1.1: ranking score is n0 again (SR16 withdrawn)
     # 'none' bit mask for the log: 1 x_c, 2 x_p, 4 d1, 8 rev_best, 16 dprice
     b += S("nonem", 0)
     b += IF(EQ("xcok", 0), S("nonem", ("+", "nonem", 1))) + IF(EQ("xpok", 0), S("nonem", ("+", "nonem", 2)))
