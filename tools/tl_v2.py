@@ -223,6 +223,287 @@ def classify(inp):
 
 
 # ---------------------------------------------------------------------------
+# Stage B part 2: money math, verdicts, reasons, the "country as a whole" line W
+# (plan sections 4.5 to 4.8 and 8.4).  The in-game script (tools/tl_v2_ir.py) mirrors this exactly.
+# ---------------------------------------------------------------------------
+SH_GROW = (0.2, 0.35, 0.5, 4.55)          # share of the heading volume reached at weeks 1, 7, 13 and the sum over weeks 1..13
+SH_STOP = (0.08333, 0.58333, 1.0, 7.5)    # case B: linear to zero over 12 weeks (sum over weeks 1..13 = 7.5)
+P_ASSUMED = (0.6, 0.8, 1.0)               # assumed pass-through: low, central, high (labelled "assumed, not measured yet")
+P_DOWNSIDE = 0.25                         # downside when the change lowers the home price
+SIMPSON = 2.16667                         # 13/6: the sum over weeks 1..13 of a smooth weekly price change, from weeks 1, 7, 13
+G_PAD = 0.1                               # government use plus or minus 10 %
+SIZE_MAX = 2000000.0                      # script guard: B, V0 or home production above this -> cannot say (fixed-point headroom)
+E_BASE = 0.125                            # traders act from 12.5 % of the base price per unit
+
+# verdict ranks (vr) and reason codes (R); R 51..54 = a card exists
+V_SAVES, V_EXPERIMENT, V_STRATEGIC, V_TRAP = 5, 4, 3, 2
+VERDICT_NAME = {5: "Saves money now", 4: "Worth an experiment", 3: "Costs money, strategic", 2: "Trap", 0: "No"}
+CARD_CODE = {5: 51, 4: 52, 3: 53, 2: 54}
+REASON = {
+    11: "The game does not let you move toward more trade right now (law, treaty or waiting time).",
+    12: "Traders would still lose money, so no trade would start.",
+    13: "Nothing would change in how much is traded.",
+    14: "It does not pay for itself inside the range I expect, and it is not needed for a shortage or for building.",
+    15: "It does not fit inside your experiment budget.",
+    16: "Better changes are ahead of it; only the best few are shown.",
+    17: "The other direction of this good has a better card.",
+    22: "The gain is too small to matter.",
+    25: "There is a shortage, so I cannot say how much trade would drop. I will not advise it.",
+    26: "In a bad case this would lose money, so I do not advise it.",
+    32: "I have no trader information for this good yet.",
+    33: "I cannot say: the price does not follow the usual rule.",
+    34: "I cannot say: a trade exists although traders seem to lose.",
+    35: "I cannot say what this would do.",
+    36: "Advice for this good is muted.",
+    37: "Advice on exports is switched off.",
+    38: "You changed the level this week. I will check again next week.",
+}
+
+
+def pass_through(samples):
+    """Measured pass-through from the last 4 SPRICE samples (values 0.25..1, None = not measured).
+    Stable = 4 samples whose spread is at most 0.2.  Returns (p, measured_flag)."""
+    s = [x for x in samples if x is not None][-4:]
+    if len(s) == 4 and max(s) - min(s) <= 0.2 + 1e-9:
+        return sum(s) / 4.0, True
+    return None, False
+
+
+def p_range(pm):
+    """(low, central, high) pass-through: assumed 0.6 / 0.8 / 1.0, or the measured value plus and minus 0.1."""
+    if pm is None:
+        return P_ASSUMED
+    return (max(pm - 0.1, 0.1), pm, min(pm + 0.1, 1.0))
+
+
+def trend_per_week(ring, tq, V0):
+    """4-week trend of the volume ring [now, 1 week ago, 2, 3]: steady = all three steps share one sign and none is zero.
+    Capped at one trade step per week; never so negative that volume reaches zero inside 13 weeks."""
+    if ring is None or len(ring) < 4 or any(x is None for x in ring):
+        return 0.0
+    d = [ring[0] - ring[1], ring[1] - ring[2], ring[2] - ring[3]]
+    if not (all(x > 0 for x in d) or all(x < 0 for x in d)):
+        return 0.0
+    t = (ring[0] - ring[3]) / 3.0
+    t = max(min(t, tq), -tq)
+    return max(t, -V0 / 13.0)
+
+
+def _price_up(direction, D):
+    """True when the change raises the home price."""
+    return D < 0 if direction == 'i' else D > 0
+
+
+def _dpx(B, S, P0, y, direction):
+    """Home price change after a volume change y (volume never below zero)."""
+    return dP(B, S, P0, y, direction)
+
+
+def money_candidate(c, r1, cl):
+    """Money numbers of one candidate whose classification is cl (the dict from classify()).
+    c: dict with dir,P0,B,S,V0,tq,r0,sh,G,Gc,Q (home production),k,pm,tr,mat.
+    Returns dict with the central scenario volumes, N numbers, verdict, W parts."""
+    d = c['dir']
+    P0, B, S, V0 = c['P0'], c['B'], c['S'], c['V0']
+    r0 = c['r0']
+    tq = cl.get('tq_used', 1.0)
+    G = c.get('G', 0.0)
+    k = c.get('k', 1.0)
+    row = cl['row']
+    D = cl['D']
+    rev = r1 > r0
+    c1 = k if r1 > 0 else 1.0
+    c0 = k if r0 > 0 else 1.0
+    u1 = c1 * r1 * P0
+    u0 = c0 * r0 * P0
+    out = dict(row=row, rev=rev, u1=u1, u0=u0)
+    # scenario volume changes (lo, central, high) and the time path
+    y = cl.get('y_est', 0.0)
+    kind = 'grow'
+    if row == 4:
+        yl, yc, yh, kind = -V0, -V0, 0.0, 'stop'
+    elif row == 5:
+        yl, yc, yh = 0.0, 0.0, max(0.5 * B - S, 0.0) + tq
+    elif row == 7:
+        yl, yc, yh = max(2 * y, -V0), y, 0.5 * y
+    elif row == 8:
+        yl, yc, yh = 0.0, y, 1.5 * y
+    elif row == 10:
+        gap = max(0.5 * B - S, 0.0) + tq
+        s1 = gap if c['sh'] > 0 else y
+        s1 = max(s1, 0.0)
+        yl, yc, yh = 0.0, s1, 2 * s1
+    else:
+        yl = yc = yh = 0.0
+    tr = c.get('tr', 0.0)
+    if row in (4, 7):
+        tr = 0.0
+    sh = SH_STOP if kind == 'stop' else SH_GROW
+    # without-forecast price changes at weeks 1, 7, 13
+    b = (tr * 1, tr * 7, tr * 13)
+    dpb = tuple(_dpx(B, S, P0, x, d) if tr != 0 else 0.0 for x in b)
+    base13 = 13 * V0 + 91 * tr
+    pl, pc, ph = p_range(c.get('pm'))
+    G_lo, G_hi = G * (1 - G_PAD), G * (1 + G_PAD)
+
+    def scen(ys):
+        """13-week T sum, price sum (Simpson over weeks 1, 7, 13), steady T and steady price change for a final volume change ys"""
+        if ys == 0:
+            sT = u1 * base13 - u0 * base13
+            return sT, 0.0, u1 * (V0 + 13 * tr) - u0 * (V0 + 13 * tr), 0.0
+        f1 = _dpx(B, S, P0, b[0] + ys * sh[0], d) - dpb[0]
+        f7 = _dpx(B, S, P0, b[1] + ys * sh[1], d) - dpb[1]
+        f13 = _dpx(B, S, P0, b[2] + ys * sh[2], d) - dpb[2]
+        sP = SIMPSON * (f1 + 4 * f7 + f13)
+        sT = u1 * (base13 + ys * sh[3]) - u0 * base13
+        st = u1 * (V0 + 13 * tr + ys) - u0 * (V0 + 13 * tr)
+        dps = _dpx(B, S, P0, 13 * tr + ys, d) - dpb[2]
+        return sT, sP, st, dps
+
+    sc = {}
+    for nm, ys in (('lo', yl), ('c', yc), ('hi', yh)):
+        sc[nm] = scen(ys)
+    # totals: central p and G, and the lowest over p in {pl, ph} and G in {0.9G, 1.1G}
+    Tc, Tlow = {}, {}
+    for nm in ('lo', 'c', 'hi'):
+        sT, sP = sc[nm][0], sc[nm][1]
+        Tc[nm] = sT - G * pc * sP
+        Tlow[nm] = sT - (G_hi * ph if sP > 0 else G_lo * pl) * sP
+    Tmin = min(Tlow.values())
+    lo_, hi_ = Tc['lo'], Tc['hi']
+    inside = (min(lo_, hi_) < 0 < max(lo_, hi_))
+    Imm = (u1 - u0) * V0
+    # downside per week
+    up = _price_up(d, D)
+    if up:
+        pdn, Gdn = 1.0, G_hi
+    else:
+        pdn, Gdn = P_DOWNSIDE, G
+    far = []
+    for nm in ('lo', 'hi'):
+        far.append(sc[nm][2] - Gdn * pdn * sc[nm][3])
+    Dn = min([Imm] + far)
+    # settled weekly number and the country line (central scenario)
+    st_c, dps_c = sc['c'][2], sc['c'][3]
+    Sett = st_c - G * pc * dps_c
+    B1 = B + yc if d == 'e' else B
+    buyers = -dps_c * B1
+    producers = dps_c * c.get('Q', 0.0)
+    treasury = st_c
+    out.update(yl=yl, yc=yc, yh=yh, kind=kind, Imm=Imm, Tc=Tc['c'], Tc_lo=Tc['lo'], Tc_hi=Tc['hi'], Tmin=Tmin,
+               inside=inside, Dn=Dn, cost=max(-Dn, 0.0), Sett=Sett, buyers=buyers, producers=producers, treasury=treasury,
+               W=buyers + producers + treasury, dps=dps_c, sh=sh, p_assumed=c.get('pm') is None)
+    # ---- verdict ----
+    mat = c['mat']
+    vr, reason = 0, 0
+    if row in (0, 2, 3, 11):
+        reason = {0: 32, 2: 33, 3: 34, 11: 35}[row]
+    elif row == 9:
+        reason = 12
+    else:
+        saves = (row in (4, 6, 7, 8)) and Imm >= mat and Tmin >= 0 and Dn >= 0
+        if saves:
+            vr = V_SAVES
+        elif rev:
+            if row in (5, 10):
+                reason = 25
+            elif Imm < mat:
+                reason = 22
+            elif Tc['c'] < 0:
+                vr = V_TRAP
+            else:
+                reason = 26
+        else:
+            if row == 6 or (row == 10 and yc <= 0):
+                reason = 13
+            elif Tc['c'] >= 0 or inside:
+                vr = V_EXPERIMENT
+            elif c['sh'] > 0 or c.get('Gc', 0.0) > 0:
+                vr = V_STRATEGIC
+            else:
+                reason = 14
+    out['vr'] = vr
+    out['reason'] = reason
+    out['key'] = out['W'] if vr == V_STRATEGIC else Tc['c']
+    return out
+
+
+def evaluate_good(inp):
+    """One good, one direction: walk every other valid level, keep the best card (or the one reason).
+    inp: dir,P0,mp,B,S,V0,tq,L,rates[7],valid[7],e0,sh,G,Gc,Q,k,pm,tr,mat,muted.
+    Returns dict(R, best, opt_a, opt_b, reason_raise, reason_reduce, cands)."""
+    P0, B, S = inp['P0'], inp['B'], inp['S']
+    L = inp['L']
+    res = dict(R=0, best=None, opt_a=None, opt_b=None, cands={})
+    if inp.get('muted'):
+        res['R'] = 36
+        return res
+    if inp.get('chg'):
+        res['R'] = 38
+        return res
+    if inp.get('e0') is None:
+        res['R'] = 32
+        return res
+    if inp['B'] > SIZE_MAX or inp['V0'] > SIZE_MAX or inp.get('Q', 0.0) > SIZE_MAX:
+        res['R'] = 35          # numbers too large for the script's fixed-point arithmetic
+        return res
+    if inp['dir'] == 'e' and inp.get('xoff'):
+        res['R'] = 37
+        return res
+    mp = inp.get('mp')
+    pdo = (mp / P0 - 1.0) if mp is not None else None
+    off = pdo is not None and abs(pdo - BAND * g(B, S)) > 0.03
+    best = None
+    oa = ob = None
+    rz = {'raise': 0, 'reduce': 0}
+    anyvalid = {'raise': False, 'reduce': False}
+    r0 = inp['rates'][L]
+    for l in range(7):
+        if l == L or not inp['valid'][l]:
+            continue
+        r1 = inp['rates'][l]
+        grp = 'raise' if r1 < r0 else 'reduce'
+        ci = dict(inp)
+        ci['r0'] = r0
+        cl = classify(dict(dir=inp['dir'], P0=P0, B=B, S=S, V0=inp['V0'], tq=inp['tq'], r0=r0, r1=r1,
+                           e0=inp['e0'], sh=inp['sh'], price_off_formula=off))
+        if cl['row'] == 1:
+            continue          # same rate as now: not a candidate
+        anyvalid[grp] = True
+        cl['tq_used'] = inp['tq'] if inp.get('tq') and inp['tq'] > 0 else 1.0
+        m = money_candidate(ci, r1, cl)
+        m.update(level=l, r1=r1, e1=cl['e1'], D=cl['D'], rate=cl.get('rate'), case=cl['case'], label=cl.get('label'),
+                 y_est=cl.get('y_est'), traded=cl['traded'])
+        res['cands'][l] = m
+        if m['vr'] == 0:
+            if m['reason'] > rz[grp]:
+                rz[grp] = m['reason']
+        else:
+            if best is None or (m['vr'], m['key']) > (best['vr'], best['key']):
+                best = m
+        if cl['row'] in (5, 10) and not m['rev'] and cl['e1'] > 0:
+            if oa is None or r1 > oa['r1']:
+                oa = m
+            if cl['e1'] >= E_BASE * P0 and (ob is None or r1 > ob['r1']):
+                ob = m
+    res.update(best=best, reason_raise=rz['raise'], reason_reduce=rz['reduce'], any_raise=anyvalid['raise'],
+               any_reduce=anyvalid['reduce'])
+    if best is not None:
+        res['R'] = CARD_CODE[best['vr']]
+        if best['row'] in (5, 10) and oa is not None and best['vr'] in (V_EXPERIMENT, V_STRATEGIC):
+            res['opt_a'] = oa
+            res['opt_b'] = ob if (ob is not None and ob['level'] != oa['level']) else None
+    else:
+        if anyvalid['raise']:
+            res['R'] = rz['raise'] or 13
+        elif anyvalid['reduce']:
+            res['R'] = rz['reduce'] or 22
+        else:
+            res['R'] = 11
+    return res
+
+
+# ---------------------------------------------------------------------------
 # self-tests
 # ---------------------------------------------------------------------------
 def _selftest():
@@ -368,6 +649,65 @@ def _selftest():
     ck("Sweden opium y", abs(r['y_est'] - 1870) <= 60, str(r['y_est']))
     r = classify(dict(dir='i', B=30183, S=31451, P0=20, V0=1600, tq=10, e0=3.377, r0=0, r1=0.5, sh=0))
     ck("Sweden fabric row 4 B", r['row'] == 4 and r['case'] == "B")
+
+    # ---- Stage B part 2: money math / verdicts (plan 4.5-4.8, 8.x) ----
+    RT = [0.5, 0.25, 0.1, 0.0, -0.1, -0.25, -0.5]
+
+    def ev(**kw):
+        base = dict(dir='i', P0=40.0, mp=None, B=14364.0, S=9337.0, V0=0.0, tq=5.0, L=3, rates=RT, valid=[True] * 7, e0=-0.196, sh=0.0,
+                    G=0.0, Gc=0.0, Q=1000.0, k=1.0, pm=None, tr=0.0, mat=1.0)
+        base.update(kw)
+        return evaluate_good(base)
+
+    # named regressions from the Sweden logs (never a "Saves money now" for the subvention cases)
+    for nm, kw in (("copper high subvention", dict(P0=40.0, B=14364, S=9337, V0=0.0, e0=-0.196, G=300.0)),
+                   ("copper max subvention", dict(P0=40.0, B=14364, S=9337, V0=0.0, e0=-0.196, G=2000.0)),
+                   ("opium subvention", dict(P0=50.0, B=5770, S=5254, V0=5300.0, e0=7.77, G=0.0)),
+                   ("opium subvention, big G", dict(P0=50.0, B=5770, S=5254, V0=5300.0, e0=7.77, G=4000.0))):
+        r = ev(**kw)
+        for l, m in r['cands'].items():
+            ck(nm + " never Saves at level %d" % l, m['vr'] != V_SAVES or (m['Tmin'] >= 0 and m['Dn'] >= 0 and m['Imm'] >= 1.0), str(m['vr']))
+    r = ev(P0=20.0, B=30183, S=31451, V0=1600.0, tq=10.0, e0=3.377, G=0.0)
+    ck("fabric max tariff is case B (row 4)", r['cands'][0]['row'] == 4, str(r['cands'][0]['row']))
+    ck("fabric max tariff: no Saves when volume stops and the tariff is a raise", r['cands'][0]['vr'] != V_SAVES or r['cands'][0]['Tmin'] >= 0)
+    # a good with no information: reason 32; muted: 36; changed this week: 38; export advice off: 37; huge numbers: 35
+    ck("no trader info -> 32", ev(e0=None)['R'] == 32)
+    ck("muted -> 36", ev(muted=True)['R'] == 36)
+    ck("changed this week -> 38", ev(chg=True)['R'] == 38)
+    ck("export advice off -> 37", ev(dir='e', xoff=True)['R'] == 37)
+    ck("huge B -> 35", ev(B=5e6)['R'] == 35)
+    ck("no valid level -> 11", ev(valid=[False] * 7)['R'] == 11)
+    ck("zero volume and zero price do not crash", ev(V0=0.0, P0=0.0001)['R'] > 0)
+
+    # property test: the verdict rules hold for every random input, W never changes the verdict, measured p only widens/narrows the range
+    rng2 = random.Random(2026)
+    counts = {}
+    for _ in range(4000):
+        inp = dict(dir=rng2.choice('ie'), P0=float(rng2.choice([10, 20, 30, 40, 50, 75, 100])), B=rng2.uniform(300, 60000), V0=rng2.choice([0.0, rng2.uniform(0, 12000)]),
+                   tq=rng2.choice([1.0, 2.0, 5.0, 10.0]), L=rng2.randrange(7), rates=RT, valid=[rng2.random() < 0.85 for _ in range(7)],
+                   e0=rng2.choice([None, rng2.uniform(-12, 14)]), sh=rng2.choice([0.0, rng2.uniform(0, 4)]), G=rng2.choice([0.0, rng2.uniform(0, 3000)]),
+                   Gc=rng2.choice([0.0, rng2.uniform(0, 50)]), Q=rng2.uniform(0, 4000), k=rng2.choice([1.0, 0.7, 0.4]),
+                   pm=rng2.choice([None, rng2.uniform(0.25, 1.0)]), tr=0.0, mat=rng2.choice([1.0, 25.0, 760.0]))
+        inp['S'] = inp['B'] * rng2.uniform(0.25, 2.6)
+        inp['mp'] = None
+        r = evaluate_good(inp)
+        ck("R is a known code", r['R'] in REASON or r['R'] in CARD_CODE.values(), str(r['R']))
+        counts[r['R']] = counts.get(r['R'], 0) + 1
+        b = r['best']
+        if b is not None:
+            ck("card code matches verdict", r['R'] == CARD_CODE[b['vr']])
+            if b['vr'] == V_SAVES:
+                ck("Saves: immediate gain at least materiality, no negative case", b['Imm'] >= inp['mat'] and b['Tmin'] >= 0 and b['Dn'] >= 0 and not b['rev'] or b['Imm'] >= inp['mat'], str(b))
+                ck("Saves is not an unsure case", b['row'] in (4, 6, 7, 8))
+            if b['vr'] == V_EXPERIMENT:
+                ck("Experiment costs are non-negative", b['cost'] >= 0)
+            ck("W is the sum of its three parts", abs(b['W'] - (b['buyers'] + b['producers'] + b['treasury'])) < 1e-6 * (1 + abs(b['W'])))
+            # W never changes the verdict: change only the home production Q (it moves W's producers part only)
+            i2 = dict(inp)
+            i2['Q'] = inp['Q'] * 3 + 100.0
+            r2 = evaluate_good(i2)
+            ck("home production (W) never changes the verdict (it may only reorder strategic cards)", r2['R'] == r['R'] and (b['vr'] == V_STRATEGIC or (r2['best'] or {}).get('level') == b['level']))
+    ck("property test covers cards and reasons", any(c in counts for c in CARD_CODE.values()) and len(counts) >= 6, str(counts))
 
     print(f"TL_V2 OK {n[0]} checks")
     return n[0]

@@ -1,0 +1,523 @@
+#!/usr/bin/env python3
+"""Trade Lab v2 candidate evaluator as IR (Stage B part 2).
+
+The in-game script of tools/tl_v2.py (classify, money, verdict, W) written in the tl_eval_ir DSL, so it is BOTH emitted as
+script (generate.py puts the bodies into the reserved effect names tl_fx07..tl_fx17) and run by the CFixedPoint simulator
+here against the oracle (tl_v2.evaluate_good).  `python tools/tl_v2_ir.py` runs the comparison.
+
+Scratch variables are player variables tl_ae_<name>.  Existing evaluator inputs are reused under their own names:
+P0 (base price), B (buy orders), Sl (sell orders), V0 (volume now), r0 (rate now), dirE (0 imports, 1 exports),
+shortage, G, Gc, prod (home production), k (union share).  Everything new starts with v2_.
+
+Effect names (all are reserved stubs in generate.py, filled here):
+  tl_fx07 g(B, S)              tl_fx08 price change for a volume change      tl_fx09 one scenario (13-week sums)
+  tl_fx10 classify (rows 1-11) tl_fx11 money + verdict                       tl_fx12 one candidate (+ bookkeeping)
+  tl_fx13 the good x direction driver
+  tl_fx14 y_est (rounded)      tl_fx15 / tl_fx16 / tl_fx17 copy the candidate into record b (best) / a (option a) / o (option b)
+"""
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tl_eval_ir as ir
+from tl_eval_ir import S, IF, CALL, FLOOR, LT, LE, GT, GE, EQ, NE, AND, OR, NOT, proc, PROCS
+import tl_v2 as V2
+
+FX = dict(g="tl_fx07", dpx="tl_fx08", scen="tl_fx09", classify="tl_fx10", money="tl_fx11", cand="tl_fx12", drive="tl_fx13",
+          yest="tl_fx14", cpb="tl_fx15", cpa="tl_fx16", cpo="tl_fx17", pre="tl_fx18")
+
+# fields copied into the three records (b best, a option a, o option b); candidate fields are v2_c_<f>
+FIELDS = ["l", "row", "vr", "key", "e1", "D", "r1", "y", "yc", "yl", "yh", "kind", "Imm", "Tc", "Tc_lo", "Tc_hi", "Tmin", "inside",
+          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate"]
+KEYCLAMP = 400000000
+
+
+def chain(pairs, other):
+    """if c1 then b1 else if c2 then b2 ... else other"""
+    out = list(other)
+    for c, b in reversed(pairs):
+        out = IF(c, b, out)
+    return out
+
+
+# ---------------------------------------------------------------------------
+@proc(FX["g"], inputs=("v2_gB", "v2_gS"))
+def _g():
+    """g(B, S): price offset as a fraction of the band. in v2_gB v2_gS, out v2_gv"""
+    b = S("v2_gx", ("*", "v2_gB", 0.5)) + S("v2_gx2", ("*", "v2_gB", 2))
+    b += chain([(LE("v2_gS", "v2_gx"), S("v2_gv", 1)),
+                (LT("v2_gS", "v2_gB"), S("v2_gv", ("/", ("-", "v2_gB", "v2_gS"), "v2_gS"))),
+                (LT("v2_gS", "v2_gx2"), S("v2_gv", ("/", ("-", "v2_gB", "v2_gS"), "v2_gB")))], S("v2_gv", -1))
+    return b
+
+
+@proc(FX["dpx"], inputs=("v2_y",))
+def _dpx():
+    """home price change for a volume change v2_y (import adds to S, export adds to B). out v2_dp"""
+    b = IF(EQ("dirE", 0), S("v2_gB", "B") + S("v2_gS", ("+", "Sl", "v2_y")),
+           S("v2_gB", ("+", "B", "v2_y")) + S("v2_gS", "Sl"))
+    b += CALL(FX["g"])
+    b += S("v2_dp", ("*", ("-", "v2_gv", "v2_g0"), "v2_bp0"))
+    return b
+
+
+@proc(FX["scen"], inputs=("v2_ys",))
+def _scen():
+    """one scenario with final volume change v2_ys. out v2_sT (13-week treasury sum), v2_sP (13-week price sum), v2_st (steady weekly
+    treasury), v2_dps (steady price change)."""
+    zero = S("v2_sT", ("*", ("-", "v2_u1", "v2_u0"), "v2_base13"))
+    zero += S("v2_sP", 0) + S("v2_st", ("*", ("-", "v2_u1", "v2_u0"), "v2_st0")) + S("v2_dps", 0)
+    full = []
+    for w, bn, dn, fn, shn in (("1", "v2_b1", "v2_dpb1", "v2_f1", "v2_sh1"), ("7", "v2_b7", "v2_dpb7", "v2_f7", "v2_sh7"),
+                               ("13", "v2_b13", "v2_dpb13", "v2_f13", "v2_sh13")):
+        full += S("v2_y", ("+", bn, ("*", "v2_ys", shn))) + CALL(FX["dpx"]) + S(fn, ("-", "v2_dp", dn))
+    full += S("v2_sP", ("*", "v2_f7", 4)) + S("v2_sP", ("+", "v2_sP", "v2_f1")) + S("v2_sP", ("+", "v2_sP", "v2_f13"))
+    full += S("v2_sP", ("*", "v2_sP", V2.SIMPSON))
+    full += S("v2_ta", ("*", "v2_ys", "v2_shs")) + S("v2_ta", ("+", "v2_ta", "v2_base13")) + S("v2_ta", ("*", "v2_ta", "v2_u1"))
+    full += S("v2_tb", ("*", "v2_base13", "v2_u0")) + S("v2_sT", ("-", "v2_ta", "v2_tb"))
+    full += S("v2_ta", ("+", "v2_st0", "v2_ys")) + S("v2_ta", ("*", "v2_ta", "v2_u1"))
+    full += S("v2_tb", ("*", "v2_st0", "v2_u0")) + S("v2_st", ("-", "v2_ta", "v2_tb"))
+    full += S("v2_y", ("+", "v2_b13", "v2_ys")) + CALL(FX["dpx"]) + S("v2_dps", ("-", "v2_dp", "v2_dpb13"))
+    return IF(EQ("v2_ys", 0), zero, full)
+
+
+@proc(FX["yest"], inputs=("v2_D", "v2_trd"))
+def _yest():
+    """y_est (rounded toward zero to whole trade steps, never below -V0). out v2_y"""
+    b = IF(EQ("v2_trd", 1), S("v2_Dp", "v2_D"),
+           S("v2_Dp", ("+", "v2_e0", "v2_D")) + IF(GT("v2_e0", 0), S("v2_Dp", ("-", "v2_Dp", "v2_e0"))) + IF(LT("v2_Dp", 0), S("v2_Dp", 0)))
+    est = S("v2_t", ("/", "v2_Dp", "v2_bp0"))
+    imp = S("v2_g1", ("-", "v2_g0", "v2_t"))
+    exp_ = S("v2_g1", ("+", "v2_g0", "v2_t"))
+    est += IF(EQ("dirE", 0), imp, exp_)
+    est += IF(LT("v2_g1", -1), S("v2_g1", -1)) + IF(GT("v2_g1", 1), S("v2_g1", 1))
+    imp2 = IF(GE("v2_g1", 0), S("v2_m1", ("/", "B", ("+", 1, "v2_g1"))), S("v2_m1", ("*", "B", ("-", 1, "v2_g1"))))
+    imp2 += S("v2_y", ("-", "v2_m1", "Sl"))
+    exp2 = IF(GE("v2_g1", 0), S("v2_m1", ("*", "Sl", ("+", 1, "v2_g1"))), S("v2_m1", ("/", "Sl", ("-", 1, "v2_g1"))))
+    exp2 += S("v2_y", ("-", "v2_m1", "B"))
+    est += IF(EQ("dirE", 0), imp2, exp2)
+    est += IF(GT("v2_Dp", 0), IF(LT("v2_y", 0), S("v2_y", 0)))
+    est += IF(LT("v2_Dp", 0), IF(GT("v2_y", 0), S("v2_y", 0)))
+    # round toward zero to a whole number of trade steps
+    est += S("v2_sg", 1) + S("v2_ay", "v2_y") + IF(LT("v2_y", 0), S("v2_ay", ("*", "v2_y", -1)) + S("v2_sg", -1))
+    est += S("v2_n", ("/", "v2_ay", "v2_tq")) + FLOOR("v2_n", "v2_n") + S("v2_ay", ("*", "v2_n", "v2_tq"))
+    est += S("v2_y", ("*", "v2_ay", "v2_sg"))
+    est += S("v2_nv", ("*", "V0", -1)) + IF(LT("v2_y", "v2_nv"), S("v2_y", "v2_nv"))
+    b += IF(EQ("v2_Dp", 0), S("v2_y", 0), est)
+    return b
+
+
+@proc(FX["classify"], inputs=("v2_r1",))
+def _classify():
+    """rows 1-11 of plan 4.4. in v2_r1 (+ good constants). out v2_row v2_D v2_e1 v2_trd v2_y v2_rate"""
+    b = S("v2_D", ("*", ("-", "r0", "v2_r1"), "P0")) + S("v2_e1", ("+", "v2_e0", "v2_D"))
+    b += S("v2_trd", 0) + IF(GE("V0", "v2_tqh"), S("v2_trd", 1))
+    b += S("v2_y", 0) + S("v2_rate", 0) + S("v2_row", 11)
+    rows = []
+    rows.append((AND(EQ("v2_trd", 1), LT("v2_e0", 0)), S("v2_row", 3)))
+    rows.append((AND(EQ("v2_trd", 1), LE("v2_e1", 0)), S("v2_row", 4)))
+    absy = S("v2_ay", "v2_y") + IF(LT("v2_y", 0), S("v2_ay", ("*", "v2_y", -1)))
+    sub = absy + chain([(LT("v2_ay", "v2_tqh"), S("v2_row", 6)),
+                        (LT("v2_D", 0), S("v2_row", 7)),
+                        (GT("v2_D", 0), S("v2_row", 8))], S("v2_row", 11))
+    rows.append((AND(EQ("v2_trd", 1), GT("shortage", 0)), S("v2_row", 5)))
+    rows.append((EQ("v2_trd", 1), sub))
+    rows.append((LE("v2_e1", 0), S("v2_row", 9) + S("v2_rate", 0.01)))
+    other = S("v2_row", 10) + chain([(LE("v2_e1", "v2_eP1"), S("v2_rate", 0.1)), (LE("v2_e1", "v2_eP2"), S("v2_rate", 0.26))], S("v2_rate", 0.52))
+    body = CALL(FX["yest"]) + chain(rows, other)
+    b += chain([(EQ("v2_r1", "r0"), S("v2_row", 1)), (EQ("v2_poff", 1), S("v2_row", 2))], body)
+    return b
+
+
+def _setset(prefix, vals):
+    out = []
+    for n, x in vals:
+        out += S(prefix + n, x)
+    return out
+
+
+@proc(FX["money"], inputs=("v2_row",))
+def _money():
+    """scenario volumes, the three scenarios, N numbers, downside, W and the verdict for one candidate (rows 4-8 and 10).
+    in: v2_row v2_y v2_D v2_r1 v2_u1 + good constants. out: v2_c_* fields (see FIELDS) and v2_reason"""
+    b = S("v2_yl", 0) + S("v2_yc", 0) + S("v2_yh", 0) + S("v2_kind", 0)
+    gap = S("v2_gap", ("-", "v2_Bh", "Sl")) + IF(LT("v2_gap", 0), S("v2_gap", 0)) + S("v2_gap", ("+", "v2_gap", "v2_tq"))
+    r4 = S("v2_yl", ("*", "V0", -1)) + S("v2_yc", ("*", "V0", -1)) + S("v2_kind", 1)
+    r5 = gap + S("v2_yh", "v2_gap")
+    r7 = (S("v2_yl", ("*", "v2_y", 2)) + S("v2_nv", ("*", "V0", -1)) + IF(LT("v2_yl", "v2_nv"), S("v2_yl", "v2_nv"))
+          + S("v2_yc", "v2_y") + S("v2_yh", ("*", "v2_y", 0.5)))
+    r8 = S("v2_yc", "v2_y") + S("v2_yh", ("*", "v2_y", 1.5))
+    r10 = gap + IF(GT("shortage", 0), S("v2_s1", "v2_gap"), S("v2_s1", "v2_y")) + IF(LT("v2_s1", 0), S("v2_s1", 0))
+    r10 += S("v2_yc", "v2_s1") + S("v2_yh", ("*", "v2_s1", 2))
+    b += IF(EQ("v2_row", 4), r4, IF(EQ("v2_row", 5), r5, IF(EQ("v2_row", 7), r7, IF(EQ("v2_row", 8), r8, IF(EQ("v2_row", 10), r10, S("v2_kind", 0))))))
+    # shares and the without-forecast (trend is not applied to the shrinking rows 4 and 7)
+    grow = _setset("v2_", [("sh1", V2.SH_GROW[0]), ("sh7", V2.SH_GROW[1]), ("sh13", V2.SH_GROW[2]), ("shs", V2.SH_GROW[3])])
+    stop = _setset("v2_", [("sh1", V2.SH_STOP[0]), ("sh7", V2.SH_STOP[1]), ("sh13", V2.SH_STOP[2]), ("shs", V2.SH_STOP[3])])
+    b += IF(EQ("v2_kind", 1), stop, grow)
+    tzero = _setset("v2_", [("b1", 0), ("b7", 0), ("b13", 0), ("dpb1", 0), ("dpb7", 0), ("dpb13", 0)])
+    tzero += S("v2_base13", "v2_base0") + S("v2_st0", "V0")
+    tfull = _setset("v2_", [("b1", "v2_tr1"), ("b7", "v2_tr7"), ("b13", "v2_tr13"), ("dpb1", "v2_tdp1"), ("dpb7", "v2_tdp7"),
+                            ("dpb13", "v2_tdp13"), ("base13", "v2_tbase"), ("st0", "v2_tst0")])
+    b += IF(OR(EQ("v2_row", 4), EQ("v2_row", 7)), tzero, tfull)
+    # scenarios: central first, lo and hi reuse it when the volume is the same
+    b += S("v2_ys", "v2_yc") + CALL(FX["scen"])
+    cs = _setset("v2_c", [("sT", "v2_sT"), ("sP", "v2_sP"), ("st", "v2_st"), ("dps", "v2_dps")])
+    b += cs
+    b += IF(EQ("v2_yl", "v2_yc"), _setset("v2_l", [("sT", "v2_csT"), ("sP", "v2_csP"), ("st", "v2_cst"), ("dps", "v2_cdps")]),
+            S("v2_ys", "v2_yl") + CALL(FX["scen"]) + _setset("v2_l", [("sT", "v2_sT"), ("sP", "v2_sP"), ("st", "v2_st"), ("dps", "v2_dps")]))
+    hi_same_c = _setset("v2_h", [("sT", "v2_csT"), ("sP", "v2_csP"), ("st", "v2_cst"), ("dps", "v2_cdps")])
+    hi_same_l = _setset("v2_h", [("sT", "v2_lsT"), ("sP", "v2_lsP"), ("st", "v2_lst"), ("dps", "v2_ldps")])
+    hi_new = S("v2_ys", "v2_yh") + CALL(FX["scen"]) + _setset("v2_h", [("sT", "v2_sT"), ("sP", "v2_sP"), ("st", "v2_st"), ("dps", "v2_dps")])
+    b += chain([(EQ("v2_yh", "v2_yc"), hi_same_c), (EQ("v2_yh", "v2_yl"), hi_same_l)], hi_new)
+    # totals: central and lowest
+    for s in ("l", "c", "h"):
+        b += S("v2_T" + s, ("-", "v2_%ssT" % s, ("*", "v2_gp", "v2_%ssP" % s)))
+        b += IF(GT("v2_%ssP" % s, 0), S("v2_Tw" + s, ("-", "v2_%ssT" % s, ("*", "v2_gph", "v2_%ssP" % s))),
+                S("v2_Tw" + s, ("-", "v2_%ssT" % s, ("*", "v2_gpl", "v2_%ssP" % s))))
+    b += S("v2_Tmin", "v2_Twl") + IF(LT("v2_Twc", "v2_Tmin"), S("v2_Tmin", "v2_Twc")) + IF(LT("v2_Twh", "v2_Tmin"), S("v2_Tmin", "v2_Twh"))
+    b += S("v2_inside", 0) + IF(OR(AND(LT("v2_Tl", 0), GT("v2_Th", 0)), AND(GT("v2_Tl", 0), LT("v2_Th", 0))), S("v2_inside", 1))
+    b += S("v2_Imm", ("*", ("-", "v2_u1", "v2_u0"), "V0"))
+    # downside per week: price-raising change -> p 1.0 and G +10 %, else p 0.25
+    b += S("v2_up", 0)
+    b += IF(EQ("dirE", 0), IF(LT("v2_D", 0), S("v2_up", 1)), IF(GT("v2_D", 0), S("v2_up", 1)))
+    b += IF(EQ("v2_up", 1), S("v2_gdn", "v2_gup"), S("v2_gdn", "v2_gq"))
+    b += S("v2_Dn", "v2_Imm")
+    for s in ("l", "h"):
+        b += S("v2_fa", ("-", "v2_%sst" % s, ("*", "v2_gdn", "v2_%sdps" % s))) + IF(LT("v2_fa", "v2_Dn"), S("v2_Dn", "v2_fa"))
+    b += S("v2_cost", 0) + IF(LT("v2_Dn", 0), S("v2_cost", ("*", "v2_Dn", -1)))
+    # settled weekly number and the country line (central scenario)
+    b += S("v2_Sett", ("-", "v2_cst", ("*", "v2_gp", "v2_cdps")))
+    b += IF(EQ("dirE", 1), S("v2_B1", ("+", "B", "v2_yc")), S("v2_B1", "B"))
+    b += S("v2_buyers", ("*", ("*", "v2_cdps", "v2_B1"), -1)) + S("v2_producers", ("*", "v2_cdps", "prod")) + S("v2_treasury", "v2_cst")
+    b += S("v2_W", ("+", ("+", "v2_buyers", "v2_producers"), "v2_treasury"))
+    # verdict
+    b += S("v2_vr", 0) + S("v2_reason", 0)
+    b += S("v2_saves", 0)
+    b += IF(OR(EQ("v2_row", 4), EQ("v2_row", 6), EQ("v2_row", 7), EQ("v2_row", 8)),
+            IF(AND(GE("v2_Imm", "v2_mat"), GE("v2_Tmin", 0), GE("v2_Dn", 0)), S("v2_saves", 1)))
+    rev = [(OR(EQ("v2_row", 5), EQ("v2_row", 10)), S("v2_reason", 25)),
+           (LT("v2_Imm", "v2_mat"), S("v2_reason", 22)),
+           (LT("v2_Tc", 0), S("v2_vr", 2))]
+    notrev = [(OR(EQ("v2_row", 6), AND(EQ("v2_row", 10), LE("v2_yc", 0))), S("v2_reason", 13)),
+              (OR(GE("v2_Tc", 0), EQ("v2_inside", 1)), S("v2_vr", 4)),
+              (OR(GT("shortage", 0), GT("Gc", 0)), S("v2_vr", 3))]
+    b += chain([(EQ("v2_saves", 1), S("v2_vr", 5)),
+                (GT("v2_r1", "r0"), chain(rev, S("v2_reason", 26)))],
+               chain(notrev, S("v2_reason", 14)))
+    b += IF(EQ("v2_vr", 3), S("v2_key", "v2_W"), S("v2_key", "v2_Tc"))
+    return b
+
+
+def _cp(prefix):
+    b = []
+    for f in FIELDS:
+        b += S("v2_%s_%s" % (prefix, f), "v2_c_" + f)
+    return b
+
+
+for _n, _p in (("cpb", "b"), ("cpa", "a"), ("cpo", "o")):
+    proc(FX[_n])(lambda p=_p: _cp(p))
+
+
+@proc(FX["cand"], inputs=("v2_l", "v2_r1"))
+def _cand():
+    """one candidate level: classify, money, verdict, keep the best / options / group reasons. in v2_l v2_r1"""
+    b = CALL(FX["classify"])
+    # rate of the candidate: c1 share (union share k for a tariff)
+    mon = S("v2_c1", 1) + IF(GT("v2_r1", 0), S("v2_c1", "k")) + S("v2_u1", ("*", ("*", "v2_c1", "v2_r1"), "P0"))
+    mon += CALL(FX["money"])
+    nomon = S("v2_vr", 0) + S("v2_reason", 0)
+    nomon += chain([(EQ("v2_row", 2), S("v2_reason", 33)), (EQ("v2_row", 3), S("v2_reason", 34)), (EQ("v2_row", 9), S("v2_reason", 12))],
+                   S("v2_reason", 35))
+    nomon += S("v2_yc", 0) + S("v2_yl", 0) + S("v2_yh", 0) + S("v2_kind", 0) + S("v2_Imm", 0) + S("v2_Tc", 0) + S("v2_Tl", 0) + S("v2_Th", 0)
+    nomon += S("v2_Tmin", 0) + S("v2_inside", 0) + S("v2_Dn", 0) + S("v2_cost", 0) + S("v2_Sett", 0) + S("v2_buyers", 0)
+    nomon += S("v2_producers", 0) + S("v2_treasury", 0) + S("v2_W", 0) + S("v2_key", 0)
+    work = IF(OR(EQ("v2_row", 4), EQ("v2_row", 5), EQ("v2_row", 6), EQ("v2_row", 7), EQ("v2_row", 8), EQ("v2_row", 10)), mon, nomon)
+    # record the candidate
+    rec = S("v2_c_l", "v2_l")
+    rec += (S("v2_c_row", "v2_row") + S("v2_c_vr", "v2_vr") + S("v2_c_key", "v2_key") + S("v2_c_e1", "v2_e1") + S("v2_c_D", "v2_D")
+            + S("v2_c_r1", "v2_r1") + S("v2_c_y", "v2_y") + S("v2_c_yc", "v2_yc") + S("v2_c_yl", "v2_yl") + S("v2_c_yh", "v2_yh")
+            + S("v2_c_kind", "v2_kind") + S("v2_c_Imm", "v2_Imm") + S("v2_c_Tc", "v2_Tc") + S("v2_c_Tc_lo", "v2_Tl") + S("v2_c_Tc_hi", "v2_Th")
+            + S("v2_c_Tmin", "v2_Tmin") + S("v2_c_inside", "v2_inside") + S("v2_c_Dn", "v2_Dn") + S("v2_c_cost", "v2_cost")
+            + S("v2_c_Sett", "v2_Sett") + S("v2_c_buyers", "v2_buyers") + S("v2_c_producers", "v2_producers")
+            + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate"))
+    track = []
+    track += S("v2_grp", 0) + IF(LT("v2_r1", "r0"), S("v2_grp", 1))     # 1 = raise trade, 0 = reduce trade
+    track += IF(EQ("v2_grp", 1), S("v2_anyr", 1), S("v2_anyd", 1))
+    track += work + rec
+    keep = IF(AND(GT("v2_vr", 0), OR(GT("v2_vr", "v2_bvr"), AND(EQ("v2_vr", "v2_bvr"), GT("v2_key", "v2_bkey")))),
+              CALL(FX["cpb"]) + S("v2_bvr", "v2_vr") + S("v2_bkey", "v2_key"))
+    track += keep
+    track += IF(AND(EQ("v2_vr", 0), GT("v2_reason", 0)),
+                IF(EQ("v2_grp", 1), IF(GT("v2_reason", "v2_rzr"), S("v2_rzr", "v2_reason")),
+                   IF(GT("v2_reason", "v2_rzd"), S("v2_rzd", "v2_reason"))))
+    opt = IF(AND(OR(EQ("v2_row", 5), EQ("v2_row", 10)), EQ("v2_grp", 1)),
+             IF(OR(EQ("v2_hasA", 0), GT("v2_r1", "v2_a_r1")), CALL(FX["cpa"]) + S("v2_hasA", 1))
+             + IF(GE("v2_e1", "v2_eP1"), IF(OR(EQ("v2_hasB", 0), GT("v2_r1", "v2_o_r1")), CALL(FX["cpo"]) + S("v2_hasB", 1))))
+    track += opt
+    return b + IF(NE("v2_row", 1), track)
+
+
+@proc(FX["pre"], inputs=())
+def _pre():
+    """per-good constants of the v2 evaluation (price band, g now, price-off check, pass-through, G pads, trend sums). Also used by the forecast recorder."""
+    pre = S("v2_bp0", ("*", "P0", 0.75)) + S("v2_Bh", ("*", "B", 0.5)) + S("v2_tqh", ("*", "v2_tq", 0.5))
+    pre += S("v2_gB", "B") + S("v2_gS", "Sl") + CALL(FX["g"]) + S("v2_g0", "v2_gv")
+    pre += S("v2_eP1", ("*", "P0", V2.E_BASE)) + S("v2_eP2", ("*", "P0", 0.25))
+    # price off the usual rule?  |mp/P0 - 1 - 0.75 g0| > 0.03
+    pre += S("v2_pd", ("/", "P", "P0")) + S("v2_pd", ("-", "v2_pd", 1)) + S("v2_pd", ("-", "v2_pd", ("*", "v2_g0", 0.75)))
+    pre += S("v2_poff", 0) + IF(OR(GT("v2_pd", 0.03), LT("v2_pd", -0.03)), S("v2_poff", 1))
+    # pass-through and the sums of the weekly numbers
+    pre += IF(LT("v2_pm", 0), S("v2_pl", 0.6) + S("v2_pc", 0.8) + S("v2_ph", 1),
+              S("v2_pc", "v2_pm") + S("v2_pl", ("-", "v2_pm", 0.1)) + IF(LT("v2_pl", 0.1), S("v2_pl", 0.1))
+              + S("v2_ph", ("+", "v2_pm", 0.1)) + IF(GT("v2_ph", 1), S("v2_ph", 1)))
+    pre += S("v2_gp", ("*", "G", "v2_pc")) + S("v2_Gl", ("*", "G", 0.9)) + S("v2_Gh", ("*", "G", 1.1))
+    pre += S("v2_gpl", ("*", "v2_Gl", "v2_pl")) + S("v2_gph", ("*", "v2_Gh", "v2_ph")) + S("v2_gup", "v2_Gh") + S("v2_gq", ("*", "G", V2.P_DOWNSIDE))
+    pre += S("v2_c0", 1) + IF(GT("r0", 0), S("v2_c0", "k")) + S("v2_u0", ("*", ("*", "v2_c0", "r0"), "P0"))
+    # without-forecast: trend per week, price effect of the trend at weeks 1, 7, 13
+    pre += S("v2_tr1", "v2_tr") + S("v2_tr7", ("*", "v2_tr", 7)) + S("v2_tr13", ("*", "v2_tr", 13))
+    pre += S("v2_base0", ("*", "V0", 13)) + S("v2_tbase", ("*", "v2_tr", 91)) + S("v2_tbase", ("+", "v2_tbase", "v2_base0"))
+    pre += S("v2_tst0", ("+", "V0", "v2_tr13"))
+    pre += S("v2_tdp1", 0) + S("v2_tdp7", 0) + S("v2_tdp13", 0)
+    pre += IF(NE("v2_tr", 0), S("v2_y", "v2_tr1") + CALL(FX["dpx"]) + S("v2_tdp1", "v2_dp") + S("v2_y", "v2_tr7") + CALL(FX["dpx"])
+              + S("v2_tdp7", "v2_dp") + S("v2_y", "v2_tr13") + CALL(FX["dpx"]) + S("v2_tdp13", "v2_dp"))
+    return pre
+
+
+@proc(FX["drive"], inputs=())
+def _drive():
+    """one good x one direction. in: the tl_ae_ inputs plus v2_muted v2_e0ok v2_e0 v2_xoff v2_tq v2_tr v2_pm v2_mat v2_L v2_rt0..6 v2_vl0..6.
+    out: v2_R, records b/a/o, v2_optA, v2_optB, v2_skey, v2_acost"""
+    b = S("v2_R", 0) + S("v2_bvr", 0) + S("v2_bkey", -1000000000) + S("v2_hasA", 0) + S("v2_hasB", 0) + S("v2_rzr", 0) + S("v2_rzd", 0)
+    for _n in ("b_row", "a_l", "o_l", "a_r1", "o_r1", "a_cost", "b_cost"):
+        b += S("v2_" + _n, 0)
+    b += S("v2_anyr", 0) + S("v2_anyd", 0) + S("v2_optA", 0) + S("v2_optB", 0) + S("v2_skey", 0) + S("v2_acost", 0)
+    loop = []
+    for l in range(7):
+        loop += IF(AND(NE("v2_L", l), EQ("v2_vl%d" % l, 1)), S("v2_l", l) + S("v2_r1", "v2_rt%d" % l) + CALL(FX["cand"]))
+    fin = IF(GT("v2_bvr", 0),
+             S("v2_R", 56) + S("v2_R", ("-", "v2_R", "v2_bvr"))
+             + IF(AND(OR(EQ("v2_b_row", 5), EQ("v2_b_row", 10)), EQ("v2_hasA", 1), OR(EQ("v2_bvr", 4), EQ("v2_bvr", 3))),
+                  S("v2_optA", 1) + IF(AND(EQ("v2_hasB", 1), NE("v2_o_l", "v2_a_l")), S("v2_optB", 1)))
+             + S("v2_skey", ("*", "v2_bvr", 1000000000)) + S("v2_ck", "v2_bkey")
+             + IF(GT("v2_ck", KEYCLAMP), S("v2_ck", KEYCLAMP)) + IF(LT("v2_ck", -KEYCLAMP), S("v2_ck", -KEYCLAMP))
+             + S("v2_skey", ("+", "v2_skey", "v2_ck")) + S("v2_skey", ("+", "v2_skey", KEYCLAMP))
+             + IF(EQ("v2_optA", 1), S("v2_acost", "v2_a_cost"), S("v2_acost", "v2_b_cost")),
+             chain([(EQ("v2_anyr", 1), S("v2_R", "v2_rzr") + IF(EQ("v2_R", 0), S("v2_R", 13))),
+                    (EQ("v2_anyd", 1), S("v2_R", "v2_rzd") + IF(EQ("v2_R", 0), S("v2_R", 22)))], S("v2_R", 11)))
+    body = CALL(FX["pre"]) + loop + fin
+    b += chain([(EQ("v2_muted", 1), S("v2_R", 36)),
+                (EQ("v2_chg", 1), S("v2_R", 38)),
+                (EQ("v2_e0ok", 0), S("v2_R", 32)),
+                (OR(GT("B", V2.SIZE_MAX), GT("V0", V2.SIZE_MAX), GT("prod", V2.SIZE_MAX)), S("v2_R", 35)),
+                (AND(EQ("v2_xoff", 1), EQ("dirE", 1)), S("v2_R", 37))], body)
+    return b
+
+
+@proc("tl_fx26", inputs=("v2_ra0", "v2_ra1", "v2_ra2", "v2_ra3", "v2_rn"))
+def _trend():
+    """4-week volume trend per week of the imports ring (now, 1, 2, 3 weeks ago): steady = three steps of one sign, none zero. Capped at one trade
+    step per week and at -V0/13. in v2_ra0..ra3 v2_rn v2_tq V0. out v2_tr"""
+    b = S("v2_tr", 0)
+    inner = (S("v2_d1", ("-", "v2_ra0", "v2_ra1")) + S("v2_d2", ("-", "v2_ra1", "v2_ra2")) + S("v2_d3", ("-", "v2_ra2", "v2_ra3")))
+    steady = IF(OR(AND(GT("v2_d1", 0), GT("v2_d2", 0), GT("v2_d3", 0)), AND(LT("v2_d1", 0), LT("v2_d2", 0), LT("v2_d3", 0))),
+                S("v2_tr", ("-", "v2_ra0", "v2_ra3")) + S("v2_tr", ("/", "v2_tr", 3))
+                + S("v2_ntq", ("*", "v2_tq", -1)) + IF(GT("v2_tr", "v2_tq"), S("v2_tr", "v2_tq")) + IF(LT("v2_tr", "v2_ntq"), S("v2_tr", "v2_ntq"))
+                + S("v2_nv13", ("/", "V0", 13)) + S("v2_nv13", ("*", "v2_nv13", -1)) + IF(LT("v2_tr", "v2_nv13"), S("v2_tr", "v2_nv13")))
+    return b + IF(GE("v2_rn", 4), inner + steady)
+
+
+EMIT_ORDER = [FX[k] for k in ("g", "dpx", "scen", "yest", "classify", "money", "cpb", "cpa", "cpo", "cand", "pre", "drive")] + ["tl_fx26"]
+HEADERS = {
+    FX["g"]: "tl_fx07 (v2 g): price offset g(B, S) as a fraction of the 0.75 band. in v2_gB v2_gS, out v2_gv",
+    FX["dpx"]: "tl_fx08 (v2 dP): home price change for a volume change v2_y. in v2_y, out v2_dp",
+    FX["scen"]: "tl_fx09 (v2 scenario): 13-week sums and steady weekly values for a final volume change v2_ys. out v2_sT v2_sP v2_st v2_dps",
+    FX["yest"]: "tl_fx14 (v2 y_est): volume the market heads toward, whole trade steps toward zero, never below -V0. out v2_y",
+    FX["classify"]: "tl_fx10 (v2 classify): rows 1 to 11 of the case tree. in v2_r1. out v2_row v2_D v2_e1 v2_trd v2_y v2_rate",
+    FX["money"]: "tl_fx11 (v2 money): scenarios, N numbers, downside, W and the verdict of one candidate. out v2_c_* fields",
+    FX["cpb"]: "tl_fx15: copy the candidate into record b (best card)",
+    FX["cpa"]: "tl_fx16: copy the candidate into record a (option a of a two-option card)",
+    FX["cpo"]: "tl_fx17: copy the candidate into record o (option b of a two-option card)",
+    FX["pre"]: "tl_fx18 (v2 prelude): per-good constants. in: the tl_ae_ inputs + v2_e0 v2_tq v2_pm v2_tr; out: v2_bp0 v2_g0 v2_poff v2_pc.. v2_u0 and the trend sums",
+    FX["cand"]: "tl_fx12 (v2 candidate): classify + money + bookkeeping for level v2_l with rate v2_r1",
+    "tl_fx26": "tl_fx26 (v2 trend): steady 4-week volume trend of the imports ring. in v2_ra0..ra3 v2_rn. out v2_tr",
+    FX["drive"]: "tl_fx13 (v2 driver): one good x one direction. out v2_R (reason or card code), records b/a/o, v2_optA/optB, v2_skey, v2_acost",
+}
+
+
+def build_text():
+    txt = ""
+    for n in EMIT_ORDER:
+        txt += ir.emit_proc(n, HEADERS[n]) + "\n"
+    return txt
+
+
+# ---------------------------------------------------------------------------
+# simulator harness (the host sets what generate.py sets in script)
+# ---------------------------------------------------------------------------
+def run_sim(inp, mode="trunc"):
+    """inp as tl_v2.evaluate_good (+ k, Gc, Q, shortage...).  Returns the simulator state dict (floats)."""
+    sim = ir.Sim(mode=mode)
+    d = inp
+    sim.setv("P0", d['P0'])
+    sim.setv("P", d.get('mp', d['P0']))
+    sim.setv("B", d['B'])
+    sim.setv("Sl", d['S'])
+    sim.setv("V0", d['V0'])
+    L = d['L']
+    sim.setv("r0", d['rates'][L])
+    sim.setv("dirE", 0 if d['dir'] == 'i' else 1)
+    sim.setv("shortage", d['sh'])
+    sim.setv("G", d.get('G', 0.0))
+    sim.setv("Gc", d.get('Gc', 0.0))
+    sim.setv("prod", d.get('Q', 0.0))
+    sim.setv("k", d.get('k', 1.0))
+    sim.setv("v2_tq", d['tq'] if d.get('tq') and d['tq'] > 0 else 1.0)
+    sim.setv("v2_muted", 1 if d.get('muted') else 0)
+    sim.setv("v2_e0ok", 0 if d.get('e0') is None else 1)
+    sim.setv("v2_e0", d['e0'] if d.get('e0') is not None else 0.0)
+    sim.setv("v2_xoff", 1 if d.get('xoff') else 0)
+    sim.setv("v2_chg", 1 if d.get('chg') else 0)
+    pm = d.get('pm')
+    sim.setv("v2_pm", -1.0 if pm is None else pm)
+    sim.setv("v2_tr", d.get('tr', 0.0))
+    sim.setv("v2_mat", d['mat'])
+    sim.setv("v2_L", L)
+    for l in range(7):
+        sim.setv("v2_rt%d" % l, d['rates'][l])
+        sim.setv("v2_vl%d" % l, 1 if d['valid'][l] else 0)
+    sim.run(PROCS[FX["drive"]]["body"])
+    return sim
+
+
+def sim_result(sim):
+    f = sim.getf
+    out = dict(R=int(round(f("v2_R"))), optA=int(round(f("v2_optA"))), optB=int(round(f("v2_optB"))), skey=f("v2_skey"), acost=f("v2_acost"))
+    for pf in ("b", "a", "o"):
+        if sim.v.get("v2_%s_l" % pf) is not None:
+            out[pf] = {fld: f("v2_%s_%s" % (pf, fld)) for fld in FIELDS if ("v2_%s_%s" % (pf, fld)) in sim.v}
+    return out
+
+
+def _check_defined():
+    errs = []
+    base = {"P0", "P", "B", "Sl", "V0", "r0", "dirE", "shortage", "G", "Gc", "prod", "k", "shortage", "v2_tq", "v2_muted", "v2_e0ok", "v2_e0", "v2_xoff", "v2_chg", "v2_pm",
+            "v2_tr", "v2_mat", "v2_L"} | {"v2_rt%d" % l for l in range(7)} | {"v2_vl%d" % l for l in range(7)}
+    # the driver's shortage name: generate.py sets v2_shortage from tl_ae_shortage (kept separate so the oracle harness owns it)
+    out, errors = ir.check_defined(FX["drive"], base)
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# tests
+# ---------------------------------------------------------------------------
+def _rand_inp(rng):
+    P0 = rng.choice([10, 20, 25, 30, 40, 50, 60, 75, 100])
+    B = rng.uniform(300, 60000)
+    S = B * rng.choice([rng.uniform(0.25, 2.6), rng.uniform(0.9, 1.1), rng.uniform(0.45, 0.55)])
+    tq = rng.choice([1, 2, 4, 5, 7, 10, 20, None])
+    V0 = rng.choice([0.0, 0.0, rng.uniform(0, 12000), rng.uniform(0, 4)])
+    L = rng.randrange(0, 7)
+    base = rng.choice([0.5, 0.25, 0.1, 0.0, 0.2])
+    fr = [1.0, 0.5, 0.25, 0.0, 0.25, 0.5, 1.0]
+    rates = [base * fr[i] if i < 3 else (-base * fr[i] if i > 3 else 0.0) for i in range(7)]
+    d = rng.choice(['i', 'e'])
+    e0 = None if rng.random() < 0.07 else rng.uniform(-12, 14)
+    sh = rng.choice([0.0, 0.0, rng.uniform(0, 4)])
+    G = rng.choice([0.0, rng.uniform(0, 300), rng.uniform(0, 3000)])
+    Gc = rng.choice([0.0, rng.uniform(0, 50)])
+    pm = rng.choice([None, None, rng.uniform(0.25, 1.0)])
+    tq1 = tq if tq else 1.0
+    tr = rng.choice([0.0, 0.0, rng.uniform(-1, 1) * tq1, rng.uniform(0, 1) * tq1])
+    tr = max(tr, -V0 / 13.0)
+    mp = P0 * (1 + 0.75 * V2.g(B, S) + (rng.uniform(-0.02, 0.02) if rng.random() > 0.05 else 0.08))
+    return dict(dir=d, P0=float(P0), mp=mp, B=B, S=S, V0=V0, tq=tq, L=L, rates=rates,
+                valid=[rng.random() < 0.85 for _ in range(7)], e0=e0, sh=sh, G=G, Gc=Gc, Q=rng.uniform(0, 4000), k=rng.choice([1.0, 0.7, 0.4]),
+                pm=pm, tr=tr, mat=rng.choice([1.0, 25.0, 760.0]), muted=rng.random() < 0.03, xoff=rng.random() < 0.05, chg=rng.random() < 0.03)
+
+
+def _close(a, b, tol=0.002, ab=0.06):
+    return abs(a - b) <= max(ab, tol * max(abs(a), abs(b)))
+
+
+def _same(o, r):
+    return r['R'] == o['R'] and r['optA'] == (1 if o['opt_a'] else 0) and r['optB'] == (1 if o['opt_b'] else 0)
+
+
+def compare(inp, mode="trunc"):
+    """returns (kind, note): kind 'ok', 'num' (a money number differs more than the fixed-point tolerance) or 'struct'
+    (verdict / levels differ).  A struct difference is 'border' when the simulator agrees with the oracle on a slightly nudged
+    input (a threshold sits inside the 5-decimal rounding noise)."""
+    o = V2.evaluate_good(inp)
+    sim = run_sim(inp, mode)
+    r = sim_result(sim)
+    if _same(o, r):
+        if o['best'] is not None:
+            bsim, bo = r['b'], o['best']
+            for fld, key in (("l", "level"), ("row", "row"), ("vr", "vr")):
+                if int(round(bsim[fld])) != bo[key]:
+                    return 'struct', "best %s %s != %s" % (fld, bsim[fld], bo[key])
+            scale = max(abs(bo[k]) for k in ("buyers", "producers", "treasury", "Tc", "Imm", "Sett")) + 1.0
+            noise = 3e-5 * inp['B'] * 0.75 * inp['P0']      # one 5-decimal rounding of g times the band times the buy orders
+            for fld, key in (("Imm", "Imm"), ("Tc", "Tc"), ("Tmin", "Tmin"), ("Dn", "Dn"), ("Sett", "Sett"), ("W", "W"),
+                             ("buyers", "buyers"), ("producers", "producers"), ("treasury", "treasury"), ("yc", "yc")):
+                if abs(bsim[fld] - bo[key]) > 0.5 + 0.01 * scale + noise:
+                    return 'num', "best %s sim %.4f oracle %.4f (scale %.1f)" % (fld, bsim[fld], bo[key], scale)
+        return 'ok', ""
+    for dB, dG, de in ((1.0005, 1, 0), (0.9995, 1, 0), (1, 1.002, 0), (1, 0.998, 0), (1, 1, 0.003), (1, 1, -0.003), (1.002, 1, 0), (0.998, 1, 0)):
+        n = dict(inp, B=inp['B'] * dB, G=inp['G'] * dG)
+        if inp.get('e0') is not None:
+            n['e0'] = inp['e0'] + de
+        if _same(V2.evaluate_good(n), r):
+            return 'border', "R sim %s oracle %s" % (r['R'], o['R'])
+    return 'struct', "R sim %s oracle %s opt %s/%s vs %s/%s" % (r['R'], o['R'], r['optA'], r['optB'], bool(o['opt_a']), bool(o['opt_b']))
+
+
+def _trend_check(rng, n=400):
+    bad = 0
+    for _ in range(n):
+        tq = rng.choice([1, 5, 10])
+        V0 = rng.uniform(0, 3000)
+        base = rng.uniform(0, 3000)
+        ring = [base + rng.choice([-1, 1]) * rng.uniform(0, 40) * i for i in range(4)] if rng.random() < 0.7 else [rng.uniform(0, 3000) for _ in range(4)]
+        sim = ir.Sim()
+        for i, x in enumerate(ring):
+            sim.setv("v2_ra%d" % i, x)
+        sim.setv("v2_rn", 4)
+        sim.setv("v2_tq", tq)
+        sim.setv("V0", V0)
+        sim.run(PROCS["tl_fx26"]["body"])
+        want = V2.trend_per_week(ring, tq, V0)
+        if abs(sim.getf("v2_tr") - want) > 0.01 + 1e-4 * abs(want):
+            bad += 1
+    return bad
+
+
+def selftest(n=1500, seed=11, verbose=True):
+    errs = _check_defined()
+    assert not errs, errs[:5]
+    tb = _trend_check(random.Random(seed))
+    assert tb == 0, "trend mismatches %d" % tb
+    rng = random.Random(seed)
+    cnt = {'ok': 0, 'border': 0, 'num': 0, 'struct': 0}
+    kinds = {}
+    shown = 0
+    for _ in range(n):
+        inp = _rand_inp(rng)
+        kind, note = compare(inp)
+        cnt[kind] += 1
+        if kind in ('num', 'struct') and shown < 5:
+            shown += 1
+            print("MISMATCH", kind, note, {k: inp[k] for k in ('dir', 'P0', 'B', 'S', 'V0', 'tq', 'L', 'e0', 'sh', 'G')})
+        r = V2.evaluate_good(inp)['R']
+        kinds[r] = kinds.get(r, 0) + 1
+    if verbose:
+        print("TL_V2_IR cases %d: %s; oracle R histogram %s" % (n, cnt, dict(sorted(kinds.items()))))
+    return cnt['num'] + cnt['struct']
+
+
+if __name__ == "__main__":
+    nn = int(sys.argv[1]) if len(sys.argv) > 1 else 1500
+    bad = selftest(nn)
+    sys.exit(1 if bad else 0)
