@@ -8757,7 +8757,7 @@ tl_week = {
 			}
 			clear_global_variable_list = tl_watch
 			clear_variable_list = tl_watch_p
-			set_variable = { name = tl_rot value = { value = var:tl_wk modulo 4 } }
+			set_variable = { name = tl_rot value = { value = var:tl_wk modulo = 4 } }
 			set_variable = { name = tl_nheavy value = 0 }
 			# ---- ammunition
 			if = {
