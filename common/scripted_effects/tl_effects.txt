@@ -1231,21 +1231,6 @@ tl_week = {
 					set_variable = { name = tl_ammunition_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_ammunition_auk } }
-						set_variable = { name = tl_ammunition_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_ammunition_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_ammunition_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:ammunition }
 					remove_variable = tl_ammunition_aua
 				}
 			}
@@ -1381,21 +1366,6 @@ tl_week = {
 					set_variable = { name = tl_small_arms_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_small_arms_auk } }
-						set_variable = { name = tl_small_arms_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_small_arms_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_small_arms_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:small_arms }
 					remove_variable = tl_small_arms_aua
 				}
 			}
@@ -1531,21 +1501,6 @@ tl_week = {
 					set_variable = { name = tl_artillery_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_artillery_auk } }
-						set_variable = { name = tl_artillery_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_artillery_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_artillery_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:artillery }
 					remove_variable = tl_artillery_aua
 				}
 			}
@@ -1681,21 +1636,6 @@ tl_week = {
 					set_variable = { name = tl_tanks_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_tanks_auk } }
-						set_variable = { name = tl_tanks_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_tanks_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_tanks_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:tanks }
 					remove_variable = tl_tanks_aua
 				}
 			}
@@ -1831,21 +1771,6 @@ tl_week = {
 					set_variable = { name = tl_aeroplanes_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_aeroplanes_auk } }
-						set_variable = { name = tl_aeroplanes_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_aeroplanes_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_aeroplanes_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:aeroplanes }
 					remove_variable = tl_aeroplanes_aua
 				}
 			}
@@ -1981,21 +1906,6 @@ tl_week = {
 					set_variable = { name = tl_manowars_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_manowars_auk } }
-						set_variable = { name = tl_manowars_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_manowars_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_manowars_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:manowars }
 					remove_variable = tl_manowars_aua
 				}
 			}
@@ -2131,21 +2041,6 @@ tl_week = {
 					set_variable = { name = tl_ironclads_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_ironclads_auk } }
-						set_variable = { name = tl_ironclads_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_ironclads_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_ironclads_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:ironclads }
 					remove_variable = tl_ironclads_aua
 				}
 			}
@@ -2281,21 +2176,6 @@ tl_week = {
 					set_variable = { name = tl_grain_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_grain_auk } }
-						set_variable = { name = tl_grain_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_grain_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_grain_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:grain }
 					remove_variable = tl_grain_aua
 				}
 			}
@@ -2431,21 +2311,6 @@ tl_week = {
 					set_variable = { name = tl_fish_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_fish_auk } }
-						set_variable = { name = tl_fish_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_fish_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_fish_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:fish }
 					remove_variable = tl_fish_aua
 				}
 			}
@@ -2581,21 +2446,6 @@ tl_week = {
 					set_variable = { name = tl_fabric_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_fabric_auk } }
-						set_variable = { name = tl_fabric_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_fabric_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_fabric_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:fabric }
 					remove_variable = tl_fabric_aua
 				}
 			}
@@ -2731,21 +2581,6 @@ tl_week = {
 					set_variable = { name = tl_wood_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_wood_auk } }
-						set_variable = { name = tl_wood_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_wood_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_wood_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:wood }
 					remove_variable = tl_wood_aua
 				}
 			}
@@ -2881,21 +2716,6 @@ tl_week = {
 					set_variable = { name = tl_groceries_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_groceries_auk } }
-						set_variable = { name = tl_groceries_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_groceries_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_groceries_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:groceries }
 					remove_variable = tl_groceries_aua
 				}
 			}
@@ -3031,21 +2851,6 @@ tl_week = {
 					set_variable = { name = tl_clothes_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_clothes_auk } }
-						set_variable = { name = tl_clothes_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_clothes_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_clothes_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:clothes }
 					remove_variable = tl_clothes_aua
 				}
 			}
@@ -3181,21 +2986,6 @@ tl_week = {
 					set_variable = { name = tl_furniture_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_furniture_auk } }
-						set_variable = { name = tl_furniture_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_furniture_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_furniture_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:furniture }
 					remove_variable = tl_furniture_aua
 				}
 			}
@@ -3331,21 +3121,6 @@ tl_week = {
 					set_variable = { name = tl_paper_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_paper_auk } }
-						set_variable = { name = tl_paper_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_paper_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_paper_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:paper }
 					remove_variable = tl_paper_aua
 				}
 			}
@@ -3481,21 +3256,6 @@ tl_week = {
 					set_variable = { name = tl_services_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_services_auk } }
-						set_variable = { name = tl_services_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_services_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_services_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:services }
 					remove_variable = tl_services_aua
 				}
 			}
@@ -3631,21 +3391,6 @@ tl_week = {
 					set_variable = { name = tl_transportation_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_transportation_auk } }
-						set_variable = { name = tl_transportation_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_transportation_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_transportation_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:transportation }
 					remove_variable = tl_transportation_aua
 				}
 			}
@@ -3781,21 +3526,6 @@ tl_week = {
 					set_variable = { name = tl_electricity_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_electricity_auk } }
-						set_variable = { name = tl_electricity_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_electricity_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_electricity_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:electricity }
 					remove_variable = tl_electricity_aua
 				}
 			}
@@ -3931,21 +3661,6 @@ tl_week = {
 					set_variable = { name = tl_merchant_marine_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_merchant_marine_auk } }
-						set_variable = { name = tl_merchant_marine_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_merchant_marine_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_merchant_marine_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:merchant_marine }
 					remove_variable = tl_merchant_marine_aua
 				}
 			}
@@ -4081,21 +3796,6 @@ tl_week = {
 					set_variable = { name = tl_clippers_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_clippers_auk } }
-						set_variable = { name = tl_clippers_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_clippers_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_clippers_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:clippers }
 					remove_variable = tl_clippers_aua
 				}
 			}
@@ -4231,21 +3931,6 @@ tl_week = {
 					set_variable = { name = tl_steamers_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_steamers_auk } }
-						set_variable = { name = tl_steamers_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_steamers_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_steamers_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:steamers }
 					remove_variable = tl_steamers_aua
 				}
 			}
@@ -4381,21 +4066,6 @@ tl_week = {
 					set_variable = { name = tl_silk_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_silk_auk } }
-						set_variable = { name = tl_silk_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_silk_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_silk_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:silk }
 					remove_variable = tl_silk_aua
 				}
 			}
@@ -4531,21 +4201,6 @@ tl_week = {
 					set_variable = { name = tl_dye_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_dye_auk } }
-						set_variable = { name = tl_dye_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_dye_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_dye_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:dye }
 					remove_variable = tl_dye_aua
 				}
 			}
@@ -4681,21 +4336,6 @@ tl_week = {
 					set_variable = { name = tl_sulfur_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_sulfur_auk } }
-						set_variable = { name = tl_sulfur_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_sulfur_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_sulfur_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:sulfur }
 					remove_variable = tl_sulfur_aua
 				}
 			}
@@ -4831,21 +4471,6 @@ tl_week = {
 					set_variable = { name = tl_coal_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_coal_auk } }
-						set_variable = { name = tl_coal_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_coal_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_coal_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:coal }
 					remove_variable = tl_coal_aua
 				}
 			}
@@ -4981,21 +4606,6 @@ tl_week = {
 					set_variable = { name = tl_iron_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_iron_auk } }
-						set_variable = { name = tl_iron_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_iron_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_iron_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:iron }
 					remove_variable = tl_iron_aua
 				}
 			}
@@ -5131,21 +4741,6 @@ tl_week = {
 					set_variable = { name = tl_lead_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_lead_auk } }
-						set_variable = { name = tl_lead_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_lead_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_lead_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:lead }
 					remove_variable = tl_lead_aua
 				}
 			}
@@ -5281,21 +4876,6 @@ tl_week = {
 					set_variable = { name = tl_copper_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_copper_auk } }
-						set_variable = { name = tl_copper_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_copper_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_copper_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:copper }
 					remove_variable = tl_copper_aua
 				}
 			}
@@ -5431,21 +5011,6 @@ tl_week = {
 					set_variable = { name = tl_hardwood_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_hardwood_auk } }
-						set_variable = { name = tl_hardwood_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_hardwood_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_hardwood_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:hardwood }
 					remove_variable = tl_hardwood_aua
 				}
 			}
@@ -5581,21 +5146,6 @@ tl_week = {
 					set_variable = { name = tl_rubber_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_rubber_auk } }
-						set_variable = { name = tl_rubber_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_rubber_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_rubber_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:rubber }
 					remove_variable = tl_rubber_aua
 				}
 			}
@@ -5731,21 +5281,6 @@ tl_week = {
 					set_variable = { name = tl_oil_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_oil_auk } }
-						set_variable = { name = tl_oil_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_oil_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_oil_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:oil }
 					remove_variable = tl_oil_aua
 				}
 			}
@@ -5881,21 +5416,6 @@ tl_week = {
 					set_variable = { name = tl_engines_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_engines_auk } }
-						set_variable = { name = tl_engines_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_engines_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_engines_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:engines }
 					remove_variable = tl_engines_aua
 				}
 			}
@@ -6031,21 +5551,6 @@ tl_week = {
 					set_variable = { name = tl_steel_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_steel_auk } }
-						set_variable = { name = tl_steel_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_steel_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_steel_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:steel }
 					remove_variable = tl_steel_aua
 				}
 			}
@@ -6181,21 +5686,6 @@ tl_week = {
 					set_variable = { name = tl_glass_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_glass_auk } }
-						set_variable = { name = tl_glass_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_glass_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_glass_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:glass }
 					remove_variable = tl_glass_aua
 				}
 			}
@@ -6331,21 +5821,6 @@ tl_week = {
 					set_variable = { name = tl_fertilizer_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_fertilizer_auk } }
-						set_variable = { name = tl_fertilizer_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_fertilizer_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_fertilizer_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:fertilizer }
 					remove_variable = tl_fertilizer_aua
 				}
 			}
@@ -6481,21 +5956,6 @@ tl_week = {
 					set_variable = { name = tl_tools_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_tools_auk } }
-						set_variable = { name = tl_tools_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_tools_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_tools_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:tools }
 					remove_variable = tl_tools_aua
 				}
 			}
@@ -6631,21 +6091,6 @@ tl_week = {
 					set_variable = { name = tl_explosives_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_explosives_auk } }
-						set_variable = { name = tl_explosives_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_explosives_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_explosives_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:explosives }
 					remove_variable = tl_explosives_aua
 				}
 			}
@@ -6781,21 +6226,6 @@ tl_week = {
 					set_variable = { name = tl_porcelain_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_porcelain_auk } }
-						set_variable = { name = tl_porcelain_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_porcelain_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_porcelain_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:porcelain }
 					remove_variable = tl_porcelain_aua
 				}
 			}
@@ -6931,21 +6361,6 @@ tl_week = {
 					set_variable = { name = tl_meat_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_meat_auk } }
-						set_variable = { name = tl_meat_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_meat_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_meat_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:meat }
 					remove_variable = tl_meat_aua
 				}
 			}
@@ -7081,21 +6496,6 @@ tl_week = {
 					set_variable = { name = tl_fruit_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_fruit_auk } }
-						set_variable = { name = tl_fruit_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_fruit_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_fruit_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:fruit }
 					remove_variable = tl_fruit_aua
 				}
 			}
@@ -7231,21 +6631,6 @@ tl_week = {
 					set_variable = { name = tl_liquor_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_liquor_auk } }
-						set_variable = { name = tl_liquor_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_liquor_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_liquor_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:liquor }
 					remove_variable = tl_liquor_aua
 				}
 			}
@@ -7381,21 +6766,6 @@ tl_week = {
 					set_variable = { name = tl_wine_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_wine_auk } }
-						set_variable = { name = tl_wine_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_wine_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_wine_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:wine }
 					remove_variable = tl_wine_aua
 				}
 			}
@@ -7531,21 +6901,6 @@ tl_week = {
 					set_variable = { name = tl_tea_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_tea_auk } }
-						set_variable = { name = tl_tea_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_tea_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_tea_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:tea }
 					remove_variable = tl_tea_aua
 				}
 			}
@@ -7681,21 +7036,6 @@ tl_week = {
 					set_variable = { name = tl_coffee_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_coffee_auk } }
-						set_variable = { name = tl_coffee_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_coffee_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_coffee_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:coffee }
 					remove_variable = tl_coffee_aua
 				}
 			}
@@ -7831,21 +7171,6 @@ tl_week = {
 					set_variable = { name = tl_sugar_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_sugar_auk } }
-						set_variable = { name = tl_sugar_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_sugar_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_sugar_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:sugar }
 					remove_variable = tl_sugar_aua
 				}
 			}
@@ -7981,21 +7306,6 @@ tl_week = {
 					set_variable = { name = tl_tobacco_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_tobacco_auk } }
-						set_variable = { name = tl_tobacco_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_tobacco_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_tobacco_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:tobacco }
 					remove_variable = tl_tobacco_aua
 				}
 			}
@@ -8131,21 +7441,6 @@ tl_week = {
 					set_variable = { name = tl_opium_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_opium_auk } }
-						set_variable = { name = tl_opium_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_opium_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_opium_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:opium }
 					remove_variable = tl_opium_aua
 				}
 			}
@@ -8281,21 +7576,6 @@ tl_week = {
 					set_variable = { name = tl_automobiles_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_automobiles_auk } }
-						set_variable = { name = tl_automobiles_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_automobiles_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_automobiles_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:automobiles }
 					remove_variable = tl_automobiles_aua
 				}
 			}
@@ -8431,21 +7711,6 @@ tl_week = {
 					set_variable = { name = tl_telephones_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_telephones_auk } }
-						set_variable = { name = tl_telephones_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_telephones_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_telephones_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:telephones }
 					remove_variable = tl_telephones_aua
 				}
 			}
@@ -8581,21 +7846,6 @@ tl_week = {
 					set_variable = { name = tl_radios_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_radios_auk } }
-						set_variable = { name = tl_radios_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_radios_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_radios_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:radios }
 					remove_variable = tl_radios_aua
 				}
 			}
@@ -8731,21 +7981,6 @@ tl_week = {
 					set_variable = { name = tl_luxury_clothes_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_luxury_clothes_auk } }
-						set_variable = { name = tl_luxury_clothes_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_luxury_clothes_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_luxury_clothes_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:luxury_clothes }
 					remove_variable = tl_luxury_clothes_aua
 				}
 			}
@@ -8881,21 +8116,6 @@ tl_week = {
 					set_variable = { name = tl_luxury_furniture_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_luxury_furniture_auk } }
-						set_variable = { name = tl_luxury_furniture_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_luxury_furniture_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_luxury_furniture_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:luxury_furniture }
 					remove_variable = tl_luxury_furniture_aua
 				}
 			}
@@ -9031,21 +8251,6 @@ tl_week = {
 					set_variable = { name = tl_gold_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_gold_auk } }
-						set_variable = { name = tl_gold_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_gold_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_gold_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:gold }
 					remove_variable = tl_gold_aua
 				}
 			}
@@ -9181,21 +8386,6 @@ tl_week = {
 					set_variable = { name = tl_fine_art_aud value = 1 }
 				}
 				else = {
-					set_variable = { name = tl_au_vd value = 2 }
-					if = {
-						limit = { var:tl_au_vt > var:tl_au_vf }
-						set_variable = { name = tl_au_vd value = 1 }
-					}
-					if = {
-						limit = { NOT = { has_variable = tl_fine_art_auk } }
-						set_variable = { name = tl_fine_art_auk value = 0 }
-					}
-					set_variable = { name = tl_au_vb value = { value = var:tl_fine_art_auk divide = var:tl_au_vd floor = yes modulo = 2 } }
-					if = {
-						limit = { var:tl_au_vb = 0 }
-						change_variable = { name = tl_fine_art_auk add = var:tl_au_vd }
-					}
-					add_to_variable_list = { name = tl_au_klist target = g:fine_art }
 					remove_variable = tl_fine_art_aua
 				}
 			}
@@ -25982,13 +25172,18 @@ tl_settings_apply = {
 		}
 		if = {
 			limit = { var:tl_int_lvl = 9 }
-			change_variable = { name = tl_set add = 32 }
+			change_variable = { name = tl_set add = 48 }
 		}
 		set_variable = { name = tl_au_init value = 1 }
 		set_variable = { name = tl_au_m2 value = 1 }
+		set_variable = { name = tl_au_m3 value = 1 }
 		if = {
 			limit = { has_variable = tl_au_killed }
 			remove_variable = tl_au_killed
+		}
+		if = {
+			limit = { has_variable = tl_au_kret }
+			remove_variable = tl_au_kret
 		}
 	}
 	if = {
@@ -69375,6 +68570,26 @@ tl_fx35 = {
 				change_variable = { name = tl_set add = 16 }
 			}
 		}
+		if = {
+			limit = { NOT = { has_variable = tl_au_m3 } }
+			set_variable = { name = tl_au_m3 value = 1 }
+			if = {
+				limit = { var:tl_set >= 32 var:tl_set < 48 }
+				change_variable = { name = tl_set add = 16 }
+			}
+		}
+		if = {
+			limit = { has_variable = tl_au_kret var:tl_wk >= var:tl_au_kret }
+			remove_variable = tl_au_kret
+			if = {
+				limit = { has_variable = tl_au_killed }
+				remove_variable = tl_au_killed
+			}
+			if = {
+				limit = { var:tl_set >= 16 var:tl_set < 32 }
+				change_variable = { name = tl_set add = 32 }
+			}
+		}
 		set_variable = { name = tl_au_md value = { value = var:tl_set divide = 16 floor = yes modulo = 4 } }
 		if = {
 			limit = { has_variable = tl_ammunition_aua }
@@ -70536,7 +69751,7 @@ tl_fx35 = {
 		set_variable = { name = tl_au_best value = -1 }
 		set_variable = { name = tl_au_prev value = { value = var:tl_scan_run subtract = 1 } }
 		if = {
-			limit = { var:tl_au_md >= 1 var:tl_au_md <= 2 }
+			limit = { var:tl_au_md >= 1 var:tl_au_md <= 3 }
 			set_variable = { name = tl_au_ok value = 0 }
 			if = {
 				limit = {
@@ -70547,7 +69762,7 @@ tl_fx35 = {
 					has_variable = tl_ammunition_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_ammunition_api >= 2000000000 var:tl_ammunition_api < 24000000000
-					var:tl_ammunition_vwi >= 0 var:tl_ammunition_ani >= 0
+					var:tl_ammunition_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ammunition } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_ammunition_api divide = 1000000000 floor = yes } }
@@ -70555,7 +69770,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_ammunition_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -70622,33 +69837,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_ammunition_auk }
-					set_variable = { name = tl_au_k value = var:tl_ammunition_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_ammunition_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_ammunition_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -70679,7 +69873,7 @@ tl_fx35 = {
 					has_variable = tl_small_arms_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_small_arms_api >= 2000000000 var:tl_small_arms_api < 24000000000
-					var:tl_small_arms_vwi >= 0 var:tl_small_arms_ani >= 0
+					var:tl_small_arms_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:small_arms } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_small_arms_api divide = 1000000000 floor = yes } }
@@ -70687,7 +69881,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_small_arms_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -70754,33 +69948,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_small_arms_auk }
-					set_variable = { name = tl_au_k value = var:tl_small_arms_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_small_arms_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_small_arms_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -70811,7 +69984,7 @@ tl_fx35 = {
 					has_variable = tl_artillery_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_artillery_api >= 2000000000 var:tl_artillery_api < 24000000000
-					var:tl_artillery_vwi >= 0 var:tl_artillery_ani >= 0
+					var:tl_artillery_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:artillery } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_artillery_api divide = 1000000000 floor = yes } }
@@ -70819,7 +69992,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_artillery_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -70886,33 +70059,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_artillery_auk }
-					set_variable = { name = tl_au_k value = var:tl_artillery_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_artillery_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_artillery_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -70943,7 +70095,7 @@ tl_fx35 = {
 					has_variable = tl_tanks_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tanks_api >= 2000000000 var:tl_tanks_api < 24000000000
-					var:tl_tanks_vwi >= 0 var:tl_tanks_ani >= 0
+					var:tl_tanks_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tanks } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tanks_api divide = 1000000000 floor = yes } }
@@ -70951,7 +70103,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tanks_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71018,33 +70170,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_tanks_auk }
-					set_variable = { name = tl_au_k value = var:tl_tanks_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_tanks_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_tanks_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71075,7 +70206,7 @@ tl_fx35 = {
 					has_variable = tl_aeroplanes_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_aeroplanes_api >= 2000000000 var:tl_aeroplanes_api < 24000000000
-					var:tl_aeroplanes_vwi >= 0 var:tl_aeroplanes_ani >= 0
+					var:tl_aeroplanes_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:aeroplanes } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_aeroplanes_api divide = 1000000000 floor = yes } }
@@ -71083,7 +70214,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_aeroplanes_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71150,33 +70281,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_aeroplanes_auk }
-					set_variable = { name = tl_au_k value = var:tl_aeroplanes_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_aeroplanes_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_aeroplanes_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71207,7 +70317,7 @@ tl_fx35 = {
 					has_variable = tl_manowars_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_manowars_api >= 2000000000 var:tl_manowars_api < 24000000000
-					var:tl_manowars_vwi >= 0 var:tl_manowars_ani >= 0
+					var:tl_manowars_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:manowars } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_manowars_api divide = 1000000000 floor = yes } }
@@ -71215,7 +70325,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_manowars_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71282,33 +70392,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_manowars_auk }
-					set_variable = { name = tl_au_k value = var:tl_manowars_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_manowars_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_manowars_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71339,7 +70428,7 @@ tl_fx35 = {
 					has_variable = tl_ironclads_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_ironclads_api >= 2000000000 var:tl_ironclads_api < 24000000000
-					var:tl_ironclads_vwi >= 0 var:tl_ironclads_ani >= 0
+					var:tl_ironclads_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:ironclads } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_ironclads_api divide = 1000000000 floor = yes } }
@@ -71347,7 +70436,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_ironclads_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71414,33 +70503,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_ironclads_auk }
-					set_variable = { name = tl_au_k value = var:tl_ironclads_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_ironclads_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_ironclads_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71471,7 +70539,7 @@ tl_fx35 = {
 					has_variable = tl_grain_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_grain_api >= 2000000000 var:tl_grain_api < 24000000000
-					var:tl_grain_vwi >= 0 var:tl_grain_ani >= 0
+					var:tl_grain_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:grain } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_grain_api divide = 1000000000 floor = yes } }
@@ -71479,7 +70547,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_grain_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71546,33 +70614,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_grain_auk }
-					set_variable = { name = tl_au_k value = var:tl_grain_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_grain_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_grain_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71603,7 +70650,7 @@ tl_fx35 = {
 					has_variable = tl_fish_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fish_api >= 2000000000 var:tl_fish_api < 24000000000
-					var:tl_fish_vwi >= 0 var:tl_fish_ani >= 0
+					var:tl_fish_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fish } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fish_api divide = 1000000000 floor = yes } }
@@ -71611,7 +70658,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fish_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71678,33 +70725,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_fish_auk }
-					set_variable = { name = tl_au_k value = var:tl_fish_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_fish_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_fish_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71735,7 +70761,7 @@ tl_fx35 = {
 					has_variable = tl_fabric_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fabric_api >= 2000000000 var:tl_fabric_api < 24000000000
-					var:tl_fabric_vwi >= 0 var:tl_fabric_ani >= 0
+					var:tl_fabric_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fabric } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fabric_api divide = 1000000000 floor = yes } }
@@ -71743,7 +70769,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fabric_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71810,33 +70836,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_fabric_auk }
-					set_variable = { name = tl_au_k value = var:tl_fabric_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_fabric_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_fabric_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71867,7 +70872,7 @@ tl_fx35 = {
 					has_variable = tl_wood_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_wood_api >= 2000000000 var:tl_wood_api < 24000000000
-					var:tl_wood_vwi >= 0 var:tl_wood_ani >= 0
+					var:tl_wood_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wood } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_wood_api divide = 1000000000 floor = yes } }
@@ -71875,7 +70880,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_wood_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -71942,33 +70947,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_wood_auk }
-					set_variable = { name = tl_au_k value = var:tl_wood_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_wood_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_wood_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -71999,7 +70983,7 @@ tl_fx35 = {
 					has_variable = tl_groceries_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_groceries_api >= 2000000000 var:tl_groceries_api < 24000000000
-					var:tl_groceries_vwi >= 0 var:tl_groceries_ani >= 0
+					var:tl_groceries_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:groceries } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_groceries_api divide = 1000000000 floor = yes } }
@@ -72007,7 +70991,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_groceries_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72074,33 +71058,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_groceries_auk }
-					set_variable = { name = tl_au_k value = var:tl_groceries_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_groceries_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_groceries_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -72131,7 +71094,7 @@ tl_fx35 = {
 					has_variable = tl_clothes_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_clothes_api >= 2000000000 var:tl_clothes_api < 24000000000
-					var:tl_clothes_vwi >= 0 var:tl_clothes_ani >= 0
+					var:tl_clothes_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clothes } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_clothes_api divide = 1000000000 floor = yes } }
@@ -72139,7 +71102,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_clothes_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72206,33 +71169,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_clothes_auk }
-					set_variable = { name = tl_au_k value = var:tl_clothes_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_clothes_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_clothes_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -72263,7 +71205,7 @@ tl_fx35 = {
 					has_variable = tl_furniture_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_furniture_api >= 2000000000 var:tl_furniture_api < 24000000000
-					var:tl_furniture_vwi >= 0 var:tl_furniture_ani >= 0
+					var:tl_furniture_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:furniture } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_furniture_api divide = 1000000000 floor = yes } }
@@ -72271,7 +71213,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_furniture_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72338,33 +71280,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_furniture_auk }
-					set_variable = { name = tl_au_k value = var:tl_furniture_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_furniture_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_furniture_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -72395,7 +71316,7 @@ tl_fx35 = {
 					has_variable = tl_paper_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_paper_api >= 2000000000 var:tl_paper_api < 24000000000
-					var:tl_paper_vwi >= 0 var:tl_paper_ani >= 0
+					var:tl_paper_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:paper } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_paper_api divide = 1000000000 floor = yes } }
@@ -72403,7 +71324,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_paper_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72470,33 +71391,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_paper_auk }
-					set_variable = { name = tl_au_k value = var:tl_paper_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_paper_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_paper_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -72527,7 +71427,7 @@ tl_fx35 = {
 					has_variable = tl_services_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_services_api >= 2000000000 var:tl_services_api < 24000000000
-					var:tl_services_vwi >= 0 var:tl_services_ani >= 0
+					var:tl_services_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:services } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_services_api divide = 1000000000 floor = yes } }
@@ -72535,7 +71435,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_services_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72602,33 +71502,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_services_auk }
-					set_variable = { name = tl_au_k value = var:tl_services_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_services_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_services_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -72659,7 +71538,7 @@ tl_fx35 = {
 					has_variable = tl_transportation_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_transportation_api >= 2000000000 var:tl_transportation_api < 24000000000
-					var:tl_transportation_vwi >= 0 var:tl_transportation_ani >= 0
+					var:tl_transportation_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:transportation } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_transportation_api divide = 1000000000 floor = yes } }
@@ -72667,7 +71546,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_transportation_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72734,33 +71613,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_transportation_auk }
-					set_variable = { name = tl_au_k value = var:tl_transportation_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_transportation_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_transportation_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -72791,7 +71649,7 @@ tl_fx35 = {
 					has_variable = tl_electricity_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_electricity_api >= 2000000000 var:tl_electricity_api < 24000000000
-					var:tl_electricity_vwi >= 0 var:tl_electricity_ani >= 0
+					var:tl_electricity_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:electricity } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_electricity_api divide = 1000000000 floor = yes } }
@@ -72799,7 +71657,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_electricity_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72866,33 +71724,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_electricity_auk }
-					set_variable = { name = tl_au_k value = var:tl_electricity_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_electricity_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_electricity_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -72923,7 +71760,7 @@ tl_fx35 = {
 					has_variable = tl_merchant_marine_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_merchant_marine_api >= 2000000000 var:tl_merchant_marine_api < 24000000000
-					var:tl_merchant_marine_vwi >= 0 var:tl_merchant_marine_ani >= 0
+					var:tl_merchant_marine_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:merchant_marine } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_merchant_marine_api divide = 1000000000 floor = yes } }
@@ -72931,7 +71768,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_merchant_marine_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -72998,33 +71835,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_merchant_marine_auk }
-					set_variable = { name = tl_au_k value = var:tl_merchant_marine_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_merchant_marine_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_merchant_marine_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73055,7 +71871,7 @@ tl_fx35 = {
 					has_variable = tl_clippers_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_clippers_api >= 2000000000 var:tl_clippers_api < 24000000000
-					var:tl_clippers_vwi >= 0 var:tl_clippers_ani >= 0
+					var:tl_clippers_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:clippers } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_clippers_api divide = 1000000000 floor = yes } }
@@ -73063,7 +71879,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_clippers_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -73130,33 +71946,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_clippers_auk }
-					set_variable = { name = tl_au_k value = var:tl_clippers_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_clippers_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_clippers_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73187,7 +71982,7 @@ tl_fx35 = {
 					has_variable = tl_steamers_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_steamers_api >= 2000000000 var:tl_steamers_api < 24000000000
-					var:tl_steamers_vwi >= 0 var:tl_steamers_ani >= 0
+					var:tl_steamers_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steamers } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_steamers_api divide = 1000000000 floor = yes } }
@@ -73195,7 +71990,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_steamers_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -73262,33 +72057,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_steamers_auk }
-					set_variable = { name = tl_au_k value = var:tl_steamers_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_steamers_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_steamers_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73319,7 +72093,7 @@ tl_fx35 = {
 					has_variable = tl_silk_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_silk_api >= 2000000000 var:tl_silk_api < 24000000000
-					var:tl_silk_vwi >= 0 var:tl_silk_ani >= 0
+					var:tl_silk_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:silk } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_silk_api divide = 1000000000 floor = yes } }
@@ -73327,7 +72101,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_silk_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -73394,33 +72168,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_silk_auk }
-					set_variable = { name = tl_au_k value = var:tl_silk_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_silk_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_silk_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73451,7 +72204,7 @@ tl_fx35 = {
 					has_variable = tl_dye_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_dye_api >= 2000000000 var:tl_dye_api < 24000000000
-					var:tl_dye_vwi >= 0 var:tl_dye_ani >= 0
+					var:tl_dye_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:dye } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_dye_api divide = 1000000000 floor = yes } }
@@ -73459,7 +72212,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_dye_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -73526,33 +72279,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_dye_auk }
-					set_variable = { name = tl_au_k value = var:tl_dye_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_dye_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_dye_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73583,7 +72315,7 @@ tl_fx35 = {
 					has_variable = tl_sulfur_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_sulfur_api >= 2000000000 var:tl_sulfur_api < 24000000000
-					var:tl_sulfur_vwi >= 0 var:tl_sulfur_ani >= 0
+					var:tl_sulfur_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sulfur } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_sulfur_api divide = 1000000000 floor = yes } }
@@ -73591,7 +72323,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_sulfur_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -73658,33 +72390,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_sulfur_auk }
-					set_variable = { name = tl_au_k value = var:tl_sulfur_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_sulfur_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_sulfur_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73715,7 +72426,7 @@ tl_fx35 = {
 					has_variable = tl_coal_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_coal_api >= 2000000000 var:tl_coal_api < 24000000000
-					var:tl_coal_vwi >= 0 var:tl_coal_ani >= 0
+					var:tl_coal_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coal } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_coal_api divide = 1000000000 floor = yes } }
@@ -73723,7 +72434,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_coal_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -73790,33 +72501,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_coal_auk }
-					set_variable = { name = tl_au_k value = var:tl_coal_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_coal_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_coal_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73847,7 +72537,7 @@ tl_fx35 = {
 					has_variable = tl_iron_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_iron_api >= 2000000000 var:tl_iron_api < 24000000000
-					var:tl_iron_vwi >= 0 var:tl_iron_ani >= 0
+					var:tl_iron_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:iron } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_iron_api divide = 1000000000 floor = yes } }
@@ -73855,7 +72545,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_iron_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -73922,33 +72612,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_iron_auk }
-					set_variable = { name = tl_au_k value = var:tl_iron_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_iron_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_iron_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -73979,7 +72648,7 @@ tl_fx35 = {
 					has_variable = tl_lead_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_lead_api >= 2000000000 var:tl_lead_api < 24000000000
-					var:tl_lead_vwi >= 0 var:tl_lead_ani >= 0
+					var:tl_lead_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:lead } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_lead_api divide = 1000000000 floor = yes } }
@@ -73987,7 +72656,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_lead_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74054,33 +72723,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_lead_auk }
-					set_variable = { name = tl_au_k value = var:tl_lead_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_lead_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_lead_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -74111,7 +72759,7 @@ tl_fx35 = {
 					has_variable = tl_copper_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_copper_api >= 2000000000 var:tl_copper_api < 24000000000
-					var:tl_copper_vwi >= 0 var:tl_copper_ani >= 0
+					var:tl_copper_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:copper } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_copper_api divide = 1000000000 floor = yes } }
@@ -74119,7 +72767,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_copper_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74186,33 +72834,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_copper_auk }
-					set_variable = { name = tl_au_k value = var:tl_copper_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_copper_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_copper_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -74243,7 +72870,7 @@ tl_fx35 = {
 					has_variable = tl_hardwood_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_hardwood_api >= 2000000000 var:tl_hardwood_api < 24000000000
-					var:tl_hardwood_vwi >= 0 var:tl_hardwood_ani >= 0
+					var:tl_hardwood_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:hardwood } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_hardwood_api divide = 1000000000 floor = yes } }
@@ -74251,7 +72878,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_hardwood_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74318,33 +72945,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_hardwood_auk }
-					set_variable = { name = tl_au_k value = var:tl_hardwood_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_hardwood_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_hardwood_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -74375,7 +72981,7 @@ tl_fx35 = {
 					has_variable = tl_rubber_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_rubber_api >= 2000000000 var:tl_rubber_api < 24000000000
-					var:tl_rubber_vwi >= 0 var:tl_rubber_ani >= 0
+					var:tl_rubber_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:rubber } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_rubber_api divide = 1000000000 floor = yes } }
@@ -74383,7 +72989,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_rubber_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74450,33 +73056,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_rubber_auk }
-					set_variable = { name = tl_au_k value = var:tl_rubber_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_rubber_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_rubber_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -74507,7 +73092,7 @@ tl_fx35 = {
 					has_variable = tl_oil_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_oil_api >= 2000000000 var:tl_oil_api < 24000000000
-					var:tl_oil_vwi >= 0 var:tl_oil_ani >= 0
+					var:tl_oil_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:oil } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_oil_api divide = 1000000000 floor = yes } }
@@ -74515,7 +73100,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_oil_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74582,33 +73167,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_oil_auk }
-					set_variable = { name = tl_au_k value = var:tl_oil_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_oil_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_oil_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -74639,7 +73203,7 @@ tl_fx35 = {
 					has_variable = tl_engines_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_engines_api >= 2000000000 var:tl_engines_api < 24000000000
-					var:tl_engines_vwi >= 0 var:tl_engines_ani >= 0
+					var:tl_engines_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:engines } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_engines_api divide = 1000000000 floor = yes } }
@@ -74647,7 +73211,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_engines_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74714,33 +73278,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_engines_auk }
-					set_variable = { name = tl_au_k value = var:tl_engines_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_engines_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_engines_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -74771,7 +73314,7 @@ tl_fx35 = {
 					has_variable = tl_steel_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_steel_api >= 2000000000 var:tl_steel_api < 24000000000
-					var:tl_steel_vwi >= 0 var:tl_steel_ani >= 0
+					var:tl_steel_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:steel } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_steel_api divide = 1000000000 floor = yes } }
@@ -74779,7 +73322,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_steel_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74846,33 +73389,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_steel_auk }
-					set_variable = { name = tl_au_k value = var:tl_steel_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_steel_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_steel_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -74903,7 +73425,7 @@ tl_fx35 = {
 					has_variable = tl_glass_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_glass_api >= 2000000000 var:tl_glass_api < 24000000000
-					var:tl_glass_vwi >= 0 var:tl_glass_ani >= 0
+					var:tl_glass_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:glass } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_glass_api divide = 1000000000 floor = yes } }
@@ -74911,7 +73433,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_glass_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -74978,33 +73500,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_glass_auk }
-					set_variable = { name = tl_au_k value = var:tl_glass_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_glass_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_glass_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75035,7 +73536,7 @@ tl_fx35 = {
 					has_variable = tl_fertilizer_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fertilizer_api >= 2000000000 var:tl_fertilizer_api < 24000000000
-					var:tl_fertilizer_vwi >= 0 var:tl_fertilizer_ani >= 0
+					var:tl_fertilizer_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fertilizer } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fertilizer_api divide = 1000000000 floor = yes } }
@@ -75043,7 +73544,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fertilizer_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -75110,33 +73611,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_fertilizer_auk }
-					set_variable = { name = tl_au_k value = var:tl_fertilizer_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_fertilizer_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_fertilizer_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75167,7 +73647,7 @@ tl_fx35 = {
 					has_variable = tl_tools_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tools_api >= 2000000000 var:tl_tools_api < 24000000000
-					var:tl_tools_vwi >= 0 var:tl_tools_ani >= 0
+					var:tl_tools_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tools } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tools_api divide = 1000000000 floor = yes } }
@@ -75175,7 +73655,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tools_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -75242,33 +73722,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_tools_auk }
-					set_variable = { name = tl_au_k value = var:tl_tools_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_tools_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_tools_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75299,7 +73758,7 @@ tl_fx35 = {
 					has_variable = tl_explosives_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_explosives_api >= 2000000000 var:tl_explosives_api < 24000000000
-					var:tl_explosives_vwi >= 0 var:tl_explosives_ani >= 0
+					var:tl_explosives_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:explosives } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_explosives_api divide = 1000000000 floor = yes } }
@@ -75307,7 +73766,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_explosives_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -75374,33 +73833,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_explosives_auk }
-					set_variable = { name = tl_au_k value = var:tl_explosives_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_explosives_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_explosives_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75431,7 +73869,7 @@ tl_fx35 = {
 					has_variable = tl_porcelain_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_porcelain_api >= 2000000000 var:tl_porcelain_api < 24000000000
-					var:tl_porcelain_vwi >= 0 var:tl_porcelain_ani >= 0
+					var:tl_porcelain_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:porcelain } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_porcelain_api divide = 1000000000 floor = yes } }
@@ -75439,7 +73877,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_porcelain_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -75506,33 +73944,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_porcelain_auk }
-					set_variable = { name = tl_au_k value = var:tl_porcelain_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_porcelain_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_porcelain_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75563,7 +73980,7 @@ tl_fx35 = {
 					has_variable = tl_meat_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_meat_api >= 2000000000 var:tl_meat_api < 24000000000
-					var:tl_meat_vwi >= 0 var:tl_meat_ani >= 0
+					var:tl_meat_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:meat } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_meat_api divide = 1000000000 floor = yes } }
@@ -75571,7 +73988,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_meat_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -75638,33 +74055,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_meat_auk }
-					set_variable = { name = tl_au_k value = var:tl_meat_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_meat_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_meat_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75695,7 +74091,7 @@ tl_fx35 = {
 					has_variable = tl_fruit_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fruit_api >= 2000000000 var:tl_fruit_api < 24000000000
-					var:tl_fruit_vwi >= 0 var:tl_fruit_ani >= 0
+					var:tl_fruit_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fruit } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fruit_api divide = 1000000000 floor = yes } }
@@ -75703,7 +74099,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fruit_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -75770,33 +74166,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_fruit_auk }
-					set_variable = { name = tl_au_k value = var:tl_fruit_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_fruit_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_fruit_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75827,7 +74202,7 @@ tl_fx35 = {
 					has_variable = tl_liquor_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_liquor_api >= 2000000000 var:tl_liquor_api < 24000000000
-					var:tl_liquor_vwi >= 0 var:tl_liquor_ani >= 0
+					var:tl_liquor_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:liquor } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_liquor_api divide = 1000000000 floor = yes } }
@@ -75835,7 +74210,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_liquor_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -75902,33 +74277,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_liquor_auk }
-					set_variable = { name = tl_au_k value = var:tl_liquor_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_liquor_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_liquor_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -75959,7 +74313,7 @@ tl_fx35 = {
 					has_variable = tl_wine_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_wine_api >= 2000000000 var:tl_wine_api < 24000000000
-					var:tl_wine_vwi >= 0 var:tl_wine_ani >= 0
+					var:tl_wine_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:wine } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_wine_api divide = 1000000000 floor = yes } }
@@ -75967,7 +74321,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_wine_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76034,33 +74388,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_wine_auk }
-					set_variable = { name = tl_au_k value = var:tl_wine_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_wine_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_wine_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -76091,7 +74424,7 @@ tl_fx35 = {
 					has_variable = tl_tea_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tea_api >= 2000000000 var:tl_tea_api < 24000000000
-					var:tl_tea_vwi >= 0 var:tl_tea_ani >= 0
+					var:tl_tea_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tea } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tea_api divide = 1000000000 floor = yes } }
@@ -76099,7 +74432,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tea_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76166,33 +74499,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_tea_auk }
-					set_variable = { name = tl_au_k value = var:tl_tea_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_tea_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_tea_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -76223,7 +74535,7 @@ tl_fx35 = {
 					has_variable = tl_coffee_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_coffee_api >= 2000000000 var:tl_coffee_api < 24000000000
-					var:tl_coffee_vwi >= 0 var:tl_coffee_ani >= 0
+					var:tl_coffee_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:coffee } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_coffee_api divide = 1000000000 floor = yes } }
@@ -76231,7 +74543,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_coffee_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76298,33 +74610,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_coffee_auk }
-					set_variable = { name = tl_au_k value = var:tl_coffee_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_coffee_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_coffee_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -76355,7 +74646,7 @@ tl_fx35 = {
 					has_variable = tl_sugar_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_sugar_api >= 2000000000 var:tl_sugar_api < 24000000000
-					var:tl_sugar_vwi >= 0 var:tl_sugar_ani >= 0
+					var:tl_sugar_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:sugar } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_sugar_api divide = 1000000000 floor = yes } }
@@ -76363,7 +74654,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_sugar_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76430,33 +74721,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_sugar_auk }
-					set_variable = { name = tl_au_k value = var:tl_sugar_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_sugar_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_sugar_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -76487,7 +74757,7 @@ tl_fx35 = {
 					has_variable = tl_tobacco_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_tobacco_api >= 2000000000 var:tl_tobacco_api < 24000000000
-					var:tl_tobacco_vwi >= 0 var:tl_tobacco_ani >= 0
+					var:tl_tobacco_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:tobacco } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_tobacco_api divide = 1000000000 floor = yes } }
@@ -76495,7 +74765,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_tobacco_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76562,33 +74832,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_tobacco_auk }
-					set_variable = { name = tl_au_k value = var:tl_tobacco_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_tobacco_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_tobacco_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -76619,7 +74868,7 @@ tl_fx35 = {
 					has_variable = tl_opium_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_opium_api >= 2000000000 var:tl_opium_api < 24000000000
-					var:tl_opium_vwi >= 0 var:tl_opium_ani >= 0
+					var:tl_opium_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:opium } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_opium_api divide = 1000000000 floor = yes } }
@@ -76627,7 +74876,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_opium_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76694,33 +74943,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_opium_auk }
-					set_variable = { name = tl_au_k value = var:tl_opium_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_opium_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_opium_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -76751,7 +74979,7 @@ tl_fx35 = {
 					has_variable = tl_automobiles_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_automobiles_api >= 2000000000 var:tl_automobiles_api < 24000000000
-					var:tl_automobiles_vwi >= 0 var:tl_automobiles_ani >= 0
+					var:tl_automobiles_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:automobiles } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_automobiles_api divide = 1000000000 floor = yes } }
@@ -76759,7 +74987,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_automobiles_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76826,33 +75054,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_automobiles_auk }
-					set_variable = { name = tl_au_k value = var:tl_automobiles_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_automobiles_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_automobiles_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -76883,7 +75090,7 @@ tl_fx35 = {
 					has_variable = tl_telephones_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_telephones_api >= 2000000000 var:tl_telephones_api < 24000000000
-					var:tl_telephones_vwi >= 0 var:tl_telephones_ani >= 0
+					var:tl_telephones_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:telephones } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_telephones_api divide = 1000000000 floor = yes } }
@@ -76891,7 +75098,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_telephones_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -76958,33 +75165,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_telephones_auk }
-					set_variable = { name = tl_au_k value = var:tl_telephones_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_telephones_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_telephones_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -77015,7 +75201,7 @@ tl_fx35 = {
 					has_variable = tl_radios_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_radios_api >= 2000000000 var:tl_radios_api < 24000000000
-					var:tl_radios_vwi >= 0 var:tl_radios_ani >= 0
+					var:tl_radios_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:radios } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_radios_api divide = 1000000000 floor = yes } }
@@ -77023,7 +75209,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_radios_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -77090,33 +75276,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_radios_auk }
-					set_variable = { name = tl_au_k value = var:tl_radios_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_radios_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_radios_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -77147,7 +75312,7 @@ tl_fx35 = {
 					has_variable = tl_luxury_clothes_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_luxury_clothes_api >= 2000000000 var:tl_luxury_clothes_api < 24000000000
-					var:tl_luxury_clothes_vwi >= 0 var:tl_luxury_clothes_ani >= 0
+					var:tl_luxury_clothes_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_clothes } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_luxury_clothes_api divide = 1000000000 floor = yes } }
@@ -77155,7 +75320,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_luxury_clothes_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -77222,33 +75387,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_luxury_clothes_auk }
-					set_variable = { name = tl_au_k value = var:tl_luxury_clothes_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_luxury_clothes_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_luxury_clothes_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -77279,7 +75423,7 @@ tl_fx35 = {
 					has_variable = tl_luxury_furniture_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_luxury_furniture_api >= 2000000000 var:tl_luxury_furniture_api < 24000000000
-					var:tl_luxury_furniture_vwi >= 0 var:tl_luxury_furniture_ani >= 0
+					var:tl_luxury_furniture_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:luxury_furniture } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_luxury_furniture_api divide = 1000000000 floor = yes } }
@@ -77287,7 +75431,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_luxury_furniture_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -77354,33 +75498,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_luxury_furniture_auk }
-					set_variable = { name = tl_au_k value = var:tl_luxury_furniture_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_luxury_furniture_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_luxury_furniture_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -77411,7 +75534,7 @@ tl_fx35 = {
 					has_variable = tl_gold_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_gold_api >= 2000000000 var:tl_gold_api < 24000000000
-					var:tl_gold_vwi >= 0 var:tl_gold_ani >= 0
+					var:tl_gold_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:gold } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_gold_api divide = 1000000000 floor = yes } }
@@ -77419,7 +75542,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_gold_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -77486,33 +75609,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_gold_auk }
-					set_variable = { name = tl_au_k value = var:tl_gold_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_gold_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_gold_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -77543,7 +75645,7 @@ tl_fx35 = {
 					has_variable = tl_fine_art_vi
 					NOT = { has_variable = tl_not_owner }
 					var:tl_fine_art_api >= 2000000000 var:tl_fine_art_api < 24000000000
-					var:tl_fine_art_vwi >= 0 var:tl_fine_art_ani >= 0
+					var:tl_fine_art_vwi >= 0
 					NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:fine_art } }
 				}
 				set_variable = { name = tl_au_c value = { value = var:tl_fine_art_api divide = 1000000000 floor = yes } }
@@ -77551,7 +75653,7 @@ tl_fx35 = {
 					limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 }
 					set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }
 					if = {
-						limit = { var:tl_au_e = 0 }
+						limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }
 						set_variable = { name = tl_au_l value = { value = var:tl_fine_art_api subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }
 						set_variable = { name = tl_au_b value = 0 }
 						if = {
@@ -77618,33 +75720,12 @@ tl_fx35 = {
 				}
 				set_variable = { name = tl_au_k value = 0 }
 				if = {
-					limit = { has_variable = tl_fine_art_auk }
-					set_variable = { name = tl_au_k value = var:tl_fine_art_auk }
-				}
-				set_variable = { name = tl_au_kb value = { value = var:tl_au_k divide = var:tl_au_dir floor = yes modulo = 2 } }
-				if = {
-					limit = { var:tl_au_kb = 1 }
-					set_variable = { name = tl_au_r value = 5 }
-				}
-				else_if = {
 					limit = { var:tl_au_x >= 0 var:tl_au_x < 26 }
 					set_variable = { name = tl_au_r value = 1 }
 				}
 				else_if = {
-					limit = { has_variable = tli_fine_art_nl var:tl_au_y < 52 var:tl_au_z = var:tl_au_dir }
-					set_variable = { name = tl_au_r value = 2 }
-				}
-				else_if = {
 					limit = { has_variable = tl_fine_art_auv }
 					set_variable = { name = tl_au_r value = 3 }
-				}
-				else = {
-					set_variable = { name = tl_au_hw value = { value = var:tl_au_prev multiply = 10 add = var:tl_au_l } }
-					if = {
-						limit = { NOT = { var:tl_au_hp = var:tl_au_hw } }
-						set_variable = { name = tl_au_r value = 4 }
-						change_variable = { name = tl_au_nh add = 1 }
-					}
 				}
 				if = {
 					limit = { var:tl_au_r > 0 }
@@ -77752,10 +75833,11 @@ tl_fx35 = {
 		if = {
 			limit = { var:tl_au_ks >= 2 }
 			if = {
-				limit = { var:tl_au_md = 2 }
-				change_variable = { name = tl_set subtract = 32 }
-				set_variable = { name = tl_au_md value = 0 }
+				limit = { var:tl_au_md >= 2 }
+				change_variable = { name = tl_set subtract = { value = var:tl_au_md subtract = 1 multiply = 16 } }
+				set_variable = { name = tl_au_md value = 1 }
 				set_variable = { name = tl_au_killed value = 1 }
+				set_variable = { name = tl_au_kret value = { value = var:tl_wk add = 13 } }
 				set_variable = { name = tl_au_ks value = 0 }
 			}
 			else = {
@@ -77763,7 +75845,7 @@ tl_fx35 = {
 		}
 		set_variable = { name = tl_au_bg value = var:tl_au_pg }
 		if = {
-			limit = { OR = { var:tl_au_md < 1 var:tl_au_md > 2 } }
+			limit = { OR = { var:tl_au_md < 1 var:tl_au_md > 3 } }
 			set_variable = { name = tl_au_why value = 5 }
 		}
 		else_if = {
@@ -77771,7 +75853,7 @@ tl_fx35 = {
 			set_variable = { name = tl_au_why value = 4 }
 		}
 		else_if = {
-			limit = { var:tl_au_open >= 4 }
+			limit = { var:tl_au_open >= 8 }
 			set_variable = { name = tl_au_why value = 3 }
 		}
 		else_if = {
@@ -77785,7 +75867,7 @@ tl_fx35 = {
 					remove_variable = tl_ammunition_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:ammunition level = max_tariffs }
@@ -77829,7 +75911,7 @@ tl_fx35 = {
 					remove_variable = tl_small_arms_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:small_arms level = max_tariffs }
@@ -77873,7 +75955,7 @@ tl_fx35 = {
 					remove_variable = tl_artillery_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:artillery level = max_tariffs }
@@ -77917,7 +75999,7 @@ tl_fx35 = {
 					remove_variable = tl_tanks_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:tanks level = max_tariffs }
@@ -77961,7 +76043,7 @@ tl_fx35 = {
 					remove_variable = tl_aeroplanes_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:aeroplanes level = max_tariffs }
@@ -78005,7 +76087,7 @@ tl_fx35 = {
 					remove_variable = tl_manowars_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:manowars level = max_tariffs }
@@ -78049,7 +76131,7 @@ tl_fx35 = {
 					remove_variable = tl_ironclads_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:ironclads level = max_tariffs }
@@ -78093,7 +76175,7 @@ tl_fx35 = {
 					remove_variable = tl_grain_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:grain level = max_tariffs }
@@ -78137,7 +76219,7 @@ tl_fx35 = {
 					remove_variable = tl_fish_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:fish level = max_tariffs }
@@ -78181,7 +76263,7 @@ tl_fx35 = {
 					remove_variable = tl_fabric_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:fabric level = max_tariffs }
@@ -78225,7 +76307,7 @@ tl_fx35 = {
 					remove_variable = tl_wood_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:wood level = max_tariffs }
@@ -78269,7 +76351,7 @@ tl_fx35 = {
 					remove_variable = tl_groceries_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:groceries level = max_tariffs }
@@ -78313,7 +76395,7 @@ tl_fx35 = {
 					remove_variable = tl_clothes_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:clothes level = max_tariffs }
@@ -78357,7 +76439,7 @@ tl_fx35 = {
 					remove_variable = tl_furniture_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:furniture level = max_tariffs }
@@ -78401,7 +76483,7 @@ tl_fx35 = {
 					remove_variable = tl_paper_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:paper level = max_tariffs }
@@ -78445,7 +76527,7 @@ tl_fx35 = {
 					remove_variable = tl_services_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:services level = max_tariffs }
@@ -78489,7 +76571,7 @@ tl_fx35 = {
 					remove_variable = tl_transportation_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:transportation level = max_tariffs }
@@ -78533,7 +76615,7 @@ tl_fx35 = {
 					remove_variable = tl_electricity_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:electricity level = max_tariffs }
@@ -78577,7 +76659,7 @@ tl_fx35 = {
 					remove_variable = tl_merchant_marine_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:merchant_marine level = max_tariffs }
@@ -78621,7 +76703,7 @@ tl_fx35 = {
 					remove_variable = tl_clippers_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:clippers level = max_tariffs }
@@ -78665,7 +76747,7 @@ tl_fx35 = {
 					remove_variable = tl_steamers_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:steamers level = max_tariffs }
@@ -78709,7 +76791,7 @@ tl_fx35 = {
 					remove_variable = tl_silk_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:silk level = max_tariffs }
@@ -78753,7 +76835,7 @@ tl_fx35 = {
 					remove_variable = tl_dye_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:dye level = max_tariffs }
@@ -78797,7 +76879,7 @@ tl_fx35 = {
 					remove_variable = tl_sulfur_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:sulfur level = max_tariffs }
@@ -78841,7 +76923,7 @@ tl_fx35 = {
 					remove_variable = tl_coal_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:coal level = max_tariffs }
@@ -78885,7 +76967,7 @@ tl_fx35 = {
 					remove_variable = tl_iron_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:iron level = max_tariffs }
@@ -78929,7 +77011,7 @@ tl_fx35 = {
 					remove_variable = tl_lead_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:lead level = max_tariffs }
@@ -78973,7 +77055,7 @@ tl_fx35 = {
 					remove_variable = tl_copper_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:copper level = max_tariffs }
@@ -79017,7 +77099,7 @@ tl_fx35 = {
 					remove_variable = tl_hardwood_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:hardwood level = max_tariffs }
@@ -79061,7 +77143,7 @@ tl_fx35 = {
 					remove_variable = tl_rubber_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:rubber level = max_tariffs }
@@ -79105,7 +77187,7 @@ tl_fx35 = {
 					remove_variable = tl_oil_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:oil level = max_tariffs }
@@ -79149,7 +77231,7 @@ tl_fx35 = {
 					remove_variable = tl_engines_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:engines level = max_tariffs }
@@ -79193,7 +77275,7 @@ tl_fx35 = {
 					remove_variable = tl_steel_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:steel level = max_tariffs }
@@ -79237,7 +77319,7 @@ tl_fx35 = {
 					remove_variable = tl_glass_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:glass level = max_tariffs }
@@ -79281,7 +77363,7 @@ tl_fx35 = {
 					remove_variable = tl_fertilizer_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:fertilizer level = max_tariffs }
@@ -79325,7 +77407,7 @@ tl_fx35 = {
 					remove_variable = tl_tools_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:tools level = max_tariffs }
@@ -79369,7 +77451,7 @@ tl_fx35 = {
 					remove_variable = tl_explosives_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:explosives level = max_tariffs }
@@ -79413,7 +77495,7 @@ tl_fx35 = {
 					remove_variable = tl_porcelain_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:porcelain level = max_tariffs }
@@ -79457,7 +77539,7 @@ tl_fx35 = {
 					remove_variable = tl_meat_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:meat level = max_tariffs }
@@ -79501,7 +77583,7 @@ tl_fx35 = {
 					remove_variable = tl_fruit_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:fruit level = max_tariffs }
@@ -79545,7 +77627,7 @@ tl_fx35 = {
 					remove_variable = tl_liquor_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:liquor level = max_tariffs }
@@ -79589,7 +77671,7 @@ tl_fx35 = {
 					remove_variable = tl_wine_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:wine level = max_tariffs }
@@ -79633,7 +77715,7 @@ tl_fx35 = {
 					remove_variable = tl_tea_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:tea level = max_tariffs }
@@ -79677,7 +77759,7 @@ tl_fx35 = {
 					remove_variable = tl_coffee_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:coffee level = max_tariffs }
@@ -79721,7 +77803,7 @@ tl_fx35 = {
 					remove_variable = tl_sugar_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:sugar level = max_tariffs }
@@ -79765,7 +77847,7 @@ tl_fx35 = {
 					remove_variable = tl_tobacco_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:tobacco level = max_tariffs }
@@ -79809,7 +77891,7 @@ tl_fx35 = {
 					remove_variable = tl_opium_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:opium level = max_tariffs }
@@ -79853,7 +77935,7 @@ tl_fx35 = {
 					remove_variable = tl_automobiles_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:automobiles level = max_tariffs }
@@ -79897,7 +77979,7 @@ tl_fx35 = {
 					remove_variable = tl_telephones_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:telephones level = max_tariffs }
@@ -79941,7 +78023,7 @@ tl_fx35 = {
 					remove_variable = tl_radios_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:radios level = max_tariffs }
@@ -79985,7 +78067,7 @@ tl_fx35 = {
 					remove_variable = tl_luxury_clothes_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:luxury_clothes level = max_tariffs }
@@ -80029,7 +78111,7 @@ tl_fx35 = {
 					remove_variable = tl_luxury_furniture_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:luxury_furniture level = max_tariffs }
@@ -80073,7 +78155,7 @@ tl_fx35 = {
 					remove_variable = tl_gold_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:gold level = max_tariffs }
@@ -80117,7 +78199,7 @@ tl_fx35 = {
 					remove_variable = tl_fine_art_auh
 				}
 				if = {
-					limit = { var:tl_au_md = 2 }
+					limit = { var:tl_au_md >= 2 }
 					if = {
 						limit = { var:tl_au_pt = 0 }
 						set_import_tariff_level = { goods = g:fine_art level = max_tariffs }
