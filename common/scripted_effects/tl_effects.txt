@@ -71,7 +71,15 @@ tl_rate_exp = {
 # Law base only: techs/events/other modifiers adding state_tariff_*_add are NOT included (verified in probe: protectionism export 50% x 0.5 = 25%).
 tl_week = {
 	if = {
-		limit = { is_player = yes }
+		limit = { is_player = yes has_variable = tl_off }
+		if = {
+			limit = { NOT = { has_variable = tl_off_n } }
+			set_variable = { name = tl_off_n value = 0 }
+		}
+		change_variable = { name = tl_off_n add = 1 }
+	}
+	if = {
+		limit = { is_player = yes NOT = { has_variable = tl_off } }
 		if = {
 			limit = { NOT = { has_variable = tl_wk } }
 			set_variable = { name = tl_wk value = 0 }
@@ -9775,6 +9783,63 @@ tl_week = {
 				}
 			}
 			set_variable = { name = tl_mkt_owner value = scope:tl_own }
+			if = {
+				limit = { has_variable = tl_off_back }
+				set_variable = { name = tl_ammunition_rn value = 0 }
+				set_variable = { name = tl_small_arms_rn value = 0 }
+				set_variable = { name = tl_artillery_rn value = 0 }
+				set_variable = { name = tl_tanks_rn value = 0 }
+				set_variable = { name = tl_aeroplanes_rn value = 0 }
+				set_variable = { name = tl_manowars_rn value = 0 }
+				set_variable = { name = tl_ironclads_rn value = 0 }
+				set_variable = { name = tl_grain_rn value = 0 }
+				set_variable = { name = tl_fish_rn value = 0 }
+				set_variable = { name = tl_fabric_rn value = 0 }
+				set_variable = { name = tl_wood_rn value = 0 }
+				set_variable = { name = tl_groceries_rn value = 0 }
+				set_variable = { name = tl_clothes_rn value = 0 }
+				set_variable = { name = tl_furniture_rn value = 0 }
+				set_variable = { name = tl_paper_rn value = 0 }
+				set_variable = { name = tl_services_rn value = 0 }
+				set_variable = { name = tl_transportation_rn value = 0 }
+				set_variable = { name = tl_electricity_rn value = 0 }
+				set_variable = { name = tl_merchant_marine_rn value = 0 }
+				set_variable = { name = tl_clippers_rn value = 0 }
+				set_variable = { name = tl_steamers_rn value = 0 }
+				set_variable = { name = tl_silk_rn value = 0 }
+				set_variable = { name = tl_dye_rn value = 0 }
+				set_variable = { name = tl_sulfur_rn value = 0 }
+				set_variable = { name = tl_coal_rn value = 0 }
+				set_variable = { name = tl_iron_rn value = 0 }
+				set_variable = { name = tl_lead_rn value = 0 }
+				set_variable = { name = tl_copper_rn value = 0 }
+				set_variable = { name = tl_hardwood_rn value = 0 }
+				set_variable = { name = tl_rubber_rn value = 0 }
+				set_variable = { name = tl_oil_rn value = 0 }
+				set_variable = { name = tl_engines_rn value = 0 }
+				set_variable = { name = tl_steel_rn value = 0 }
+				set_variable = { name = tl_glass_rn value = 0 }
+				set_variable = { name = tl_fertilizer_rn value = 0 }
+				set_variable = { name = tl_tools_rn value = 0 }
+				set_variable = { name = tl_explosives_rn value = 0 }
+				set_variable = { name = tl_porcelain_rn value = 0 }
+				set_variable = { name = tl_meat_rn value = 0 }
+				set_variable = { name = tl_fruit_rn value = 0 }
+				set_variable = { name = tl_liquor_rn value = 0 }
+				set_variable = { name = tl_wine_rn value = 0 }
+				set_variable = { name = tl_tea_rn value = 0 }
+				set_variable = { name = tl_coffee_rn value = 0 }
+				set_variable = { name = tl_sugar_rn value = 0 }
+				set_variable = { name = tl_tobacco_rn value = 0 }
+				set_variable = { name = tl_opium_rn value = 0 }
+				set_variable = { name = tl_automobiles_rn value = 0 }
+				set_variable = { name = tl_telephones_rn value = 0 }
+				set_variable = { name = tl_radios_rn value = 0 }
+				set_variable = { name = tl_luxury_clothes_rn value = 0 }
+				set_variable = { name = tl_luxury_furniture_rn value = 0 }
+				set_variable = { name = tl_gold_rn value = 0 }
+				set_variable = { name = tl_fine_art_rn value = 0 }
+			}
 			clear_global_variable_list = tl_watch
 			clear_variable_list = tl_watch_p
 			# ---- ammunition
@@ -9801,7 +9866,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_ammunition_G var:tl_ammunition_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:ammunition }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:ammunition }
@@ -10056,7 +10121,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_small_arms_G var:tl_small_arms_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:small_arms }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:small_arms }
@@ -10311,7 +10376,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_artillery_G var:tl_artillery_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:artillery }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:artillery }
@@ -10566,7 +10631,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tanks_G var:tl_tanks_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tanks }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tanks }
@@ -10821,7 +10886,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_aeroplanes_G var:tl_aeroplanes_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:aeroplanes }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:aeroplanes }
@@ -11076,7 +11141,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_manowars_G var:tl_manowars_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:manowars }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:manowars }
@@ -11331,7 +11396,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_ironclads_G var:tl_ironclads_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:ironclads }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:ironclads }
@@ -11586,7 +11651,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_grain_G var:tl_grain_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:grain }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:grain }
@@ -11841,7 +11906,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fish_G var:tl_fish_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fish }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fish }
@@ -12096,7 +12161,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fabric_G var:tl_fabric_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fabric }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fabric }
@@ -12351,7 +12416,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_wood_G var:tl_wood_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:wood }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:wood }
@@ -12606,7 +12671,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_groceries_G var:tl_groceries_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:groceries }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:groceries }
@@ -12861,7 +12926,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_clothes_G var:tl_clothes_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:clothes }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:clothes }
@@ -13116,7 +13181,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_furniture_G var:tl_furniture_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:furniture }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:furniture }
@@ -13371,7 +13436,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_paper_G var:tl_paper_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:paper }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:paper }
@@ -14376,7 +14441,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_merchant_marine_G var:tl_merchant_marine_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:merchant_marine }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:merchant_marine }
@@ -14631,7 +14696,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_clippers_G var:tl_clippers_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:clippers }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:clippers }
@@ -14886,7 +14951,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_steamers_G var:tl_steamers_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:steamers }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:steamers }
@@ -15141,7 +15206,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_silk_G var:tl_silk_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:silk }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:silk }
@@ -15396,7 +15461,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_dye_G var:tl_dye_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:dye }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:dye }
@@ -15651,7 +15716,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_sulfur_G var:tl_sulfur_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:sulfur }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:sulfur }
@@ -15906,7 +15971,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_coal_G var:tl_coal_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:coal }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:coal }
@@ -16161,7 +16226,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_iron_G var:tl_iron_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:iron }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:iron }
@@ -16416,7 +16481,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_lead_G var:tl_lead_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:lead }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:lead }
@@ -16671,7 +16736,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_copper_G var:tl_copper_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:copper }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:copper }
@@ -16926,7 +16991,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_hardwood_G var:tl_hardwood_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:hardwood }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:hardwood }
@@ -17181,7 +17246,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_rubber_G var:tl_rubber_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:rubber }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:rubber }
@@ -17436,7 +17501,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_oil_G var:tl_oil_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:oil }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:oil }
@@ -17691,7 +17756,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_engines_G var:tl_engines_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:engines }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:engines }
@@ -17946,7 +18011,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_steel_G var:tl_steel_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:steel }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:steel }
@@ -18201,7 +18266,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_glass_G var:tl_glass_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:glass }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:glass }
@@ -18456,7 +18521,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fertilizer_G var:tl_fertilizer_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fertilizer }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fertilizer }
@@ -18711,7 +18776,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tools_G var:tl_tools_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tools }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tools }
@@ -18966,7 +19031,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_explosives_G var:tl_explosives_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:explosives }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:explosives }
@@ -19221,7 +19286,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_porcelain_G var:tl_porcelain_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:porcelain }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:porcelain }
@@ -19476,7 +19541,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_meat_G var:tl_meat_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:meat }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:meat }
@@ -19731,7 +19796,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fruit_G var:tl_fruit_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fruit }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fruit }
@@ -19986,7 +20051,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_liquor_G var:tl_liquor_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:liquor }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:liquor }
@@ -20241,7 +20306,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_wine_G var:tl_wine_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:wine }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:wine }
@@ -20496,7 +20561,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tea_G var:tl_tea_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tea }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tea }
@@ -20751,7 +20816,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_coffee_G var:tl_coffee_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:coffee }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:coffee }
@@ -21006,7 +21071,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_sugar_G var:tl_sugar_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:sugar }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:sugar }
@@ -21261,7 +21326,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_tobacco_G var:tl_tobacco_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:tobacco }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:tobacco }
@@ -21516,7 +21581,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_opium_G var:tl_opium_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:opium }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:opium }
@@ -21771,7 +21836,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_automobiles_G var:tl_automobiles_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:automobiles }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:automobiles }
@@ -22026,7 +22091,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_telephones_G var:tl_telephones_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:telephones }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:telephones }
@@ -22281,7 +22346,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_radios_G var:tl_radios_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:radios }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:radios }
@@ -22536,7 +22601,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_luxury_clothes_G var:tl_luxury_clothes_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_clothes }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_clothes }
@@ -22791,7 +22856,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_luxury_furniture_G var:tl_luxury_furniture_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:luxury_furniture }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:luxury_furniture }
@@ -23296,7 +23361,7 @@ tl_week = {
 							scope:tl_mg = { tl_is_gov_good = yes }
 							AND = { has_variable = tl_fine_art_G var:tl_fine_art_G > 0 }
 							is_target_in_global_variable_list = { name = tl_pinned target = g:fine_art }
-							always = yes
+							NOT = { has_variable = tl_wall_off }
 						}
 					}
 					add_to_global_variable_list = { name = tl_watch target = g:fine_art }
@@ -23594,12 +23659,17 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.8 13:50 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.9 14:20 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.8 13:50 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.9 14:20 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0]"
 		}
 		tli_week = yes
+		if = {
+			limit = { has_variable = tl_off_back }
+			debug_log = "tl OFFBACK [TimeKeeper.GetCurrentDate.GetString] done"
+			remove_variable = tl_off_back
+		}
 	}
 }
 
@@ -23672,7 +23742,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.8 13:50"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.9 14:20"
 	tl_week = yes
 }
 
@@ -30703,6 +30773,42 @@ tl_settings_apply = {
 			change_variable = { name = tl_fine_art_ape add = 100000000000 }
 			set_variable = { name = tl_fine_art_abe value = var:tl_int_dir }
 			debug_log = "tl APPLY [TimeKeeper.GetCurrentDate.GetString] fine_art e lvl=[THIS.GetCountry.MakeScope.Var('tl_int_dir').GetValue|0]"
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 11 }
+		if = {
+			limit = { has_variable = tl_off }
+			if = {
+				limit = { has_variable = tl_off_n var:tl_off_n >= 1 }
+				set_variable = { name = tl_off_back value = 1 }
+				if = {
+					limit = { has_variable = tl_wk }
+					set_variable = { name = tl_au_pause value = var:tl_wk }
+					change_variable = { name = tl_au_pause add = 2 }
+				}
+			}
+			debug_log = "tl ONOFF [TimeKeeper.GetCurrentDate.GetString] on weeks_off=[THIS.GetCountry.MakeScope.Var('tl_off_n').GetValue|0]"
+			remove_variable = tl_off
+			if = {
+				limit = { has_variable = tl_off_n }
+				remove_variable = tl_off_n
+			}
+		}
+		else = {
+			set_variable = { name = tl_off value = 1 }
+			set_variable = { name = tl_off_n value = 0 }
+			debug_log = "tl ONOFF [TimeKeeper.GetCurrentDate.GetString] off"
+		}
+	}
+	if = {
+		limit = { var:tl_int_lvl = 12 }
+		if = {
+			limit = { has_variable = tl_wall_off }
+			remove_variable = tl_wall_off
+		}
+		else = {
+			set_variable = { name = tl_wall_off value = 1 }
 		}
 	}
 	debug_log = "tl SET [TimeKeeper.GetCurrentDate.GetString] chip=[THIS.GetCountry.MakeScope.Var('tl_int_lvl').GetValue|0] set=[THIS.GetCountry.MakeScope.Var('tl_set').GetValue|0]"

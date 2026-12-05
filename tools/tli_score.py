@@ -33,7 +33,7 @@ LINE = re.compile(r": tli HIST ([A-Z][a-z]+ \d+, \d+) (.*)$")
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
 FULL_WEEKS = 26
 CARD_WEEKS = 13
-END_WORDS = {1: "changed again", 2: "all slots busy", 3: "cannot judge (trade law changed)", 4: "cannot judge (market owner changed)"}
+END_WORDS = {1: "changed again", 2: "all slots busy", 3: "cannot judge (trade law changed)", 4: "cannot judge (market owner changed)", 6: "cannot judge (Trade Lab was off)"}
 LV = ["max tariff", "high tariff", "low tariff", "none", "low subvention", "high subvention", "max subvention"]
 
 
@@ -201,7 +201,7 @@ def score(paths):
             out.append("    imports (units):   predicted %+.0f over 13 weeks, measured %+.0f after %d  -> %s" % (h["py"], dv, wk, v))
             tl("week 13", "imports", v)
             continue
-        if end in (3, 4):
+        if end in (3, 4, 6):
             head = "%s %s %s: %s -> %s, %s after %d weeks" % (h["date"], h["good"], "exports" if int(h.get("d", 0)) else "imports",
                    LV[int(h["o"])] if 0 <= h.get("o", -1) <= 6 else "?", LV[int(h["n"])] if 0 <= h.get("n", -1) <= 6 else "?",
                    END_WORDS[end], wk)

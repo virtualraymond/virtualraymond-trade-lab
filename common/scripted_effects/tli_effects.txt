@@ -5847,11 +5847,15 @@ tli_week = {
 				set_variable = { name = tli_ownchg value = 1 }
 			}
 			if = {
-				limit = { OR = { var:tli_lawchg >= 1 var:tli_ownchg = 1 } }
+				limit = { OR = { var:tli_lawchg >= 1 var:tli_ownchg = 1 has_variable = tl_off_back } }
 				set_variable = { name = tli_end value = 3 }
 				if = {
 					limit = { var:tli_ownchg = 1 }
 					set_variable = { name = tli_end value = 4 }
+				}
+				if = {
+					limit = { has_variable = tl_off_back }
+					set_variable = { name = tli_end value = 6 }
 				}
 				if = {
 					limit = { has_variable = tli_s1_g var:tli_s1_g > 0 }
@@ -5939,7 +5943,7 @@ tli_week = {
 				}
 			}
 			if = {
-				limit = { var:tli_lawchg >= 1 }
+				limit = { OR = { var:tli_lawchg >= 1 has_variable = tl_off_back } }
 				if = {
 					limit = { has_variable = tli_ammunition_rn }
 					set_variable = { name = tli_ammunition_rn value = 0 }
@@ -42492,7 +42496,7 @@ tli_week = {
 				}
 			}
 			if = {
-				limit = { var:tli_lawchg >= 1 }
+				limit = { OR = { var:tli_lawchg >= 1 has_variable = tl_off_back } }
 				if = {
 					limit = { has_variable = tli_ammunition_rn }
 					set_variable = { name = tli_ammunition_rn value = 0 }

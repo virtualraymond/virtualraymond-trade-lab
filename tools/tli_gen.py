@@ -700,7 +700,7 @@ def eff_pred():
 
 def ring_reset(w):
     """(review H08, S3 3.13.2): at a law change forget the baseline rings of every good (counts only; the ring values are overwritten as new weeks come in)."""
-    w.iff("var:tli_lawchg >= 1")
+    w.iff("OR = { var:tli_lawchg >= 1 has_variable = tl_off_back }")   # S3 3.14.9: also after Trade Lab was off
     for g in GOODS:
         for X in DIRS:
             w.iff("has_variable = tli_%s_%s" % (g, X["rn"]))
@@ -1254,10 +1254,13 @@ def eff_week():
     # S3 3.7.0: a trade law change or a market owner change ends every open evaluation ("cannot judge"), before this week's
     # numbers enter; the checkpoints taken so far stay in the history row. Decisions found below (e.g. levels reset by the law) open new slots.
     w.o("if")
-    w.l("limit = { OR = { var:tli_lawchg >= 1 var:tli_ownchg = 1 } }")
+    w.l("limit = { OR = { var:tli_lawchg >= 1 var:tli_ownchg = 1 has_variable = tl_off_back } }")   # S3 3.14.9: + back after Trade Lab was off
     w.l(sv("tli_end", 3))
     w.iff("var:tli_ownchg = 1")
     w.l(sv("tli_end", 4))
+    w.c()
+    w.iff("has_variable = tl_off_back")
+    w.l(sv("tli_end", 6))
     w.c()
     for k in range(1, NS + 1):
         w.iff("has_variable = tli_s%d_g var:tli_s%d_g > 0" % (k, k))
@@ -1851,7 +1854,7 @@ def ck_block(P, hist):
 def hist_block(h):
     P = "tli_h%d_" % h
     LOC[P + "tag"] = chain(P + "tag", [(t, "tli_htag%d" % t) for t in range(7)], "tli_q")
-    LOC[P + "end"] = "[%s]" % ("".join("SelectLocalization(%s, 'tli_end%d', " % (EQ(P + "end", e), e) for e in (1, 2, 3, 4, 5)) + "'tli_empty'" + ")" * 5)
+    LOC[P + "end"] = "[%s]" % ("".join("SelectLocalization(%s, 'tli_end%d', " % (EQ(P + "end", e), e) for e in (1, 2, 3, 4, 5, 6)) + "'tli_empty'" + ")" * 6)
     LOC[P + "lvl"] = "%s → #b %s#! #grey · [%s|0] weeks%s#!" % (lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), LOC[P + "end"])
     LOC[P + "tip"] = ("After [%s|0] weeks. Treasury [%s|0+], industry [%s|0+].\\nPrice [%s|1] → [%s|1], %s [%s|0] → [%s|0]." % (
         JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
@@ -1893,6 +1896,7 @@ LOC["tli_end2"] = ", cut short"
 LOC["tli_end3"] = ", cannot judge: the trade law (or its rates) changed"
 LOC["tli_end4"] = ", cannot judge: the market owner changed"
 LOC["tli_end5"] = ", cannot judge: no data for this good for two weeks"
+LOC["tli_end6"] = ", cannot judge: Trade Lab was off"   # S3 3.14.9
 LOC["tli_intro"] = "What really happened after each import or export change, next to what Trade Lab predicted. Checked every week for %d weeks (about 6 months), with checkpoints at weeks %s and %d. Hover a card for details." % (
     WEEKS, ", ".join(str(X) for X in CKPTS), WEEKS)
 LOC["tli_none"] = "#grey No changes yet. Change an import or export tariff or subsidy and it shows up here the next week.#!"

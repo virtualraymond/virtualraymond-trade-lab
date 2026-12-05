@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.8 13:50"
+BUILD = "S3 3.14.9 14:20"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -369,8 +369,17 @@ def gen_week():
     w = Out()
     w.l(table_comment().rstrip("\n"))
     w.o("tl_week")
+    # S3 3.14.9 (owner): master switch. While tl_off is set the week does nothing but count the weeks spent off (tl_off_n).
     w.o("if")
-    w.l("limit = { is_player = yes }")
+    w.l("limit = { is_player = yes has_variable = tl_off }")
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tl_off_n } }")
+    w.l(sv("tl_off_n", 0))
+    w.c()
+    w.l(cv("tl_off_n", 1))
+    w.c()
+    w.o("if")
+    w.l("limit = { is_player = yes NOT = { has_variable = tl_off } }")
     for v in ("tl_wk", "tl_scan_gen"):
         w.o("if")
         w.l("limit = { NOT = { has_variable = %s } }" % v)
@@ -450,6 +459,11 @@ def gen_week():
     w.c()
     w.c()
     w.l(sv("tl_mkt_owner", "scope:tl_own"))
+    w.o("if")   # S3 3.14.9: back from off: the 4-week rings are stale
+    w.l("limit = { has_variable = tl_off_back }")
+    for g in ALL:
+        w.l(sv("tl_%s_rn" % g, 0))
+    w.c()
     w.l("clear_global_variable_list = tl_watch")
     w.l("clear_variable_list = tl_watch_p")
     common_names, watched_names = [], []
@@ -510,6 +524,11 @@ def gen_week():
     w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s short=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0")))
     w.c()
     w.l("tli_week = yes")   # S3 3.6.0: decision impact tracker (tools/tli_gen.py); its own journal entry is gone
+    w.o("if")   # S3 3.14.9: the first week back after Trade Lab was off is done (tli ended the open evaluations, rings restarted)
+    w.l("limit = { has_variable = tl_off_back }")
+    w.l('debug_log = "tl OFFBACK %s done"' % D)
+    w.l("remove_variable = tl_off_back")
+    w.c()
     w.c()  # if is_player
     w.c()  # tl_week
     return w.text(), common_names, watched_names
@@ -553,7 +572,7 @@ def good_block(w, g):
     w.l("AND = { has_variable = %sG var:%sG > 0 }" % (P, P))
     w.l("is_target_in_global_variable_list = { name = tl_pinned target = g:%s }" % g)
     if float(TQ[g]) > 0:
-        w.l("always = yes")
+        w.l("NOT = { has_variable = tl_wall_off }")   # S3 3.14.9: Watch all goods can be switched off
     w.c()
     w.c()
     w.l("add_to_global_variable_list = { name = tl_watch target = g:%s }" % g)
@@ -2431,6 +2450,43 @@ for _gi, _g in enumerate(ALL):
         _w.l('debug_log = "tl APPLY %s %s %s lvl=%s"' % (D, _g, _dc, V("tl_int_dir", "|0")))
         _w.c()
 _w.c()
+# S3 3.14.9 (owner): chip 11 = Trade Lab on/off (master switch), chip 12 = Watch all goods on/off
+_w.o("if")
+_w.l("limit = { var:tl_int_lvl = 11 }")
+_w.o("if")
+_w.l("limit = { has_variable = tl_off }")
+_w.o("if")   # off for at least one weekly pulse: end open evaluations, restart rings, Automatic waits 1 week
+_w.l("limit = { has_variable = tl_off_n var:tl_off_n >= 1 }")
+_w.l(sv("tl_off_back", 1))
+_w.o("if")
+_w.l("limit = { has_variable = tl_wk }")
+_w.l(sv("tl_au_pause", "var:tl_wk"))
+_w.l(cv("tl_au_pause", 2))
+_w.c()
+_w.c()
+_w.l('debug_log = "tl ONOFF %s on weeks_off=%s"' % (D, V("tl_off_n", "|0")))
+_w.l("remove_variable = tl_off")
+_w.o("if")
+_w.l("limit = { has_variable = tl_off_n }")
+_w.l("remove_variable = tl_off_n")
+_w.c()
+_w.c()
+_w.o("else")
+_w.l(sv("tl_off", 1))
+_w.l(sv("tl_off_n", 0))
+_w.l('debug_log = "tl ONOFF %s off"' % D)
+_w.c()
+_w.c()
+_w.o("if")
+_w.l("limit = { var:tl_int_lvl = 12 }")
+_w.o("if")
+_w.l("limit = { has_variable = tl_wall_off }")
+_w.l("remove_variable = tl_wall_off")
+_w.c()
+_w.o("else")
+_w.l(sv("tl_wall_off", 1))
+_w.c()
+_w.c()
 _w.l('debug_log = "tl SET %s chip=%s set=%s"' % (D, V("tl_int_lvl", "|0"), V("tl_set", "|0")))
 _w.c()
 files["common/scripted_effects/tl_effects.txt"] += "\n" + _w.text()
@@ -3395,9 +3451,11 @@ _s_set += ["\tflowcontainer = {", "\t\tspacing = 3"]
 _s_set += chip(110, 7, "Off", "Trade Lab makes no automatic changes. Changes already made stay and keep being checked. Applies at the next weekly check.", AND(NOT(AUTO_REH), NOT(AUTO_LIVE)), h=34, fs=18)
 _s_set += chip(150, 8, "Rehearsal", "Each week Trade Lab picks the one change it would make on its own and shows it on the Your changes tab. It changes nothing. Applies at the next weekly check.", AUTO_REH, h=34, fs=18)
 _s_set += chip(110, 9, "Live", "At most one change a week: an import change marked Saves money now, or a test worth trying, with Net of 0 or more, on a good not changed in the last 26 weeks. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check.", AUTO_LIVE, h=34, fs=18)
+_s_set += chip(108, 11, "[%s]" % SEL(isset("tl_off"), Q("Trade Lab: off"), Q("Trade Lab: on")), "Off: Trade Lab stops all weekly work (checks, cards, automatic changes, tracking) and costs no speed. Your saved data and tariff levels stay. Turning it back on starts fresh: changes still being measured end as cannot judge, and automatic changes wait one week. Applies at the next weekly check.", NOT(isset("tl_off")), h=34, fs=15)   # S3 3.14.9 (fits the 488-px row: 110+150+110+108+3x3)
 _s_set += ["\t}"]
 _s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show detailed numbers")),
                "The numbers behind the advice, for checking it. Not needed to use Trade Lab.", _DET, h=34, fs=18, click="GetVariableSystem.Toggle('tl_details')")
+_s_set += chip(300, 12, "[%s]" % SEL(isset("tl_wall_off"), Q("Watch all goods: off"), Q("Watch all goods: on")), "On: every tradeable good gets a card or a reason line. Off: only government goods, goods the government buys and pinned goods (faster). Changes being measured keep being measured. Applies at the next weekly check.", NOT(isset("tl_wall_off")), h=34, fs=18)   # S3 3.14.9
 _details = (["\tflowcontainer = {", "\t\tvisible = \"[%s]\"" % _DET, "\t\tdirection = vertical", "\t\tignoreinvisible = yes", "\t\tspacing = 1", ""]
             + _lines + [""] + _cols.splitlines() + [""] + _rows.splitlines() + _st_tail.splitlines() + ["\t}"])
 _s_set += _details

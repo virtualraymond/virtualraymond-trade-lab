@@ -347,7 +347,7 @@ def check(paths):
             if (end == 4 and not ownchg) or (end == 3 and (not lawchg or ownchg)):
                 st["hc_bad"] += 1
                 bad_new("%s HIST end=%d but WEEK lawchg=%d ownchg=%d" % (hr["date"], end, lawchg, ownchg))
-        if end in (3, 4) and "tag" in h and int(h["tag"]) != 6:
+        if end in (3, 4, 6) and "tag" in h and int(h["tag"]) != 6:   # S3 3.14.9: end 6 = Trade Lab was off
             st["hc_bad"] += 1
             bad_new("%s HIST end=%d should carry tag 6, has tag %d" % (hr["date"], end, int(h["tag"])))
         cands = [s for s in slots if s["dec"] is not None and s["hist"] is None and s.get("o") == h.get("o")
@@ -429,10 +429,10 @@ def check(paths):
                 and int(h["sw"]) != int(s["ws"][-1]["sw"]):
             bad.append("sw=%d vs last W line %d" % (int(h["sw"]), int(s["ws"][-1]["sw"])))
         if s["hasoc"] and "oc" in h:
-            lo, hi = oc_range(s, dord, closing=end in (3, 4))
+            lo, hi = oc_range(s, dord, closing=end in (3, 4, 6))
             if not lo <= int(h["oc"]) <= hi:
                 bad.append("oc=%d outside %d..%d" % (int(h["oc"]), lo, hi))
-        if end in (3, 4):
+        if end in (3, 4, 6):
             late = [e for e in s["ws"] if e["dord"] >= dord]
             if late:
                 st["stale"] += 1
