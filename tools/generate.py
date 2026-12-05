@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.9.0 07:10"
+BUILD = "S3 3.10.0 07:40"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -254,6 +254,10 @@ def level_block(w, g, kind, s):
         w.iff("has_variable = tl_%s_aud" % g)
         w.l("remove_variable = tl_%s_aud" % g)
         w.c()
+    # S3 3.10.0: this week's "the change was made with the Apply button" marker tl_<g>_ad<i|e> (read by tli DEC in the same pulse)
+    w.iff("has_variable = tl_%s_ad%s" % (g, s))
+    w.l("remove_variable = tl_%s_ad%s" % (g, s))
+    w.c()
     w.l(sv("tl_lv", -1))
     w.o("capital")
     w.o("sg:%s" % g)
@@ -276,6 +280,9 @@ def level_block(w, g, kind, s):
     w.l('debug_log = "tl LVL %s %s %s %s -> %s"' % (D, g, "imp" if s == "i" else "exp", V(var, "|0"), V("tl_lv", "|0")))
     if s == "i":
         auto_seen_block(w, g, var)
+    w.iff("has_variable = tl_%s_ab%s var:tl_%s_ab%s = var:tl_lv" % (g, s, g, s))
+    w.l(sv("tl_%s_ad%s" % (g, s), 1))
+    w.c()
     w.l(sv(chg, "var:tl_wk"))
     if not PROD:
         # S3 3.3.2 `tl FCAST` (main build only): the player changed this level; tl_fx27 looks this good x direction up in the forecast table of the last scan
@@ -292,6 +299,9 @@ def level_block(w, g, kind, s):
         w.l("tl_fx27 = yes")
     w.c()
     w.l(sv(var, "var:tl_lv"))
+    w.iff("has_variable = tl_%s_ab%s" % (g, s))   # an Apply marker lives until the next weekly level check
+    w.l("remove_variable = tl_%s_ab%s" % (g, s))
+    w.c()
 
 def auto_seen_block(w, g, var):
     """S3 3.9.0: an import level change of a good that Trade Lab changed automatically (tl_<g>_aua = week x 1000 + state x 100 + from x 10 + to;
@@ -2359,6 +2369,7 @@ for _gi, _g in enumerate(ALL):
             _w.l("%s = { goods = g:%s level = %s }" % (_eff, _g, _LVKEY[_lv]))
             _w.c()
         _w.l("change_variable = { name = %s add = 100000000000 }" % _n)
+        _w.l(sv("tl_%s_ab%s" % (_g, _dc), "var:tl_int_dir"))   # S3 3.10.0: Apply marker (level set), read by the next weekly level check
         _w.l('debug_log = "tl APPLY %s %s %s lvl=%s"' % (D, _g, _dc, V("tl_int_dir", "|0")))
         _w.c()
 _w.c()
@@ -3317,7 +3328,7 @@ _n_intro = len(tli_gen.TAB_GUI_INTRO.splitlines())
 AU_GUI = ["\ttextbox = {", "\t\tvisible = \"[GetPlayer.MakeScope.Var('tl_au_why').IsSet]\"", "\t\tminimumsize = { 488 -1 }", "\t\tmaximumsize = { 488 -1 }",
           "\t\tmultiline = yes", "\t\tautoresize = yes", "\t\talign = left|nobaseline", "\t\tfontsize = 19", "\t\ttext = \"tl_au_line\"", "\t}"]
 _hdr = "\n".join(_adv + _tabs +["", "\tdivider_clean = {}", ""] + section(AND(_LIST, TAB["try"]), _s_try)
-                 + section(AND(_LIST, TAB["fine"]), _s_fine) + section(TAB["chg"], TLI_TAB[:_n_intro] + AU_GUI + TLI_TAB[_n_intro:]) + section(TAB["set"], _s_set))
+                 + section(AND(_LIST, TAB["fine"]), _s_fine) + section(TAB["chg"], TLI_TAB[:_n_intro] + AU_GUI + tli_gen.TAB_GUI_SCORE.splitlines() + TLI_TAB[_n_intro:]) + section(TAB["set"], _s_set))
 
 files["gui/tl_widgets.gui"] = (
 "# Trade Lab scorecard widget (shape: gui/journal_entry_widgets/rlit_widgets.gui:1-70; var read pattern: ep2_japan_widgets.gui:255-273; generated)\n"
@@ -3433,6 +3444,10 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Kill switch: sum of tracker slot `an` over open slots with `au` = 1 below -4 x materiality at 2 checks in a row: live -> off, `tl_au_killed` (cleared by any mode chip).
 - Rules and codes: see the comment above `gen_auto` in generate.py. State: `tl_<g>_auh` (two-week hold), `tl_<g>_auv` (26-week lock), `tli_<g>_nl` (52-week no-effect lock, written by the tracker), globals `tl_au_*`.
 - Logs `tl AUTO` / `AUTOC` / `AUTOINIT` / `AUTOLIVE` / `AUTOAPPLY` / `AUTOSEEN` / `AUTOLOCK` / `AUTOFAIL` / `AUTOKILL` / `AUTOUNLOCK`; replay: `python tools/tl_auto_check.py <logs>` (0 mismatches; give debug.5.log .. debug.log oldest first, the log rotates quickly), `--selftest`.
+## Who made each change and the scorecard (S3 3.10.0, tracker I 0.6.0)
+- Tracker slot / history fields `og` (origin: 0 unknown, 1 Auto, 2 Apply, 3 by hand as advised, 4 other level than the card, 5 no card), `cl` / `cn` (card level and predicted Net per week at the change). Apply marker: `tl_<g>_ab<i|e>` (level set by Apply, until the next level check) -> `tl_<g>_ad<i|e>` (seen this week, read by tli DEC).
+- Advice left unused: per good streak `tli_<g>_ms` / target `tli_<g>_mt` (Go card, same target, nothing done); from week 2 the card's Net per week goes to `tli_ms_h` (auto live) or `tli_ms_n`; log `tli MISS`.
+- Scorecard: finished totals `tli_scf*` (added at every history push; seeded once from the history rows, `tli SCOREINIT`), weekly `tli_sc*` with the open evaluations (`tli SCORE`). Checker: `python tools/tli_score.py --judgement <logs>` (0 mismatches), `--selftest`.
 - `tl_fx34` is used by the v2 IR (tools/tl_v2_ir.py): grep the generated tl_effects.txt, not only generate.py, before taking a stub. Free: tl_fx36..40.
 """
 

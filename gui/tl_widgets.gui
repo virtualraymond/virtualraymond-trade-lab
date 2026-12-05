@@ -28685,6 +28685,101 @@ flowcontainer = {
 			fontsize = 19
 			text = "tl_au_line"
 		}
+		flowcontainer = {
+			visible = "[GetPlayer.MakeScope.Var('tli_sc_init').IsSet]"
+			tooltip = "tli_sc_tip"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			margin = { 8 5 }
+			minimumsize = { @tli_widget_width -1 }
+			background = {
+				using = entry_bg_simple
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_h"
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_t"
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_y"
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_f"
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_sc_dn').GetValue, '(CFixedPoint)0.5')]"
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_d"
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_m"
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				visible = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_sc_pok').GetValue, '(CFixedPoint)1')]"
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_p1"
+			}
+			textbox = {
+				minimumsize = { 488 -1 }
+				maximumsize = { 488 -1 }
+				autoresize = yes
+				multiline = yes
+				fontsize = 16
+				align = left|nobaseline
+				visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_sc_pok').GetValue, '(CFixedPoint)1'))]"
+				tooltip = "tli_sc_tip"
+				text = "tli_sc_p0"
+			}
+		}
 		textbox = {
 			minimumsize = { 488 -1 }
 			maximumsize = { 488 -1 }
@@ -28733,6 +28828,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_s1_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s1_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s1_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s1_adv"
 				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s1_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s1_tag').GetValue, '(CFixedPoint)5')))]"
@@ -29331,6 +29436,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_s2_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s2_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s2_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s2_adv"
+				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s2_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s2_tag').GetValue, '(CFixedPoint)5')))]"
 					direction = vertical
@@ -29927,6 +30042,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_s3_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s3_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s3_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s3_adv"
 				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s3_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s3_tag').GetValue, '(CFixedPoint)5')))]"
@@ -30525,6 +30650,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_s4_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s4_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s4_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s4_adv"
+				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s4_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s4_tag').GetValue, '(CFixedPoint)5')))]"
 					direction = vertical
@@ -31121,6 +31256,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_s5_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s5_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s5_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s5_adv"
 				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s5_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s5_tag').GetValue, '(CFixedPoint)5')))]"
@@ -31719,6 +31864,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_s6_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s6_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s6_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s6_adv"
+				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s6_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s6_tag').GetValue, '(CFixedPoint)5')))]"
 					direction = vertical
@@ -32315,6 +32470,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_s7_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s7_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s7_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s7_adv"
 				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s7_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s7_tag').GetValue, '(CFixedPoint)5')))]"
@@ -32913,6 +33078,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_s8_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s8_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s8_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s8_adv"
+				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s8_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s8_tag').GetValue, '(CFixedPoint)5')))]"
 					direction = vertical
@@ -33509,6 +33684,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_s9_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s9_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s9_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s9_adv"
 				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s9_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s9_tag').GetValue, '(CFixedPoint)5')))]"
@@ -34107,6 +34292,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_s10_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s10_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s10_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s10_adv"
+				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s10_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s10_tag').GetValue, '(CFixedPoint)5')))]"
 					direction = vertical
@@ -34704,6 +34899,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_s11_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s11_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s11_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s11_adv"
+				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s11_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s11_tag').GetValue, '(CFixedPoint)5')))]"
 					direction = vertical
@@ -35300,6 +35505,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_s12_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s12_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_s12_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_s12_adv"
 				}
 				flowcontainer = {
 					visible = "[Not(Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s12_tag').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_s12_tag').GetValue, '(CFixedPoint)5')))]"
@@ -35915,6 +36130,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h0_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h0_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h0_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h0_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -36334,6 +36559,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h1_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h1_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h1_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h1_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -36755,6 +36990,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h2_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h2_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h2_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h2_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -37174,6 +37419,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h3_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h3_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h3_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h3_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -37595,6 +37850,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h4_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h4_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h4_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h4_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -38014,6 +38279,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h5_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h5_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h5_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h5_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -38435,6 +38710,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h6_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h6_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h6_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h6_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -38854,6 +39139,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h7_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h7_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h7_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h7_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -39275,6 +39570,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h8_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h8_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h8_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h8_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -39694,6 +39999,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h9_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h9_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h9_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h9_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -40115,6 +40430,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h10_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h10_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h10_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h10_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -40534,6 +40859,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h11_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h11_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h11_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h11_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -40955,6 +41290,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h12_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h12_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h12_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h12_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -41374,6 +41719,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h13_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h13_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h13_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h13_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -41795,6 +42150,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h14_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h14_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h14_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h14_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -42214,6 +42579,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h15_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h15_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h15_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h15_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -42635,6 +43010,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h16_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h16_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h16_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h16_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -43054,6 +43439,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h17_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h17_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h17_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h17_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -43475,6 +43870,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h18_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h18_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h18_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h18_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -43894,6 +44299,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h19_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h19_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h19_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h19_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -44315,6 +44730,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h20_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h20_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h20_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h20_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -44734,6 +45159,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h21_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h21_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h21_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h21_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -45155,6 +45590,16 @@ flowcontainer = {
 					align = left|nobaseline
 					text = "tli_h22_lvl"
 				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h22_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h22_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h22_adv"
+				}
 				widget = {
 					size = { 488 26 }
 					textbox = {
@@ -45574,6 +46019,16 @@ flowcontainer = {
 					fontsize = 19
 					align = left|nobaseline
 					text = "tli_h23_lvl"
+				}
+				textbox = {
+					minimumsize = { 488 -1 }
+					maximumsize = { 488 -1 }
+					autoresize = yes
+					multiline = yes
+					fontsize = 19
+					align = left|nobaseline
+					visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tli_h23_og').GetValue, '(CFixedPoint)4'), GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('tli_h23_cl').GetValue, '(CFixedPoint)-0.5'))]"
+					text = "tli_h23_adv"
 				}
 				widget = {
 					size = { 488 26 }
@@ -46111,7 +46566,7 @@ flowcontainer = {
 			spacing = 1
 	
 		tl_row = {
-			blockoverride "row_text" { raw_text = "Trade Lab S3 3.9.0 07:10" }
+			blockoverride "row_text" { raw_text = "Trade Lab S3 3.10.0 07:40" }
 		}
 		tl_row = {
 			blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }

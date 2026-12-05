@@ -14,7 +14,7 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
-BUILD = "I 0.5.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.6.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -154,13 +154,19 @@ SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr
          "pk", "pt", "pw", "py",   # S3 3.6.0 Trade Lab prediction frozen at the change (see tli_pred)
          "at", "an"] + CKF + [      # S3 3.6.0 treasury / net per week since the change (st / wk, sn / wk) for the comparison
          "sw", "oc", "cf",         # S3 3.7.0 settled weeks, other changes while open, pre-3.7 marker (weeks tracked before 3.7.0, 0 = new)
-         "au"]                     # S3 3.9.0 1 = the change was made by Trade Lab's automatic changes (card shows "Auto")
+         "au",                     # S3 3.9.0 1 = the change was made by Trade Lab's automatic changes (card shows "Auto")
+         "og", "cl", "cn"]         # S3 3.10.0 origin (ORIGINS), the card's level (-1 none) and its predicted Net per week at the change
 HISTF = ["g", "o", "n", "wk", "tre", "ind", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
-         "at"] + CKF + ["sw", "oc", "cf", "au"]   # S3 3.7.0; au S3 3.9.0; history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
-EXTF = CKF + ["sw", "oc", "cf", "au"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0)
+         "at"] + CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0; au S3 3.9.0; history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
+EXTF = CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0)
 MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
 MIG_H = ("pk", "pt", "pw", "py", "an")
 PREDF = ("pk", "pt", "pw", "py")
+# S3 3.10.0 origin of a change (og): who made it. 0 unknown, 1 Auto (Trade Lab on its own), 2 Apply (you pressed Apply on Trade Lab's card),
+#   3 you set by hand exactly the level the card advised (pk 1 / 2), 4 you chose another level than the card (pk 3), 5 no card for it (pk 0; all exports).
+#   Trade Lab's calls = 1..3, your own calls = 4..5. cl / cn = the card's level and predicted Net per week (tl_<g>_vwi) at the change (-1 / 0 without a card).
+ORIGINS = {1: "Auto", 2: "Apply", 3: "You, as advised", 4: "You, other level", 5: "You, no advice"}
+SCG = (0, 1, 2, 3, 4, 5)
 # pk: 0 Trade Lab had no card for this good (or exports, or the card is a trap / hold / muted / blocked), 1 Go card for exactly this level,
 #     2 Test card ("~" estimate) for exactly this level, 3 the card pointed to a different level (no prediction for what was done).
 # pt: card Treasury per week (tl_<g>_ani, v2 Sett, settled week), pw: card Net per week (tl_<g>_vwi, v2 W),
@@ -454,12 +460,12 @@ def eff_hist_push():
         w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
     w.l(sv("tli_h0_end", "var:tli_end"))
     # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
-    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s %s sw=%s oc=%s cf=%s au=%s"' % (
+    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s an=%s %s sw=%s oc=%s cf=%s au=%s og=%s cl=%s cn=%s"' % (
         D, V("tli_h0_d", "|0"), V("tli_h0_g", "|0"), V("tli_h0_o", "|0"), V("tli_h0_n", "|0"), V("tli_h0_wk", "|0"),
         V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
         V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1"),
-        V("tli_h0_at", "|2"), " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF),
-        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0"), V("tli_h0_au", "|0")))
+        V("tli_h0_at", "|2"), V("tli_h0_an", "|2"), " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF),
+        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0"), V("tli_h0_au", "|0"), V("tli_h0_og", "|0"), V("tli_h0_cl", "|0"), V("tli_h0_cn", "|2")))
     # S3 3.8.0: a full import check that ended "no effect" (tag 1) or "costs money" (tag 3) blocks automatic steps in the same direction on that good
     # for 52 weeks: tli_<g>_nl = tl_wk x 10 + direction (1 toward subsidies, 2 toward tariffs); read by Trade Lab's tl_fx34
     w.l(sv("tli_cnl", 0))
@@ -470,6 +476,7 @@ def eff_hist_push():
     w.l(sv("tli_cnl", 1))
     w.c()
     w.c()
+    sc_acc(w, "tli_x_", "tli_end")   # S3 3.10.0 scorecard, finished part
     # free the slot and the good's pointer
     w.l(sv("tli_cg", "var:tli_x_g"))
     w.l(sv("tli_cd", "var:tli_x_d"))
@@ -494,6 +501,48 @@ def eff_hist_push():
         w.c()
     w.c()
     return w.text()
+
+def sc_acc(w, P, endv):
+    """S3 3.10.0: add one finished evaluation (fields P + og / an / tag / pk / pw / cl / cn, end code var endv) to the lifetime scorecard.
+    Counted in tli_scf<o>_c; averaged only when it can be judged (tag 5 no history and tag 6 cannot judge are left out): _e count, _m sum of
+    measured Net per week (an); full 26-week checks that ended GOOD (_g) or COSTS MONEY (_b). Origin 4 with a card: tli_scf_dv += an - cn (_dn).
+    Prediction accuracy (pk 1 / 2): tli_scf_pn count, _pm measured, _pp predicted, _pr same sign (both >= 0 or both < 0)."""
+    w.iff("NOT = { has_variable = %sog }" % P)
+    w.l(sv(P + "og", 0))
+    w.c()
+    for o in SCG:
+        w.o("if")
+        w.l("limit = { var:%sog = %d }" % (P, o))
+        w.l(cv("tli_scf%d_c" % o, 1))
+        w.o("if")
+        w.l("limit = { NOT = { var:%stag = 5 } NOT = { var:%stag = 6 } }" % (P, P))
+        w.l(cv("tli_scf%d_e" % o, 1))
+        w.l(cv("tli_scf%d_m" % o, "var:%san" % P))
+        w.iff("var:%s = 0 var:%stag = 2" % (endv, P))
+        w.l(cv("tli_scf%d_g" % o, 1))
+        w.c()
+        w.iff("var:%s = 0 var:%stag = 3" % (endv, P))
+        w.l(cv("tli_scf%d_b" % o, 1))
+        w.c()
+        if o == 4:
+            w.iff("var:%scl >= 0" % P)
+            w.l(cv("tli_scf_dv", "var:%san" % P))
+            w.l("change_variable = { name = tli_scf_dv subtract = var:%scn }" % P)
+            w.l(cv("tli_scf_dn", 1))
+            w.c()
+        w.c()
+        w.c()
+    w.o("if")
+    w.l("limit = { NOT = { var:%stag = 5 } NOT = { var:%stag = 6 } var:%spk >= 1 var:%spk <= 2 }" % (P, P, P, P))
+    w.l(cv("tli_scf_pn", 1))
+    w.l(cv("tli_scf_pm", "var:%san" % P))
+    w.l(cv("tli_scf_pp", "var:%spw" % P))
+    w.iff("OR = { AND = { var:%san >= 0 var:%spw >= 0 } AND = { var:%san < 0 var:%spw < 0 } }" % (P, P, P, P))
+    w.l(cv("tli_scf_pr", 1))
+    w.c()
+    w.c()
+
+SCF = ["%d_%s" % (o, f) for o in SCG for f in ("c", "e", "m", "g", "b")] + ["_dv", "_dn", "_pn", "_pm", "_pp", "_pr"]
 
 def eff_open():
     """tli_open: in var:tli_gi (good index of the new decision), tli_dd direction, tli_o/tli_n levels, baseline scratch tli_b_*; picks a slot into var:tli_k."""
@@ -534,7 +583,9 @@ def eff_open():
     w.l(sv("tli_x_law", "var:tli_lawchg"))
     w.l(sv("tli_x_nb", "var:tli_b_nb"))
     w.l(sv("tli_x_d", "var:tli_dd"))
-    w.l(sv("tli_x_au", "var:tli_b_au"))   # S3 3.9.0 automatic change marker (Trade Lab tl_<g>_aud, set by its level check this week)
+    w.l(sv("tli_x_au", "var:tli_b_au"))
+    for f in ("og", "cl", "cn"):   # S3 3.10.0
+        w.l(sv("tli_x_" + f, "var:tli_b_" + f))   # S3 3.9.0 automatic change marker (Trade Lab tl_<g>_aud, set by its level check this week)
     w.l(sv("tli_x_oc", "var:tli_decn"))   # S3 3.7.0 (cf stays 0: a new slot has every checkpoint)
     for f in ("i0", "l0", "p0") + PREDF:
         w.l(sv("tli_x_" + f, "var:tli_b_" + f))
@@ -614,6 +665,8 @@ def dir_block(w, g, X):
     """decision detection and weekly update of one direction of one good (before this week enters the rings)."""
     P = "tli_%s_" % g
     SL, RN = P + X["slot"], P + X["rn"]
+    if X["d"] == 0:
+        w.l(sv("tli_dcg", 0))
     # ---- decision: the level differs from last week's (market owner only; level readable both weeks)
     w.o("if")
     w.o("limit")
@@ -659,14 +712,35 @@ def dir_block(w, g, X):
         w.iff("has_variable = tl_%s_aud" % g)
         w.l(sv("tli_b_au", 1))
         w.c()
+        w.l(sv("tli_dcg", 1))   # S3 3.10.0: something happened on this good's imports this week (missed-advice streak ends)
+    # S3 3.10.0 origin: auto > Apply button (Trade Lab's level check saw the level Apply set: tl_<g>_ad<i|e>) > card match (pk)
+    w.l(sv("tli_b_og", 5))
+    w.iff("var:tli_b_pk = 3")
+    w.l(sv("tli_b_og", 4))
+    w.c()
+    w.iff("var:tli_b_pk >= 1 var:tli_b_pk <= 2")
+    w.l(sv("tli_b_og", 3))
+    w.c()
+    w.iff("has_variable = tl_%s_ad%s" % (g, "i" if X["d"] == 0 else "e"))
+    w.l(sv("tli_b_og", 2))
+    w.c()
+    w.iff("var:tli_b_au = 1")
+    w.l(sv("tli_b_og", 1))
+    w.c()
+    w.l(sv("tli_b_cl", -1))
+    w.l(sv("tli_b_cn", 0))
+    w.iff("var:tli_b_pk >= 1")
+    w.l(sv("tli_b_cl", "var:tli_pl"))
+    w.l(sv("tli_b_cn", "var:tli_pW"))
+    w.c()
     w.l("tli_open = yes")
     w.l(sv(SL, "var:tli_k"))
     w.l("tli_fx01 = yes")   # S3 3.7.0: every other open slot counts this change (reserved name, hot-reloads)
     w.l(cv("tli_decn", 1))
-    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s au=%s"' % (
+    w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s au=%s og=%s cl=%s cn=%s"' % (
         D, g, X["tok"], V("tli_o", "|0"), V("tli_n", "|0"), V("tli_k", "|0"), V(RN, "|0"),
         V("tli_b_i0", "|3"), V("tli_b_l0", "|3"), V("tli_b_p0", "|5"), V("tli_lawchg", "|0"),
-        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0"), V("tli_b_au", "|0")))   # x_oc = the new slot's starting count (tli_decn was already advanced)
+        V("tli_b_pk", "|0"), V("tli_pc", "|0"), V("tli_b_pt", "|2"), V("tli_b_pw", "|2"), V("tli_b_py", "|1"), V("tli_x_oc", "|0"), V("tli_b_au", "|0"), V("tli_b_og", "|0"), V("tli_b_cl", "|0"), V("tli_b_cn", "|2")))   # x_oc = the new slot's starting count (tli_decn was already advanced)
     w.c()
     # ---- weekly update of this good's open slot in this direction
     w.o("if")
@@ -688,9 +762,9 @@ def dir_block(w, g, X):
     w.l("limit = { OR = { %s } }" % " ".join("var:tli_x_wk = %d" % X for X in CKPTS + (WEEKS,)))
     w.l(sv("tli_cdv", "var:tli_x_imp"))
     w.l("change_variable = { name = tli_cdv subtract = var:tli_x_i0 }")
-    w.l('debug_log = "tli CKPT %s %s d=%s slot=%s k=%s dv=%s at=%s an=%s sw=%s oc=%s cf=%s"' % (
+    w.l('debug_log = "tli CKPT %s %s d=%s slot=%s k=%s dv=%s at=%s an=%s sw=%s oc=%s cf=%s og=%s cl=%s cn=%s"' % (
         D, g, X["d"], V("tli_k", "|0"), V("tli_x_wk", "|0"), V("tli_cdv", "|1"), V("tli_x_at", "|2"), V("tli_x_an", "|2"),
-        V("tli_x_sw", "|0"), V("tli_x_oc", "|0"), V("tli_x_cf", "|0")))
+        V("tli_x_sw", "|0"), V("tli_x_oc", "|0"), V("tli_x_cf", "|0"), V("tli_x_og", "|0"), V("tli_x_cl", "|0"), V("tli_x_cn", "|2")))
     w.c()
     w.o("if")
     w.l("limit = { var:tli_x_wk >= %d }" % WEEKS)
@@ -699,6 +773,70 @@ def dir_block(w, g, X):
     w.c()
     w.o("else")
     w.l("tli_slot_store = yes")
+    w.c()
+    w.c()
+
+def missed_block(w, g):
+    """S3 3.10.0 advice left unused. Trade Lab's import card on the player is the one from last week's scan. A Go card ("Saves money now":
+    cell code 2..23 even, not stale, so not muted and not applied) whose target (rec digit) stayed the same and on which nothing happened (no
+    import decision this week, tli_dcg) adds one week to the streak tli_<g>_ms (target tli_<g>_mt). From the 2nd week on the card's predicted
+    Net per week (tl_<g>_vwi) is added for every week shown (the 2nd week adds both): to tli_ms_h when automatic changes are live (mode 2: a
+    safety rule held it back) or tli_ms_n (nobody acted). Not counted: Test cards, not market owner, a trade law / owner change this week and
+    auto's 4-week pause after one (tl_au_pause); any of those ends the streak, as does a different target."""
+    T = "tl_%s_" % g
+    P = "tli_%s_" % g
+    w.l(sv("tli_mg_ok", 0))
+    w.o("if")
+    w.o("limit")
+    w.l("has_variable = tl_v2_on has_variable = %sapi has_variable = %svwi" % (T, T))
+    w.l("NOT = { has_variable = tli_not_owner }")
+    w.l("var:tli_lawchg = 0 var:tli_ownchg = 0")
+    w.l("var:%sapi >= 2000000000 var:%sapi < 24000000000" % (T, T))
+    w.l("OR = { NOT = { has_variable = tl_au_pause } NOT = { has_variable = tl_wk } var:tl_wk >= var:tl_au_pause }")
+    w.c()
+    w.l("set_variable = { name = tli_mg_c value = { value = var:%sapi divide = 1000000000 floor = yes } }" % T)
+    w.iff("var:tli_mg_c >= 2 var:tli_mg_c <= 23")
+    w.l("set_variable = { name = tli_mg_e value = { value = var:tli_mg_c modulo = 2 } }")
+    w.iff("var:tli_mg_e = 0")
+    w.l(sv("tli_mg_ok", 1))
+    w.l("set_variable = { name = tli_mg_l value = { value = var:%sapi subtract = { value = var:tli_mg_c multiply = 1000000000 } modulo = 10 } }" % T)
+    w.c()
+    w.c()
+    w.c()
+    w.o("if")
+    w.l("limit = { OR = { var:tli_dcg = 1 var:tli_mg_ok = 0 } }")
+    w.iff("has_variable = %sms" % P)
+    w.l("remove_variable = %sms" % P)
+    w.c()
+    w.c()
+    w.o("else")
+    w.o("if")
+    w.l("limit = { has_variable = %sms has_variable = %smt var:%smt = var:tli_mg_l }" % (P, P, P))
+    w.l(cv(P + "ms", 1))
+    w.c()
+    w.o("else")
+    w.l(sv(P + "ms", 1))
+    w.l(sv(P + "mt", "var:tli_mg_l"))
+    w.c()
+    w.o("if")
+    w.l("limit = { var:%sms >= 2 }" % P)
+    w.l(sv("tli_mg_a", "var:%svwi" % T))
+    w.iff("var:%sms = 2" % P)
+    w.l("change_variable = { name = tli_mg_a multiply = 2 }")
+    w.c()
+    w.l(sv("tli_mg_h", 0))
+    w.iff("has_variable = tl_set var:tl_set >= 32 var:tl_set < 48")
+    w.l(sv("tli_mg_h", 1))
+    w.c()
+    w.o("if")
+    w.l("limit = { var:tli_mg_h = 1 }")
+    w.l(cv("tli_ms_h", "var:tli_mg_a"))
+    w.c()
+    w.o("else")
+    w.l(cv("tli_ms_n", "var:tli_mg_a"))
+    w.c()
+    w.l('debug_log = "tli MISS %s %s lvl=%s w=%s ms=%s add=%s held=%s"' % (
+        D, g, V("tli_mg_l", "|0"), V(T + "vwi", "|2"), V(P + "ms", "|0"), V("tli_mg_a", "|2"), V("tli_mg_h", "|0")))
     w.c()
     w.c()
 
@@ -732,6 +870,7 @@ def good_block(w, g):
             w.c()
     for X in DIRS:
         dir_block(w, g, X)
+    missed_block(w, g)
     # ---- push this week into the baseline rings (newest = 0); the price ring p rides with the import count rn
     for X in DIRS:
         RN = P + X["rn"]
@@ -750,6 +889,60 @@ def good_block(w, g):
         w.c()
         w.l(sv(P + X["il"], "var:" + X["lv"]))
     w.c()  # exists mg
+
+def sc_week(w):
+    """S3 3.10.0 scorecard shown on Your changes: finished totals (tli_scf*) plus the open evaluations of this week (slot an so far).
+    tli_sc<o>_c / _e / _m per origin; groups t (Trade Lab's calls, origins 1..3) and y (your calls, 4..5): count tli_sc{t,y}_n, judged count _e,
+    sum _m, average _a = _m / _e (0 without any), finished GOOD _g / COSTS MONEY _b; tli_sc_dv other-level calls vs the card (estimate, _dn rows);
+    tli_sc_pct = 100 x measured / predicted over finished checks with a prediction (tli_sc_pok 1 from 3 checks and a positive predicted sum);
+    tli_ms_t = advice left unused (tli_ms_h auto held back + tli_ms_n nobody acted)."""
+    for o in SCG:
+        for f in ("c", "e", "m"):
+            w.l(sv("tli_sc%d_%s" % (o, f), "var:tli_scf%d_%s" % (o, f)))
+    w.l(sv("tli_sc_dv", "var:tli_scf_dv"))
+    w.l(sv("tli_sc_dn", "var:tli_scf_dn"))
+    for k in range(1, NS + 1):
+        P = "tli_s%d_" % k
+        for o in SCG:
+            w.o("if")
+            w.l("limit = { has_variable = %sg var:%sg > 0 has_variable = %sog var:%sog = %d }" % (P, P, P, P, o))
+            w.l(cv("tli_sc%d_c" % o, 1))
+            w.iff("NOT = { var:%stag = 5 } NOT = { var:%stag = 6 }" % (P, P))
+            w.l(cv("tli_sc%d_e" % o, 1))
+            w.l(cv("tli_sc%d_m" % o, "var:%san" % P))
+            if o == 4:
+                w.iff("var:%scl >= 0" % P)
+                w.l(cv("tli_sc_dv", "var:%san" % P))
+                w.l("change_variable = { name = tli_sc_dv subtract = var:%scn }" % P)
+                w.l(cv("tli_sc_dn", 1))
+                w.c()
+            w.c()
+            w.c()
+    for grp, os_ in (("t", (1, 2, 3)), ("y", (4, 5))):
+        for f, src in (("n", "c"), ("e", "e"), ("m", "m")):
+            w.l(sv("tli_sc%s_%s" % (grp, f), 0))
+            for o in os_:
+                w.l(cv("tli_sc%s_%s" % (grp, f), "var:tli_sc%d_%s" % (o, src)))
+        for f in ("g", "b"):
+            w.l(sv("tli_sc%s_%s" % (grp, f), 0))
+            for o in os_:
+                w.l(cv("tli_sc%s_%s" % (grp, f), "var:tli_scf%d_%s" % (o, f)))
+        w.l(sv("tli_sc%s_a" % grp, 0))
+        w.iff("var:tli_sc%s_e > 0" % grp)
+        w.l("set_variable = { name = tli_sc%s_a value = { value = var:tli_sc%s_m divide = var:tli_sc%s_e } }" % (grp, grp, grp))
+        w.c()
+    w.l(sv("tli_sc_pok", 0))
+    w.l(sv("tli_sc_pct", 0))
+    w.iff("var:tli_scf_pn >= 3 var:tli_scf_pp > 0")
+    w.l(sv("tli_sc_pok", 1))
+    w.l("set_variable = { name = tli_sc_pct value = { value = var:tli_scf_pm multiply = 100 divide = var:tli_scf_pp } }")
+    w.c()
+    w.l(sv("tli_ms_t", "var:tli_ms_h"))
+    w.l(cv("tli_ms_t", "var:tli_ms_n"))
+    vals = (["sc%d_%s" % (o, f) for o in SCG for f in ("c", "e", "m")] + ["sc%s_%s" % (g_, f) for g_ in "ty" for f in ("n", "e", "m", "a", "g", "b")]
+            + ["sc_dv", "sc_dn", "sc_pok", "sc_pct", "ms_h", "ms_n", "ms_t"])
+    w.l('debug_log = "tli SCORE %s %s %s"' % (D, " ".join("%s=%s" % (v, V("tli_" + v, "|2")) for v in vals),
+                                             " ".join("f%s=%s" % (f, V("tli_scf" + f, "|2")) for f in SCF)))
 
 def eff_week():
     w = Out()
@@ -803,6 +996,38 @@ def eff_week():
         w.iff("has_variable = tli_h%d_g NOT = { has_variable = tli_h%d_au }" % (h, h))
         w.l(sv("tli_h%d_au" % h, 0))
         w.c()
+    # S3 3.10.0: origin of slots and history rows written before: Auto if marked, else from the card match (pk 1 / 2 as advised: Apply and by hand
+    # cannot be told apart for the past; pk 3 other level, card unknown; pk 0 no advice)
+    for P in ["tli_s%d_" % k for k in range(1, NS + 1)] + ["tli_h%d_" % h for h in range(NH)]:
+        w.iff("has_variable = %sg NOT = { has_variable = %sog }" % (P, P))
+        w.l(sv(P + "og", 5))
+        w.iff("has_variable = %spk var:%spk = 3" % (P, P))
+        w.l(sv(P + "og", 4))
+        w.c()
+        w.iff("has_variable = %spk var:%spk >= 1 var:%spk <= 2" % (P, P, P))
+        w.l(sv(P + "og", 3))
+        w.c()
+        w.iff("has_variable = %sau var:%sau = 1" % (P, P))
+        w.l(sv(P + "og", 1))
+        w.c()
+        w.l(sv(P + "cl", -1))
+        w.l(sv(P + "cn", 0))
+        w.c()
+    w.o("if")
+    w.l("limit = { NOT = { has_variable = tli_sc_init } }")
+    w.l(sv("tli_sc_init", 1))
+    for f in SCF:
+        w.l(sv("tli_scf" + f, 0))
+    for v in ("tli_ms_h", "tli_ms_n"):
+        w.l(sv(v, 0))
+    for h in range(NH):
+        P = "tli_h%d_" % h
+        w.o("if")
+        w.l("limit = { has_variable = %sg var:%sg > 0 }" % (P, P))
+        sc_acc(w, P, P + "end")
+        w.c()
+    w.l('debug_log = "tli SCOREINIT %s %s"' % (D, " ".join("f%s=%s" % (f, V("tli_scf" + f, "|2")) for f in SCF)))
+    w.c()
     # slots and history rows written before I 0.2.0 have no direction: they are imports
     for k in range(1, NS + 1):
         w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_d }" % (k, k))
@@ -872,6 +1097,7 @@ def eff_week():
     for g in GOODS:
         good_block(w, g)
     w.c()  # exists market
+    sc_week(w)
     w.l(sv("tli_open_n", 0))
     for k in range(1, NS + 1):
         w.iff("has_variable = tli_s%d_g var:tli_s%d_g > 0" % (k, k))
@@ -1272,12 +1498,17 @@ def card(vis, body, tip=None):
             ind(body) + "\n}")
 
 def header(P, tagkey):
-    LOC[P + "head"] = "#b %s#! %s[SelectLocalization(%s, 'tli_auto', 'tli_empty')]" % (name_of(P + "g"), dirword(P + "d", "col"), EQ(P + "au", 1))
+    LOC[P + "head"] = "#b %s#! %s%s" % (name_of(P + "g"), dirword(P + "d", "col"), chain(P + "og", [(o, "tli_og%d" % o) for o in sorted(ORIGINS)], "tli_empty"))
     return ("widget = {\n\tsize = { 488 26 }\n" + ind(tb(P + "head", "auto")) + "\n" +
             ind(tb(tagkey, "auto", align="right|nobaseline", anchor="right")) + "\n}")
 
 def cell(text, w, tip=None):
     return "widget = {\n\tsize = { %d 26 }\n" % w + ("\ttooltip = \"%s\"\n" % tip if tip else "") + ind(tb(text, "100% 100%")) + "\n}"
+
+def adv_line(P):
+    """S3 3.10.0: on a change to another level than the card advised (origin 4), what the card said at the time."""
+    LOC[P + "adv"] = "#grey Trade Lab advised %s then, predicted Net [%s|0+] a week#!" % (lvl_of(P + "cl"), JV(P + "cn"))
+    return tb(P + "adv", vis=AND(EQ(P + "og", 4), GT(P + "cl", "-0.5")))
 
 def slot_block(k):
     P = "tli_s%d_" % k
@@ -1300,7 +1531,7 @@ def slot_block(k):
             ind("flowcontainer = {\n" + ind(cell(money(P + "sn_k", P + "sn", "#b Net#!"), 230, P + "tip_net")) + "\n" +
                 ind(cell(money(P + "wn_k", P + "wn", "#grey this week#!"), 258, P + "tip_wk")) + "\n}") + "\n" +
             ind(tb(P + "facts")) + "\n}")
-    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), grid,
+    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), adv_line(P), grid,
                       tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), ck_block(P, False), pred_block(P)])
     return card(GT(P + "g", "0.5"), body)
 
@@ -1425,12 +1656,14 @@ def hist_block(h):
         JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
     LOC[P + "pline"] = "#grey Net a week: Trade Lab said#! %s%s #grey · real#! %s" % (
         tilde(P), money_in(P + "pw_m", P + "pw"), money_in(P + "an_m", P + "an"))
-    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), cell(money(P + "net_k", P + "net", "#b Net#!"), 488),
+    body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), adv_line(P), cell(money(P + "net_k", P + "net", "#b Net#!"), 488),
                       tb(P + "pline", vis=HASPRED(P)), ck_block(P, True)])
     return card(GT(P + "g", "0.5"), body, P + "tip")
 
 LOC["tli_empty"] = ""
 LOC["tli_auto"] = " #grey · Auto#!"   # S3 3.9.0: made by Trade Lab's automatic changes
+for _o, _t in ORIGINS.items():   # S3 3.10.0 origin tag after the direction
+    LOC["tli_og%d" % _o] = " #grey · %s#!" % _t
 LOC["tli_law_note"] = "#grey . A law change reset this level.#!"
 LOC["tli_end1"] = ", changed again"
 LOC["tli_end2"] = ", cut short"
@@ -1444,6 +1677,29 @@ _open_any = GT("tli_open_n", "0.5")
 _hist_any = GT("tli_h0_g", "0.5")
 # S3 3.6.0: the panel body is the "Your changes" tab of Trade Lab (generate.py puts TAB_GUI in a tab section of gui/tl_widgets.gui,
 # which also defines @tli_widget_width). Card look unchanged from the standalone I 0.2.1.
+# S3 3.10.0 scorecard ("Who did better"): numbers from sc_week, small font, tooltip on every line
+SCFS = 16
+LOC["tli_sc_tip"] = ("Measured numbers are real: Net per week since each change, averaged per change. Anything marked estimate uses Trade Lab's "
+                     "prediction for the path not taken. Trade Lab's predictions tend to be too small because the world reacts, so these estimates "
+                     "favour your own calls.")
+LOC["tli_sc_h"] = "#b Who did better#! #grey (measured Net per week, average per change)#!"
+LOC["tli_sc_t"] = "Trade Lab's calls: [%s|0] · [%s|0+] #grey (Auto [%s|0], Apply [%s|0], set by hand as advised [%s|0])#!" % (
+    JV("tli_sct_n"), JV("tli_sct_a"), JV("tli_sc1_c"), JV("tli_sc2_c"), JV("tli_sc3_c"))
+LOC["tli_sc_y"] = "Your own calls: [%s|0] · [%s|0+] #grey (other level than advised [%s|0], no advice [%s|0])#!" % (
+    JV("tli_scy_n"), JV("tli_scy_a"), JV("tli_sc4_c"), JV("tli_sc5_c"))
+LOC["tli_sc_f"] = "#grey Finished: Trade Lab's calls [%s|0] good, [%s|0] cost money · yours [%s|0] good, [%s|0] cost money#!" % (
+    JV("tli_sct_g"), JV("tli_sct_b"), JV("tli_scy_g"), JV("tli_scy_b"))
+LOC["tli_sc_d"] = "Your other-level calls vs what Trade Lab advised then: [%s|0+] a week #grey (estimate, [%s|0] changes)#!" % (JV("tli_sc_dv"), JV("tli_sc_dn"))
+LOC["tli_sc_m"] = "Advice left unused: about [%s|0+] #grey (estimate: auto held back [%s|0+], nobody acted [%s|0+])#!" % (
+    JV("tli_ms_t"), JV("tli_ms_h"), JV("tli_ms_n"))
+LOC["tli_sc_p1"] = "#grey Trade Lab's predictions delivered [%s|0]%% so far ([%s|0] checks)#!" % (JV("tli_sc_pct"), JV("tli_scf_pn"))
+LOC["tli_sc_p0"] = "#grey Trade Lab's predictions: not enough finished checks yet ([%s|0] of 3)#!" % JV("tli_scf_pn")
+_SCV = "GetPlayer.MakeScope.Var('tli_sc_init').IsSet"
+TAB_GUI_SCORE = ind(card(_SCV, "\n".join([
+    tb("tli_sc_h", fs=SCFS, tip="tli_sc_tip"), tb("tli_sc_t", fs=SCFS, tip="tli_sc_tip"), tb("tli_sc_y", fs=SCFS, tip="tli_sc_tip"),
+    tb("tli_sc_f", fs=SCFS, tip="tli_sc_tip"), tb("tli_sc_d", fs=SCFS, tip="tli_sc_tip", vis=GT("tli_sc_dn", "0.5")),
+    tb("tli_sc_m", fs=SCFS, tip="tli_sc_tip"), tb("tli_sc_p1", fs=SCFS, tip="tli_sc_tip", vis=EQ("tli_sc_pok", 1)),
+    tb("tli_sc_p0", fs=SCFS, tip="tli_sc_tip", vis=NOT(EQ("tli_sc_pok", 1)))]), "tli_sc_tip"))
 TAB_GUI_INTRO = ind(tb("tli_intro"))   # S3 3.8.0: generate.py puts the automatic-changes line right after it
 TAB_GUI = (
     TAB_GUI_INTRO + "\n" +

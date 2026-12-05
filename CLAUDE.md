@@ -35,4 +35,8 @@
 - Kill switch: sum of tracker slot `an` over open slots with `au` = 1 below -4 x materiality at 2 checks in a row: live -> off, `tl_au_killed` (cleared by any mode chip).
 - Rules and codes: see the comment above `gen_auto` in generate.py. State: `tl_<g>_auh` (two-week hold), `tl_<g>_auv` (26-week lock), `tli_<g>_nl` (52-week no-effect lock, written by the tracker), globals `tl_au_*`.
 - Logs `tl AUTO` / `AUTOC` / `AUTOINIT` / `AUTOLIVE` / `AUTOAPPLY` / `AUTOSEEN` / `AUTOLOCK` / `AUTOFAIL` / `AUTOKILL` / `AUTOUNLOCK`; replay: `python tools/tl_auto_check.py <logs>` (0 mismatches; give debug.5.log .. debug.log oldest first, the log rotates quickly), `--selftest`.
+## Who made each change and the scorecard (S3 3.10.0, tracker I 0.6.0)
+- Tracker slot / history fields `og` (origin: 0 unknown, 1 Auto, 2 Apply, 3 by hand as advised, 4 other level than the card, 5 no card), `cl` / `cn` (card level and predicted Net per week at the change). Apply marker: `tl_<g>_ab<i|e>` (level set by Apply, until the next level check) -> `tl_<g>_ad<i|e>` (seen this week, read by tli DEC).
+- Advice left unused: per good streak `tli_<g>_ms` / target `tli_<g>_mt` (Go card, same target, nothing done); from week 2 the card's Net per week goes to `tli_ms_h` (auto live) or `tli_ms_n`; log `tli MISS`.
+- Scorecard: finished totals `tli_scf*` (added at every history push; seeded once from the history rows, `tli SCOREINIT`), weekly `tli_sc*` with the open evaluations (`tli SCORE`). Checker: `python tools/tli_score.py --judgement <logs>` (0 mismatches), `--selftest`.
 - `tl_fx34` is used by the v2 IR (tools/tl_v2_ir.py): grep the generated tl_effects.txt, not only generate.py, before taking a stub. Free: tl_fx36..40.
