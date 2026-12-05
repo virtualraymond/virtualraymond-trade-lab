@@ -1089,6 +1089,654 @@ tli_week = {
 			}
 		}
 		if = {
+			limit = { has_variable = tli_s1_g NOT = { has_variable = tli_s1_ab } }
+			set_variable = { name = tli_s1_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s1_wk has_variable = tli_s1_B var:tli_s1_wk > 0 }
+				set_variable = { name = tli_s1_ab value = var:tli_s1_B }
+				change_variable = { name = tli_s1_ab divide = var:tli_s1_wk }
+			}
+			set_variable = { name = tli_s1_c4b value = 0 }
+			set_variable = { name = tli_s1_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s1_wk var:tli_s1_wk >= 4 }
+				set_variable = { name = tli_s1_c4b value = 99999999 }
+				set_variable = { name = tli_s1_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s1_c9b value = 0 }
+			set_variable = { name = tli_s1_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s1_wk var:tli_s1_wk >= 9 }
+				set_variable = { name = tli_s1_c9b value = 99999999 }
+				set_variable = { name = tli_s1_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s1_c13b value = 0 }
+			set_variable = { name = tli_s1_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s1_wk var:tli_s1_wk >= 13 }
+				set_variable = { name = tli_s1_c13b value = 99999999 }
+				set_variable = { name = tli_s1_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s2_g NOT = { has_variable = tli_s2_ab } }
+			set_variable = { name = tli_s2_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s2_wk has_variable = tli_s2_B var:tli_s2_wk > 0 }
+				set_variable = { name = tli_s2_ab value = var:tli_s2_B }
+				change_variable = { name = tli_s2_ab divide = var:tli_s2_wk }
+			}
+			set_variable = { name = tli_s2_c4b value = 0 }
+			set_variable = { name = tli_s2_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s2_wk var:tli_s2_wk >= 4 }
+				set_variable = { name = tli_s2_c4b value = 99999999 }
+				set_variable = { name = tli_s2_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s2_c9b value = 0 }
+			set_variable = { name = tli_s2_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s2_wk var:tli_s2_wk >= 9 }
+				set_variable = { name = tli_s2_c9b value = 99999999 }
+				set_variable = { name = tli_s2_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s2_c13b value = 0 }
+			set_variable = { name = tli_s2_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s2_wk var:tli_s2_wk >= 13 }
+				set_variable = { name = tli_s2_c13b value = 99999999 }
+				set_variable = { name = tli_s2_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s3_g NOT = { has_variable = tli_s3_ab } }
+			set_variable = { name = tli_s3_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s3_wk has_variable = tli_s3_B var:tli_s3_wk > 0 }
+				set_variable = { name = tli_s3_ab value = var:tli_s3_B }
+				change_variable = { name = tli_s3_ab divide = var:tli_s3_wk }
+			}
+			set_variable = { name = tli_s3_c4b value = 0 }
+			set_variable = { name = tli_s3_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s3_wk var:tli_s3_wk >= 4 }
+				set_variable = { name = tli_s3_c4b value = 99999999 }
+				set_variable = { name = tli_s3_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s3_c9b value = 0 }
+			set_variable = { name = tli_s3_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s3_wk var:tli_s3_wk >= 9 }
+				set_variable = { name = tli_s3_c9b value = 99999999 }
+				set_variable = { name = tli_s3_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s3_c13b value = 0 }
+			set_variable = { name = tli_s3_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s3_wk var:tli_s3_wk >= 13 }
+				set_variable = { name = tli_s3_c13b value = 99999999 }
+				set_variable = { name = tli_s3_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s4_g NOT = { has_variable = tli_s4_ab } }
+			set_variable = { name = tli_s4_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s4_wk has_variable = tli_s4_B var:tli_s4_wk > 0 }
+				set_variable = { name = tli_s4_ab value = var:tli_s4_B }
+				change_variable = { name = tli_s4_ab divide = var:tli_s4_wk }
+			}
+			set_variable = { name = tli_s4_c4b value = 0 }
+			set_variable = { name = tli_s4_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s4_wk var:tli_s4_wk >= 4 }
+				set_variable = { name = tli_s4_c4b value = 99999999 }
+				set_variable = { name = tli_s4_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s4_c9b value = 0 }
+			set_variable = { name = tli_s4_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s4_wk var:tli_s4_wk >= 9 }
+				set_variable = { name = tli_s4_c9b value = 99999999 }
+				set_variable = { name = tli_s4_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s4_c13b value = 0 }
+			set_variable = { name = tli_s4_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s4_wk var:tli_s4_wk >= 13 }
+				set_variable = { name = tli_s4_c13b value = 99999999 }
+				set_variable = { name = tli_s4_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s5_g NOT = { has_variable = tli_s5_ab } }
+			set_variable = { name = tli_s5_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s5_wk has_variable = tli_s5_B var:tli_s5_wk > 0 }
+				set_variable = { name = tli_s5_ab value = var:tli_s5_B }
+				change_variable = { name = tli_s5_ab divide = var:tli_s5_wk }
+			}
+			set_variable = { name = tli_s5_c4b value = 0 }
+			set_variable = { name = tli_s5_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s5_wk var:tli_s5_wk >= 4 }
+				set_variable = { name = tli_s5_c4b value = 99999999 }
+				set_variable = { name = tli_s5_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s5_c9b value = 0 }
+			set_variable = { name = tli_s5_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s5_wk var:tli_s5_wk >= 9 }
+				set_variable = { name = tli_s5_c9b value = 99999999 }
+				set_variable = { name = tli_s5_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s5_c13b value = 0 }
+			set_variable = { name = tli_s5_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s5_wk var:tli_s5_wk >= 13 }
+				set_variable = { name = tli_s5_c13b value = 99999999 }
+				set_variable = { name = tli_s5_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s6_g NOT = { has_variable = tli_s6_ab } }
+			set_variable = { name = tli_s6_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s6_wk has_variable = tli_s6_B var:tli_s6_wk > 0 }
+				set_variable = { name = tli_s6_ab value = var:tli_s6_B }
+				change_variable = { name = tli_s6_ab divide = var:tli_s6_wk }
+			}
+			set_variable = { name = tli_s6_c4b value = 0 }
+			set_variable = { name = tli_s6_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s6_wk var:tli_s6_wk >= 4 }
+				set_variable = { name = tli_s6_c4b value = 99999999 }
+				set_variable = { name = tli_s6_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s6_c9b value = 0 }
+			set_variable = { name = tli_s6_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s6_wk var:tli_s6_wk >= 9 }
+				set_variable = { name = tli_s6_c9b value = 99999999 }
+				set_variable = { name = tli_s6_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s6_c13b value = 0 }
+			set_variable = { name = tli_s6_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s6_wk var:tli_s6_wk >= 13 }
+				set_variable = { name = tli_s6_c13b value = 99999999 }
+				set_variable = { name = tli_s6_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s7_g NOT = { has_variable = tli_s7_ab } }
+			set_variable = { name = tli_s7_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s7_wk has_variable = tli_s7_B var:tli_s7_wk > 0 }
+				set_variable = { name = tli_s7_ab value = var:tli_s7_B }
+				change_variable = { name = tli_s7_ab divide = var:tli_s7_wk }
+			}
+			set_variable = { name = tli_s7_c4b value = 0 }
+			set_variable = { name = tli_s7_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s7_wk var:tli_s7_wk >= 4 }
+				set_variable = { name = tli_s7_c4b value = 99999999 }
+				set_variable = { name = tli_s7_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s7_c9b value = 0 }
+			set_variable = { name = tli_s7_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s7_wk var:tli_s7_wk >= 9 }
+				set_variable = { name = tli_s7_c9b value = 99999999 }
+				set_variable = { name = tli_s7_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s7_c13b value = 0 }
+			set_variable = { name = tli_s7_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s7_wk var:tli_s7_wk >= 13 }
+				set_variable = { name = tli_s7_c13b value = 99999999 }
+				set_variable = { name = tli_s7_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s8_g NOT = { has_variable = tli_s8_ab } }
+			set_variable = { name = tli_s8_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s8_wk has_variable = tli_s8_B var:tli_s8_wk > 0 }
+				set_variable = { name = tli_s8_ab value = var:tli_s8_B }
+				change_variable = { name = tli_s8_ab divide = var:tli_s8_wk }
+			}
+			set_variable = { name = tli_s8_c4b value = 0 }
+			set_variable = { name = tli_s8_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s8_wk var:tli_s8_wk >= 4 }
+				set_variable = { name = tli_s8_c4b value = 99999999 }
+				set_variable = { name = tli_s8_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s8_c9b value = 0 }
+			set_variable = { name = tli_s8_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s8_wk var:tli_s8_wk >= 9 }
+				set_variable = { name = tli_s8_c9b value = 99999999 }
+				set_variable = { name = tli_s8_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s8_c13b value = 0 }
+			set_variable = { name = tli_s8_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s8_wk var:tli_s8_wk >= 13 }
+				set_variable = { name = tli_s8_c13b value = 99999999 }
+				set_variable = { name = tli_s8_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s9_g NOT = { has_variable = tli_s9_ab } }
+			set_variable = { name = tli_s9_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s9_wk has_variable = tli_s9_B var:tli_s9_wk > 0 }
+				set_variable = { name = tli_s9_ab value = var:tli_s9_B }
+				change_variable = { name = tli_s9_ab divide = var:tli_s9_wk }
+			}
+			set_variable = { name = tli_s9_c4b value = 0 }
+			set_variable = { name = tli_s9_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s9_wk var:tli_s9_wk >= 4 }
+				set_variable = { name = tli_s9_c4b value = 99999999 }
+				set_variable = { name = tli_s9_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s9_c9b value = 0 }
+			set_variable = { name = tli_s9_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s9_wk var:tli_s9_wk >= 9 }
+				set_variable = { name = tli_s9_c9b value = 99999999 }
+				set_variable = { name = tli_s9_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s9_c13b value = 0 }
+			set_variable = { name = tli_s9_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s9_wk var:tli_s9_wk >= 13 }
+				set_variable = { name = tli_s9_c13b value = 99999999 }
+				set_variable = { name = tli_s9_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s10_g NOT = { has_variable = tli_s10_ab } }
+			set_variable = { name = tli_s10_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s10_wk has_variable = tli_s10_B var:tli_s10_wk > 0 }
+				set_variable = { name = tli_s10_ab value = var:tli_s10_B }
+				change_variable = { name = tli_s10_ab divide = var:tli_s10_wk }
+			}
+			set_variable = { name = tli_s10_c4b value = 0 }
+			set_variable = { name = tli_s10_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s10_wk var:tli_s10_wk >= 4 }
+				set_variable = { name = tli_s10_c4b value = 99999999 }
+				set_variable = { name = tli_s10_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s10_c9b value = 0 }
+			set_variable = { name = tli_s10_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s10_wk var:tli_s10_wk >= 9 }
+				set_variable = { name = tli_s10_c9b value = 99999999 }
+				set_variable = { name = tli_s10_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s10_c13b value = 0 }
+			set_variable = { name = tli_s10_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s10_wk var:tli_s10_wk >= 13 }
+				set_variable = { name = tli_s10_c13b value = 99999999 }
+				set_variable = { name = tli_s10_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s11_g NOT = { has_variable = tli_s11_ab } }
+			set_variable = { name = tli_s11_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s11_wk has_variable = tli_s11_B var:tli_s11_wk > 0 }
+				set_variable = { name = tli_s11_ab value = var:tli_s11_B }
+				change_variable = { name = tli_s11_ab divide = var:tli_s11_wk }
+			}
+			set_variable = { name = tli_s11_c4b value = 0 }
+			set_variable = { name = tli_s11_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s11_wk var:tli_s11_wk >= 4 }
+				set_variable = { name = tli_s11_c4b value = 99999999 }
+				set_variable = { name = tli_s11_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s11_c9b value = 0 }
+			set_variable = { name = tli_s11_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s11_wk var:tli_s11_wk >= 9 }
+				set_variable = { name = tli_s11_c9b value = 99999999 }
+				set_variable = { name = tli_s11_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s11_c13b value = 0 }
+			set_variable = { name = tli_s11_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s11_wk var:tli_s11_wk >= 13 }
+				set_variable = { name = tli_s11_c13b value = 99999999 }
+				set_variable = { name = tli_s11_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s12_g NOT = { has_variable = tli_s12_ab } }
+			set_variable = { name = tli_s12_ab value = 0 }
+			if = {
+				limit = { has_variable = tli_s12_wk has_variable = tli_s12_B var:tli_s12_wk > 0 }
+				set_variable = { name = tli_s12_ab value = var:tli_s12_B }
+				change_variable = { name = tli_s12_ab divide = var:tli_s12_wk }
+			}
+			set_variable = { name = tli_s12_c4b value = 0 }
+			set_variable = { name = tli_s12_c4p value = 0 }
+			if = {
+				limit = { has_variable = tli_s12_wk var:tli_s12_wk >= 4 }
+				set_variable = { name = tli_s12_c4b value = 99999999 }
+				set_variable = { name = tli_s12_c4p value = 99999999 }
+			}
+			set_variable = { name = tli_s12_c9b value = 0 }
+			set_variable = { name = tli_s12_c9p value = 0 }
+			if = {
+				limit = { has_variable = tli_s12_wk var:tli_s12_wk >= 9 }
+				set_variable = { name = tli_s12_c9b value = 99999999 }
+				set_variable = { name = tli_s12_c9p value = 99999999 }
+			}
+			set_variable = { name = tli_s12_c13b value = 0 }
+			set_variable = { name = tli_s12_c13p value = 0 }
+			if = {
+				limit = { has_variable = tli_s12_wk var:tli_s12_wk >= 13 }
+				set_variable = { name = tli_s12_c13b value = 99999999 }
+				set_variable = { name = tli_s12_c13p value = 99999999 }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_h0_g NOT = { has_variable = tli_h0_buy } }
+			set_variable = { name = tli_h0_buy value = 99999999 }
+			set_variable = { name = tli_h0_pro value = 99999999 }
+			set_variable = { name = tli_h0_ab value = 99999999 }
+			set_variable = { name = tli_h0_c4b value = 99999999 }
+			set_variable = { name = tli_h0_c4p value = 99999999 }
+			set_variable = { name = tli_h0_c9b value = 99999999 }
+			set_variable = { name = tli_h0_c9p value = 99999999 }
+			set_variable = { name = tli_h0_c13b value = 99999999 }
+			set_variable = { name = tli_h0_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h1_g NOT = { has_variable = tli_h1_buy } }
+			set_variable = { name = tli_h1_buy value = 99999999 }
+			set_variable = { name = tli_h1_pro value = 99999999 }
+			set_variable = { name = tli_h1_ab value = 99999999 }
+			set_variable = { name = tli_h1_c4b value = 99999999 }
+			set_variable = { name = tli_h1_c4p value = 99999999 }
+			set_variable = { name = tli_h1_c9b value = 99999999 }
+			set_variable = { name = tli_h1_c9p value = 99999999 }
+			set_variable = { name = tli_h1_c13b value = 99999999 }
+			set_variable = { name = tli_h1_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h2_g NOT = { has_variable = tli_h2_buy } }
+			set_variable = { name = tli_h2_buy value = 99999999 }
+			set_variable = { name = tli_h2_pro value = 99999999 }
+			set_variable = { name = tli_h2_ab value = 99999999 }
+			set_variable = { name = tli_h2_c4b value = 99999999 }
+			set_variable = { name = tli_h2_c4p value = 99999999 }
+			set_variable = { name = tli_h2_c9b value = 99999999 }
+			set_variable = { name = tli_h2_c9p value = 99999999 }
+			set_variable = { name = tli_h2_c13b value = 99999999 }
+			set_variable = { name = tli_h2_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h3_g NOT = { has_variable = tli_h3_buy } }
+			set_variable = { name = tli_h3_buy value = 99999999 }
+			set_variable = { name = tli_h3_pro value = 99999999 }
+			set_variable = { name = tli_h3_ab value = 99999999 }
+			set_variable = { name = tli_h3_c4b value = 99999999 }
+			set_variable = { name = tli_h3_c4p value = 99999999 }
+			set_variable = { name = tli_h3_c9b value = 99999999 }
+			set_variable = { name = tli_h3_c9p value = 99999999 }
+			set_variable = { name = tli_h3_c13b value = 99999999 }
+			set_variable = { name = tli_h3_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h4_g NOT = { has_variable = tli_h4_buy } }
+			set_variable = { name = tli_h4_buy value = 99999999 }
+			set_variable = { name = tli_h4_pro value = 99999999 }
+			set_variable = { name = tli_h4_ab value = 99999999 }
+			set_variable = { name = tli_h4_c4b value = 99999999 }
+			set_variable = { name = tli_h4_c4p value = 99999999 }
+			set_variable = { name = tli_h4_c9b value = 99999999 }
+			set_variable = { name = tli_h4_c9p value = 99999999 }
+			set_variable = { name = tli_h4_c13b value = 99999999 }
+			set_variable = { name = tli_h4_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h5_g NOT = { has_variable = tli_h5_buy } }
+			set_variable = { name = tli_h5_buy value = 99999999 }
+			set_variable = { name = tli_h5_pro value = 99999999 }
+			set_variable = { name = tli_h5_ab value = 99999999 }
+			set_variable = { name = tli_h5_c4b value = 99999999 }
+			set_variable = { name = tli_h5_c4p value = 99999999 }
+			set_variable = { name = tli_h5_c9b value = 99999999 }
+			set_variable = { name = tli_h5_c9p value = 99999999 }
+			set_variable = { name = tli_h5_c13b value = 99999999 }
+			set_variable = { name = tli_h5_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h6_g NOT = { has_variable = tli_h6_buy } }
+			set_variable = { name = tli_h6_buy value = 99999999 }
+			set_variable = { name = tli_h6_pro value = 99999999 }
+			set_variable = { name = tli_h6_ab value = 99999999 }
+			set_variable = { name = tli_h6_c4b value = 99999999 }
+			set_variable = { name = tli_h6_c4p value = 99999999 }
+			set_variable = { name = tli_h6_c9b value = 99999999 }
+			set_variable = { name = tli_h6_c9p value = 99999999 }
+			set_variable = { name = tli_h6_c13b value = 99999999 }
+			set_variable = { name = tli_h6_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h7_g NOT = { has_variable = tli_h7_buy } }
+			set_variable = { name = tli_h7_buy value = 99999999 }
+			set_variable = { name = tli_h7_pro value = 99999999 }
+			set_variable = { name = tli_h7_ab value = 99999999 }
+			set_variable = { name = tli_h7_c4b value = 99999999 }
+			set_variable = { name = tli_h7_c4p value = 99999999 }
+			set_variable = { name = tli_h7_c9b value = 99999999 }
+			set_variable = { name = tli_h7_c9p value = 99999999 }
+			set_variable = { name = tli_h7_c13b value = 99999999 }
+			set_variable = { name = tli_h7_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h8_g NOT = { has_variable = tli_h8_buy } }
+			set_variable = { name = tli_h8_buy value = 99999999 }
+			set_variable = { name = tli_h8_pro value = 99999999 }
+			set_variable = { name = tli_h8_ab value = 99999999 }
+			set_variable = { name = tli_h8_c4b value = 99999999 }
+			set_variable = { name = tli_h8_c4p value = 99999999 }
+			set_variable = { name = tli_h8_c9b value = 99999999 }
+			set_variable = { name = tli_h8_c9p value = 99999999 }
+			set_variable = { name = tli_h8_c13b value = 99999999 }
+			set_variable = { name = tli_h8_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h9_g NOT = { has_variable = tli_h9_buy } }
+			set_variable = { name = tli_h9_buy value = 99999999 }
+			set_variable = { name = tli_h9_pro value = 99999999 }
+			set_variable = { name = tli_h9_ab value = 99999999 }
+			set_variable = { name = tli_h9_c4b value = 99999999 }
+			set_variable = { name = tli_h9_c4p value = 99999999 }
+			set_variable = { name = tli_h9_c9b value = 99999999 }
+			set_variable = { name = tli_h9_c9p value = 99999999 }
+			set_variable = { name = tli_h9_c13b value = 99999999 }
+			set_variable = { name = tli_h9_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h10_g NOT = { has_variable = tli_h10_buy } }
+			set_variable = { name = tli_h10_buy value = 99999999 }
+			set_variable = { name = tli_h10_pro value = 99999999 }
+			set_variable = { name = tli_h10_ab value = 99999999 }
+			set_variable = { name = tli_h10_c4b value = 99999999 }
+			set_variable = { name = tli_h10_c4p value = 99999999 }
+			set_variable = { name = tli_h10_c9b value = 99999999 }
+			set_variable = { name = tli_h10_c9p value = 99999999 }
+			set_variable = { name = tli_h10_c13b value = 99999999 }
+			set_variable = { name = tli_h10_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h11_g NOT = { has_variable = tli_h11_buy } }
+			set_variable = { name = tli_h11_buy value = 99999999 }
+			set_variable = { name = tli_h11_pro value = 99999999 }
+			set_variable = { name = tli_h11_ab value = 99999999 }
+			set_variable = { name = tli_h11_c4b value = 99999999 }
+			set_variable = { name = tli_h11_c4p value = 99999999 }
+			set_variable = { name = tli_h11_c9b value = 99999999 }
+			set_variable = { name = tli_h11_c9p value = 99999999 }
+			set_variable = { name = tli_h11_c13b value = 99999999 }
+			set_variable = { name = tli_h11_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h12_g NOT = { has_variable = tli_h12_buy } }
+			set_variable = { name = tli_h12_buy value = 99999999 }
+			set_variable = { name = tli_h12_pro value = 99999999 }
+			set_variable = { name = tli_h12_ab value = 99999999 }
+			set_variable = { name = tli_h12_c4b value = 99999999 }
+			set_variable = { name = tli_h12_c4p value = 99999999 }
+			set_variable = { name = tli_h12_c9b value = 99999999 }
+			set_variable = { name = tli_h12_c9p value = 99999999 }
+			set_variable = { name = tli_h12_c13b value = 99999999 }
+			set_variable = { name = tli_h12_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h13_g NOT = { has_variable = tli_h13_buy } }
+			set_variable = { name = tli_h13_buy value = 99999999 }
+			set_variable = { name = tli_h13_pro value = 99999999 }
+			set_variable = { name = tli_h13_ab value = 99999999 }
+			set_variable = { name = tli_h13_c4b value = 99999999 }
+			set_variable = { name = tli_h13_c4p value = 99999999 }
+			set_variable = { name = tli_h13_c9b value = 99999999 }
+			set_variable = { name = tli_h13_c9p value = 99999999 }
+			set_variable = { name = tli_h13_c13b value = 99999999 }
+			set_variable = { name = tli_h13_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h14_g NOT = { has_variable = tli_h14_buy } }
+			set_variable = { name = tli_h14_buy value = 99999999 }
+			set_variable = { name = tli_h14_pro value = 99999999 }
+			set_variable = { name = tli_h14_ab value = 99999999 }
+			set_variable = { name = tli_h14_c4b value = 99999999 }
+			set_variable = { name = tli_h14_c4p value = 99999999 }
+			set_variable = { name = tli_h14_c9b value = 99999999 }
+			set_variable = { name = tli_h14_c9p value = 99999999 }
+			set_variable = { name = tli_h14_c13b value = 99999999 }
+			set_variable = { name = tli_h14_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h15_g NOT = { has_variable = tli_h15_buy } }
+			set_variable = { name = tli_h15_buy value = 99999999 }
+			set_variable = { name = tli_h15_pro value = 99999999 }
+			set_variable = { name = tli_h15_ab value = 99999999 }
+			set_variable = { name = tli_h15_c4b value = 99999999 }
+			set_variable = { name = tli_h15_c4p value = 99999999 }
+			set_variable = { name = tli_h15_c9b value = 99999999 }
+			set_variable = { name = tli_h15_c9p value = 99999999 }
+			set_variable = { name = tli_h15_c13b value = 99999999 }
+			set_variable = { name = tli_h15_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h16_g NOT = { has_variable = tli_h16_buy } }
+			set_variable = { name = tli_h16_buy value = 99999999 }
+			set_variable = { name = tli_h16_pro value = 99999999 }
+			set_variable = { name = tli_h16_ab value = 99999999 }
+			set_variable = { name = tli_h16_c4b value = 99999999 }
+			set_variable = { name = tli_h16_c4p value = 99999999 }
+			set_variable = { name = tli_h16_c9b value = 99999999 }
+			set_variable = { name = tli_h16_c9p value = 99999999 }
+			set_variable = { name = tli_h16_c13b value = 99999999 }
+			set_variable = { name = tli_h16_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h17_g NOT = { has_variable = tli_h17_buy } }
+			set_variable = { name = tli_h17_buy value = 99999999 }
+			set_variable = { name = tli_h17_pro value = 99999999 }
+			set_variable = { name = tli_h17_ab value = 99999999 }
+			set_variable = { name = tli_h17_c4b value = 99999999 }
+			set_variable = { name = tli_h17_c4p value = 99999999 }
+			set_variable = { name = tli_h17_c9b value = 99999999 }
+			set_variable = { name = tli_h17_c9p value = 99999999 }
+			set_variable = { name = tli_h17_c13b value = 99999999 }
+			set_variable = { name = tli_h17_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h18_g NOT = { has_variable = tli_h18_buy } }
+			set_variable = { name = tli_h18_buy value = 99999999 }
+			set_variable = { name = tli_h18_pro value = 99999999 }
+			set_variable = { name = tli_h18_ab value = 99999999 }
+			set_variable = { name = tli_h18_c4b value = 99999999 }
+			set_variable = { name = tli_h18_c4p value = 99999999 }
+			set_variable = { name = tli_h18_c9b value = 99999999 }
+			set_variable = { name = tli_h18_c9p value = 99999999 }
+			set_variable = { name = tli_h18_c13b value = 99999999 }
+			set_variable = { name = tli_h18_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h19_g NOT = { has_variable = tli_h19_buy } }
+			set_variable = { name = tli_h19_buy value = 99999999 }
+			set_variable = { name = tli_h19_pro value = 99999999 }
+			set_variable = { name = tli_h19_ab value = 99999999 }
+			set_variable = { name = tli_h19_c4b value = 99999999 }
+			set_variable = { name = tli_h19_c4p value = 99999999 }
+			set_variable = { name = tli_h19_c9b value = 99999999 }
+			set_variable = { name = tli_h19_c9p value = 99999999 }
+			set_variable = { name = tli_h19_c13b value = 99999999 }
+			set_variable = { name = tli_h19_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h20_g NOT = { has_variable = tli_h20_buy } }
+			set_variable = { name = tli_h20_buy value = 99999999 }
+			set_variable = { name = tli_h20_pro value = 99999999 }
+			set_variable = { name = tli_h20_ab value = 99999999 }
+			set_variable = { name = tli_h20_c4b value = 99999999 }
+			set_variable = { name = tli_h20_c4p value = 99999999 }
+			set_variable = { name = tli_h20_c9b value = 99999999 }
+			set_variable = { name = tli_h20_c9p value = 99999999 }
+			set_variable = { name = tli_h20_c13b value = 99999999 }
+			set_variable = { name = tli_h20_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h21_g NOT = { has_variable = tli_h21_buy } }
+			set_variable = { name = tli_h21_buy value = 99999999 }
+			set_variable = { name = tli_h21_pro value = 99999999 }
+			set_variable = { name = tli_h21_ab value = 99999999 }
+			set_variable = { name = tli_h21_c4b value = 99999999 }
+			set_variable = { name = tli_h21_c4p value = 99999999 }
+			set_variable = { name = tli_h21_c9b value = 99999999 }
+			set_variable = { name = tli_h21_c9p value = 99999999 }
+			set_variable = { name = tli_h21_c13b value = 99999999 }
+			set_variable = { name = tli_h21_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h22_g NOT = { has_variable = tli_h22_buy } }
+			set_variable = { name = tli_h22_buy value = 99999999 }
+			set_variable = { name = tli_h22_pro value = 99999999 }
+			set_variable = { name = tli_h22_ab value = 99999999 }
+			set_variable = { name = tli_h22_c4b value = 99999999 }
+			set_variable = { name = tli_h22_c4p value = 99999999 }
+			set_variable = { name = tli_h22_c9b value = 99999999 }
+			set_variable = { name = tli_h22_c9p value = 99999999 }
+			set_variable = { name = tli_h22_c13b value = 99999999 }
+			set_variable = { name = tli_h22_c13p value = 99999999 }
+		}
+		if = {
+			limit = { has_variable = tli_h23_g NOT = { has_variable = tli_h23_buy } }
+			set_variable = { name = tli_h23_buy value = 99999999 }
+			set_variable = { name = tli_h23_pro value = 99999999 }
+			set_variable = { name = tli_h23_ab value = 99999999 }
+			set_variable = { name = tli_h23_c4b value = 99999999 }
+			set_variable = { name = tli_h23_c4p value = 99999999 }
+			set_variable = { name = tli_h23_c9b value = 99999999 }
+			set_variable = { name = tli_h23_c9p value = 99999999 }
+			set_variable = { name = tli_h23_c13b value = 99999999 }
+			set_variable = { name = tli_h23_c13p value = 99999999 }
+		}
+		if = {
 			limit = { has_variable = tli_s1_g NOT = { has_variable = tli_s1_au } }
 			set_variable = { name = tli_s1_au value = 0 }
 		}
@@ -6078,6 +6726,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -6250,6 +6900,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -6788,6 +7440,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -6960,6 +7614,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -7498,6 +8154,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -7670,6 +8328,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -8208,6 +8868,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -8380,6 +9042,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -8918,6 +9582,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -9090,6 +9756,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -9628,6 +10296,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -9800,6 +10470,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -10338,6 +11010,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -10510,6 +11184,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -11048,6 +11724,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -11220,6 +11898,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -11758,6 +12438,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -11930,6 +12612,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -12468,6 +13152,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -12640,6 +13326,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -13178,6 +13866,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -13350,6 +14040,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -13888,6 +14580,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -14060,6 +14754,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -14598,6 +15294,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -14770,6 +15468,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -15308,6 +16008,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -15480,6 +16182,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -16018,6 +16722,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -16190,6 +16896,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -16728,6 +17436,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -16900,6 +17610,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -17438,6 +18150,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -17610,6 +18324,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -18148,6 +18864,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -18320,6 +19038,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -18858,6 +19578,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -19030,6 +19752,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -19568,6 +20292,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -19740,6 +20466,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -20278,6 +21006,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -20450,6 +21180,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -20988,6 +21720,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -21160,6 +21894,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -21698,6 +22434,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -21870,6 +22608,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -22408,6 +23148,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -22580,6 +23322,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -23118,6 +23862,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -23290,6 +24036,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -23828,6 +24576,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -24000,6 +24750,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -24538,6 +25290,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -24710,6 +25464,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -25248,6 +26004,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -25420,6 +26178,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -25958,6 +26718,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -26130,6 +26892,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -26668,6 +27432,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -26840,6 +27606,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -27378,6 +28146,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -27550,6 +28320,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -28088,6 +28860,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -28260,6 +29034,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -28798,6 +29574,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -28970,6 +29748,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -29508,6 +30288,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -29680,6 +30462,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -30218,6 +31002,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -30390,6 +31176,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -30928,6 +31716,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -31100,6 +31890,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -31638,6 +32430,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -31810,6 +32604,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -32348,6 +33144,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -32520,6 +33318,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -33058,6 +33858,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -33230,6 +34032,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -33768,6 +34572,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -33940,6 +34746,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -34478,6 +35286,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -34650,6 +35460,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -35188,6 +36000,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -35360,6 +36174,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -35898,6 +36714,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -36070,6 +36888,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -36608,6 +37428,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -36780,6 +37602,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -37318,6 +38142,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -37490,6 +38316,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -38028,6 +38856,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -38200,6 +39030,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -38738,6 +39570,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -38910,6 +39744,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -39448,6 +40284,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -39620,6 +40458,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -40158,6 +40998,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -40330,6 +41172,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -40868,6 +41712,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -41040,6 +41886,8 @@ tli_week = {
 						limit = { OR = { var:tli_x_wk = 4 var:tli_x_wk = 9 var:tli_x_wk = 13 var:tli_x_wk = 26 } }
 						set_variable = { name = tli_cdv value = var:tli_x_imp }
 						change_variable = { name = tli_cdv subtract = var:tli_x_i0 }
+						set_variable = { name = tli_cap value = var:tli_x_Pr }
+						change_variable = { name = tli_cap divide = var:tli_x_wk }
 					}
 					if = {
 						limit = { var:tli_x_wk >= 26 }
@@ -42614,12 +43462,17 @@ tli_calc = {
 	change_variable = { name = tli_x_at divide = var:tli_x_wk }
 	set_variable = { name = tli_x_an value = var:tli_x_sn }
 	change_variable = { name = tli_x_an divide = var:tli_x_wk }
+	set_variable = { name = tli_x_ab value = var:tli_x_B }
+	change_variable = { name = tli_x_ab divide = var:tli_x_wk }
 	if = {
 		limit = { var:tli_x_wk = 4 }
 		set_variable = { name = tli_x_c4d value = var:tli_x_imp }
 		change_variable = { name = tli_x_c4d subtract = var:tli_x_i0 }
 		set_variable = { name = tli_x_c4t value = var:tli_x_at }
 		set_variable = { name = tli_x_c4n value = var:tli_x_an }
+		set_variable = { name = tli_x_c4b value = var:tli_x_ab }
+		set_variable = { name = tli_x_c4p value = var:tli_x_Pr }
+		change_variable = { name = tli_x_c4p divide = var:tli_x_wk }
 	}
 	if = {
 		limit = { var:tli_x_wk = 9 }
@@ -42627,6 +43480,9 @@ tli_calc = {
 		change_variable = { name = tli_x_c9d subtract = var:tli_x_i0 }
 		set_variable = { name = tli_x_c9t value = var:tli_x_at }
 		set_variable = { name = tli_x_c9n value = var:tli_x_an }
+		set_variable = { name = tli_x_c9b value = var:tli_x_ab }
+		set_variable = { name = tli_x_c9p value = var:tli_x_Pr }
+		change_variable = { name = tli_x_c9p divide = var:tli_x_wk }
 	}
 	if = {
 		limit = { var:tli_x_wk = 13 }
@@ -42634,6 +43490,9 @@ tli_calc = {
 		change_variable = { name = tli_x_c13d subtract = var:tli_x_i0 }
 		set_variable = { name = tli_x_c13t value = var:tli_x_at }
 		set_variable = { name = tli_x_c13n value = var:tli_x_an }
+		set_variable = { name = tli_x_c13b value = var:tli_x_ab }
+		set_variable = { name = tli_x_c13p value = var:tli_x_Pr }
+		change_variable = { name = tli_x_c13p divide = var:tli_x_wk }
 	}
 	set_variable = { name = tli_x_pb value = var:tli_x_p0 }
 	change_variable = { name = tli_x_pb add = 1 }
@@ -42750,6 +43609,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s1_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s1_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s1_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s1_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s1_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s1_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s1_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s1_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s1_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s1_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 2 }
@@ -42810,6 +43676,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s2_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s2_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s2_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s2_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s2_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s2_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s2_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s2_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s2_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s2_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 3 }
@@ -42870,6 +43743,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s3_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s3_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s3_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s3_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s3_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s3_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s3_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s3_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s3_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s3_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 4 }
@@ -42930,6 +43810,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s4_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s4_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s4_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s4_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s4_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s4_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s4_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s4_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s4_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s4_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 5 }
@@ -42990,6 +43877,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s5_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s5_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s5_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s5_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s5_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s5_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s5_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s5_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s5_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s5_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 6 }
@@ -43050,6 +43944,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s6_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s6_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s6_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s6_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s6_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s6_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s6_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s6_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s6_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s6_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 7 }
@@ -43110,6 +44011,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s7_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s7_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s7_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s7_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s7_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s7_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s7_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s7_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s7_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s7_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 8 }
@@ -43170,6 +44078,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s8_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s8_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s8_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s8_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s8_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s8_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s8_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s8_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s8_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s8_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 9 }
@@ -43230,6 +44145,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s9_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s9_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s9_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s9_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s9_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s9_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s9_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s9_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s9_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s9_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 10 }
@@ -43290,6 +44212,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s10_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s10_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s10_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s10_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s10_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s10_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s10_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s10_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s10_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s10_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 11 }
@@ -43350,6 +44279,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s11_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s11_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s11_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s11_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s11_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s11_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s11_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s11_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s11_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s11_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 12 }
@@ -43410,6 +44346,13 @@ tli_slot_load = {
 		set_variable = { name = tli_x_cl value = var:tli_s12_cl }
 		set_variable = { name = tli_x_cn value = var:tli_s12_cn }
 		set_variable = { name = tli_x_wl value = var:tli_s12_wl }
+		set_variable = { name = tli_x_ab value = var:tli_s12_ab }
+		set_variable = { name = tli_x_c4b value = var:tli_s12_c4b }
+		set_variable = { name = tli_x_c4p value = var:tli_s12_c4p }
+		set_variable = { name = tli_x_c9b value = var:tli_s12_c9b }
+		set_variable = { name = tli_x_c9p value = var:tli_s12_c9p }
+		set_variable = { name = tli_x_c13b value = var:tli_s12_c13b }
+		set_variable = { name = tli_x_c13p value = var:tli_s12_c13p }
 	}
 }
 # tli_slot_store: var:tli_k = slot 1..12
@@ -43473,6 +44416,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s1_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s1_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s1_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s1_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s1_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s1_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s1_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s1_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s1_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s1_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 2 }
@@ -43533,6 +44483,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s2_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s2_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s2_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s2_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s2_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s2_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s2_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s2_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s2_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s2_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 3 }
@@ -43593,6 +44550,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s3_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s3_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s3_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s3_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s3_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s3_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s3_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s3_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s3_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s3_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 4 }
@@ -43653,6 +44617,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s4_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s4_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s4_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s4_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s4_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s4_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s4_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s4_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s4_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s4_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 5 }
@@ -43713,6 +44684,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s5_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s5_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s5_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s5_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s5_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s5_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s5_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s5_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s5_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s5_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 6 }
@@ -43773,6 +44751,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s6_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s6_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s6_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s6_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s6_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s6_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s6_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s6_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s6_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s6_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 7 }
@@ -43833,6 +44818,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s7_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s7_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s7_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s7_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s7_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s7_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s7_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s7_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s7_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s7_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 8 }
@@ -43893,6 +44885,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s8_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s8_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s8_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s8_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s8_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s8_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s8_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s8_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s8_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s8_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 9 }
@@ -43953,6 +44952,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s9_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s9_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s9_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s9_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s9_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s9_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s9_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s9_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s9_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s9_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 10 }
@@ -44013,6 +45019,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s10_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s10_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s10_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s10_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s10_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s10_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s10_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s10_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s10_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s10_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 11 }
@@ -44073,6 +45086,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s11_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s11_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s11_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s11_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s11_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s11_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s11_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s11_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s11_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s11_c13p value = var:tli_x_c13p }
 	}
 	else_if = {
 		limit = { var:tli_k = 12 }
@@ -44133,6 +45153,13 @@ tli_slot_store = {
 		set_variable = { name = tli_s12_cl value = var:tli_x_cl }
 		set_variable = { name = tli_s12_cn value = var:tli_x_cn }
 		set_variable = { name = tli_s12_wl value = var:tli_x_wl }
+		set_variable = { name = tli_s12_ab value = var:tli_x_ab }
+		set_variable = { name = tli_s12_c4b value = var:tli_x_c4b }
+		set_variable = { name = tli_s12_c4p value = var:tli_x_c4p }
+		set_variable = { name = tli_s12_c9b value = var:tli_x_c9b }
+		set_variable = { name = tli_s12_c9p value = var:tli_x_c9p }
+		set_variable = { name = tli_s12_c13b value = var:tli_x_c13b }
+		set_variable = { name = tli_s12_c13p value = var:tli_x_c13p }
 	}
 }
 
@@ -44145,6 +45172,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h23_wk value = var:tli_h22_wk }
 		set_variable = { name = tli_h23_tre value = var:tli_h22_tre }
 		set_variable = { name = tli_h23_ind value = var:tli_h22_ind }
+		set_variable = { name = tli_h23_buy value = var:tli_h22_buy }
+		set_variable = { name = tli_h23_pro value = var:tli_h22_pro }
+		set_variable = { name = tli_h23_ab value = var:tli_h22_ab }
 		set_variable = { name = tli_h23_net value = var:tli_h22_net }
 		set_variable = { name = tli_h23_tag value = var:tli_h22_tag }
 		set_variable = { name = tli_h23_end value = var:tli_h22_end }
@@ -44175,6 +45205,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h23_og value = var:tli_h22_og }
 		set_variable = { name = tli_h23_cl value = var:tli_h22_cl }
 		set_variable = { name = tli_h23_cn value = var:tli_h22_cn }
+		set_variable = { name = tli_h23_c4b value = var:tli_h22_c4b }
+		set_variable = { name = tli_h23_c4p value = var:tli_h22_c4p }
+		set_variable = { name = tli_h23_c9b value = var:tli_h22_c9b }
+		set_variable = { name = tli_h23_c9p value = var:tli_h22_c9p }
+		set_variable = { name = tli_h23_c13b value = var:tli_h22_c13b }
+		set_variable = { name = tli_h23_c13p value = var:tli_h22_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h21_g }
@@ -44184,6 +45220,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h22_wk value = var:tli_h21_wk }
 		set_variable = { name = tli_h22_tre value = var:tli_h21_tre }
 		set_variable = { name = tli_h22_ind value = var:tli_h21_ind }
+		set_variable = { name = tli_h22_buy value = var:tli_h21_buy }
+		set_variable = { name = tli_h22_pro value = var:tli_h21_pro }
+		set_variable = { name = tli_h22_ab value = var:tli_h21_ab }
 		set_variable = { name = tli_h22_net value = var:tli_h21_net }
 		set_variable = { name = tli_h22_tag value = var:tli_h21_tag }
 		set_variable = { name = tli_h22_end value = var:tli_h21_end }
@@ -44214,6 +45253,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h22_og value = var:tli_h21_og }
 		set_variable = { name = tli_h22_cl value = var:tli_h21_cl }
 		set_variable = { name = tli_h22_cn value = var:tli_h21_cn }
+		set_variable = { name = tli_h22_c4b value = var:tli_h21_c4b }
+		set_variable = { name = tli_h22_c4p value = var:tli_h21_c4p }
+		set_variable = { name = tli_h22_c9b value = var:tli_h21_c9b }
+		set_variable = { name = tli_h22_c9p value = var:tli_h21_c9p }
+		set_variable = { name = tli_h22_c13b value = var:tli_h21_c13b }
+		set_variable = { name = tli_h22_c13p value = var:tli_h21_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h20_g }
@@ -44223,6 +45268,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h21_wk value = var:tli_h20_wk }
 		set_variable = { name = tli_h21_tre value = var:tli_h20_tre }
 		set_variable = { name = tli_h21_ind value = var:tli_h20_ind }
+		set_variable = { name = tli_h21_buy value = var:tli_h20_buy }
+		set_variable = { name = tli_h21_pro value = var:tli_h20_pro }
+		set_variable = { name = tli_h21_ab value = var:tli_h20_ab }
 		set_variable = { name = tli_h21_net value = var:tli_h20_net }
 		set_variable = { name = tli_h21_tag value = var:tli_h20_tag }
 		set_variable = { name = tli_h21_end value = var:tli_h20_end }
@@ -44253,6 +45301,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h21_og value = var:tli_h20_og }
 		set_variable = { name = tli_h21_cl value = var:tli_h20_cl }
 		set_variable = { name = tli_h21_cn value = var:tli_h20_cn }
+		set_variable = { name = tli_h21_c4b value = var:tli_h20_c4b }
+		set_variable = { name = tli_h21_c4p value = var:tli_h20_c4p }
+		set_variable = { name = tli_h21_c9b value = var:tli_h20_c9b }
+		set_variable = { name = tli_h21_c9p value = var:tli_h20_c9p }
+		set_variable = { name = tli_h21_c13b value = var:tli_h20_c13b }
+		set_variable = { name = tli_h21_c13p value = var:tli_h20_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h19_g }
@@ -44262,6 +45316,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h20_wk value = var:tli_h19_wk }
 		set_variable = { name = tli_h20_tre value = var:tli_h19_tre }
 		set_variable = { name = tli_h20_ind value = var:tli_h19_ind }
+		set_variable = { name = tli_h20_buy value = var:tli_h19_buy }
+		set_variable = { name = tli_h20_pro value = var:tli_h19_pro }
+		set_variable = { name = tli_h20_ab value = var:tli_h19_ab }
 		set_variable = { name = tli_h20_net value = var:tli_h19_net }
 		set_variable = { name = tli_h20_tag value = var:tli_h19_tag }
 		set_variable = { name = tli_h20_end value = var:tli_h19_end }
@@ -44292,6 +45349,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h20_og value = var:tli_h19_og }
 		set_variable = { name = tli_h20_cl value = var:tli_h19_cl }
 		set_variable = { name = tli_h20_cn value = var:tli_h19_cn }
+		set_variable = { name = tli_h20_c4b value = var:tli_h19_c4b }
+		set_variable = { name = tli_h20_c4p value = var:tli_h19_c4p }
+		set_variable = { name = tli_h20_c9b value = var:tli_h19_c9b }
+		set_variable = { name = tli_h20_c9p value = var:tli_h19_c9p }
+		set_variable = { name = tli_h20_c13b value = var:tli_h19_c13b }
+		set_variable = { name = tli_h20_c13p value = var:tli_h19_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h18_g }
@@ -44301,6 +45364,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h19_wk value = var:tli_h18_wk }
 		set_variable = { name = tli_h19_tre value = var:tli_h18_tre }
 		set_variable = { name = tli_h19_ind value = var:tli_h18_ind }
+		set_variable = { name = tli_h19_buy value = var:tli_h18_buy }
+		set_variable = { name = tli_h19_pro value = var:tli_h18_pro }
+		set_variable = { name = tli_h19_ab value = var:tli_h18_ab }
 		set_variable = { name = tli_h19_net value = var:tli_h18_net }
 		set_variable = { name = tli_h19_tag value = var:tli_h18_tag }
 		set_variable = { name = tli_h19_end value = var:tli_h18_end }
@@ -44331,6 +45397,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h19_og value = var:tli_h18_og }
 		set_variable = { name = tli_h19_cl value = var:tli_h18_cl }
 		set_variable = { name = tli_h19_cn value = var:tli_h18_cn }
+		set_variable = { name = tli_h19_c4b value = var:tli_h18_c4b }
+		set_variable = { name = tli_h19_c4p value = var:tli_h18_c4p }
+		set_variable = { name = tli_h19_c9b value = var:tli_h18_c9b }
+		set_variable = { name = tli_h19_c9p value = var:tli_h18_c9p }
+		set_variable = { name = tli_h19_c13b value = var:tli_h18_c13b }
+		set_variable = { name = tli_h19_c13p value = var:tli_h18_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h17_g }
@@ -44340,6 +45412,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h18_wk value = var:tli_h17_wk }
 		set_variable = { name = tli_h18_tre value = var:tli_h17_tre }
 		set_variable = { name = tli_h18_ind value = var:tli_h17_ind }
+		set_variable = { name = tli_h18_buy value = var:tli_h17_buy }
+		set_variable = { name = tli_h18_pro value = var:tli_h17_pro }
+		set_variable = { name = tli_h18_ab value = var:tli_h17_ab }
 		set_variable = { name = tli_h18_net value = var:tli_h17_net }
 		set_variable = { name = tli_h18_tag value = var:tli_h17_tag }
 		set_variable = { name = tli_h18_end value = var:tli_h17_end }
@@ -44370,6 +45445,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h18_og value = var:tli_h17_og }
 		set_variable = { name = tli_h18_cl value = var:tli_h17_cl }
 		set_variable = { name = tli_h18_cn value = var:tli_h17_cn }
+		set_variable = { name = tli_h18_c4b value = var:tli_h17_c4b }
+		set_variable = { name = tli_h18_c4p value = var:tli_h17_c4p }
+		set_variable = { name = tli_h18_c9b value = var:tli_h17_c9b }
+		set_variable = { name = tli_h18_c9p value = var:tli_h17_c9p }
+		set_variable = { name = tli_h18_c13b value = var:tli_h17_c13b }
+		set_variable = { name = tli_h18_c13p value = var:tli_h17_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h16_g }
@@ -44379,6 +45460,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h17_wk value = var:tli_h16_wk }
 		set_variable = { name = tli_h17_tre value = var:tli_h16_tre }
 		set_variable = { name = tli_h17_ind value = var:tli_h16_ind }
+		set_variable = { name = tli_h17_buy value = var:tli_h16_buy }
+		set_variable = { name = tli_h17_pro value = var:tli_h16_pro }
+		set_variable = { name = tli_h17_ab value = var:tli_h16_ab }
 		set_variable = { name = tli_h17_net value = var:tli_h16_net }
 		set_variable = { name = tli_h17_tag value = var:tli_h16_tag }
 		set_variable = { name = tli_h17_end value = var:tli_h16_end }
@@ -44409,6 +45493,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h17_og value = var:tli_h16_og }
 		set_variable = { name = tli_h17_cl value = var:tli_h16_cl }
 		set_variable = { name = tli_h17_cn value = var:tli_h16_cn }
+		set_variable = { name = tli_h17_c4b value = var:tli_h16_c4b }
+		set_variable = { name = tli_h17_c4p value = var:tli_h16_c4p }
+		set_variable = { name = tli_h17_c9b value = var:tli_h16_c9b }
+		set_variable = { name = tli_h17_c9p value = var:tli_h16_c9p }
+		set_variable = { name = tli_h17_c13b value = var:tli_h16_c13b }
+		set_variable = { name = tli_h17_c13p value = var:tli_h16_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h15_g }
@@ -44418,6 +45508,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h16_wk value = var:tli_h15_wk }
 		set_variable = { name = tli_h16_tre value = var:tli_h15_tre }
 		set_variable = { name = tli_h16_ind value = var:tli_h15_ind }
+		set_variable = { name = tli_h16_buy value = var:tli_h15_buy }
+		set_variable = { name = tli_h16_pro value = var:tli_h15_pro }
+		set_variable = { name = tli_h16_ab value = var:tli_h15_ab }
 		set_variable = { name = tli_h16_net value = var:tli_h15_net }
 		set_variable = { name = tli_h16_tag value = var:tli_h15_tag }
 		set_variable = { name = tli_h16_end value = var:tli_h15_end }
@@ -44448,6 +45541,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h16_og value = var:tli_h15_og }
 		set_variable = { name = tli_h16_cl value = var:tli_h15_cl }
 		set_variable = { name = tli_h16_cn value = var:tli_h15_cn }
+		set_variable = { name = tli_h16_c4b value = var:tli_h15_c4b }
+		set_variable = { name = tli_h16_c4p value = var:tli_h15_c4p }
+		set_variable = { name = tli_h16_c9b value = var:tli_h15_c9b }
+		set_variable = { name = tli_h16_c9p value = var:tli_h15_c9p }
+		set_variable = { name = tli_h16_c13b value = var:tli_h15_c13b }
+		set_variable = { name = tli_h16_c13p value = var:tli_h15_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h14_g }
@@ -44457,6 +45556,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h15_wk value = var:tli_h14_wk }
 		set_variable = { name = tli_h15_tre value = var:tli_h14_tre }
 		set_variable = { name = tli_h15_ind value = var:tli_h14_ind }
+		set_variable = { name = tli_h15_buy value = var:tli_h14_buy }
+		set_variable = { name = tli_h15_pro value = var:tli_h14_pro }
+		set_variable = { name = tli_h15_ab value = var:tli_h14_ab }
 		set_variable = { name = tli_h15_net value = var:tli_h14_net }
 		set_variable = { name = tli_h15_tag value = var:tli_h14_tag }
 		set_variable = { name = tli_h15_end value = var:tli_h14_end }
@@ -44487,6 +45589,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h15_og value = var:tli_h14_og }
 		set_variable = { name = tli_h15_cl value = var:tli_h14_cl }
 		set_variable = { name = tli_h15_cn value = var:tli_h14_cn }
+		set_variable = { name = tli_h15_c4b value = var:tli_h14_c4b }
+		set_variable = { name = tli_h15_c4p value = var:tli_h14_c4p }
+		set_variable = { name = tli_h15_c9b value = var:tli_h14_c9b }
+		set_variable = { name = tli_h15_c9p value = var:tli_h14_c9p }
+		set_variable = { name = tli_h15_c13b value = var:tli_h14_c13b }
+		set_variable = { name = tli_h15_c13p value = var:tli_h14_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h13_g }
@@ -44496,6 +45604,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h14_wk value = var:tli_h13_wk }
 		set_variable = { name = tli_h14_tre value = var:tli_h13_tre }
 		set_variable = { name = tli_h14_ind value = var:tli_h13_ind }
+		set_variable = { name = tli_h14_buy value = var:tli_h13_buy }
+		set_variable = { name = tli_h14_pro value = var:tli_h13_pro }
+		set_variable = { name = tli_h14_ab value = var:tli_h13_ab }
 		set_variable = { name = tli_h14_net value = var:tli_h13_net }
 		set_variable = { name = tli_h14_tag value = var:tli_h13_tag }
 		set_variable = { name = tli_h14_end value = var:tli_h13_end }
@@ -44526,6 +45637,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h14_og value = var:tli_h13_og }
 		set_variable = { name = tli_h14_cl value = var:tli_h13_cl }
 		set_variable = { name = tli_h14_cn value = var:tli_h13_cn }
+		set_variable = { name = tli_h14_c4b value = var:tli_h13_c4b }
+		set_variable = { name = tli_h14_c4p value = var:tli_h13_c4p }
+		set_variable = { name = tli_h14_c9b value = var:tli_h13_c9b }
+		set_variable = { name = tli_h14_c9p value = var:tli_h13_c9p }
+		set_variable = { name = tli_h14_c13b value = var:tli_h13_c13b }
+		set_variable = { name = tli_h14_c13p value = var:tli_h13_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h12_g }
@@ -44535,6 +45652,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h13_wk value = var:tli_h12_wk }
 		set_variable = { name = tli_h13_tre value = var:tli_h12_tre }
 		set_variable = { name = tli_h13_ind value = var:tli_h12_ind }
+		set_variable = { name = tli_h13_buy value = var:tli_h12_buy }
+		set_variable = { name = tli_h13_pro value = var:tli_h12_pro }
+		set_variable = { name = tli_h13_ab value = var:tli_h12_ab }
 		set_variable = { name = tli_h13_net value = var:tli_h12_net }
 		set_variable = { name = tli_h13_tag value = var:tli_h12_tag }
 		set_variable = { name = tli_h13_end value = var:tli_h12_end }
@@ -44565,6 +45685,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h13_og value = var:tli_h12_og }
 		set_variable = { name = tli_h13_cl value = var:tli_h12_cl }
 		set_variable = { name = tli_h13_cn value = var:tli_h12_cn }
+		set_variable = { name = tli_h13_c4b value = var:tli_h12_c4b }
+		set_variable = { name = tli_h13_c4p value = var:tli_h12_c4p }
+		set_variable = { name = tli_h13_c9b value = var:tli_h12_c9b }
+		set_variable = { name = tli_h13_c9p value = var:tli_h12_c9p }
+		set_variable = { name = tli_h13_c13b value = var:tli_h12_c13b }
+		set_variable = { name = tli_h13_c13p value = var:tli_h12_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h11_g }
@@ -44574,6 +45700,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h12_wk value = var:tli_h11_wk }
 		set_variable = { name = tli_h12_tre value = var:tli_h11_tre }
 		set_variable = { name = tli_h12_ind value = var:tli_h11_ind }
+		set_variable = { name = tli_h12_buy value = var:tli_h11_buy }
+		set_variable = { name = tli_h12_pro value = var:tli_h11_pro }
+		set_variable = { name = tli_h12_ab value = var:tli_h11_ab }
 		set_variable = { name = tli_h12_net value = var:tli_h11_net }
 		set_variable = { name = tli_h12_tag value = var:tli_h11_tag }
 		set_variable = { name = tli_h12_end value = var:tli_h11_end }
@@ -44604,6 +45733,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h12_og value = var:tli_h11_og }
 		set_variable = { name = tli_h12_cl value = var:tli_h11_cl }
 		set_variable = { name = tli_h12_cn value = var:tli_h11_cn }
+		set_variable = { name = tli_h12_c4b value = var:tli_h11_c4b }
+		set_variable = { name = tli_h12_c4p value = var:tli_h11_c4p }
+		set_variable = { name = tli_h12_c9b value = var:tli_h11_c9b }
+		set_variable = { name = tli_h12_c9p value = var:tli_h11_c9p }
+		set_variable = { name = tli_h12_c13b value = var:tli_h11_c13b }
+		set_variable = { name = tli_h12_c13p value = var:tli_h11_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h10_g }
@@ -44613,6 +45748,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h11_wk value = var:tli_h10_wk }
 		set_variable = { name = tli_h11_tre value = var:tli_h10_tre }
 		set_variable = { name = tli_h11_ind value = var:tli_h10_ind }
+		set_variable = { name = tli_h11_buy value = var:tli_h10_buy }
+		set_variable = { name = tli_h11_pro value = var:tli_h10_pro }
+		set_variable = { name = tli_h11_ab value = var:tli_h10_ab }
 		set_variable = { name = tli_h11_net value = var:tli_h10_net }
 		set_variable = { name = tli_h11_tag value = var:tli_h10_tag }
 		set_variable = { name = tli_h11_end value = var:tli_h10_end }
@@ -44643,6 +45781,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h11_og value = var:tli_h10_og }
 		set_variable = { name = tli_h11_cl value = var:tli_h10_cl }
 		set_variable = { name = tli_h11_cn value = var:tli_h10_cn }
+		set_variable = { name = tli_h11_c4b value = var:tli_h10_c4b }
+		set_variable = { name = tli_h11_c4p value = var:tli_h10_c4p }
+		set_variable = { name = tli_h11_c9b value = var:tli_h10_c9b }
+		set_variable = { name = tli_h11_c9p value = var:tli_h10_c9p }
+		set_variable = { name = tli_h11_c13b value = var:tli_h10_c13b }
+		set_variable = { name = tli_h11_c13p value = var:tli_h10_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h9_g }
@@ -44652,6 +45796,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h10_wk value = var:tli_h9_wk }
 		set_variable = { name = tli_h10_tre value = var:tli_h9_tre }
 		set_variable = { name = tli_h10_ind value = var:tli_h9_ind }
+		set_variable = { name = tli_h10_buy value = var:tli_h9_buy }
+		set_variable = { name = tli_h10_pro value = var:tli_h9_pro }
+		set_variable = { name = tli_h10_ab value = var:tli_h9_ab }
 		set_variable = { name = tli_h10_net value = var:tli_h9_net }
 		set_variable = { name = tli_h10_tag value = var:tli_h9_tag }
 		set_variable = { name = tli_h10_end value = var:tli_h9_end }
@@ -44682,6 +45829,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h10_og value = var:tli_h9_og }
 		set_variable = { name = tli_h10_cl value = var:tli_h9_cl }
 		set_variable = { name = tli_h10_cn value = var:tli_h9_cn }
+		set_variable = { name = tli_h10_c4b value = var:tli_h9_c4b }
+		set_variable = { name = tli_h10_c4p value = var:tli_h9_c4p }
+		set_variable = { name = tli_h10_c9b value = var:tli_h9_c9b }
+		set_variable = { name = tli_h10_c9p value = var:tli_h9_c9p }
+		set_variable = { name = tli_h10_c13b value = var:tli_h9_c13b }
+		set_variable = { name = tli_h10_c13p value = var:tli_h9_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h8_g }
@@ -44691,6 +45844,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h9_wk value = var:tli_h8_wk }
 		set_variable = { name = tli_h9_tre value = var:tli_h8_tre }
 		set_variable = { name = tli_h9_ind value = var:tli_h8_ind }
+		set_variable = { name = tli_h9_buy value = var:tli_h8_buy }
+		set_variable = { name = tli_h9_pro value = var:tli_h8_pro }
+		set_variable = { name = tli_h9_ab value = var:tli_h8_ab }
 		set_variable = { name = tli_h9_net value = var:tli_h8_net }
 		set_variable = { name = tli_h9_tag value = var:tli_h8_tag }
 		set_variable = { name = tli_h9_end value = var:tli_h8_end }
@@ -44721,6 +45877,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h9_og value = var:tli_h8_og }
 		set_variable = { name = tli_h9_cl value = var:tli_h8_cl }
 		set_variable = { name = tli_h9_cn value = var:tli_h8_cn }
+		set_variable = { name = tli_h9_c4b value = var:tli_h8_c4b }
+		set_variable = { name = tli_h9_c4p value = var:tli_h8_c4p }
+		set_variable = { name = tli_h9_c9b value = var:tli_h8_c9b }
+		set_variable = { name = tli_h9_c9p value = var:tli_h8_c9p }
+		set_variable = { name = tli_h9_c13b value = var:tli_h8_c13b }
+		set_variable = { name = tli_h9_c13p value = var:tli_h8_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h7_g }
@@ -44730,6 +45892,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h8_wk value = var:tli_h7_wk }
 		set_variable = { name = tli_h8_tre value = var:tli_h7_tre }
 		set_variable = { name = tli_h8_ind value = var:tli_h7_ind }
+		set_variable = { name = tli_h8_buy value = var:tli_h7_buy }
+		set_variable = { name = tli_h8_pro value = var:tli_h7_pro }
+		set_variable = { name = tli_h8_ab value = var:tli_h7_ab }
 		set_variable = { name = tli_h8_net value = var:tli_h7_net }
 		set_variable = { name = tli_h8_tag value = var:tli_h7_tag }
 		set_variable = { name = tli_h8_end value = var:tli_h7_end }
@@ -44760,6 +45925,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h8_og value = var:tli_h7_og }
 		set_variable = { name = tli_h8_cl value = var:tli_h7_cl }
 		set_variable = { name = tli_h8_cn value = var:tli_h7_cn }
+		set_variable = { name = tli_h8_c4b value = var:tli_h7_c4b }
+		set_variable = { name = tli_h8_c4p value = var:tli_h7_c4p }
+		set_variable = { name = tli_h8_c9b value = var:tli_h7_c9b }
+		set_variable = { name = tli_h8_c9p value = var:tli_h7_c9p }
+		set_variable = { name = tli_h8_c13b value = var:tli_h7_c13b }
+		set_variable = { name = tli_h8_c13p value = var:tli_h7_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h6_g }
@@ -44769,6 +45940,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h7_wk value = var:tli_h6_wk }
 		set_variable = { name = tli_h7_tre value = var:tli_h6_tre }
 		set_variable = { name = tli_h7_ind value = var:tli_h6_ind }
+		set_variable = { name = tli_h7_buy value = var:tli_h6_buy }
+		set_variable = { name = tli_h7_pro value = var:tli_h6_pro }
+		set_variable = { name = tli_h7_ab value = var:tli_h6_ab }
 		set_variable = { name = tli_h7_net value = var:tli_h6_net }
 		set_variable = { name = tli_h7_tag value = var:tli_h6_tag }
 		set_variable = { name = tli_h7_end value = var:tli_h6_end }
@@ -44799,6 +45973,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h7_og value = var:tli_h6_og }
 		set_variable = { name = tli_h7_cl value = var:tli_h6_cl }
 		set_variable = { name = tli_h7_cn value = var:tli_h6_cn }
+		set_variable = { name = tli_h7_c4b value = var:tli_h6_c4b }
+		set_variable = { name = tli_h7_c4p value = var:tli_h6_c4p }
+		set_variable = { name = tli_h7_c9b value = var:tli_h6_c9b }
+		set_variable = { name = tli_h7_c9p value = var:tli_h6_c9p }
+		set_variable = { name = tli_h7_c13b value = var:tli_h6_c13b }
+		set_variable = { name = tli_h7_c13p value = var:tli_h6_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h5_g }
@@ -44808,6 +45988,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h6_wk value = var:tli_h5_wk }
 		set_variable = { name = tli_h6_tre value = var:tli_h5_tre }
 		set_variable = { name = tli_h6_ind value = var:tli_h5_ind }
+		set_variable = { name = tli_h6_buy value = var:tli_h5_buy }
+		set_variable = { name = tli_h6_pro value = var:tli_h5_pro }
+		set_variable = { name = tli_h6_ab value = var:tli_h5_ab }
 		set_variable = { name = tli_h6_net value = var:tli_h5_net }
 		set_variable = { name = tli_h6_tag value = var:tli_h5_tag }
 		set_variable = { name = tli_h6_end value = var:tli_h5_end }
@@ -44838,6 +46021,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h6_og value = var:tli_h5_og }
 		set_variable = { name = tli_h6_cl value = var:tli_h5_cl }
 		set_variable = { name = tli_h6_cn value = var:tli_h5_cn }
+		set_variable = { name = tli_h6_c4b value = var:tli_h5_c4b }
+		set_variable = { name = tli_h6_c4p value = var:tli_h5_c4p }
+		set_variable = { name = tli_h6_c9b value = var:tli_h5_c9b }
+		set_variable = { name = tli_h6_c9p value = var:tli_h5_c9p }
+		set_variable = { name = tli_h6_c13b value = var:tli_h5_c13b }
+		set_variable = { name = tli_h6_c13p value = var:tli_h5_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h4_g }
@@ -44847,6 +46036,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h5_wk value = var:tli_h4_wk }
 		set_variable = { name = tli_h5_tre value = var:tli_h4_tre }
 		set_variable = { name = tli_h5_ind value = var:tli_h4_ind }
+		set_variable = { name = tli_h5_buy value = var:tli_h4_buy }
+		set_variable = { name = tli_h5_pro value = var:tli_h4_pro }
+		set_variable = { name = tli_h5_ab value = var:tli_h4_ab }
 		set_variable = { name = tli_h5_net value = var:tli_h4_net }
 		set_variable = { name = tli_h5_tag value = var:tli_h4_tag }
 		set_variable = { name = tli_h5_end value = var:tli_h4_end }
@@ -44877,6 +46069,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h5_og value = var:tli_h4_og }
 		set_variable = { name = tli_h5_cl value = var:tli_h4_cl }
 		set_variable = { name = tli_h5_cn value = var:tli_h4_cn }
+		set_variable = { name = tli_h5_c4b value = var:tli_h4_c4b }
+		set_variable = { name = tli_h5_c4p value = var:tli_h4_c4p }
+		set_variable = { name = tli_h5_c9b value = var:tli_h4_c9b }
+		set_variable = { name = tli_h5_c9p value = var:tli_h4_c9p }
+		set_variable = { name = tli_h5_c13b value = var:tli_h4_c13b }
+		set_variable = { name = tli_h5_c13p value = var:tli_h4_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h3_g }
@@ -44886,6 +46084,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h4_wk value = var:tli_h3_wk }
 		set_variable = { name = tli_h4_tre value = var:tli_h3_tre }
 		set_variable = { name = tli_h4_ind value = var:tli_h3_ind }
+		set_variable = { name = tli_h4_buy value = var:tli_h3_buy }
+		set_variable = { name = tli_h4_pro value = var:tli_h3_pro }
+		set_variable = { name = tli_h4_ab value = var:tli_h3_ab }
 		set_variable = { name = tli_h4_net value = var:tli_h3_net }
 		set_variable = { name = tli_h4_tag value = var:tli_h3_tag }
 		set_variable = { name = tli_h4_end value = var:tli_h3_end }
@@ -44916,6 +46117,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h4_og value = var:tli_h3_og }
 		set_variable = { name = tli_h4_cl value = var:tli_h3_cl }
 		set_variable = { name = tli_h4_cn value = var:tli_h3_cn }
+		set_variable = { name = tli_h4_c4b value = var:tli_h3_c4b }
+		set_variable = { name = tli_h4_c4p value = var:tli_h3_c4p }
+		set_variable = { name = tli_h4_c9b value = var:tli_h3_c9b }
+		set_variable = { name = tli_h4_c9p value = var:tli_h3_c9p }
+		set_variable = { name = tli_h4_c13b value = var:tli_h3_c13b }
+		set_variable = { name = tli_h4_c13p value = var:tli_h3_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h2_g }
@@ -44925,6 +46132,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h3_wk value = var:tli_h2_wk }
 		set_variable = { name = tli_h3_tre value = var:tli_h2_tre }
 		set_variable = { name = tli_h3_ind value = var:tli_h2_ind }
+		set_variable = { name = tli_h3_buy value = var:tli_h2_buy }
+		set_variable = { name = tli_h3_pro value = var:tli_h2_pro }
+		set_variable = { name = tli_h3_ab value = var:tli_h2_ab }
 		set_variable = { name = tli_h3_net value = var:tli_h2_net }
 		set_variable = { name = tli_h3_tag value = var:tli_h2_tag }
 		set_variable = { name = tli_h3_end value = var:tli_h2_end }
@@ -44955,6 +46165,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h3_og value = var:tli_h2_og }
 		set_variable = { name = tli_h3_cl value = var:tli_h2_cl }
 		set_variable = { name = tli_h3_cn value = var:tli_h2_cn }
+		set_variable = { name = tli_h3_c4b value = var:tli_h2_c4b }
+		set_variable = { name = tli_h3_c4p value = var:tli_h2_c4p }
+		set_variable = { name = tli_h3_c9b value = var:tli_h2_c9b }
+		set_variable = { name = tli_h3_c9p value = var:tli_h2_c9p }
+		set_variable = { name = tli_h3_c13b value = var:tli_h2_c13b }
+		set_variable = { name = tli_h3_c13p value = var:tli_h2_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h1_g }
@@ -44964,6 +46180,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h2_wk value = var:tli_h1_wk }
 		set_variable = { name = tli_h2_tre value = var:tli_h1_tre }
 		set_variable = { name = tli_h2_ind value = var:tli_h1_ind }
+		set_variable = { name = tli_h2_buy value = var:tli_h1_buy }
+		set_variable = { name = tli_h2_pro value = var:tli_h1_pro }
+		set_variable = { name = tli_h2_ab value = var:tli_h1_ab }
 		set_variable = { name = tli_h2_net value = var:tli_h1_net }
 		set_variable = { name = tli_h2_tag value = var:tli_h1_tag }
 		set_variable = { name = tli_h2_end value = var:tli_h1_end }
@@ -44994,6 +46213,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h2_og value = var:tli_h1_og }
 		set_variable = { name = tli_h2_cl value = var:tli_h1_cl }
 		set_variable = { name = tli_h2_cn value = var:tli_h1_cn }
+		set_variable = { name = tli_h2_c4b value = var:tli_h1_c4b }
+		set_variable = { name = tli_h2_c4p value = var:tli_h1_c4p }
+		set_variable = { name = tli_h2_c9b value = var:tli_h1_c9b }
+		set_variable = { name = tli_h2_c9p value = var:tli_h1_c9p }
+		set_variable = { name = tli_h2_c13b value = var:tli_h1_c13b }
+		set_variable = { name = tli_h2_c13p value = var:tli_h1_c13p }
 	}
 	if = {
 		limit = { has_variable = tli_h0_g }
@@ -45003,6 +46228,9 @@ tli_hist_push = {
 		set_variable = { name = tli_h1_wk value = var:tli_h0_wk }
 		set_variable = { name = tli_h1_tre value = var:tli_h0_tre }
 		set_variable = { name = tli_h1_ind value = var:tli_h0_ind }
+		set_variable = { name = tli_h1_buy value = var:tli_h0_buy }
+		set_variable = { name = tli_h1_pro value = var:tli_h0_pro }
+		set_variable = { name = tli_h1_ab value = var:tli_h0_ab }
 		set_variable = { name = tli_h1_net value = var:tli_h0_net }
 		set_variable = { name = tli_h1_tag value = var:tli_h0_tag }
 		set_variable = { name = tli_h1_end value = var:tli_h0_end }
@@ -45033,6 +46261,12 @@ tli_hist_push = {
 		set_variable = { name = tli_h1_og value = var:tli_h0_og }
 		set_variable = { name = tli_h1_cl value = var:tli_h0_cl }
 		set_variable = { name = tli_h1_cn value = var:tli_h0_cn }
+		set_variable = { name = tli_h1_c4b value = var:tli_h0_c4b }
+		set_variable = { name = tli_h1_c4p value = var:tli_h0_c4p }
+		set_variable = { name = tli_h1_c9b value = var:tli_h0_c9b }
+		set_variable = { name = tli_h1_c9p value = var:tli_h0_c9p }
+		set_variable = { name = tli_h1_c13b value = var:tli_h0_c13b }
+		set_variable = { name = tli_h1_c13p value = var:tli_h0_c13p }
 	}
 	set_variable = { name = tli_h0_g value = var:tli_x_g }
 	set_variable = { name = tli_h0_o value = var:tli_x_o }
@@ -45052,6 +46286,8 @@ tli_hist_push = {
 	change_variable = { name = tli_h0_tre add = var:tli_x_Gv }
 	set_variable = { name = tli_h0_ind value = var:tli_x_B }
 	change_variable = { name = tli_h0_ind add = var:tli_x_Pr }
+	set_variable = { name = tli_h0_buy value = var:tli_x_B }
+	set_variable = { name = tli_h0_pro value = var:tli_x_Pr }
 	set_variable = { name = tli_h0_net value = var:tli_h0_tre }
 	change_variable = { name = tli_h0_net add = var:tli_h0_ind }
 	set_variable = { name = tli_h0_an value = var:tli_x_an }
@@ -45065,6 +46301,13 @@ tli_hist_push = {
 	set_variable = { name = tli_h0_c13d value = var:tli_x_c13d }
 	set_variable = { name = tli_h0_c13t value = var:tli_x_c13t }
 	set_variable = { name = tli_h0_c13n value = var:tli_x_c13n }
+	set_variable = { name = tli_h0_c4b value = var:tli_x_c4b }
+	set_variable = { name = tli_h0_c4p value = var:tli_x_c4p }
+	set_variable = { name = tli_h0_c9b value = var:tli_x_c9b }
+	set_variable = { name = tli_h0_c9p value = var:tli_x_c9p }
+	set_variable = { name = tli_h0_c13b value = var:tli_x_c13b }
+	set_variable = { name = tli_h0_c13p value = var:tli_x_c13p }
+	set_variable = { name = tli_h0_ab value = var:tli_x_ab }
 	set_variable = { name = tli_h0_sw value = var:tli_x_sw }
 	set_variable = { name = tli_h0_oc value = var:tli_x_oc }
 	set_variable = { name = tli_h0_cf value = var:tli_x_cf }
@@ -46161,6 +47404,13 @@ tli_open = {
 	set_variable = { name = tli_x_cl value = 0 }
 	set_variable = { name = tli_x_cn value = 0 }
 	set_variable = { name = tli_x_wl value = 0 }
+	set_variable = { name = tli_x_ab value = 0 }
+	set_variable = { name = tli_x_c4b value = 0 }
+	set_variable = { name = tli_x_c4p value = 0 }
+	set_variable = { name = tli_x_c9b value = 0 }
+	set_variable = { name = tli_x_c9p value = 0 }
+	set_variable = { name = tli_x_c13b value = 0 }
+	set_variable = { name = tli_x_c13p value = 0 }
 	set_variable = { name = tli_x_g value = var:tli_gi }
 	set_variable = { name = tli_x_o value = var:tli_o }
 	set_variable = { name = tli_x_n value = var:tli_n }
