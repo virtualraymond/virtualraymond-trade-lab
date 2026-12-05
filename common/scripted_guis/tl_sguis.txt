@@ -721,9 +721,21 @@ tl_scan_begin = {
 			limit = { has_variable = tl_scan_due }
 			if = {
 				limit = {
+					has_variable = tl_scan_run
+					has_variable = tl_scan_starts
+					var:tl_scan_run = var:tl_scan_due
+					var:tl_scan_starts > 0
+				}
+			}
+			if = {
+				limit = {
 					OR = {
 						NOT = { has_variable = tl_scan_run }
 						var:tl_scan_run != var:tl_scan_due
+						AND = {
+							has_variable = tl_scan_starts
+							var:tl_scan_starts > 0
+						}
 					}
 				}
 				set_variable = { name = tl_scan_run value = var:tl_scan_due }
@@ -2913,6 +2925,7 @@ tl_scan_begin = {
 tl_bridge_good = {
 	scope = country
 	effect = {
+		set_variable = { name = tl_mkt_np value = scope:np }
 		if = {
 			limit = { scope:g = g:ammunition }
 			set_variable = { name = tl_ammunition_mp value = scope:mp }
