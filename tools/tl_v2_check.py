@@ -53,7 +53,27 @@ def close(a, b, scale=1.0):
     return abs(a - b) <= 0.5 + 0.01 * max(abs(a), abs(b)) + 0.0003 * scale
 
 
+BORDER = [0]
+
+
 def check_line(parsed):
+    """S3 3.14.2: a mismatch that disappears when S moves by 3e-5 (relative) is a whole-lot tie inside the game's 5-decimal rounding
+    (e.g. explosives exports 1875: S/6 = exactly 45 lots of 4, game 44, oracle 45): counted as border, not as a mismatch
+    (the same border rule as tl_v2_ir.compare)."""
+    bad = _check_once(parsed)
+    if not bad:
+        return bad
+    date, good, d, ins, res = parsed
+    if "S" in ins:
+        for ds in (-3e-5, 3e-5):
+            n = dict(ins, S=repr(float(ins["S"]) * (1 + ds)))
+            if not _check_once((date, good, d, n, res)):
+                BORDER[0] += 1
+                return []
+    return bad
+
+
+def _check_once(parsed):
     date, good, d, ins, res = parsed
     inp = to_input(d, ins)
     r = V2.evaluate_good(inp)
@@ -67,7 +87,7 @@ def check_line(parsed):
     b = r["best"]
     if "bsh" in res and b is not None and int(float(res["bsh"])) != b.get("short", 0):
         bad.append("shortage card game=%s oracle=%d" % (res["bsh"], b.get("short", 0)))
-    if b is not None and R in (51, 52, 53, 54) and R == r["R"]:
+    if b is not None and R in (51, 52, 53, 54) and R == r["R"] and "bl" in res:   # S3 3.14.2: a cut log line (no bl) is not checked
         scale = inp["B"] * inp["P0"] * 0.75
         if int(float(res["bl"])) != b["level"]:
             bad.append("level game=%s oracle=%d" % (res["bl"], b["level"]))
@@ -99,7 +119,7 @@ def main(paths):
                 if bad:
                     nbad += 1
                     print("MISMATCH %s %s %s: %s" % (parsed[0], parsed[1], parsed[2], "; ".join(bad)))
-    print("TL_V2_CHECK lines %d, mismatches %d" % (n, nbad))
+    print("TL_V2_CHECK lines %d, mismatches %d, border (whole-lot tie) %d" % (n, nbad, BORDER[0]))
     return 1 if nbad else 0
 
 

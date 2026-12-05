@@ -185,6 +185,10 @@ def check(paths):
             if b is None:
                 continue          # slot opened before the log started
             need = ("k", "imp", "bo", "so", "cons", "prod", "G", "li", "dP", "T", "Gv", "B", "Pr", "sT", "sGv", "sB", "sPr")
+            if "tag" in w:
+                st["tagseen"] = 1
+            if st.get("tagseen"):
+                need += ("tag",)   # S3 3.14.2: once lines carry tag=, a W line without it was cut while the game wrote it (counted twice before)
             if any(f not in w for f in need):
                 st["cut"] = st.get("cut", 0) + 1     # the game cuts very long log lines
                 continue

@@ -62,7 +62,11 @@ def main():
                 is_err = os.path.basename(p).startswith("error")
                 try:
                     with open(p, encoding="utf-8", errors="replace") as f:
-                        flines = [x.rstrip("\r\n") for x in f]
+                        raw = f.readlines()
+                    if raw and not raw[-1].endswith("\n"):   # S3 3.14.2: a line the game is still writing is taken on the next poll
+                        raw.pop()
+                        stamp[p] = None
+                    flines = [x.rstrip("\r\n") for x in raw]
                     for i, l in enumerate(flines):
                         if is_err:
                             if not ERR_OURS.search(l) or WARN.search(l):
