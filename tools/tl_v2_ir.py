@@ -27,8 +27,9 @@ import tl_v2 as V2
 
 FX = dict(g="tl_fx07", dpx="tl_fx08", scen="tl_fx09", classify="tl_fx10", money="tl_fx11", cand="tl_fx12", drive="tl_fx13",
           yest="tl_fx14", cpb="tl_fx15", cpa="tl_fx16", cpo="tl_fx17", pre="tl_fx18",
-          fchub="tl_fx30", fcpre="tl_fx31", fccand="tl_fx32")
+          fchub="tl_fx30", fcpre="tl_fx31", fccand="tl_fx32", fcshr="tl_fx34")
 HUBN = 6          # hub table size of generate.py (tl_hub1..6)
+FC_SK = 1000      # S3 3.5.1: the shrink slope v2_fss and the gap v2_fq are kept x 1000 (precision of a small slope)
 
 # fields copied into the three records (b best, a option a, o option b); candidate fields are v2_c_<f>
 FIELDS = ["l", "row", "vr", "key", "e1", "D", "r1", "y", "yc", "yl", "yh", "kind", "Imm", "Tc", "Tc_lo", "Tc_hi", "Tmin", "inside",
@@ -119,7 +120,8 @@ def _classify():
     b += S("v2_y", 0) + S("v2_rate", 0) + S("v2_row", 11)
     rows = []
     rows.append((AND(EQ("v2_trd", 1), LT("v2_e0", 0)), S("v2_row", 3)))
-    rows.append((AND(EQ("v2_trd", 1), LE("v2_e1", 0)), S("v2_row", 4)))
+    # row 4: S3 3.5.1 shrink v3 (v2_smode = 1): all lots lost (v2_sall); otherwise the old test, traders lose money
+    rows.append((AND(EQ("v2_trd", 1), OR(AND(EQ("v2_smode", 1), EQ("v2_sall", 1)), AND(EQ("v2_smode", 0), LE("v2_e1", 0)))), S("v2_row", 4)))
     absy = S("v2_ay", "v2_y") + IF(LT("v2_y", 0), S("v2_ay", ("*", "v2_y", -1)))
     sub = absy + chain([(LT("v2_ay", "v2_tqh"), S("v2_row", 6)),
                         (LT("v2_D", 0), S("v2_row", 7)),
@@ -129,7 +131,10 @@ def _classify():
     rows.append((LE("v2_e1", 0), S("v2_row", 9) + S("v2_rate", 0.01)))
     other = S("v2_row", 10) + chain([(LE("v2_e1", "v2_eP1"), S("v2_rate", 0.1)), (LE("v2_e1", "v2_eP2"), S("v2_rate", 0.26))], S("v2_rate", 0.52))
     # S3 3.5.0: imports toward subvention (D > 0) use forecast v3 (tl_fx32); exports and the tariff side keep y_est
-    body = IF(AND(EQ("dirE", 0), GT("v2_D", 0)), CALL(FX["fccand"]), CALL(FX["yest"])) + chain(rows, other)
+    # S3 3.5.1: traded imports toward tariff / less subvention (D < 0) use forecast v3 shrink (tl_fx34)
+    body = S("v2_smode", 0) + S("v2_sall", 0)
+    body += chain([(AND(EQ("dirE", 0), GT("v2_D", 0)), CALL(FX["fccand"])),
+                   (AND(EQ("dirE", 0), LT("v2_D", 0), EQ("v2_trd", 1)), CALL(FX["fcshr"]) + S("v2_smode", 1))], CALL(FX["yest"])) + chain(rows, other)
     b += chain([(EQ("v2_r1", "r0"), S("v2_row", 1)), (EQ("v2_poff", 1), S("v2_row", 2))], body)
     return b
 
@@ -327,6 +332,28 @@ def _fcpre():
                 (AND(GT("v2_I", 0), GE("v2_E", "v2_fIt"), LT("v2_E", "v2_fI2")),
                  S("v2_fpr", ("/", ("*", ("/", "v2_fpt", "v2_I"), ("/", "v2_E", "v2_fIt")), "v2_fw0")))], [])
     b += S("v2_fsl", ("+", "v2_fhm", "v2_fpr"))
+    # S3 3.5.1 shrink side (tl_v2.fc_shrink_slope): revenue rise per lot removed v2_fss, world term known v2_fsw, lots now v2_flt
+    # home: 0.75 P0 (g(B, S') - g(B, S)), S' = max(S - tq, 1), dS = S - S'; written out as B dS / (S' S) or dS / B in one sloped part
+    b += S("v2_fSm", ("-", "Sl", "v2_tq")) + IF(LT("v2_fSm", 1), S("v2_fSm", 1)) + S("v2_fdS", ("-", "Sl", "v2_fSm"))
+    # v2_fss is kept x 1000 (FC_SK): a slope of 0.0002 per unit would otherwise carry several % of 5-decimal rounding
+    b += S("v2_gB", "B") + S("v2_gS", "v2_fSm") + CALL(FX["g"]) + S("v2_fss", ("*", ("*", ("-", "v2_gv", "v2_g0"), "v2_bp0"), FC_SK))
+    b += S("v2_fbd", ("*", ("*", "v2_bp0", "v2_fdS"), FC_SK))
+    # (both points must be in the part: S' is clamped at 1, so S itself may sit below S')
+    b += chain([(AND(GT("v2_fSm", "v2_Bh"), GT("Sl", "v2_Bh"), LT("Sl", "B"), LT("v2_fSm", "B")),
+                 S("v2_fss", ("/", ("*", "v2_fbd", ("/", "B", "Sl")), "v2_fSm"))),
+                (AND(GT("B", 0), GE("v2_fSm", "B"), GE("Sl", "B"), LT("Sl", "v2_fB2"), LT("v2_fSm", "v2_fB2")), S("v2_fss", ("/", "v2_fbd", "B")))], [])
+    # world: pin (1 - wf(I - tq, E) / wf(I, E)) when min(I, E) > tq and pin > 0; tq / E or E tq / (I (I - tq)) in one sloped part
+    b += S("v2_fsw", 0) + IF(AND(GT("v2_I", "v2_tq"), GT("v2_E", "v2_tq"), GT("v2_pin", 0)), S("v2_fsw", 1))
+    b += S("v2_fIm", ("-", "v2_I", "v2_tq")) + S("v2_fIr", ("*", "v2_I", 0.5)) + S("v2_fIm2", ("*", "v2_fIm", 2))
+    wpart = S("v2_gB", "v2_fIm") + S("v2_gS", "v2_E") + CALL(FX["g"]) + S("v2_fwm", ("+", ("*", "v2_gv", V2.BAND), 1))
+    wpart += S("v2_fsr", ("/", ("*", ("*", ("-", "v2_fw0", "v2_fwm"), "v2_pin"), FC_SK), "v2_fw0"))
+    wpart += S("v2_fpk", ("*", "v2_fpt", FC_SK))
+    wpart += chain([(AND(GT("v2_E", "v2_fIr"), LT("v2_E", "v2_fIm")), S("v2_fsr", ("/", ("/", "v2_fpk", "v2_E"), "v2_fw0"))),
+                    (AND(GE("v2_E", "v2_I"), LT("v2_E", "v2_fIm2")),
+                     S("v2_fsr", ("/", ("*", ("/", "v2_fpk", "v2_fIm"), ("/", "v2_E", "v2_I")), "v2_fw0")))], [])
+    wpart += S("v2_fss", ("+", "v2_fss", "v2_fsr"))
+    b += IF(EQ("v2_fsw", 1), wpart)
+    b += S("v2_flt", ("/", "V0", "v2_tq"))
     b += S("v2_fsp", ("*", "v2_cap", V2.FC_WEEKS / 10.0)) + FLOOR("v2_fsp", "v2_fsp")
     b += S("v2_ffr", ("-", "v2_cap", "v2_capu")) + FLOOR("v2_ffl", "v2_ffr")
     b += S("v2_fsm", ("*", "v2_fsl", V2.FC_ROOM_MAX))
@@ -336,6 +363,26 @@ def _fcpre():
         b += IF(EQ("v2_hx", k), IF(EQ(i, "v2_myid"), IF(GE(c, 2), S("v2_wok", 1) + S("v2_wk", n)),
                                    IF(GE(c, 1), S("v2_wok", 1) + S("v2_wk", m))))
     b += S("v2_fw2", 0) + IF(GT("v2_wk", 0), S("v2_fw2", ("*", "v2_wk", V2.FC_STICKY)))
+    return b
+
+
+@proc(FX["fcshr"], inputs=("v2_e1", "v2_r1"))
+def _fcshr():
+    """S3 3.5.1 forecast v3 shrink of one candidate (tl_v2.shrink_v3): v2_sall = 1 all lots lost (row 4), else v2_y = -(lots lost x tq) (0 = holds)"""
+    b = S("v2_fb", 0) + IF(LT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_SUBV))) + IF(GT("v2_r1", 0), S("v2_fb", ("*", "v2_r1", -V2.FC_TARIFF)))
+    b += S("v2_fD", ("*", "v2_e1", "v2_tq")) + S("v2_fD", ("+", "v2_fD", "v2_fb"))
+    b += S("v2_sall", 0) + S("v2_y", 0)
+    # (25 - D) / tq, written as -D + 25 (the IR's left operand is a variable)
+    lost = S("v2_fq", ("*", "v2_fD", -1)) + S("v2_fq", ("+", "v2_fq", V2.FC_KEEP)) + S("v2_fq", ("/", "v2_fq", "v2_tq")) + S("v2_fq", ("*", "v2_fq", FC_SK))
+    # all lost when (25 - D) / tq / slope >= lots now, tested as gap / lots >= slope (no product of two large numbers)
+    many = S("v2_fqr", ("/", "v2_fq", "v2_flt"))
+    many += IF(GE("v2_fqr", "v2_fss"), S("v2_sall", 1),
+               S("v2_fx", ("/", "v2_fq", "v2_fss")) + FLOOR("v2_fc", "v2_fx") + IF(LT("v2_fc", "v2_fx"), S("v2_fc", ("+", "v2_fc", 1)))
+               + IF(GE("v2_fc", "v2_flt"), S("v2_sall", 1), S("v2_y", ("*", ("*", "v2_fc", "v2_tq"), -1))))
+    lost += IF(LE("v2_flt", 0), S("v2_sall", 1), many)
+    act = IF(LE("v2_fss", 0), S("v2_sall", 1), lost)
+    b += IF(LT("v2_fD", V2.FC_KEEP), IF(AND(LT("v2_r1", 0), OR(LE("v2_fss", 0), EQ("v2_fsw", 0))), [], act))
+    b += IF(EQ("v2_sall", 1), S("v2_y", ("*", "V0", -1)))
     return b
 
 
@@ -399,7 +446,7 @@ def _trend():
     return b + IF(GE("v2_rn", 4), inner + steady)
 
 
-EMIT_ORDER = [FX[k] for k in ("g", "dpx", "scen", "yest", "fccand", "classify", "money", "cpb", "cpa", "cpo", "cand", "fchub", "fcpre", "pre", "drive")] + ["tl_fx26"]
+EMIT_ORDER = [FX[k] for k in ("g", "dpx", "scen", "yest", "fccand", "fcshr", "classify", "money", "cpb", "cpa", "cpo", "cand", "fchub", "fcpre", "pre", "drive")] + ["tl_fx26"]
 HEADERS = {
     FX["g"]: "tl_fx07 (v2 g): price offset g(B, S) as a fraction of the 0.75 band. in v2_gB v2_gS, out v2_gv",
     FX["dpx"]: "tl_fx08 (v2 dP): home price change for a volume change v2_y. in v2_y, out v2_dp",
@@ -414,6 +461,7 @@ HEADERS = {
     FX["cand"]: "tl_fx12 (v2 candidate): classify + money + bookkeeping for level v2_l with rate v2_r1",
     FX["fchub"]: "tl_fx30 (S3 3.5.0 forecast v3): insert one watched trade into the per-hub table of the weakest trades. in v2_hv v2_hb v2_hid",
     FX["fcpre"]: "tl_fx31 (S3 3.5.0 forecast v3): per-good constants (slope per lot, speed, free capacity, weakest other trade at the hub)",
+    FX["fcshr"]: "tl_fx34 (S3 3.5.1 forecast v3 shrink): lots an import loses at candidate rate v2_r1 (keep line 25). out v2_sall (1 = stops), v2_y = -(lost x tq)",
     FX["fccand"]: "tl_fx32 (S3 3.5.0 forecast v3): whole lots an import gains within 13 weeks at candidate rate v2_r1. out v2_fl, v2_y = lots x tq",
     "tl_fx26": "tl_fx26 (v2 trend): steady 4-week volume trend of the imports ring. in v2_ra0..ra3 v2_rn. out v2_tr",
     FX["drive"]: "tl_fx13 (v2 driver): one good x one direction. out v2_R (reason or card code), records b/a/o, v2_optA/optB, v2_skey, v2_acost",
@@ -611,6 +659,77 @@ def _trend_check(rng, n=400):
     return bad
 
 
+def _fc_sim(P0, tq, B, S, V0, fc):
+    """a simulator with the per-good inputs tl_fx31 reads (as tl_fx18 leaves them)"""
+    sim = ir.Sim()
+    for nm, x in (("B", B), ("Sl", S), ("P0", P0), ("v2_tq", tq), ("V0", V0)):
+        sim.setv(nm, x)
+    sim.setv("v2_bp0", P0 * 0.75)
+    sim.setv("v2_Bh", B * 0.5)
+    sim.setv("v2_gB", B)
+    sim.setv("v2_gS", S)
+    sim.run(PROCS[FX["g"]]["body"])
+    sim.v["v2_g0"] = sim.v["v2_gv"]
+    fc_sim_inputs(sim, fc)
+    return sim
+
+
+def fc_shrink_check(n=3000, seed=515, verbose=True):
+    """S3 3.5.1: forecast v3 shrink (tl_fx31 shrink constants + tl_fx34) against tl_v2.shrink_v3 on random and edge inputs: sell orders <= tq,
+    world imports <= tq, D exactly 25, fractional and zero lots, slope <= 0 (flat price zones), subsidy targets with an unknown world term.
+    'border' = the oracle gives the simulator's result for e1 nudged inside the 5-decimal rounding; 'round' = lots lost differ by at most
+    1 lot + 1 % (slope precision); 'resolution' = the oracle's slope is below the script's 0.00001 resolution, so the script sees a
+    slope of 0 (only with tq = 0.001, not a game traded quantity). Returns (ok, border, round, resolution, bad, outcomes)."""
+    rng = random.Random(seed)
+    ok = border = rnd = bad = res = 0
+    kinds = {'shrink': 0, 'stop': 0, 'hold': 0}
+
+    def res_o(e1, r1, P0, tq, B, S, V0, fo):
+        lost, alll, _ = V2.shrink_v3(e1, r1, P0, tq, B, S, V0, fo)
+        return (1, -V0) if alll else (0, -float(lost * tq))
+
+    for i in range(n):
+        P0 = float(rng.choice([10, 20, 40, 75, 100]))
+        tq = rng.choice([1.0, 5.0, 10.0, 12.0, 20.0, 0.001])
+        B = rng.choice([0.0, 1.0, rng.uniform(0, 60000), rng.uniform(0, 60000)])
+        S = rng.choice([0.0, 1.0, tq * 0.5, tq, tq + 0.5, B * rng.uniform(0.2, 2.8) if B else rng.uniform(0, 50), B * rng.uniform(0.9, 1.3)])
+        V0 = rng.choice([0.0, tq * 0.5, tq * rng.randrange(1, 40), tq * (rng.randrange(1, 40) + rng.random()), rng.uniform(0, 4000)])
+        fc = _rand_fc(rng, P0)
+        if rng.random() < 0.15:
+            fc['I'] = rng.choice([0.0, tq * 0.5, tq, tq + 1.0])
+        sim = _fc_sim(P0, tq, B, S, V0, fc)
+        sim.run(PROCS[FX["fcpre"]]["body"])
+        fo = fc_oracle(fc)
+        for r1 in (0.0, -0.125, -0.25, 0.1, 0.25, 0.5):
+            bonus = 100 * max(-r1, 0) - 25 * max(r1, 0)
+            e1 = rng.choice([rng.uniform(-30, 30), rng.uniform(-3, 8), (25.0 - bonus) / tq if tq >= 1 else rng.uniform(-3, 3)])
+            sim.setv("v2_e1", e1)
+            sim.setv("v2_r1", r1)
+            sim.run(PROCS[FX["fcshr"]]["body"])
+            got = (int(round(sim.getf("v2_sall"))), sim.getf("v2_y"))
+            want = res_o(e1, r1, P0, tq, B, S, V0, fo)
+            same = lambda a, b: a[0] == b[0] and abs(a[1] - b[1]) <= 2e-5 * (1 + abs(b[1]))
+            kinds['stop' if want[0] else ('hold' if want[1] == 0 else 'shrink')] += 1
+            if same(got, want):
+                ok += 1
+            elif any(same(got, res_o(e1 + x, r1, P0, tq, B, S, V0, fo)) for x in (0.0005, -0.0005, 0.0002 / tq, -0.0002 / tq,
+                                                                                 (int(e1 * tq * 1e5) / 1e5 - e1 * tq) / tq)):
+                border += 1
+            elif got[0] == want[0] == 0 and want[1] < 0 and got[1] < 0 and abs(got[1] - want[1]) / tq <= 1 + 0.01 * abs(want[1]) / tq:
+                rnd += 1
+            elif 0 < V2.fc_shrink_slope(P0, tq, B, S, fo['I'], fo['E'], fo['pin'])[0] < 1e-5 and sim.getf("v2_fss") <= 0:   # v2_fss is x 1000
+                res += 1
+            else:
+                bad += 1
+                if verbose and bad <= 5:
+                    print("SHRINK MISMATCH sim %s oracle %s" % (got, want), dict(P0=P0, tq=tq, B=B, S=S, V0=V0, e1=e1, r1=r1, I=fo['I'], E=fo['E'],
+                          pin=fo['pin'], fss=sim.getf("v2_fss"), oracle_slope=V2.fc_shrink_slope(P0, tq, B, S, fo['I'], fo['E'], fo['pin'])))
+    if verbose:
+        print("TL_V2_IR forecast v3 shrink: %d candidates: ok %d, border %d, room rounding %d, slope below resolution %d, bad %d; oracle outcomes %s" % (
+            n * 6, ok, border, rnd, res, bad, kinds))
+    return ok, border, rnd, res, bad, kinds
+
+
 def fc_check(n=3000, seed=505, verbose=True):
     """S3 3.5.0: forecast v3 alone (tl_fx30 table, tl_fx31 constants, tl_fx32 lots) against tl_v2.forecast_v3 on random and edge inputs.
     A difference counts as 'border' when the oracle gives the simulator's lots for e1 nudged by +-0.0005 or for D nudged by +-0.0002
@@ -627,15 +746,7 @@ def fc_check(n=3000, seed=505, verbose=True):
         S = rng.choice([0.0, 1.0, B * rng.uniform(0.2, 2.8) if B else rng.uniform(0, 50)])
         fc = _rand_fc(rng, P0)
         sim = ir.Sim()
-        for nm, x in (("B", B), ("Sl", S), ("P0", P0), ("v2_tq", tq)):
-            sim.setv(nm, x)
-        sim.setv("v2_bp0", P0 * 0.75)
-        sim.setv("v2_Bh", B * 0.5)
-        sim.setv("v2_gB", B)
-        sim.setv("v2_gS", S)
-        sim.run(PROCS[FX["g"]]["body"])
-        sim.v["v2_g0"] = sim.v["v2_gv"]
-        fc_sim_inputs(sim, fc)
+        sim = _fc_sim(P0, tq, B, S, 0.0, fc)
         n0 = sim.nops
         sim.run(PROCS[FX["fcpre"]]["body"])
         fo = fc_oracle(fc)
@@ -675,6 +786,8 @@ def selftest(n=1500, seed=11, verbose=True):
     assert tb == 0, "trend mismatches %d" % tb
     fbad = fc_check(verbose=verbose)[3]
     assert fbad == 0, "forecast v3 mismatches %d" % fbad
+    sbad = fc_shrink_check(verbose=verbose)[4]
+    assert sbad == 0, "forecast v3 shrink mismatches %d" % sbad
     rng = random.Random(seed)
     cnt = {'ok': 0, 'border': 0, 'num': 0, 'struct': 0}
     kinds = {}

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.5.0 22:51"
+BUILD = "S3 3.5.1 23:40"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -2358,6 +2358,12 @@ CARD_WORDS = dict(
     ph_strat="Treasury pays so buyers get cheaper %s.",
     ph_start="Nobody imports this yet. A subsidy may start it.",
     ph_short="Fills a shortage.",
+    # S3 3.5.1 trap cards: the line that names the losing number (owner Dec 5 2026: a trap card showed a green Net and no reason)
+    tr_tre="Treasury loses %s a week.",
+    tr_gov=" The government buys %s and pays more.",
+    tr_ind="Your industry loses more than the treasury gains.",
+    tr_13="Treasury loses over the first 13 weeks.",
+    g_even="#grey about even#!",   # Net under a tenth of one of its three parts
     # the 2 x 2 grid
     g_tre="Treasury", g_buy="Buyers", g_pro="Producers", g_net="Net", g_week=" a week",
     # hover of a card
@@ -3031,21 +3037,31 @@ def _row1(title, tags):
         o += ["\t\t\ttextbox = {"] + (["\t\t\t\tvisible = \"[%s]\"" % cond] if cond else []) + [
               "\t\t\t\tparentanchor = right", "\t\t\t\tautoresize = yes", "\t\t\t\talign = right|nobaseline", "\t\t\t\tfontsize = 19", "\t\t\t\traw_text = \"%s\"" % txt, "\t\t\t}"]
     return o + ["\t\t}"]
-def _gcell(w, label, x, est, suffix=""):
+def _gcell(w, label, x, est, suffix="", even=None):
     pre = CWD["about"] if est else ""
     p, n, z = cw_signed(x, MUL(x, -1), pre)
     big, small = gt(x, "0.5"), lt(x, "-0.5")
     o = ["\t\t\twidget = {", "\t\t\t\tsize = { %d 26 }" % w]
-    for txt, c in ((p, big), (n, small), (z, AND(NOT(big), NOT(small)))):
+    cells = ((p, big), (n, small), (z, AND(NOT(big), NOT(small))))
+    if even:   # S3 3.5.1: "about even" replaces the number
+        cells = tuple((t, AND(c, NOT(even))) for t, c in cells) + ((CWD["g_even"], even),)
+    for txt, c in cells:
         o += ["\t\t\t\ttextbox = {", "\t\t\t\t\tvisible = \"[%s]\"" % c, "\t\t\t\t\tsize = { 100% 100% }", "\t\t\t\t\talign = left|nobaseline",
               "\t\t\t\t\tfontsize = 19", "\t\t\t\t\traw_text = \"%s %s%s\"" % (label, txt, suffix), "\t\t\t\t}"]
     return o + ["\t\t\t}"]
+def _ltx(a, b): return "LessThan_CFixedPoint(%s, %s)" % (a, b)
 def _grid(P, est):
     St, Wn, bv, tv = val(P + "ani"), val(P + "vwi"), val(P + "vbi"), val(P + "vti")
     prod = sub(sub(Wn, bv), tv)
     buy = sub(bv, sub(St, tv))
+    # S3 3.5.1: Net is "about even" when 10 x |Net| is under |one of its parts| (all four are shown on the card)
+    _w10 = MUL(Wn, 10)
+    def _under(x):
+        nx = MUL(x, -1)
+        return OR(AND(_ltx(_w10, x), _ltx(nx, _w10)), AND(_ltx(_w10, nx), _ltx(x, _w10)))
+    even = OR(_under(St), OR(_under(buy), _under(prod)))
     return (["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_tre"], St, est) + _gcell(GW2, CWD["g_buy"], buy, est) + ["\t\t}"]
-            + ["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_pro"], prod, est) + _gcell(GW2, CWD["g_net"], Wn, est, CWD["g_week"]) + ["\t\t}"])
+            + ["\t\tflowcontainer = {"] + _gcell(GW1, CWD["g_pro"], prod, est) + _gcell(GW2, CWD["g_net"], Wn, est, CWD["g_week"], even) + ["\t\t}"])
 def _rev_phrase(is_tar, stop, shrink):
     W = CWD
     return SEL(is_tar, SEL(stop, Q(W["ph_tar_stop"]), SEL(shrink, Q(W["ph_tar_shrink"]), Q(W["ph_tar_hold"]))),
@@ -3088,6 +3104,14 @@ for _g in ALL:
     # trap card (code 25): flag digit 4 / 5 = trade stops; target level in the shown digit
     _tb = _row1(_title, [(CWD["tag_trap"], None)])
     _tb += tb("[%s] %s #N [%s]#!" % (lv_cur(_L), CWD["arrow"], lv_trap(_pk)))
+    # S3 3.5.1: first the line that names the losing number (Treasury a week; else industry (rule a); else the 13-week treasury total)
+    _tl = "#N @money![%s|D]#!" % MUL(_St, -1)
+    _tneg = lt(_St, "-0.5")
+    _tgov = lt(sub(_St, val(_P + "vti")), "-0.5")
+    _tb += tb(CWD["tr_tre"] % _tl + CWD["tr_gov"] % _nml, AND(_tneg, _tgov))
+    _tb += tb(CWD["tr_tre"] % _tl, AND(_tneg, NOT(_tgov)))
+    _tb += tb(CWD["tr_ind"], AND(NOT(_tneg), lt(val(_P + "vwi"), "-0.5")))
+    _tb += tb(CWD["tr_13"], AND(NOT(_tneg), NOT(lt(val(_P + "vwi"), "-0.5"))))
     _ttar = _pkin(_pk, "ttlt3")
     _tb += tb("[%s]" % _rev_phrase(_ttar, ge(_pk, "%d" % (25 * _E9 + 4 * _E8)), _shrink), OR(_ttar, _pkin(_pk, "ttgt3")))
     _tb += _grid(_P, False)
@@ -3981,6 +4005,8 @@ def gen_adv():
 # fx24 (the slot writer of 3.3.0) stays an empty stub.
 # S3 3.5.0 forecast v3 (tl_v2.forecast_v3): fx30 / fx31 / fx32 are IR procs (hub table insert, per-good constants, lots per candidate), fx33 fills the
 # per-hub table of the weakest watched trades at the start of pass 2. New per-good variables tl_<g>_wim / tl_<g>_wex (world imports / exports, bridge).
+# S3 3.5.1 forecast v3 shrink (tl_v2.shrink_v3): fx34 is an IR proc (import lots lost when D < 0: holds / stops / whole lots); the import glue drops
+# tariff levels below the current level from the candidates when tl_ae_raise_on = 0 (tl_v2.import_valid_mask).
 # Persistent variables of the engine: tl_v2_f1..16, tl_v2_fy1..16, tl_v2_fT1..16, tl_v2_fI1..16, tl_v2_fD1..16 (forecast table, 80) and tl_<g>_pmr (ring, one per watched good).
 # Everything else (tl_ae_v2_*, tl_v2_*, tl_fc_*, tl_pn ..) is scratch and is removed again before tl_adv_run ends (see gen_adv_run) / inside the writer.
 FTAB = ("f", "fy", "fT", "fI", "fD")
@@ -4561,6 +4587,17 @@ def v2_glue(w, g, d, P, il, vol, rt, bpv, bxv, myid):
         w.l("tl_fx26 = yes")
         w.c()
     w.l("tl_fx19 = yes")
+    if d == "i":
+        # S3 3.5.1 (tl_v2.import_valid_mask): with "Suggest raising tariffs" off, tariff levels 0..2 below the current level are not candidates,
+        # so the best import card is picked among the levels the player wants to see (display rule (b) in v2_ui_import stays as a safety net)
+        w.o("if")
+        w.l("limit = { var:tl_ae_raise_on = 0 }")
+        for l in range(3):
+            w.o("if")
+            w.l("limit = { var:tl_ae_v2_L > %d }" % l)
+            w.l(sv("tl_ae_v2_vl%d" % l, 0))
+            w.c()
+        w.c()
     w.l("tl_fx13 = yes")
 
 
