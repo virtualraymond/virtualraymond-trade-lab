@@ -116,7 +116,7 @@ flowcontainer = {
 	divider_clean = {}
 
 	tl_row = {
-		blockoverride "row_text" { raw_text = "Trade Lab S2 2.5 16:57" }
+		blockoverride "row_text" { raw_text = "Trade Lab S2 2.5.1 16:58" }
 	}
 	tl_row = {
 		blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }
@@ -290,13 +290,13 @@ flowcontainer = {
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions" }
-			blockoverride "cell_text_a" { raw_text = "Nat/wk" }
+			blockoverride "cell_text_a" { raw_text = "Nat" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: government-paid consumption (units per week) with q2/q1 reliability" }
 			blockoverride "cell_text_a" { raw_text = "G" }
 			blockoverride "cell_vis_b" { visible = no }
@@ -308,9 +308,9 @@ flowcontainer = {
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio" }
-			blockoverride "cell_text_a" { raw_text = "Shrt" }
+			blockoverride "cell_text_a" { raw_text = "Sh" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_cell = {
@@ -334,7 +334,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "ammunition" }
+			blockoverride "cell_text_a" { raw_text = "Ammo" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -386,7 +386,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_tx').GetValue|0+]" }
@@ -394,7 +394,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -410,7 +410,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_bsh').GetValue|%0]" }
@@ -491,7 +491,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_tx').GetValue|0+]" }
@@ -499,7 +499,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -515,7 +515,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_bsh').GetValue|%0]" }
@@ -596,7 +596,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_artillery_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_artillery_tx').GetValue|0+]" }
@@ -604,7 +604,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_artillery_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_artillery_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_artillery_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_artillery_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_artillery_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -620,7 +620,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_artillery_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_artillery_bsh').GetValue|%0]" }
@@ -701,7 +701,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tanks_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tanks_tx').GetValue|0+]" }
@@ -709,7 +709,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tanks_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tanks_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_tanks_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tanks_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tanks_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -725,7 +725,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tanks_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tanks_bsh').GetValue|%0]" }
@@ -754,7 +754,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "aeroplanes" }
+			blockoverride "cell_text_a" { raw_text = "Planes" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -806,7 +806,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_tx').GetValue|0+]" }
@@ -814,7 +814,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -830,7 +830,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_bsh').GetValue|%0]" }
@@ -911,7 +911,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_manowars_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_manowars_tx').GetValue|0+]" }
@@ -919,7 +919,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_manowars_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_manowars_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_manowars_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_manowars_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_manowars_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -935,7 +935,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_manowars_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_manowars_bsh').GetValue|%0]" }
@@ -1016,7 +1016,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_tx').GetValue|0+]" }
@@ -1024,7 +1024,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1040,7 +1040,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_bsh').GetValue|%0]" }
@@ -1121,7 +1121,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_grain_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_grain_tx').GetValue|0+]" }
@@ -1129,7 +1129,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_grain_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_grain_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_grain_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_grain_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_grain_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1145,7 +1145,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_grain_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_grain_bsh').GetValue|%0]" }
@@ -1226,7 +1226,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fish_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fish_tx').GetValue|0+]" }
@@ -1234,7 +1234,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fish_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fish_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_fish_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fish_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fish_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1250,7 +1250,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fish_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fish_bsh').GetValue|%0]" }
@@ -1331,7 +1331,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fabric_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fabric_tx').GetValue|0+]" }
@@ -1339,7 +1339,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fabric_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fabric_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_fabric_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fabric_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fabric_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1355,7 +1355,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fabric_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fabric_bsh').GetValue|%0]" }
@@ -1436,7 +1436,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_wood_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_wood_tx').GetValue|0+]" }
@@ -1444,7 +1444,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_wood_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_wood_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_wood_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wood_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wood_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1460,7 +1460,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_wood_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_wood_bsh').GetValue|%0]" }
@@ -1541,7 +1541,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_groceries_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_groceries_tx').GetValue|0+]" }
@@ -1549,7 +1549,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_groceries_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_groceries_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_groceries_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_groceries_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_groceries_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1565,7 +1565,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_groceries_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_groceries_bsh').GetValue|%0]" }
@@ -1646,7 +1646,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_clothes_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_clothes_tx').GetValue|0+]" }
@@ -1654,7 +1654,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_clothes_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_clothes_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_clothes_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_clothes_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_clothes_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1670,7 +1670,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_clothes_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_clothes_bsh').GetValue|%0]" }
@@ -1751,7 +1751,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_furniture_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_furniture_tx').GetValue|0+]" }
@@ -1759,7 +1759,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_furniture_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_furniture_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_furniture_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_furniture_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_furniture_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1775,7 +1775,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_furniture_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_furniture_bsh').GetValue|%0]" }
@@ -1856,7 +1856,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_paper_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_paper_tx').GetValue|0+]" }
@@ -1864,7 +1864,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_paper_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_paper_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_paper_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_paper_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_paper_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1880,7 +1880,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_paper_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_paper_bsh').GetValue|%0]" }
@@ -1961,7 +1961,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_services_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_services_tx').GetValue|0+]" }
@@ -1969,7 +1969,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_services_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_services_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_services_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_services_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_services_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -1985,7 +1985,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_services_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_services_bsh').GetValue|%0]" }
@@ -2014,7 +2014,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "transportation" }
+			blockoverride "cell_text_a" { raw_text = "Transport" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -2066,7 +2066,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_transportation_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_transportation_tx').GetValue|0+]" }
@@ -2074,7 +2074,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_transportation_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_transportation_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_transportation_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_transportation_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_transportation_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2090,7 +2090,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_transportation_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_transportation_bsh').GetValue|%0]" }
@@ -2119,7 +2119,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "electricity" }
+			blockoverride "cell_text_a" { raw_text = "Electric" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -2171,7 +2171,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_electricity_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_electricity_tx').GetValue|0+]" }
@@ -2179,7 +2179,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_electricity_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_electricity_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_electricity_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_electricity_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_electricity_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2195,7 +2195,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_electricity_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_electricity_bsh').GetValue|%0]" }
@@ -2224,7 +2224,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "merchant_marine" }
+			blockoverride "cell_text_a" { raw_text = "Merch.Mar." }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -2276,7 +2276,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_tx').GetValue|0+]" }
@@ -2284,7 +2284,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2300,7 +2300,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_bsh').GetValue|%0]" }
@@ -2381,7 +2381,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_clippers_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_clippers_tx').GetValue|0+]" }
@@ -2389,7 +2389,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_clippers_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_clippers_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_clippers_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_clippers_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_clippers_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2405,7 +2405,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_clippers_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_clippers_bsh').GetValue|%0]" }
@@ -2486,7 +2486,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_steamers_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_steamers_tx').GetValue|0+]" }
@@ -2494,7 +2494,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_steamers_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_steamers_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_steamers_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_steamers_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_steamers_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2510,7 +2510,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_steamers_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_steamers_bsh').GetValue|%0]" }
@@ -2591,7 +2591,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_silk_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_silk_tx').GetValue|0+]" }
@@ -2599,7 +2599,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_silk_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_silk_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_silk_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_silk_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_silk_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2615,7 +2615,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_silk_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_silk_bsh').GetValue|%0]" }
@@ -2696,7 +2696,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_dye_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_dye_tx').GetValue|0+]" }
@@ -2704,7 +2704,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_dye_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_dye_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_dye_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_dye_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_dye_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2720,7 +2720,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_dye_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_dye_bsh').GetValue|%0]" }
@@ -2801,7 +2801,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_tx').GetValue|0+]" }
@@ -2809,7 +2809,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2825,7 +2825,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_bsh').GetValue|%0]" }
@@ -2906,7 +2906,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_coal_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_coal_tx').GetValue|0+]" }
@@ -2914,7 +2914,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_coal_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_coal_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_coal_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_coal_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_coal_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -2930,7 +2930,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_coal_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_coal_bsh').GetValue|%0]" }
@@ -3011,7 +3011,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_iron_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_iron_tx').GetValue|0+]" }
@@ -3019,7 +3019,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_iron_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_iron_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_iron_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_iron_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_iron_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3035,7 +3035,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_iron_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_iron_bsh').GetValue|%0]" }
@@ -3116,7 +3116,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_lead_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_lead_tx').GetValue|0+]" }
@@ -3124,7 +3124,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_lead_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_lead_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_lead_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_lead_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_lead_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3140,7 +3140,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_lead_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_lead_bsh').GetValue|%0]" }
@@ -3221,7 +3221,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_copper_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_copper_tx').GetValue|0+]" }
@@ -3229,7 +3229,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_copper_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_copper_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_copper_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_copper_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_copper_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3245,7 +3245,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_copper_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_copper_bsh').GetValue|%0]" }
@@ -3326,7 +3326,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_tx').GetValue|0+]" }
@@ -3334,7 +3334,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3350,7 +3350,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_bsh').GetValue|%0]" }
@@ -3431,7 +3431,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_rubber_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_rubber_tx').GetValue|0+]" }
@@ -3439,7 +3439,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_rubber_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_rubber_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_rubber_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_rubber_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_rubber_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3455,7 +3455,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_rubber_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_rubber_bsh').GetValue|%0]" }
@@ -3536,7 +3536,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_oil_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_oil_tx').GetValue|0+]" }
@@ -3544,7 +3544,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_oil_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_oil_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_oil_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_oil_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_oil_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3560,7 +3560,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_oil_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_oil_bsh').GetValue|%0]" }
@@ -3641,7 +3641,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_engines_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_engines_tx').GetValue|0+]" }
@@ -3649,7 +3649,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_engines_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_engines_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_engines_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_engines_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_engines_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3665,7 +3665,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_engines_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_engines_bsh').GetValue|%0]" }
@@ -3746,7 +3746,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_steel_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_steel_tx').GetValue|0+]" }
@@ -3754,7 +3754,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_steel_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_steel_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_steel_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_steel_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_steel_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3770,7 +3770,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_steel_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_steel_bsh').GetValue|%0]" }
@@ -3851,7 +3851,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_glass_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_glass_tx').GetValue|0+]" }
@@ -3859,7 +3859,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_glass_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_glass_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_glass_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_glass_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_glass_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3875,7 +3875,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_glass_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_glass_bsh').GetValue|%0]" }
@@ -3904,7 +3904,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "fertilizer" }
+			blockoverride "cell_text_a" { raw_text = "Fertiliz." }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -3956,7 +3956,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_tx').GetValue|0+]" }
@@ -3964,7 +3964,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -3980,7 +3980,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_bsh').GetValue|%0]" }
@@ -4061,7 +4061,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tools_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tools_tx').GetValue|0+]" }
@@ -4069,7 +4069,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tools_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tools_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_tools_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tools_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tools_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4085,7 +4085,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tools_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tools_bsh').GetValue|%0]" }
@@ -4114,7 +4114,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "explosives" }
+			blockoverride "cell_text_a" { raw_text = "Explosive" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -4166,7 +4166,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_explosives_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_explosives_tx').GetValue|0+]" }
@@ -4174,7 +4174,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_explosives_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_explosives_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_explosives_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_explosives_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_explosives_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4190,7 +4190,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_explosives_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_explosives_bsh').GetValue|%0]" }
@@ -4271,7 +4271,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_tx').GetValue|0+]" }
@@ -4279,7 +4279,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4295,7 +4295,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_bsh').GetValue|%0]" }
@@ -4376,7 +4376,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_meat_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_meat_tx').GetValue|0+]" }
@@ -4384,7 +4384,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_meat_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_meat_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_meat_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_meat_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_meat_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4400,7 +4400,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_meat_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_meat_bsh').GetValue|%0]" }
@@ -4481,7 +4481,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fruit_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fruit_tx').GetValue|0+]" }
@@ -4489,7 +4489,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fruit_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fruit_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_fruit_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fruit_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fruit_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4505,7 +4505,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fruit_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fruit_bsh').GetValue|%0]" }
@@ -4586,7 +4586,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_liquor_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_liquor_tx').GetValue|0+]" }
@@ -4594,7 +4594,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_liquor_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_liquor_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_liquor_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_liquor_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_liquor_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4610,7 +4610,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_liquor_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_liquor_bsh').GetValue|%0]" }
@@ -4691,7 +4691,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_wine_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_wine_tx').GetValue|0+]" }
@@ -4699,7 +4699,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_wine_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_wine_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_wine_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wine_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wine_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4715,7 +4715,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_wine_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_wine_bsh').GetValue|%0]" }
@@ -4796,7 +4796,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tea_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tea_tx').GetValue|0+]" }
@@ -4804,7 +4804,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tea_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tea_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_tea_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tea_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tea_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4820,7 +4820,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tea_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tea_bsh').GetValue|%0]" }
@@ -4901,7 +4901,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_coffee_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_coffee_tx').GetValue|0+]" }
@@ -4909,7 +4909,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_coffee_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_coffee_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_coffee_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_coffee_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_coffee_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -4925,7 +4925,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_coffee_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_coffee_bsh').GetValue|%0]" }
@@ -5006,7 +5006,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_sugar_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_sugar_tx').GetValue|0+]" }
@@ -5014,7 +5014,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_sugar_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_sugar_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_sugar_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_sugar_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_sugar_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5030,7 +5030,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_sugar_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_sugar_bsh').GetValue|%0]" }
@@ -5111,7 +5111,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_tx').GetValue|0+]" }
@@ -5119,7 +5119,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5135,7 +5135,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_bsh').GetValue|%0]" }
@@ -5216,7 +5216,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_opium_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_opium_tx').GetValue|0+]" }
@@ -5224,7 +5224,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_opium_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_opium_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_opium_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_opium_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_opium_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5240,7 +5240,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_opium_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_opium_bsh').GetValue|%0]" }
@@ -5269,7 +5269,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "automobiles" }
+			blockoverride "cell_text_a" { raw_text = "Autos" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -5321,7 +5321,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_tx').GetValue|0+]" }
@@ -5329,7 +5329,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5345,7 +5345,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_bsh').GetValue|%0]" }
@@ -5374,7 +5374,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "telephones" }
+			blockoverride "cell_text_a" { raw_text = "Phones" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -5426,7 +5426,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_telephones_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_telephones_tx').GetValue|0+]" }
@@ -5434,7 +5434,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_telephones_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_telephones_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_telephones_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_telephones_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_telephones_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5450,7 +5450,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_telephones_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_telephones_bsh').GetValue|%0]" }
@@ -5531,7 +5531,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_radios_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_radios_tx').GetValue|0+]" }
@@ -5539,7 +5539,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_radios_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_radios_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_radios_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_radios_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_radios_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5555,7 +5555,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_radios_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_radios_bsh').GetValue|%0]" }
@@ -5584,7 +5584,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "luxury_clothes" }
+			blockoverride "cell_text_a" { raw_text = "Lux.Cloth" }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -5636,7 +5636,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_tx').GetValue|0+]" }
@@ -5644,7 +5644,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5660,7 +5660,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_bsh').GetValue|%0]" }
@@ -5689,7 +5689,7 @@ flowcontainer = {
 		tl_cell = {
 			blockoverride "cell_size" { size = { 48 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Goods. A row is shown only while the good is on the watchlist (government/military use, estimated G above 0, or pinned)." }
-			blockoverride "cell_text_a" { text = "luxury_furniture" }
+			blockoverride "cell_text_a" { raw_text = "Lux.Furn." }
 			blockoverride "cell_vis_b" { visible = no }
 		}
 		tl_lvcell = {
@@ -5741,7 +5741,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_tx').GetValue|0+]" }
@@ -5749,7 +5749,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5765,7 +5765,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_bsh').GetValue|%0]" }
@@ -5846,7 +5846,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_gold_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_gold_tx').GetValue|0+]" }
@@ -5854,7 +5854,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_gold_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_gold_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_gold_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_gold_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_gold_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5870,7 +5870,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_gold_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_gold_bsh').GetValue|%0]" }
@@ -5951,7 +5951,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 32 16 } }
+			blockoverride "cell_size" { size = { 30 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Native currency per week from tariffs and subventions on this good, whole pounds with sign, as reported by the game. Bridged from the game UI (GetMarketTariffsSubventionsBalance)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_tx').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_tx').GetValue|0+]" }
@@ -5959,7 +5959,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 34 16 } }
+			blockoverride "cell_size" { size = { 40 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "G: units per week consumed by buildings the state pays for. Estimated: government and military buildings read from the game UI, plus construction sector use scaled by the construction share. q2 = reliable (no construction part, or construction share known between 0 and 1), q1 = rough (construction part with the share above 1 or unknown). Gso is shown separately and does not affect G or q." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_G').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_G').GetValue|0][Select_CString(And(JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_gq').IsSet, GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_G').GetValue, '(CFixedPoint)0')), Select_CString(EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_gq').GetValue, '(CFixedPoint)2'), ' q2', ' q1'), '')]" }
@@ -5975,7 +5975,7 @@ flowcontainer = {
 			blockoverride "cell_text_b" { raw_text = "—" }
 		}
 		tl_cell = {
-			blockoverride "cell_size" { size = { 22 16 } }
+			blockoverride "cell_size" { size = { 18 16 } }
 			blockoverride "cell_tip" { raw_tooltip = "Shortage ratio in the market. Bridged from the game UI (GetShortageRatioInMarket)." }
 			blockoverride "cell_vis_a" { visible = "[JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_bsh').IsSet]" }
 			blockoverride "cell_text_a" { raw_text = "[JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_bsh').GetValue|%0]" }
