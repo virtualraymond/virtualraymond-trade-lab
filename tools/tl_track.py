@@ -568,9 +568,36 @@ def impact_decision(run, runs, ev, cost, tqs):
         dec['closed'] = 'closed: save reloaded' if reloaded else 'log ends'
     k_end = end - s + 1
     dec['k_end'] = k_end
+    # I 0.7.0 (H13 f): another slot of this good in the OTHER direction open at the opening (or opening the same scan), or opened
+    # later inside this window, makes this one CANNOT ATTRIBUTE from that week on (in game: ca = 999 on both slots).
+    # Offline "open" = the other change is at most IMPACT_WEEKS - 1 scans old and not followed by another change of its own direction.
+    ca_from = None
     for e in run.lvls:
-        if e['good'] == g and e['dir'] == other and s <= e['scan'] <= end:
+        if e['good'] == g and e['dir'] == other and e['scan'] <= end:
+            if e['scan'] >= s:
+                kk = e['scan'] - s + 1
+            else:
+                again = any(x['good'] == g and x['dir'] == other and e['scan'] < x['scan'] <= s for x in run.lvls)
+                if again or s - e['scan'] >= IMPACT_WEEKS:
+                    continue
+                kk = 1
+            ca_from = kk if ca_from is None else min(ca_from, kk)
             dec['notes'].append('%s level of this good also changed on %s' % (oword[:-1], e['date']))
+    dec['ca_reasons'] = []
+    if ca_from is not None:
+        dec['ca_reasons'].append('%s level of this good also changed' % oword[:-1])
+    # I 0.7.0 (H13 g): a full 4-week pre-change ring that is a steady trend (3 steps all up or all down) with |newest - oldest| >= tq
+    # is not a baseline: CANNOT ATTRIBUTE from the first week
+    ring = [w['rows'][g].get(vk) for w in bw]
+    if len(ring) == BASE_WEEKS and all(x is not None for x in ring):
+        up = all(ring[i] < ring[i + 1] for i in range(BASE_WEEKS - 1))
+        down = all(ring[i] > ring[i + 1] for i in range(BASE_WEEKS - 1))
+        if (up or down) and abs(ring[-1] - ring[0]) >= tqs.get(g, 10.0):
+            ca_from = 1
+            dec['ca_reasons'].append('volume was already trending before the change (%s)' % ', '.join('%.0f' % x for x in ring))
+    dec['ca_from'] = ca_from
+    for r_ in dec['ca_reasons']:
+        dec['flags'].append('cannot attribute: ' + r_)
     # weeks
     facts_only = b is None or base is None
     if b is None:
@@ -709,12 +736,11 @@ def impact_checkpoint(dec, k, tq):
     cp['sums'] = sm
     if n < 4:
         tag = 'TOO EARLY'
-    elif cannot * 2 > n:
-        tag = 'CANNOT ATTRIBUTE'
+    elif dec.get('ca_from') is not None and dec['ca_from'] <= k or cannot * 2 > n:
+        tag = 'CANNOT ATTRIBUTE'     # (H13 f, g: in game ca = 999 from the week it was set; rule 2 x ca > wk)
     else:
-        tail = ws[-min(3, n):]
-        md = sum(w['dVol'] for w in tail) / len(tail)
-        if abs(md) < tq and abs(sm['T']) / n < 1.0:
+        # I 0.7.0 (H13 e): NO EFFECT is judged on the NET per week since the change, not on the direct transfer
+        if abs(sm['net']) / n < 1.0:
             tag = 'NO EFFECT'
         elif sm['net'] > 0:
             tag = 'GOOD' if k == IMPACT_WEEKS else 'GOOD SO FAR'

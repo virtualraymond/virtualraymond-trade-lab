@@ -16,6 +16,12 @@ End codes: 0 full 26 weeks, 1 changed again, 2 cut short (all slots busy), 3 can
 Old rows (no c13 fields, or cf = 99: finished before 3.7.0, they are 13-week results) keep the old behaviour: scored once with
 the final values when end is 0, counted under "week 13". Rows from builds before S3 3.6.0 have no pk and are skipped.
 
+Review fixes H06 / H13 (compare like with like): the card's Treasury / Net are the SETTLED week at the heading volume, py is a heading.
+  week 13: treasury vs the model's 13-week average Tc/13 from the decision's `tl FCAST` line (same good, direction, to = new level, dated 0..7 days
+  before the change; else scored only when py = 0), net only when py = 0, imports vs share13 x py (0.5 growth, SH_STOP[2] stop / shrink).
+  week 26: settled forecast vs the average of weeks 14..26 = (tre - 13 c13t) / (wk - 13). Old rows (no c13, cf 99): labelled legacy.
+  Rows with tag 4 / 5 / 6 (cannot attribute / no baseline / cannot judge) are listed "not scored"; the 'about zero' eps is per metric.
+
 Usage: python tools/tli_score.py [LOG ...]      (default: the Trade Lab rotation-proof copy tl_capture.log)
        python tools/tli_score.py --selftest
        python tools/tli_score.py --judgement [LOG ...]   (origins of decisions + replay check of the logged scorecard)
@@ -56,48 +62,117 @@ def verdict(pred, meas, eps):
     return "close" if 0.5 <= r <= 2.0 else ("bigger" if r > 2.0 else "smaller")
 
 
-def score(paths):
+MONTH_N = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+DEC_LINE = re.compile(r": tli DEC ([A-Z][a-z]+ \d+, \d+) (\w+) (imp|exp) (\d+) -> (\d+) ")
+FCAST_LINE = re.compile(r": tl FCAST ([A-Z][a-z]+ \d+, \d+) (\w+) (imp|exp) from=(\d+) to=(\d+) .*?\bTc=(-?[\d.]+)")
+# share of the heading volume change reached at week 13 (tl_v2.py SH_GROW[2] growth, SH_STOP[2] stop / shrink)
+SH13_GROW, SH13_STOP = 0.5, 1.0
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import tl_v2 as _v2
+    SH13_GROW, SH13_STOP = _v2.SH_GROW[2], _v2.SH_STOP[2]
+except Exception:
+    pass
+NOSCORE_TAG = {4: "cannot attribute", 5: "no baseline", 6: "cannot judge"}
+
+
+def gdate(s):
+    """'March 31, 1836' -> datetime.date (None if unreadable)"""
+    import datetime
+    m = re.match(r"([A-Za-z]+) (\d+), (\d+)", s)
+    if not m or m.group(1)[:3].lower() not in MONTH_N:
+        return None
+    try:
+        return datetime.date(int(m.group(3)), MONTH_N.index(m.group(1)[:3].lower()) + 1, int(m.group(2)))
+    except ValueError:
+        return None
+
+
+def eps_for(pred, meas):
+    """'about zero' for ONE metric: only that metric's own forecast and measured value (never another metric's)"""
+    return max(1.0, 0.02 * max(abs(pred), abs(meas)))
+
+
+def fcast_tc(h, decs, fcs):
+    """13-week treasury SUM Tc the model logged for this decision: FCAST of the same good and direction with to = the new level,
+    dated within 7 days before or on the change date (change date = the matching DEC line, else HIST date - wk weeks); the latest."""
+    import datetime
+    hd = gdate(h["date"])
+    if hd is None:
+        return None
+    tok = "exp" if int(h.get("d", 0)) else "imp"
+    wk = max(int(h.get("wk", 0)), 1)
+    best = None
+    for dd, g, t, o, n in decs:
+        if g == h["good"] and t == tok and o == int(h.get("o", -1)) and n == int(h.get("n", -1)) and dd <= hd:
+            gap = abs((hd - dd).days - 7 * wk)
+            if best is None or gap < best[0]:
+                best = (gap, dd)
+    chg = best[1] if best and best[0] <= 14 else hd - datetime.timedelta(days=7 * wk)
+    cand = [(fd, tc) for fd, g, t, n, tc in fcs if g == h["good"] and t == tok and n == int(h.get("n", -1))
+            and chg - datetime.timedelta(days=7) <= fd <= chg]
+    return max(cand, key=lambda c: c[0])[1] if cand else None
+
+
+def read_rows(paths):
     names = goods_order()
-    rows = []
+    rows, decs, fcs = [], [], []
     for p in paths:
         for raw in open(p, encoding="utf-8", errors="replace"):
-            m = LINE.search(raw.rstrip())
-            if not m:
+            raw = raw.rstrip()
+            m = LINE.search(raw)
+            if m:
+                date, rest = m.groups()
+                h = {k: float(v) for k, v in KV.findall(rest)}
+                if "pk" not in h:
+                    continue
+                h["date"] = date
+                h["good"] = names.get(int(h.get("g", 0)), "good %d" % int(h.get("g", 0)))
+                rows.append(h)
                 continue
-            date, rest = m.groups()
-            h = {k: float(v) for k, v in KV.findall(rest)}
-            if "pk" not in h:
+            m = DEC_LINE.search(raw)
+            if m and gdate(m.group(1)):
+                decs.append((gdate(m.group(1)), m.group(2), m.group(3), int(m.group(4)), int(m.group(5))))
                 continue
-            h["date"] = date
-            h["good"] = names.get(int(h.get("g", 0)), "good %d" % int(h.get("g", 0)))
-            rows.append(h)
+            m = FCAST_LINE.search(raw)
+            if m and gdate(m.group(1)):
+                fcs.append((gdate(m.group(1)), m.group(2), m.group(3), int(m.group(5)), float(m.group(6))))
+    return rows, decs, fcs
+
+
+def score(paths):
+    rows, decs, fcs = read_rows(paths)
     out, tally = [], {}
 
-    def one(read, tre_w, net_w, dv, h, out_lines, imp_scored=True, note=""):
-        eps_m = max(1.0, 0.02 * max(abs(h["pt"]), abs(h["pw"])))
-        vt = verdict(h["pt"], tre_w, eps_m)
-        vn = verdict(h["pw"], net_w, eps_m)
-        pairs = [("treasury", vt), ("net", vn)]
-        out_lines.append("    treasury per week: predicted %+.0f, measured %+.0f  -> %s" % (h["pt"], tre_w, vt))
-        out_lines.append("    net per week:      predicted %+.0f, measured %+.0f  -> %s" % (h["pw"], net_w, vn))
-        if imp_scored:
-            vv = verdict(h["py"], dv, 1.0)
-            pairs.append(("imports", vv))
-            out_lines.append("    imports (units):   predicted %+.0f over 13 weeks, measured %+.0f%s  -> %s" % (h["py"], dv, note, vv))
-        else:
-            out_lines.append("    imports (units):   measured %+.0f%s (prediction was for 13 weeks: %+.0f)" % (dv, note, h["py"]))
-        for k, v in pairs:
-            tally.setdefault(read, {}).setdefault(k, {}).setdefault(v, 0)
-            tally[read][k][v] += 1
+    def tl(read, key, verdict_word):
+        tally.setdefault(read, {}).setdefault(key, {}).setdefault(verdict_word, 0)
+        tally[read][key][verdict_word] += 1
+
+    def metric(read, key, label, pred, meas, out_lines, pred_note="", note=""):
+        v = verdict(pred, meas, eps_for(pred, meas))
+        out_lines.append("    %s predicted %+.0f%s, measured %+.0f%s  -> %s" % (label, pred, pred_note, meas, note, v))
+        tl(read, key, v)
+
+    def imports13(h, dv, out_lines):
+        py = h["py"]
+        exp13 = (SH13_GROW if py >= 0 else SH13_STOP) * py
+        v = verdict(exp13, dv, 1.0)
+        out_lines.append("    imports (units):   heading %+.0f (about %d%% of it by week 13), expected at week 13 %+.0f, measured %+.0f  -> %s" % (
+            py, round(100 * (SH13_GROW if py >= 0 else SH13_STOP)), exp13, dv, v))
+        tl("week 13", "imports", v)
 
     for h in rows:
         pk, wk = int(h["pk"]), max(int(h.get("wk", 0)), 1)
         end = int(h.get("end", 0))
         cf = int(h.get("cf", 0))
+        tag = int(h.get("tag", 0))
         head = "%s %s %s: %s -> %s, %d weeks" % (h["date"], h["good"], "exports" if int(h.get("d", 0)) else "imports",
                                                 LV[int(h["o"])] if 0 <= h.get("o", -1) <= 6 else "?", LV[int(h["n"])] if 0 <= h.get("n", -1) <= 6 else "?", wk)
         if pk not in (1, 2):
             out.append(head + ": no prediction (%s)" % {0: "no card", 3: "the card said another level"}.get(pk, "pk %d" % pk))
+            continue
+        if tag in NOSCORE_TAG:
+            out.append(head + ": not scored: %s (tracker verdict %d)" % (NOSCORE_TAG[tag], tag))
             continue
         card = " (%s card)" % ("Go" if pk == 1 else "Test")
         old_style = "c13d" not in h or cf == 99
@@ -106,9 +181,13 @@ def score(paths):
             if end != 0:
                 out.append(head + ": cut short (%s), not scored" % END_WORDS.get(end, "end %d" % end))
                 continue
-            out.append(head + card + " [13-week result]")
-            one("week 13", h["tre"] / wk, h["net"] / wk, h.get("v", 0.0) - h.get("i0", 0.0), h, out,
-                note=" after %d" % wk)
+            out.append(head + card + " [13-week result; legacy: settled forecast vs average since change]")
+            tre_w, net_w, dv = h["tre"] / wk, h["net"] / wk, h.get("v", 0.0) - h.get("i0", 0.0)
+            metric("week 13", "treasury", "treasury per week:", h["pt"], tre_w, out)
+            metric("week 13", "net", "net per week:     ", h["pw"], net_w, out)
+            v = verdict(h["py"], dv, 1.0)
+            out.append("    imports (units):   predicted %+.0f over 13 weeks, measured %+.0f after %d  -> %s" % (h["py"], dv, wk, v))
+            tl("week 13", "imports", v)
             continue
         if end in (3, 4):
             head = "%s %s %s: %s -> %s, %s after %d weeks" % (h["date"], h["good"], "exports" if int(h.get("d", 0)) else "imports",
@@ -122,12 +201,33 @@ def score(paths):
             continue
         out.append(head + card + (" [cut short: %s]" % END_WORDS[end] if end in (1, 2) else ""))
         if reach13:
-            out.append("  week 13:")
-            one("week 13", h["c13t"], h["c13n"], h["c13d"], h, out)
+            out.append("  week 13 (average of the first 13 weeks):")
+            py0 = abs(h["py"]) < 0.5      # no volume change: the settled week equals the average
+            tc = fcast_tc(h, *(decs, fcs))
+            if tc is not None:
+                metric("week 13", "treasury", "treasury per week:", tc / 13.0, h["c13t"], out, pred_note=" (model's 13-week average)")
+            elif py0:
+                metric("week 13", "treasury", "treasury per week:", h["pt"], h["c13t"], out, pred_note=" (settled = average, no volume change)")
+            else:
+                out.append("    treasury per week: not scored: no 13-week treasury forecast logged (card says %+.0f settled), measured %+.0f" % (h["pt"], h["c13t"]))
+            if py0:
+                metric("week 13", "net", "net per week:     ", h["pw"], h["c13n"], out, pred_note=" (settled = average, no volume change)")
+            else:
+                out.append("    net per week:      not scored: the Net forecast is the settled week, not a 13-week average (card %+.0f settled), measured %+.0f" % (h["pw"], h["c13n"]))
+            imports13(h, h["c13d"], out)
         if final:
-            out.append("  week 26:")
-            one("week 26", h["tre"] / wk, h["net"] / wk, h.get("v", 0.0) - h.get("i0", 0.0), h, out, imp_scored=False,
-                note=" after %d" % wk)
+            out.append("  week 26 (average of weeks 14..26 vs the settled forecast):")
+            n2 = wk - CARD_WEEKS
+            if cf < CARD_WEEKS and n2 > 0:
+                metric("week 26", "treasury", "treasury per week:", h["pt"], (h["tre"] - 13 * h["c13t"]) / n2, out, pred_note=" settled")
+                metric("week 26", "net", "net per week:     ", h["pw"], (h["net"] - 13 * h["c13n"]) / n2, out, pred_note=" settled")
+            else:
+                metric("week 26", "treasury", "treasury per week:", h["pt"], h["tre"] / wk, out, pred_note=" settled",
+                       note=" (average since change: week 13 checkpoint not complete)")
+                metric("week 26", "net", "net per week:     ", h["pw"], h["net"] / wk, out, pred_note=" settled",
+                       note=" (average since change: week 13 checkpoint not complete)")
+            out.append("    imports (units):   measured %+.0f after %d (the forecast is a heading, no week-26 figure: heading %+.0f)" % (
+                h.get("v", 0.0) - h.get("i0", 0.0), wk, h["py"]))
     return rows, out, tally
 
 
@@ -174,22 +274,35 @@ def selftest():
         "[x]: tli HIST March 3, 1843 d=0 g=27 o=3 n=4 wk=20 tre=100.00 ind=0.00 net=100.00 tag=2 end=1 i0=0.0 v=0.0 pk=1 pt=5.00 pw=5.00 py=10.0 at=5.00 "
         "c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=10.0 c13t=5.00 c13n=5.00 sw=0 oc=0 cf=0",
     ]
+    L += [
+        # H06: the model logged a FCAST for the copper change (Tc/13 = 480): week-13 treasury is scored against it
+        "[x]: tl FCAST September 2, 1840 copper imp from=3 to=4 target=4 vr=4 x=0 age=1 yc=-200.00 Tc=6240.00 Imm=0.00 Dn=0.00",
+        "[x]: tli DEC September 2, 1840 copper imp 3 -> 4 slot=1 rn=4 i0=640.0",
+        # no volume change (py = 0): the settled week equals the average, scored normally (treasury 100 vs 105, net 100 vs 95)
+        "[x]: tli HIST March 3, 1844 d=0 g=28 o=3 n=4 wk=13 tre=1365.00 ind=0.00 net=1235.00 tag=2 end=0 i0=10.0 v=10.0 pk=1 pt=100.00 pw=100.00 py=0.0 at=105.00 "
+        "c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=105.00 c13n=95.00 sw=5 oc=0 cf=0",
+        # tag 4 (cannot attribute), end 0: never scored
+        "[x]: tli HIST March 3, 1845 d=0 g=29 o=3 n=4 wk=26 tre=0.00 ind=0.00 net=0.00 tag=4 end=0 i0=10.0 v=10.0 pk=1 pt=100.00 pw=100.00 py=0.0 at=0.00 "
+        "c4d=0.0 c4t=0.00 c4n=0.00 c9d=0.0 c9t=0.00 c9n=0.00 c13d=0.0 c13t=0.00 c13n=0.00 sw=0 oc=0 cf=0",
+    ]
     with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
     rows, out, tally = score([fh.name])
     os.unlink(fh.name)
     txt = "\n".join(out)
     t13, t26 = tally.get("week 13", {}), tally.get("week 26", {})
-    ok = (len(rows) == 9
-          # week 13 reads: old row, 99 row, new full row, owner-changed row, cf=5 row, changed-again row
-          and t13["treasury"] == {"close": 3, "smaller": 3} and t13["net"] == {"close": 4, "bigger": 1, "wrong way": 1}
+    ok = (len(rows) == 11
+          # week 13 treasury: legacy x2 (close, smaller), copper via FCAST (close), no-volume-change row (close); the rest not scored
+          and t13["treasury"] == {"close": 3, "smaller": 1} and t13["net"] == {"close": 2, "wrong way": 1}
           and t13["imports"] == {"bigger": 1, "close": 5}
-          # week 26 reads: the two full rows; imports are not scored there
+          # week 26 reads: the two full rows (average of weeks 14..26)
           and t26["treasury"] == {"close": 2} and t26["net"] == {"close": 2} and "imports" not in t26
-          and "(prediction was for 13 weeks: -200)" in txt and "measured -450 after 26" in txt
-          and "cannot judge (trade law changed) after 7 weeks, not scored" in txt
-          and "cannot judge (market owner changed) after 15 weeks" in txt
-          and "cut short (changed again), not scored" in txt and "no card" in txt and "[13-week result]" in txt
+          and "(the forecast is a heading, no week-26 figure: heading -200)" in txt
+          and "not scored: no 13-week treasury forecast logged" in txt
+          and "not scored: the Net forecast is the settled week, not a 13-week average" in txt
+          and "(model's 13-week average)" in txt and "(settled = average, no volume change)" in txt
+          and "cannot judge (tracker verdict 6)" in txt and "not scored: cannot attribute" in txt
+          and "cut short (changed again), not scored" in txt and "no card" in txt and "[13-week result; legacy" in txt
           and "[cut short: changed again]" in txt)
     print("SELFTEST", "PASSED" if ok else "FAILED")
     if not ok:

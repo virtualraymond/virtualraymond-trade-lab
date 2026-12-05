@@ -14,7 +14,10 @@ Do not run this file: run tools/generate.py.
 """
 import os, re, sys
 
-BUILD = "I 0.6.3"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+# I 0.7.0 (external review H13): (e) verdict NO EFFECT when |net per week since the change| < 1 (was the direct transfer |T| / wk);
+#   (f) co-intervention: a change on a good while the other direction of the SAME good is open marks both slots cannot-attribute (ca = 999);
+#   (g) a steady pre-change trend in the baseline ring (3 same-sign steps, |newest - oldest| >= tq) marks the new slot cannot-attribute.
+BUILD = "I 0.7.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -406,16 +409,16 @@ def eff_calc():
     w.iff("var:tli_md < 0")
     w.l("change_variable = { name = tli_md multiply = -1 }")
     w.c()
-    w.l(sv("tli_mt", "var:tli_x_T"))
+    # I 0.7.0 (H13): NO EFFECT is judged on the NET per week since the change (an = sn / wk), not on the direct transfer
+    w.l(sv("tli_mt", "var:tli_x_an"))
     w.iff("var:tli_mt < 0")
     w.l("change_variable = { name = tli_mt multiply = -1 }")
     w.c()
-    w.l("change_variable = { name = tli_mt divide = var:tli_x_wk }")
     w.l(sv("tli_net", "var:tli_x_T"))
     for f in ("Gv", "B", "Pr"):
         w.l(cv("tli_net", "var:tli_x_" + f))
     w.o("if")
-    w.l("limit = { var:tli_md < var:tli_tq var:tli_mt < 1 }")
+    w.l("limit = { var:tli_mt < 1 }")   # zero net = no effect, whatever the volume did (the old "recent volume mean < tq and |net| < 1" case is inside this)
     w.l(sv("tli_x_tag", 1))
     w.c()
     w.o("else_if")
@@ -742,6 +745,40 @@ def dir_block(w, g, X):
     w.c()
     w.l("tli_open = yes")
     w.l(sv(SL, "var:tli_k"))
+    # I 0.7.0 (H13 f, g): mark cannot-attribute with ca = 999 (rule 2 x ca > wk gives tag 4); no new variable (tli_t2 is the tag scratch)
+    w.l(sv("tli_t2", 0))
+    OX = DIRS[1 - X["d"]]
+    w.o("if")
+    w.l("limit = { var:%s%s > 0 }" % (P, OX["slot"]))   # other direction of this good is open (or opened this week)
+    w.l(sv("tli_t2", 1))
+    w.l(sv("tli_k", "var:%s%s" % (P, OX["slot"])))
+    w.l("tli_slot_load = yes")
+    w.l(sv("tli_x_ca", 999))
+    w.l("tli_slot_store = yes")
+    w.l(sv("tli_k", "var:%s" % SL))
+    w.c()
+    # steady trend in the full pre-change ring (newest %s0 ... oldest %s3; the volumes of the weeks before this one): 3 steps all up or all down
+    # and |newest - oldest| >= tq; a flat or noisy ring keeps the normal baseline
+    w.o("if")
+    w.l("limit = { var:%s = %d }" % (RN, BASE_WEEKS))
+    for sgn, (hi, lo) in (("up", (0, BASE_WEEKS - 1)), ("down", (BASE_WEEKS - 1, 0))):
+        w.l(sv("tli_md", "var:%s%s%d" % (P, X["q"], hi)))
+        w.l("change_variable = { name = tli_md subtract = var:%s%s%d }" % (P, X["q"], lo))
+        w.o("if")
+        w.o("limit")
+        w.l("var:tli_md >= var:tli_tq")
+        for i in range(BASE_WEEKS - 1):
+            a_, b_ = (i, i + 1) if sgn == "up" else (i + 1, i)
+            w.l("var:%s%s%d > var:%s%s%d" % (P, X["q"], a_, P, X["q"], b_))
+        w.c()
+        w.l(sv("tli_t2", 1))
+        w.c()
+    w.c()
+    w.iff("var:tli_t2 = 1")
+    w.l("tli_slot_load = yes")
+    w.l(sv("tli_x_ca", 999))
+    w.l("tli_slot_store = yes")
+    w.c()
     w.l("tli_fx01 = yes")   # S3 3.7.0: every other open slot counts this change (reserved name, hot-reloads)
     w.l(cv("tli_decn", 1))
     w.l('debug_log = "tli DEC %s %s %s %s -> %s slot=%s rn=%s i0=%s l0=%s p0=%s law=%s pk=%s pc=%s pt=%s pw=%s py=%s oc=%s au=%s og=%s cl=%s cn=%s"' % (
@@ -1623,11 +1660,11 @@ LOC["tli_np_none"] = "#grey Trade Lab had no advice for this good when you chang
 PW = (100, 198, 190)   # label, Trade Lab said, real so far (sum 488 = card text width)
 def pred_block(P):
     LOC[P + "ph"] = "[SelectLocalization(%s, 'tli_said_rough', 'tli_said')]" % EQ(P + "pk", 2)
-    LOC[P + "pt_c"] = "%s%s a week" % (tilde(P), money_in(P + "pt_m", P + "pt"))
+    LOC[P + "pt_c"] = "%s%s a week, settled" % (tilde(P), money_in(P + "pt_m", P + "pt"))
     LOC[P + "at_c"] = "%s a week" % money_in(P + "at_m", P + "at")
-    LOC[P + "pw_c"] = "%s%s a week" % (tilde(P), money_in(P + "pw_m", P + "pw"))
+    LOC[P + "pw_c"] = "%s%s a week, settled" % (tilde(P), money_in(P + "pw_m", P + "pw"))
     LOC[P + "an_c"] = "%s a week" % money_in(P + "an_m", P + "an")
-    LOC[P + "py_c"] = "%s[%s|0+] in 13 weeks" % (tilde(P), JV(P + "py"))
+    LOC[P + "py_c"] = "%s[%s|0+] heading (about half by week 13)" % (tilde(P), JV(P + "py"))
     LOC[P + "ry_c"] = "[Subtract_CFixedPoint(%s, %s)|0+] in [%s|0] weeks" % (JV(P + "imp"), JV(P + "i0"), JV(P + "wk"))
     LOC[P + "np"] = "[SelectLocalization(%s, 'tli_np_exp', SelectLocalization(%s, 'tli_np_other', 'tli_np_none'))]" % (
         EQ(P + "d", 1), EQ(P + "pk", 3))
