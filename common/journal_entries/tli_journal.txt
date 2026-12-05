@@ -1,0 +1,21 @@
+﻿je_tli_changes = {
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	group = je_group_internal_affairs
+	transferable = no
+	can_revolution_inherit = no
+	activation_description = {
+		always = yes
+	}
+	possible = {
+		always = yes
+	}
+	weight = 100
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			always = yes
+		}
+	}
+}

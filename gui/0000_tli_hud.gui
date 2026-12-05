@@ -1,0 +1,140 @@
+﻿# Trade Lab Impact HUD hook (generated): copy of vanilla topbar_rank (gui/topbar.gui, 1.15.3) + invisible workers.
+# GUI types are first-loaded-wins and this file sorts before topbar.gui, so this copy replaces the vanilla one.
+types tli_hud_types
+{
+	type topbar_rank = button {
+		name = "topbar_rank"
+		using = hud_visibility
+		datacontext = "[GetPlayer]"
+		using = clickthrough_blocker
+		size = { 57 57 }
+		position = { -4 78 }
+
+		onclick = "[MapListPanelManager.OpenCurrentPanel]"
+		onclick = "[SetTempMapModeByKey('mm_default')]"
+
+		### RANK
+		rank_badge = {
+			size = { 57 57 }
+		}
+
+		# boot: add the journal entry once
+		flowcontainer = {
+		 datamodel = "[DataModelRepeatedItem(Select_int32(Not(GetPlayer.MakeScope.Var('tli_booted').IsSet), '(int32)1', '(int32)0'))]"
+		 item = {
+		widget = {
+		 size = { 1 1 }
+		 alpha = 0
+		 alwaystransparent = yes
+		 state = {
+		  name = tli_boot_a
+		  trigger_on_create = yes
+		  on_start = "[GetScriptedGui('tli_boot').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		 }
+		}
+		 }
+		}
+		# scan begin + construction split while a scan is due
+		flowcontainer = {
+		 datamodel = "[DataModelRepeatedItem(Select_int32(GetPlayer.MakeScope.Var('tli_scan_due').IsSet, '(int32)1', '(int32)0'))]"
+		 item = {
+		flowcontainer = {
+		widget = {
+		 size = { 1 1 }
+		 alpha = 0
+		 alwaystransparent = yes
+		 state = {
+		  name = tli_begin_a
+		  trigger_on_create = yes
+		  on_start = "[GetScriptedGui('tli_scan_begin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		 }
+		}
+		widget = {
+		 size = { 1 1 }
+		 alpha = 0
+		 alwaystransparent = yes
+		 state = {
+		  name = tli_tot2_a
+		  trigger_on_create = yes
+		  on_start = "[GetScriptedGui('tli_bridge_tot2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('gcon', MakeScopeValue(GetPlayer.GetGovernmentConstructionGoodsExpenses)).AddScope('pcon', MakeScopeValue(GetPlayer.GetPrivateConstructionGoodsExpenses)).End)]"
+		 }
+		}
+		}
+		 }
+		}
+		# government-use scan (route proven in Trade Lab: AccessPlayer.AccessStates -> State.GetBuildingsWithGovernmentExpenses -> Building.AccessConsumedGoods)
+		flowcontainer = {
+		 datamodel = "[DataModelRepeatedItem(Select_int32(And(GetPlayer.MakeScope.Var('tli_scan_due').IsSet, GetPlayer.MakeScope.Var('tli_scan_go').IsSet), '(int32)1', '(int32)0'))]"
+		 item = {
+		widget = {
+		 size = { 1 1 }
+		 alpha = 0
+		 alwaystransparent = yes
+		 state = {
+		  name = tli_gstart_a
+		  trigger_on_create = yes
+		  on_start = "[GetScriptedGui('tli_scan_gstart').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		 }
+		flowcontainer = {
+		 datamodel = "[AccessPlayer.AccessStates]"
+		 item = {
+		flowcontainer = {
+		 datamodel = "[State.GetBuildingsWithGovernmentExpenses]"
+		 item = {
+		flowcontainer = {
+		 datamodel = "[Building.AccessConsumedGoods]"
+		 item = {
+		widget = {
+		 size = { 1 1 }
+		 alpha = 0
+		 alwaystransparent = yes
+		 state = {
+		  name = tli_gadd_a
+		  trigger_on_create = yes
+		  on_start = "[GetScriptedGui('tli_g_add').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self))).AddScope('b', Building.MakeScope).End)]"
+		 }
+		}
+		 }
+		}
+		 }
+		}
+		 }
+		}
+		}
+		 }
+		}
+		# scan close 0.2 s after the scan opened
+		flowcontainer = {
+		 datamodel = "[DataModelRepeatedItem(Select_int32(And(GetPlayer.MakeScope.Var('tli_scan_due').IsSet, GetPlayer.MakeScope.Var('tli_scan_go').IsSet), '(int32)1', '(int32)0'))]"
+		 item = {
+		widget = {
+		 size = { 1 1 }
+		 alpha = 0
+		 alwaystransparent = yes
+		 state = {
+		  name = tli_close_a
+		  trigger_on_create = yes
+		  duration = 0.2
+		  on_finish = "[GetScriptedGui('tli_scan_end').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		 }
+		}
+		 }
+		}
+		# rearm after a stale close
+		flowcontainer = {
+		 datamodel = "[DataModelRepeatedItem(Select_int32(And(Not(GetPlayer.MakeScope.Var('tli_scan_due').IsSet), GetPlayer.MakeScope.Var('tli_scan_rearm').IsSet), '(int32)1', '(int32)0'))]"
+		 item = {
+		widget = {
+		 size = { 1 1 }
+		 alpha = 0
+		 alwaystransparent = yes
+		 state = {
+		  name = tli_rearm_a
+		  trigger_on_create = yes
+		  on_start = "[GetScriptedGui('tli_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		 }
+		}
+		 }
+		}
+	}
+}
