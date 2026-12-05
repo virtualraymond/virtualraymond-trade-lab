@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S2 2.5.1 16:58"
+BUILD = "S2 2.6 17:20"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -1822,8 +1822,13 @@ _svt += _sv_reader(SLOT["pct"], _pct, comment="bridged price vs base price, perc
 _svt += "# weekly income (player variable tl_inc)\n%s = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_inc }\n\t\tadd = var:tl_inc\n\t}\n}\n" % SLOT["inc"]
 _svt += "# G interval (design 3.2): G_lo = 0.9 G1, G_hi = 1.1 G1 + Gc\n%s = {\n\tvalue = %s\n\tmultiply = 0.9\n}\n" % (SLOT["glo"], SLOT["G1"])
 _svt += "%s = {\n\tvalue = %s\n\tmultiply = 1.1\n\tadd = %s\n}\n" % (SLOT["ghi"], SLOT["G1"], SLOT["Gc"])
+# S2 2.6: `modulo` (and possibly `floor`) work on a 32-bit integer: a pack >= 2^31 (any cell code >= 3 at digit 1e9, or the stale
+# digit 1e11) wrapped, e.g. paper imports pack 19002323244 -> rec 0 "Max tariffs" in the marker tooltip (screenshot Oct 24 1865;
+# 19002323244 - 4*2^32 = 1822454060, mod 10 = 0). Strip the digits >= 1e9 first (pack / 1e9 <= ~150), so every later step stays < 1e9.
 def _dig(src, div, mod, default, name, cmt):
-    return "# %s\n%s = {\n\tvalue = %s\n\tif = {\n\t\tlimit = { %s > 0 }\n\t\tvalue = %s\n\t\tdivide = %s\n\t\tfloor = yes\n\t\tmodulo = %s\n\t}\n}\n" % (cmt, name, default, src, src, div, mod)
+    return ("# %s\n%s = {\n\tvalue = %s\n\tif = {\n\t\tlimit = { %s > 0 }\n\t\tvalue = %s\n"
+            "\t\tsubtract = {\n\t\t\tvalue = %s\n\t\t\tdivide = 1000000000\n\t\t\tfloor = yes\n\t\t\tmultiply = 1000000000\n\t\t}\n"
+            "\t\tdivide = %s\n\t\tfloor = yes\n\t\tmodulo = %s\n\t}\n}\n") % (cmt, name, default, src, src, src, div, mod)
 for _d in "ie":
     _pk = SLOT["pack_" + _d]
     _svt += _dig(_pk, 1, 10, 7, S(_d, "rec"), "recommended level index, 7 = Hold / none (dir %s)" % _d)
@@ -2387,6 +2392,19 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Never modify trade_lab_probe, scsab_foreign_test, automatic_supporting_infrastructure or the game folder.
 - Every game-script name used must be proven in game (probe) or have a grep hit in the game files.
 - Build stamp: BUILD in generate.py = "S1 1.0 HH:MM" (Pacific time), shown in the JE widget and the level-bar stamp.
+
+## Learnings (Stage 2, Dec 2026) — read before changing anything
+- Handover/state: `docs/HANDOVER_S2.md` (step 6 acceptance is next).
+- **Hot reload does NOT register NEW scripted-effect / script-value / scripted-trigger names** — calls to them are silent no-ops until a game restart. Existing names reload fine; new scripted GUIs and GUI widgets reload fine. Reserved stubs exist near the end of generate.py (`RESERVED_FX/SV/TR`): fill one by defining its body under the same name and removing it from the list. Still free: effects `tl_adv_log, tl_hub_scan, tl_hub_row, tl_hub_best, tl_gsplit, tl_fx07..tl_fx40` (grep first; some tl_fx may be used), script values none spare after 2.5 (check), triggers `tl_trx01..tl_trx20`. Anything else new needs a restart — batch such names and ask Raymond for one restart.
+- **Goods-scope variables don't exist** ("This scope doesn't support variables. Scope: Goods"). There is no goods-from-key GUI accessor. Per-good values are player variables `tl_<good>_<field>`; the GUI reads them via script values on the goods scope (`this = g:<key>` 54-way chains).
+- **GUI loc rule:** data functions see the widget's datacontext only when the key is used as `tooltip = "KEY"` / `text = "KEY"` or nested via `SelectLocalization(cond, 'A', 'B')` / `AddLocalizationIf(cond, 'KEY')`. `Localize('KEY')` LOSES the context (blank `[Goods.GetName]`). A pair of `£` in loc is an icon marker — write amounts as plain numbers.
+- **CFixedPoint:** 5 decimals, truncates; safe to 1e13, wraps at 1e14; literals ≥ 1e14 fail to parse ("Failed to parse wild card … Link: MISSING"). Money order is mandatory: `((G×P0×0.75)/S0) × (B/S1) × x` (self-test anchor: paper break-even 396 ± 1).
+- **Variable budget is full** (≈2,478 of 2,480 at 32 watched goods). Don't add persistent variables; pack digits into existing ones.
+- Scorecard rows are hard-coded per good (no goods datacontext); the tariff bar has a Goods context.
+- Evaluator changes: edit `tools/tl_eval_ir.py` (one op list → script + fixed-point simulator), keep `tools/tl_reference_model.py` (oracle = spec) and `tools/tl_cases.json` in sync; `python tools/tl_eval_sim.py` must pass all cases before building; then one in-game self-test click and `python tools/tl_selfcheck.py --logs <logs dir>`.
+- error.log is rewritten on every hot reload (compare timestamps, not size). Ignore jomini "set but never used / used but never set" lint.
+- Commit messages: write a BOM-free UTF-8 file and `git commit -F` (PowerShell `Set-Content` adds a BOM).
+- Workflow that worked: grep + read line ranges of generate.py (≈160 KB), patch it with a small Python script (`newline=''`), run the generator, check error.log after the reload, commit main + prod build + prod commit + push in one go.
 """
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"
