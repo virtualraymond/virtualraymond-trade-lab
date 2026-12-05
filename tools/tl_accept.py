@@ -25,6 +25,9 @@ for l in open(CAP, encoding="utf-8", errors="replace"):
     m = re.search(r": tl (\w+) (.*)$", l.rstrip())
     if not m: continue
     tag, rest = m.groups()
+    # a line cut by the log capture (partial write): dated rows need "Month D, YYYY <good> key=value" (S2 step 6)
+    if tag == "WEEK" and not re.search(r"owner=\S+ watched=", rest): continue
+    if tag in ("ROW", "SCANROW") and not re.match(r"\w+ \d+, \d+ \S+ \w+=", rest): continue
     if tag == "BOOT" or seg is None:
         seg = {"boot": rest, "weeks": [], "row": collections.defaultdict(list), "scan": collections.defaultdict(list),
                "lvl": 0, "rec": [], "rec3": [], "law": set(), "ownlaw": set(), "owner": set(), "intent": 0, "last": {}}
