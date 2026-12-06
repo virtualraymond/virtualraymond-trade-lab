@@ -13,7 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.17 20:30"
+BUILD = "S3 3.14.18 20:45"
+LOGFULL_AUTO = False   # S3 3.14.17 turned on, 3.14.18 off after the thread check (see gen_week)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -390,10 +391,15 @@ def gen_week():
     w.c()
     w.o("if")
     w.l("limit = { is_player = yes NOT = { has_variable = tl_off } }")
-    if not PROD:   # S3 3.14.17 (Raymond "yes to both"): the development copy keeps full logging on by itself; the release copy never does. tl_logfull_off (console/later chip) keeps it off
+    if LOGFULL_AUTO and not PROD:   # S3 3.14.17 (Raymond "yes to both"): the development copy keeps full logging on by itself; the release copy never does. tl_logfull_off (console/later chip) keeps it off
         w.o("if")
         w.l("limit = { NOT = { has_global_variable = tl_logfull } NOT = { has_global_variable = tl_logfull_off } }")
         w.l("set_global_variable = { name = tl_logfull value = 1 }")
+        w.c()
+    else:   # S3 3.14.18: the thread check failed (logic thread >= 400 ms while the screen thread < 60 ms, twice in ~104 weeks), so full logging is cleared again, in both copies
+        w.o("if")
+        w.l("limit = { has_global_variable = tl_logfull }")
+        w.l("remove_global_variable = tl_logfull")
         w.c()
     for v in ("tl_wk", "tl_scan_gen"):
         w.o("if")
