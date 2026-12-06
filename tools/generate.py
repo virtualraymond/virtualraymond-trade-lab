@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.16 11:08"
+BUILD = "S3 3.14.17 20:30"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -390,6 +390,11 @@ def gen_week():
     w.c()
     w.o("if")
     w.l("limit = { is_player = yes NOT = { has_variable = tl_off } }")
+    if not PROD:   # S3 3.14.17 (Raymond "yes to both"): the development copy keeps full logging on by itself; the release copy never does. tl_logfull_off (console/later chip) keeps it off
+        w.o("if")
+        w.l("limit = { NOT = { has_global_variable = tl_logfull } NOT = { has_global_variable = tl_logfull_off } }")
+        w.l("set_global_variable = { name = tl_logfull value = 1 }")
+        w.c()
     for v in ("tl_wk", "tl_scan_gen"):
         w.o("if")
         w.l("limit = { NOT = { has_variable = %s } }" % v)
@@ -3640,6 +3645,7 @@ AU_LV = ["maximum tariffs", "high tariffs", "low tariffs", "no tariff or subsidy
 # S3 3.11.0 (Raymond: "you need to make decisions ... bad outcomes generate good logs"): no hold, no no-effect lock, no reversal lock; cap 8
 AU_REASON = {1: "no card that qualifies", 2: "waiting a second week to confirm", 3: "limit of 8 open", 4: "paused after a law change", 5: "switched off"}
 AU_LOCK_WK, AU_NOFX_WK, AU_MAX_OPEN, AU_PAUSE_WK = 26, 52, 8, 4
+AU_FULL_D = 100   # S3 3.14.17: full-hub stopgap bar (design_fullhub B1: cuts held only at desirability >= 100)
 AU_BACK_WK = 13   # S3 3.11.0: the kill switch moves live to rehearsal for 13 weeks, then back to live
 
 # ---------------- S3 3.8.0: loc of the automatic-changes line (player variables; keys used as text = so SelectLocalization nests) ----------------
@@ -5788,6 +5794,48 @@ def gen_auto():
         w.l("limit = { has_variable = %sauv }" % P)
         w.l(sv("tl_au_r", 3))
         w.c()
+        # S3 3.14.17 stopgap (Raymond "yes to both"): an import change that lowers the trade's desirability (toward tariff) at a full hub
+        # is taken by auto only if desirability after the change d1 >= AU_FULL_D. d1 = (home price - hub import price - r1 x P0) x lot
+        # + 100 x subsidy - 25 x tariff (r1 = signed rate at the target level). Cards and Apply are unchanged. fh: -1 not checked, 0 hub has room, 1 full
+        w.l(sv("tl_au_fh", -1))
+        w.l(sv("tl_au_d1", 0))
+        w.o("if")
+        w.l("limit = { var:tl_au_r = 0 var:tl_au_dir = 2 has_variable = %sbxi has_variable = %sbpi has_variable = %simp has_variable = tl_bti has_variable = tl_bsi var:%simp >= %s }" % (P, P, P, P, fnum(float(TQ[g]) / 2.0)))
+        for k in range(1, HUBN + 1):
+            w.o("if")
+            w.l("limit = { var:%sbxi = %d has_variable = tl_hub%d_cap has_variable = tl_hub%d_capu }" % (P, k, k, k))
+            w.l(sv("tl_au_fh", 0))
+            w.l("set_variable = { name = tl_au_hf value = { value = var:tl_hub%d_cap subtract = var:tl_hub%d_capu } }" % (k, k))
+            w.o("if")
+            w.l("limit = { var:tl_au_hf < 1 }")
+            w.l(sv("tl_au_fh", 1))
+            w.c()
+            w.c()
+        w.o("if")
+        w.l("limit = { var:tl_au_fh = 1 }")
+        w.l(sv("tl_cur_lvl", "var:tl_au_l"))
+        w.l("tl_rate_imp = yes")
+        w.l(sv("tl_au_d1", PRICE[g]))
+        w.o("if")
+        w.l("limit = { has_variable = %smp }" % P)
+        w.l(sv("tl_au_d1", "var:%smp" % P))
+        w.c()
+        w.l("change_variable = { name = tl_au_d1 subtract = var:%sbpi }" % P)
+        w.l("change_variable = { name = tl_au_d1 add = { value = var:tl_cur_rate multiply = -%s } }" % PRICE[g])
+        w.l("change_variable = { name = tl_au_d1 multiply = %s }" % TQ[g])
+        w.o("if")
+        w.l("limit = { var:tl_cur_rate < 0 }")
+        w.l("change_variable = { name = tl_au_d1 add = { value = var:tl_cur_rate multiply = -100 } }")
+        w.c()
+        w.o("else")
+        w.l("change_variable = { name = tl_au_d1 add = { value = var:tl_cur_rate multiply = -25 } }")
+        w.c()
+        w.o("if")
+        w.l("limit = { var:tl_au_d1 < %d }" % AU_FULL_D)
+        w.l(sv("tl_au_r", 6))
+        w.c()
+        w.c()
+        w.c()
         w.o("if")
         w.l("limit = { var:tl_au_r > 0 }")
         w.l(cv("tl_au_nl", 1))
@@ -5806,9 +5854,9 @@ def gen_auto():
         w.l(sv("tl_au_pn", "var:%svwi" % P))
         w.l(sv("tl_au_pa", "var:%sani" % P))
         w.c()
-        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s k=%s c=%s"' % (
+        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s k=%s c=%s fh=%s d1=%s"' % (
             D, g, V("tl_scan_run", "|0"), V(P + "il", "|0"), V("tl_au_l", "|0"), V(P + "vwi", "|2"), V(P + "ani", "|2"), V("tl_au_r", "|0"),
-            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0"), V("tl_au_k", "|0"), V("tl_au_c", "|0")))
+            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0"), V("tl_au_k", "|0"), V("tl_au_c", "|0"), V("tl_au_fh", "|0"), V("tl_au_d1", "|2")))
         w.c()
         w.o("else_if")
         w.l("limit = { has_variable = %sauh }" % P)
@@ -5949,7 +5997,7 @@ def gen_auto():
         w.l("limit = { has_variable = tl_%s_auq }" % g)
         w.l("remove_variable = tl_%s_auq" % g)
         w.c()
-    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=6 napp=%s"' % (
+    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=7 napp=%s"' % (
         D, V("tl_au_md", "|0"), V("tl_scan_run", "|0"), V("tl_wk", "|0"), V("tl_au_why", "|0"), V("tl_au_pg", "|0"), V("tl_au_pf", "|0"), V("tl_au_pt", "|0"),
         V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_au_bg", "|0"), V("tl_au_n1", "|0"), V("tl_au_nl", "|0"), V("tl_au_nh", "|0"),
         V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0"), V("tl_au_nap", "|0")))

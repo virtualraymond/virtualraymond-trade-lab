@@ -29,6 +29,7 @@ Usage: python tools/tl_auto_check.py [LOG ...]   (default: logs/tl_capture.log; 
 import os, re, sys
 
 LOGDIR = os.path.expanduser(r"~/OneDrive/Documents/Paradox Interactive/Victoria 3/logs")
+FULL_D = 100   # S3 3.14.17 full-hub stopgap bar (generate.py AU_FULL_D)
 LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|AUTOAPPLY|AUTOKILL|AUTOBACK|SET|WEEK|LVL) ([A-Z][a-z]+ \d+, \d+) (.*)$")
 LVL = re.compile(r"^(\w+) imp (-?\d+) -> (-?\d+)")
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
@@ -164,6 +165,8 @@ def check(paths):
                     st["unverified"] += 1
             elif rv < 2 and int(c["hold"]) != (gen - 1) * 10 + to:
                 r = 4
+            elif rv >= 7 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D:
+                r = 6   # S3 3.14.17: toward tariff at a full hub with desirability after the change < 100
             else:
                 r = 0
             if int(c["dir"]) != d:
@@ -420,6 +423,27 @@ def selftest():
     caught += sum(1 for x in res6[1:] if x)
     ok = ok and res6[0] == 0
     broken += ["v6 missing", "v6 batch", "v6 napp"]
+    # S3 3.14.17 rules v7: toward tariff at a full hub (fh=1) with d1 < 100 is locked (r=6); d1 >= 100 or a free hub stays eligible
+    g7 = good6.replace("rv=6", "rv=7").replace("k=0 c=4", "k=0 c=4 fh=-1 d1=0.00")
+    g7 = g7.replace("paper gen=990 L=4 to=3 w=90.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 fh=-1 d1=0.00",
+                    "paper gen=990 L=4 to=3 w=90.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 fh=1 d1=140.00")
+    g7 = g7.replace("tools gen=990 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 fh=-1 d1=0.00",
+                    "tools gen=990 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 fh=0 d1=0.00")
+    b7 = g7.replace("glass gen=990 L=3 to=2 w=40.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 fh=-1 d1=0.00",
+                    "glass gen=990 L=3 to=2 w=40.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 fh=1 d1=60.00")   # should be r=6 and not applied
+    assert b7 != g7 and "fh=1 d1=140.00" in g7
+    res7 = []
+    for txt in (g7, b7):
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s7, m7, _ = check([fh.name])
+        os.unlink(fh.name)
+        res7.append(s7["bad"])
+        if txt is g7 and s7["bad"]:
+            print("rules v7 good log:", m7)
+    caught += 1 if res7[1] else 0
+    ok = ok and res7[0] == 0
+    broken += ["v7 full-hub lock ignored"]
     # S3 3.11.1 rules v3: a Test card (odd c) may not be a candidate
     g3 = good2.replace("rv=2", "rv=3").replace("k=0", "k=0 c=4")
     b3 = g3.replace("tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=4", "tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=5")
