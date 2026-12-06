@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.13 15:50"
+BUILD = "S3 3.14.14 18:40"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -93,11 +93,19 @@ def sv(name, value):
 def cv(name, add):
     return "change_variable = { name = %s add = %s }" % (name, add)
 
+# S3 3.14.14 C (owner, perf): bulky research log lines are written only while the global variable tl_logfull is set
+# (console: effect set_global_variable = { name = tl_logfull value = 1 }; off: effect remove_global_variable = tl_logfull).
+# Kept always: WEEK, ROW (tli_check oracle), SELFCHK, CAND, WHY, ADV, scan summaries, errors.
+QUIET_TAGS = ("WMKT", "HUBP", "DES", "SPRICE", "WORLD", "SCANROW", "GROW")
+_QUIET_RE = re.compile(r'^debug_log = "tl (%s) ' % "|".join(QUIET_TAGS))
+
 class Out:
     def __init__(self):
         self.s = []
         self.d = 0
     def l(self, t):
+        if _QUIET_RE.match(t):
+            t = "if = { limit = { has_global_variable = tl_logfull } %s }" % t
         self.s.append("\t" * self.d + t)
     def o(self, t):
         self.l(t + " = {")
@@ -467,7 +475,8 @@ def gen_week():
     w.l("clear_global_variable_list = tl_watch")
     w.l("clear_variable_list = tl_watch_p")
     # S3 3.14.11 (owner, perf): tl_watch_p = goods READ IN DETAIL this week (HUD bridge + hub phase 2, the heavy GUI work). Every week: government goods,
-    # goods the government buys, pins, short goods, goods with a card, goods with an open tracked change, goods never read; the rest in turn (index mod 4).
+    # goods the government buys, pins, short goods, goods with an open tracked change; S3 3.14.14 B: cards, never-read goods and the rest oldest first up to
+    # a weekly cap (heavy_fill). tl_rot (week mod 4) now only gates the monthly world-market rows (A).
     w.l("set_variable = { name = tl_rot value = { value = var:tl_wk modulo = 4 } }")
     w.l(sv("tl_nheavy", 0))
     common_names, watched_names = [], []
@@ -475,6 +484,7 @@ def gen_week():
         cm, wt = good_block(w, g)
         common_names.append(cm)
         watched_names.append(wt)
+    heavy_fill(w)
     w.o("if")
     w.l("limit = { var:tl_e_nomg > 0 }")
     w.l('debug_log = "tl ERR %s nomg %s"' % (D, V("tl_e_nomg", "|0")))
@@ -525,7 +535,7 @@ def gen_week():
     w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=no watched=%s age=%s short=%s heavy=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0"), V("tl_nheavy", "|0")))
     w.c()
     w.o("else")
-    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s short=%s heavy=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0"), V("tl_nheavy", "|0")))
+    w.l('debug_log = "tl WEEK %s %s wk=%s law=%s ownlaw=%s owner=yes watched=%s age=%s short=%s heavy=%s hcap=%s"' % (D, BUILD, V("tl_wk", "|0"), V("tl_law", "|0"), V("tl_ownlaw", "|0"), V("tl_wn", "|0"), V("tl_age", "|0"), V("tl_nsh", "|0"), V("tl_nheavy", "|0"), V("tl_hcap", "|0")))
     w.c()
     w.l("tli_week = yes")   # S3 3.6.0: decision impact tracker (tools/tli_gen.py); its own journal entry is gone
     w.o("if")   # S3 3.14.9: the first week back after Trade Lab was off is done (tli ended the open evaluations, rings restarted)
@@ -536,6 +546,57 @@ def gen_week():
     w.c()  # if is_player
     w.c()  # tl_week
     return w.text(), common_names, watched_names
+
+def add_heavy(w, g):
+    w.l("add_to_variable_list = { name = tl_watch_p target = g:%s }" % g)
+    w.l(sv("tl_%s_rd" % g, "var:tl_wk"))
+    w.l(cv("tl_nheavy", 1))
+
+HEAVY_CAP, HEAVY_MIN_EXTRA = 12, 3
+
+def heavy_fill(w):
+    """S3 3.14.14 B (owner, perf): after the always-read goods, fill tl_watch_p up to tl_hcap = max(12, always-read + 3), in passes:
+    never read; any watched good not read for 8+ weeks; cards read 3+ / 2+ / 1+ weeks ago; any watched good read 4+ / 3+ / 2+ / 1+ weeks ago.
+    Inside a pass goods go in the fixed ALL order. Also builds tl_wm_p (main build): goods with a card, once every 4 weeks (A)."""
+    w.l(sv("tl_hcap", "{ value = var:tl_nheavy add = %d min = %d }" % (HEAVY_MIN_EXTRA, HEAVY_CAP)))
+    for k in (1, 2, 3, 4, 8):
+        w.l(sv("tl_hage%d" % k, "{ value = var:tl_wk subtract = %d }" % k))
+    card = "AND = { has_variable = tl_%s_api var:tl_%s_api >= 2000000000 var:tl_%s_api < 26000000000 }"
+    passes = [("new", None), ("any", 8), ("card", 3), ("card", 2), ("card", 1), ("any", 4), ("any", 3), ("any", 2), ("any", 1)]
+    for kind, k in passes:
+        w.o("if")
+        w.l("limit = { var:tl_nheavy < var:tl_hcap }")
+        for g in ALL:
+            P = "tl_%s_" % g
+            w.o("if")
+            w.o("limit")
+            w.l("var:tl_nheavy < var:tl_hcap")
+            w.l("is_target_in_global_variable_list = { name = tl_watch target = g:%s }" % g)
+            w.l("NOT = { is_target_in_variable_list = { name = tl_watch_p target = g:%s } }" % g)
+            if kind == "new":
+                w.l("NOT = { has_variable = %srd }" % P)
+            else:
+                w.l("has_variable = %srd" % P)
+                w.l("var:%srd <= var:tl_hage%d" % (P, k))
+                if kind == "card":
+                    w.l(card % (g, g, g))
+            w.c()
+            add_heavy(w, g)
+            w.c()
+        w.c()
+    w.l("clear_variable_list = tl_wm_p")
+    if not PROD:
+        w.o("if")
+        w.l("limit = { var:tl_rot = 0 }")
+        for g in ALL:
+            w.o("if")
+            w.o("limit")
+            w.l("is_target_in_global_variable_list = { name = tl_watch target = g:%s }" % g)
+            w.l(card % (g, g, g))
+            w.c()
+            w.l("add_to_variable_list = { name = tl_wm_p target = g:%s }" % g)
+            w.c()
+        w.c()
 
 def ring_names(g, k):
     return ["tl_%s_%s_r%d" % (g, k, i) for i in range(4)]
@@ -581,6 +642,8 @@ def good_block(w, g):
     w.c()
     w.l("add_to_global_variable_list = { name = tl_watch target = g:%s }" % g)
     common.append(P + "rd")
+    # S3 3.14.14 B: always read in detail (uncapped): government goods, G > 0, pins, Watch all off, short goods, open tracked changes.
+    # Cards, never-read goods and the rest are added after the loop, oldest first, up to the weekly cap (heavy_fill).
     w.o("if")
     w.o("limit")
     w.o("OR")
@@ -589,16 +652,11 @@ def good_block(w, g):
     w.l("is_target_in_global_variable_list = { name = tl_pinned target = g:%s }" % g)
     w.l("has_variable = tl_wall_off")
     w.l("tl_v_shortage_ratio > 0")
-    w.l("NOT = { has_variable = %srd }" % P)
-    w.l("AND = { has_variable = %sapi var:%sapi >= 2000000000 var:%sapi < 26000000000 }" % (P, P, P))
     w.l("AND = { has_variable = tli_%s_slot var:tli_%s_slot > 0 }" % (g, g))
     w.l("AND = { has_variable = tli_%s_eslot var:tli_%s_eslot > 0 }" % (g, g))
-    w.l("var:tl_rot = %d" % (ALL.index(g) % 4))
     w.c()
     w.c()
-    w.l("add_to_variable_list = { name = tl_watch_p target = g:%s }" % g)
-    w.l(sv(P + "rd", "var:tl_wk"))
-    w.l(cv("tl_nheavy", 1))
+    add_heavy(w, g)
     w.c()
     w.l(cv("tl_wn", 1))
     w.o("if")
@@ -2012,6 +2070,19 @@ WM_WIDGETS = "" if PROD else """
 											}}
 										}}
 									}}""".format(wmx_call=wmx_call, wmi_call=wmi_call)
+# S3 3.14.14 A (owner, perf): world-market rows only for goods in tl_wm_p (goods with a card, every 4th week; built by heavy_fill),
+# no longer for every good read in detail every week.
+WM_FC = "" if PROD else """
+					flowcontainer = {
+						datamodel = "[GetPlayer.MakeScope.GetList('tl_wm_p')]"
+						item = {
+							widget = {
+								size = { 1 1 }
+								alpha = 0
+								datacontext = "[Scope.GetGoods.WithMarketContext(GetPlayer.GetMarket.Self)]"%s
+							}
+						}
+					}""" % WM_WIDGETS
 totals_call = _ex("tl_bridge_totals", _ROOT +
     ".AddScope('cap', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacity)))"
     ".AddScope('capu', MakeScopeValue(IntToFixedPoint(GetPlayer.GetMarket.GetTradeCapacityUsage)))"
@@ -2098,10 +2169,10 @@ workers += f"""
 										trigger_on_create = yes
 										on_start = "{srates_call}"
 									}}
-								}}{WM_WIDGETS}
+								}}
 							}}
 						}}
-					}}
+					}}{WM_FC}
 				}}
 			}}
 		}}
@@ -3352,9 +3423,9 @@ def _rev_phrase(is_tar, stop, shrink):
     return SEL(is_tar, SEL(stop, Q(W["ph_tar_stop"]), SEL(shrink, Q(W["ph_tar_shrink"]), Q(W["ph_tar_hold"]))),
                SEL(stop, Q(W["ph_sub_stop"]), SEL(shrink, Q(W["ph_sub_shrink"]), Q(W["ph_sub_hold"]))))
 def _age_line(P):
-    """S3 3.14.11: grey line on a card whose market data was read in an earlier week (goods outside the weekly group are read in turn every 4 weeks)."""
+    """S3 3.14.11: grey line on a card whose market data was read in an earlier week (3.14.14: goods outside the always-read group are read in turn, oldest first)."""
     a = sub(val("tl_wk"), val(P + "rd"))
-    return tb("#grey Market data read [%s|0] week(s) ago; this good is read in turn every 4 weeks.#!" % a, AND(isset(P + "rd"), ge(a, "1")), fs=16)
+    return tb("#grey Market data read [%s|0] week(s) ago; goods are read in turn, a few each week.#!" % a, AND(isset(P + "rd"), ge(a, "1")), fs=16)
 _tries, _tries_s, _traps = [], [], []
 # Three try-card copies per good (Go / experiment / strategic): the pack range tests sit once on the card, not on every line.
 for _g in ALL:

@@ -489,7 +489,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -756,7 +756,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -994,7 +994,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -1261,7 +1261,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -1499,7 +1499,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_artillery_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_artillery_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -1766,7 +1766,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_artillery_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_artillery_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -2004,7 +2004,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tanks_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tanks_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -2271,7 +2271,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tanks_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tanks_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -2509,7 +2509,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -2776,7 +2776,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -3014,7 +3014,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_manowars_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_manowars_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -3281,7 +3281,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_manowars_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_manowars_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -3519,7 +3519,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -3786,7 +3786,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -4024,7 +4024,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_grain_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_grain_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -4291,7 +4291,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_grain_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_grain_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -4529,7 +4529,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fish_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fish_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -4796,7 +4796,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fish_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fish_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -5034,7 +5034,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fabric_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fabric_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -5301,7 +5301,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fabric_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fabric_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -5539,7 +5539,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wood_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wood_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -5806,7 +5806,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wood_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wood_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -6044,7 +6044,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_groceries_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_groceries_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -6311,7 +6311,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_groceries_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_groceries_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -6549,7 +6549,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clothes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clothes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -6816,7 +6816,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clothes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clothes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -7054,7 +7054,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_furniture_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_furniture_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -7321,7 +7321,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_furniture_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_furniture_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -7559,7 +7559,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_paper_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_paper_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -7826,7 +7826,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_paper_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_paper_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -8064,7 +8064,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_services_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_services_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -8331,7 +8331,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_services_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_services_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -8569,7 +8569,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_transportation_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_transportation_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -8836,7 +8836,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_transportation_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_transportation_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -9074,7 +9074,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_electricity_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_electricity_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -9341,7 +9341,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_electricity_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_electricity_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -9579,7 +9579,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -9846,7 +9846,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -10084,7 +10084,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clippers_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clippers_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -10351,7 +10351,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clippers_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clippers_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -10589,7 +10589,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steamers_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steamers_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -10856,7 +10856,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steamers_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steamers_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -11094,7 +11094,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_silk_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_silk_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -11361,7 +11361,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_silk_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_silk_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -11599,7 +11599,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_dye_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_dye_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -11866,7 +11866,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_dye_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_dye_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -12104,7 +12104,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -12371,7 +12371,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -12609,7 +12609,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coal_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coal_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -12876,7 +12876,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coal_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coal_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -13114,7 +13114,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_iron_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_iron_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -13381,7 +13381,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_iron_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_iron_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -13619,7 +13619,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_lead_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_lead_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -13886,7 +13886,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_lead_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_lead_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -14124,7 +14124,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_copper_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_copper_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -14391,7 +14391,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_copper_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_copper_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -14629,7 +14629,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -14896,7 +14896,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -15134,7 +15134,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_rubber_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_rubber_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -15401,7 +15401,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_rubber_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_rubber_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -15639,7 +15639,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_oil_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_oil_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -15906,7 +15906,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_oil_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_oil_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -16144,7 +16144,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_engines_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_engines_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -16411,7 +16411,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_engines_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_engines_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -16649,7 +16649,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steel_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steel_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -16916,7 +16916,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steel_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steel_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -17154,7 +17154,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_glass_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_glass_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -17421,7 +17421,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_glass_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_glass_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -17659,7 +17659,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -17926,7 +17926,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -18164,7 +18164,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tools_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tools_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -18431,7 +18431,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tools_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tools_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -18669,7 +18669,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_explosives_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_explosives_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -18936,7 +18936,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_explosives_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_explosives_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -19174,7 +19174,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -19441,7 +19441,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -19679,7 +19679,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_meat_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_meat_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -19946,7 +19946,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_meat_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_meat_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -20184,7 +20184,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fruit_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fruit_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -20451,7 +20451,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fruit_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fruit_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -20689,7 +20689,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_liquor_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_liquor_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -20956,7 +20956,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_liquor_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_liquor_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -21194,7 +21194,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wine_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wine_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -21461,7 +21461,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wine_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wine_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -21699,7 +21699,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tea_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tea_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -21966,7 +21966,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tea_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tea_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -22204,7 +22204,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coffee_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coffee_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -22471,7 +22471,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coffee_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coffee_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -22709,7 +22709,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sugar_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sugar_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -22976,7 +22976,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sugar_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sugar_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -23214,7 +23214,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -23481,7 +23481,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -23719,7 +23719,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_opium_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_opium_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -23986,7 +23986,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_opium_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_opium_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -24224,7 +24224,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -24491,7 +24491,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -24729,7 +24729,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_telephones_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_telephones_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -24996,7 +24996,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_telephones_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_telephones_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -25234,7 +25234,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_radios_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_radios_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -25501,7 +25501,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_radios_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_radios_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -25739,7 +25739,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -26006,7 +26006,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -26244,7 +26244,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -26511,7 +26511,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -26749,7 +26749,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_gold_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_gold_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -27016,7 +27016,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_gold_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_gold_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -27254,7 +27254,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -27521,7 +27521,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -27778,7 +27778,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ammunition_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -28035,7 +28035,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_small_arms_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -28292,7 +28292,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_artillery_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_artillery_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -28549,7 +28549,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tanks_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tanks_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -28806,7 +28806,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_aeroplanes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -29063,7 +29063,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_manowars_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_manowars_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -29320,7 +29320,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_ironclads_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -29577,7 +29577,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_grain_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_grain_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -29834,7 +29834,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fish_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fish_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -30091,7 +30091,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fabric_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fabric_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -30348,7 +30348,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wood_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wood_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -30605,7 +30605,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_groceries_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_groceries_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -30862,7 +30862,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clothes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clothes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -31119,7 +31119,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_furniture_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_furniture_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -31376,7 +31376,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_paper_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_paper_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -31633,7 +31633,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_services_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_services_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -31890,7 +31890,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_transportation_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_transportation_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -32147,7 +32147,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_electricity_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_electricity_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -32404,7 +32404,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_merchant_marine_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -32661,7 +32661,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clippers_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_clippers_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -32918,7 +32918,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steamers_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steamers_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -33175,7 +33175,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_silk_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_silk_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -33432,7 +33432,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_dye_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_dye_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -33689,7 +33689,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sulfur_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -33946,7 +33946,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coal_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coal_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -34203,7 +34203,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_iron_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_iron_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -34460,7 +34460,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_lead_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_lead_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -34717,7 +34717,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_copper_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_copper_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -34974,7 +34974,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_hardwood_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -35231,7 +35231,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_rubber_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_rubber_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -35488,7 +35488,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_oil_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_oil_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -35745,7 +35745,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_engines_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_engines_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -36002,7 +36002,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steel_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_steel_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -36259,7 +36259,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_glass_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_glass_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -36516,7 +36516,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fertilizer_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -36773,7 +36773,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tools_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tools_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -37030,7 +37030,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_explosives_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_explosives_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -37287,7 +37287,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_porcelain_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -37544,7 +37544,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_meat_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_meat_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -37801,7 +37801,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fruit_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fruit_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -38058,7 +38058,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_liquor_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_liquor_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -38315,7 +38315,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wine_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_wine_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -38572,7 +38572,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tea_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tea_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -38829,7 +38829,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coffee_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_coffee_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -39086,7 +39086,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sugar_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_sugar_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -39343,7 +39343,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_tobacco_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -39600,7 +39600,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_opium_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_opium_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -39857,7 +39857,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_automobiles_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -40114,7 +40114,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_telephones_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_telephones_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -40371,7 +40371,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_radios_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_radios_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -40628,7 +40628,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_clothes_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -40885,7 +40885,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_luxury_furniture_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -41142,7 +41142,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_gold_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_gold_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -41399,7 +41399,7 @@ flowcontainer = {
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 16
-				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_rd').GetValue)|0] week(s) ago; this good is read in turn every 4 weeks.#!"
+				raw_text = "#grey Market data read [Subtract_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue, JournalEntry.GetCountry.MakeScope.Var('tl_fine_art_rd').GetValue)|0] week(s) ago; goods are read in turn, a few each week.#!"
 			}
 					tl_chipbtn = {
 						blockoverride "chip_font" { fontsize = 18 }
@@ -69798,7 +69798,7 @@ flowcontainer = {
 			spacing = 1
 	
 		tl_row = {
-			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.13 15:50" }
+			blockoverride "row_text" { raw_text = "Trade Lab S3 3.14.14 18:40" }
 		}
 		tl_row = {
 			blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }

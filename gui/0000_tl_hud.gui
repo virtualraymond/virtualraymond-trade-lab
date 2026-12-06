@@ -101,6 +101,16 @@ types tl_hud_types
 										on_start = "[GetScriptedGui('tl_bridge_srates').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('sit', MakeScopeValue(Goods.GetStateImportTariffRate)).AddScope('sis', MakeScopeValue(Goods.GetStateImportSubventionRate)).AddScope('set', MakeScopeValue(Goods.GetStateExportTariffRate)).AddScope('ses', MakeScopeValue(Goods.GetStateExportSubventionRate)).AddScope('wm', MakeScopeValue('(CFixedPoint)0')).End)]"
 									}
 								}
+							}
+						}
+					}
+					flowcontainer = {
+						datamodel = "[GetPlayer.MakeScope.GetList('tl_wm_p')]"
+						item = {
+							widget = {
+								size = { 1 1 }
+								alpha = 0
+								datacontext = "[Scope.GetGoods.WithMarketContext(GetPlayer.GetMarket.Self)]"
 									flowcontainer = {
 										datamodel = "[Goods.GetWorldMarketExporters]"
 										item = {
