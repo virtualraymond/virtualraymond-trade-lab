@@ -81,6 +81,10 @@ tl_week = {
 	if = {
 		limit = { is_player = yes NOT = { has_variable = tl_off } }
 		if = {
+			limit = { has_global_variable = tl_logfull }
+			remove_global_variable = tl_logfull
+		}
+		if = {
 			limit = { NOT = { has_variable = tl_wk } }
 			set_variable = { name = tl_wk value = 0 }
 		}
