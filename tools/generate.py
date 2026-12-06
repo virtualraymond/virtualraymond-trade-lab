@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.14 18:40"
+BUILD = "S3 3.14.15 10:54"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -56,6 +56,8 @@ def goods_keys():
     return re.findall(r"^([a-z_]+) = \{", gread("common/goods/00_goods.txt"), re.M)
 
 ALL = goods_keys()
+ADV_B = 6                                   # S3 3.14.15: goods of ALL per advice batch (tl_ab = ALL index // ADV_B)
+ADV_NB = (len(ALL) + ADV_B - 1) // ADV_B
 assert len(ALL) == 54, len(ALL)
 
 # base price per good (GAME common/goods/00_goods.txt `cost`)
@@ -471,6 +473,11 @@ def gen_week():
     w.l("limit = { has_variable = tl_off_back }")
     for g in ALL:
         w.l(sv("tl_%s_rn" % g, 0))
+    w.c()
+    w.o("if")   # S3 3.14.15: last week's advice chain still open (screen steps did not finish) -> finish it now, before the lists change
+    w.l("limit = { has_variable = tl_adv_k }")
+    w.l('debug_log = "tl ADVSYNC %s step=%s"' % (D, V("tl_adv_k", "|0")))
+    w.l("tl_fx39 = yes")
     w.c()
     w.l("clear_global_variable_list = tl_watch")
     w.l("clear_variable_list = tl_watch_p")
@@ -1620,6 +1627,11 @@ def _end(w):
     w.c()
 
 def _rearm(w):
+    # S3 3.14.15: also the advice step runner (no new scripted GUI name: hot reload). The step widgets call it while tl_adv_k is set.
+    w.o("if")
+    w.l("limit = { has_variable = tl_adv_k }")
+    w.l("tl_fx38 = yes")
+    w.c()
     w.o("if")
     w.l("limit = { has_variable = tl_scan_rearm }")
     w.l("remove_variable = tl_scan_rearm")
@@ -2112,6 +2124,23 @@ gstart_call = _ex("tl_scan_gstart", _ROOT + ".End")
 gadd_call = _ex("tl_g_add", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self)))"
     ".AddScope('b', Building.MakeScope).End")
+# S3 3.14.15: advice step widgets: one per step value of tl_adv_k (exists only while tl_adv_k = k); each calls tl_scan_rearm, which runs tl_fx38 (one step).
+ADV_WIDGETS = "".join("""
+		flowcontainer = {
+			datamodel = "%s"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s%d
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "%s"
+					}
+				}
+			}
+		}""" % (_sel("EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)%d')" % k), k, rearm_call) for k in range(1, 2 * ADV_NB + 3))
 HUD_CALLS = [begin_call, end_call, rearm_call, bridge_call, srates_call, totals_call, gstart_call, gadd_call, tot2_call, hubs_call, hubsdone_call, hubrow_call]
 workers += f"""
 		# ---- scanner (step 2): begin + totals + per-watched-good bridge while tl_scan_due is set ----
@@ -2251,6 +2280,7 @@ workers += f"""
 				}}
 			}}
 		}}
+{ADV_WIDGETS}
 """
 _capsel = _sel("GreaterThan_int32(State.GetTradeCapacity, '(int32)0')")
 workers += """
@@ -5220,7 +5250,7 @@ def _v2_logs(w, g, d):
 
 
 def gen_adv_all():
-    """tl_fx04: one pass over every watched good (tl_ar_pass 1 = collect costs, 2 = decide / persist / log)."""
+    """tl_fx04: one pass over the watched goods of batch tl_ab (tl_ar_pass 1 = collect costs, 2 = decide / persist / log)."""
     w = Out()
     w.l("# tl_fx04: one pass over every watched good x direction (var:tl_ar_pass 1 = collect costs for the total cap, 2 = decide, persist, log).")
     w.l("# Pass 2 persists tl_<g>_ap<i|e> (packed result, see generate.py), tl_<g>_an<i|e> (n0 of the shown candidate), tl_<g>_ax<i|e> (pessimistic x, -1 = none).")
@@ -5228,6 +5258,8 @@ def gen_adv_all():
     for g in ALL:
         P = "tl_%s_" % g
         a_val = fnum(round(DESIRE_K / (0.25 * float(PRICE[g])), 5))
+        w.o("if")   # S3 3.14.15: only the goods of this step's batch (all three branches below)
+        w.l("limit = { var:tl_ab = %d }" % (ALL.index(g) // ADV_B))
         w.o("if")
         w.o("limit")
         w.l("is_target_in_variable_list = { name = tl_watch_p target = g:%s }" % g)   # S3 3.14.13 (owner, perf): advice only for goods read in detail this week
@@ -5382,6 +5414,7 @@ def gen_adv_all():
         w.c()
         w.c()
         w.c()
+        w.c()   # batch
     w.c()
     return w.text()
 
@@ -5431,7 +5464,29 @@ def gen_adv_run():
     w.c()
     w.l("tl_fx06 = yes")
     w.l(sv("tl_ar_pass", 1))
-    w.l("tl_fx04 = yes")
+    # S3 3.14.15 (owner, perf: the weekly advice froze the screen 1-1.5 s in one block): the rest runs in steps. tl_adv_k = next step (1-based);
+    # the HUD calls tl_fx38 once per step (via tl_scan_rearm, ~0.03 s apart): steps 1..NB pass 1 per batch of goods, NB+1 the cap and pass-2 setup,
+    # NB+2..2NB+1 pass 2 per batch, 2NB+2 the finish (ADVSUM, admission, automatic changes, SUM, scratch removal). tl_fx39 runs what is left at once
+    # (next tl_week while a chain is still open). Same order of work as one block, so the same results.
+    w.l(sv("tl_adv_k", 1))
+    w.l('debug_log = "tl ADVSTART %s gen=%s steps=%d"' % (D, V("tl_scan_run", "|0"), 2 * ADV_NB + 2))
+    w.c()
+    w.c()
+    w.o("tl_fx38")
+    w.o("if")
+    w.l("limit = { has_variable = tl_adv_k NOT = { exists = market } }")
+    w.l("remove_variable = tl_adv_k")
+    w.c()
+    w.o("if")
+    w.l("limit = { has_variable = tl_adv_k }")
+    for b in range(ADV_NB):
+        w.o("if")
+        w.l("limit = { var:tl_adv_k = %d }" % (b + 1))
+        w.l(sv("tl_ab", b))
+        w.l("tl_fx04 = yes")
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_adv_k = %d }" % (ADV_NB + 1))
     w.l("tl_adv_cap = yes")
     # S3 3.1 group cap: admit the winners best-value-first while the running cost fits the budget
     w.l(sv("tl_ar_run", 0))
@@ -5469,7 +5524,15 @@ def gen_adv_run():
         w.l("change_variable = { name = tl_v2_nmat multiply = -1 }")
         w.l("tl_fx25 = yes")
         w.l("tl_fx33 = yes")   # S3 3.5.0 forecast v3: per-hub table of the weakest trades (read by tl_fx31 for every good)
-    w.l("tl_fx04 = yes")
+    w.c()   # step NB+1
+    for b in range(ADV_NB):
+        w.o("if")
+        w.l("limit = { var:tl_adv_k = %d }" % (ADV_NB + 2 + b))
+        w.l(sv("tl_ab", b))
+        w.l("tl_fx04 = yes")
+        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_adv_k = %d }" % (2 * ADV_NB + 2))
     w.l(sv("tl_adv_m", "var:tl_ar_mtot"))
     w.l(sv("tl_adv_hid", "var:tl_ar_hid"))
     w.l('debug_log = "tl ADVSUM %s gen=%s n=%s m=%s hid=%s T=%s tie=%s run=%s budget=%s ovf=%s raise=%s"' % (
@@ -5500,6 +5563,19 @@ def gen_adv_run():
             w.l("limit = { has_variable = %s }" % _n)
             w.l("remove_variable = %s" % _n)
             w.c()
+    w.l("remove_variable = tl_adv_k")
+    w.l('debug_log = "tl ADVEND %s gen=%s"' % (D, V("tl_scan_run", "|0")))
+    w.c()   # finish step
+    w.o("if")
+    w.l("limit = { has_variable = tl_adv_k }")
+    w.l(cv("tl_adv_k", 1))
+    w.c()
+    w.c()   # has tl_adv_k
+    w.c()   # tl_fx38
+    w.o("tl_fx39")
+    w.o("while")
+    w.l("limit = { has_variable = tl_adv_k }")
+    w.l("tl_fx38 = yes")
     w.c()
     w.c()
     return w.text()

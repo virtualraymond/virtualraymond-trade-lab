@@ -221,6 +221,307 @@ types tl_hud_types
 			}
 		}
 
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)1'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s1
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)2'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s2
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)3'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s3
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)4'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s4
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)5'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s5
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)6'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s6
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)7'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s7
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)8'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s8
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)9'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s9
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)10'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s10
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)11'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s11
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)12'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s12
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)13'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s13
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)14'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s14
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)15'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s15
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)16'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s16
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)17'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s17
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)18'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s18
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)19'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s19
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[DataModelRepeatedItem(Select_int32(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('tl_adv_k').GetValue, '(CFixedPoint)20'), '(int32)1', '(int32)0'))]"
+			item = {
+				widget = {
+					size = { 1 1 }
+					alpha = 0
+					state = {
+						name = tl_adv_s20
+						trigger_on_create = yes
+						duration = 0.03
+						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+				}
+			}
+		}
+
 		# ---- hub phase 1 (S2 2.2): market states with trade capacity > 0 -> sorted hub table; a timer then raises tl_scan_hubs ----
 		# Market.AccessMarketStates: gui/market_states_panel.gui:112; AccessPlayer.AccessFirstMarket: gui/budget_panel.gui:296, country_panel.gui:105 (datacontext);
 		# State.GetTradeCapacity with GreaterThan_int32: gui/building_details_panel.gui:643, custom_tooltip.gui:6735.
