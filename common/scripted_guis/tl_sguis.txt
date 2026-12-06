@@ -13670,6 +13670,10 @@ tl_scan_rearm = {
 	scope = country
 	effect = {
 		if = {
+			limit = { has_variable = tl_adv_k }
+			tl_fx38 = yes
+		}
+		if = {
 			limit = { has_variable = tl_scan_rearm }
 			remove_variable = tl_scan_rearm
 			set_variable = { name = tl_scan_due value = var:tl_scan_gen }
