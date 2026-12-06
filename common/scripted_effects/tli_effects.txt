@@ -1892,7 +1892,7 @@ tli_week = {
 				set_variable = { name = tli_s1_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s1_au var:tli_s1_au = 1 }
+				limit = { has_variable = tli_s1_au var:tli_s1_au >= 1 }
 				set_variable = { name = tli_s1_og value = 1 }
 			}
 			set_variable = { name = tli_s1_cl value = -1 }
@@ -1910,7 +1910,7 @@ tli_week = {
 				set_variable = { name = tli_s2_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s2_au var:tli_s2_au = 1 }
+				limit = { has_variable = tli_s2_au var:tli_s2_au >= 1 }
 				set_variable = { name = tli_s2_og value = 1 }
 			}
 			set_variable = { name = tli_s2_cl value = -1 }
@@ -1928,7 +1928,7 @@ tli_week = {
 				set_variable = { name = tli_s3_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s3_au var:tli_s3_au = 1 }
+				limit = { has_variable = tli_s3_au var:tli_s3_au >= 1 }
 				set_variable = { name = tli_s3_og value = 1 }
 			}
 			set_variable = { name = tli_s3_cl value = -1 }
@@ -1946,7 +1946,7 @@ tli_week = {
 				set_variable = { name = tli_s4_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s4_au var:tli_s4_au = 1 }
+				limit = { has_variable = tli_s4_au var:tli_s4_au >= 1 }
 				set_variable = { name = tli_s4_og value = 1 }
 			}
 			set_variable = { name = tli_s4_cl value = -1 }
@@ -1964,7 +1964,7 @@ tli_week = {
 				set_variable = { name = tli_s5_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s5_au var:tli_s5_au = 1 }
+				limit = { has_variable = tli_s5_au var:tli_s5_au >= 1 }
 				set_variable = { name = tli_s5_og value = 1 }
 			}
 			set_variable = { name = tli_s5_cl value = -1 }
@@ -1982,7 +1982,7 @@ tli_week = {
 				set_variable = { name = tli_s6_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s6_au var:tli_s6_au = 1 }
+				limit = { has_variable = tli_s6_au var:tli_s6_au >= 1 }
 				set_variable = { name = tli_s6_og value = 1 }
 			}
 			set_variable = { name = tli_s6_cl value = -1 }
@@ -2000,7 +2000,7 @@ tli_week = {
 				set_variable = { name = tli_s7_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s7_au var:tli_s7_au = 1 }
+				limit = { has_variable = tli_s7_au var:tli_s7_au >= 1 }
 				set_variable = { name = tli_s7_og value = 1 }
 			}
 			set_variable = { name = tli_s7_cl value = -1 }
@@ -2018,7 +2018,7 @@ tli_week = {
 				set_variable = { name = tli_s8_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s8_au var:tli_s8_au = 1 }
+				limit = { has_variable = tli_s8_au var:tli_s8_au >= 1 }
 				set_variable = { name = tli_s8_og value = 1 }
 			}
 			set_variable = { name = tli_s8_cl value = -1 }
@@ -2036,7 +2036,7 @@ tli_week = {
 				set_variable = { name = tli_s9_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s9_au var:tli_s9_au = 1 }
+				limit = { has_variable = tli_s9_au var:tli_s9_au >= 1 }
 				set_variable = { name = tli_s9_og value = 1 }
 			}
 			set_variable = { name = tli_s9_cl value = -1 }
@@ -2054,7 +2054,7 @@ tli_week = {
 				set_variable = { name = tli_s10_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s10_au var:tli_s10_au = 1 }
+				limit = { has_variable = tli_s10_au var:tli_s10_au >= 1 }
 				set_variable = { name = tli_s10_og value = 1 }
 			}
 			set_variable = { name = tli_s10_cl value = -1 }
@@ -2072,7 +2072,7 @@ tli_week = {
 				set_variable = { name = tli_s11_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s11_au var:tli_s11_au = 1 }
+				limit = { has_variable = tli_s11_au var:tli_s11_au >= 1 }
 				set_variable = { name = tli_s11_og value = 1 }
 			}
 			set_variable = { name = tli_s11_cl value = -1 }
@@ -2090,7 +2090,7 @@ tli_week = {
 				set_variable = { name = tli_s12_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_s12_au var:tli_s12_au = 1 }
+				limit = { has_variable = tli_s12_au var:tli_s12_au >= 1 }
 				set_variable = { name = tli_s12_og value = 1 }
 			}
 			set_variable = { name = tli_s12_cl value = -1 }
@@ -2108,7 +2108,7 @@ tli_week = {
 				set_variable = { name = tli_h0_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h0_au var:tli_h0_au = 1 }
+				limit = { has_variable = tli_h0_au var:tli_h0_au >= 1 }
 				set_variable = { name = tli_h0_og value = 1 }
 			}
 			set_variable = { name = tli_h0_cl value = -1 }
@@ -2126,7 +2126,7 @@ tli_week = {
 				set_variable = { name = tli_h1_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h1_au var:tli_h1_au = 1 }
+				limit = { has_variable = tli_h1_au var:tli_h1_au >= 1 }
 				set_variable = { name = tli_h1_og value = 1 }
 			}
 			set_variable = { name = tli_h1_cl value = -1 }
@@ -2144,7 +2144,7 @@ tli_week = {
 				set_variable = { name = tli_h2_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h2_au var:tli_h2_au = 1 }
+				limit = { has_variable = tli_h2_au var:tli_h2_au >= 1 }
 				set_variable = { name = tli_h2_og value = 1 }
 			}
 			set_variable = { name = tli_h2_cl value = -1 }
@@ -2162,7 +2162,7 @@ tli_week = {
 				set_variable = { name = tli_h3_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h3_au var:tli_h3_au = 1 }
+				limit = { has_variable = tli_h3_au var:tli_h3_au >= 1 }
 				set_variable = { name = tli_h3_og value = 1 }
 			}
 			set_variable = { name = tli_h3_cl value = -1 }
@@ -2180,7 +2180,7 @@ tli_week = {
 				set_variable = { name = tli_h4_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h4_au var:tli_h4_au = 1 }
+				limit = { has_variable = tli_h4_au var:tli_h4_au >= 1 }
 				set_variable = { name = tli_h4_og value = 1 }
 			}
 			set_variable = { name = tli_h4_cl value = -1 }
@@ -2198,7 +2198,7 @@ tli_week = {
 				set_variable = { name = tli_h5_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h5_au var:tli_h5_au = 1 }
+				limit = { has_variable = tli_h5_au var:tli_h5_au >= 1 }
 				set_variable = { name = tli_h5_og value = 1 }
 			}
 			set_variable = { name = tli_h5_cl value = -1 }
@@ -2216,7 +2216,7 @@ tli_week = {
 				set_variable = { name = tli_h6_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h6_au var:tli_h6_au = 1 }
+				limit = { has_variable = tli_h6_au var:tli_h6_au >= 1 }
 				set_variable = { name = tli_h6_og value = 1 }
 			}
 			set_variable = { name = tli_h6_cl value = -1 }
@@ -2234,7 +2234,7 @@ tli_week = {
 				set_variable = { name = tli_h7_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h7_au var:tli_h7_au = 1 }
+				limit = { has_variable = tli_h7_au var:tli_h7_au >= 1 }
 				set_variable = { name = tli_h7_og value = 1 }
 			}
 			set_variable = { name = tli_h7_cl value = -1 }
@@ -2252,7 +2252,7 @@ tli_week = {
 				set_variable = { name = tli_h8_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h8_au var:tli_h8_au = 1 }
+				limit = { has_variable = tli_h8_au var:tli_h8_au >= 1 }
 				set_variable = { name = tli_h8_og value = 1 }
 			}
 			set_variable = { name = tli_h8_cl value = -1 }
@@ -2270,7 +2270,7 @@ tli_week = {
 				set_variable = { name = tli_h9_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h9_au var:tli_h9_au = 1 }
+				limit = { has_variable = tli_h9_au var:tli_h9_au >= 1 }
 				set_variable = { name = tli_h9_og value = 1 }
 			}
 			set_variable = { name = tli_h9_cl value = -1 }
@@ -2288,7 +2288,7 @@ tli_week = {
 				set_variable = { name = tli_h10_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h10_au var:tli_h10_au = 1 }
+				limit = { has_variable = tli_h10_au var:tli_h10_au >= 1 }
 				set_variable = { name = tli_h10_og value = 1 }
 			}
 			set_variable = { name = tli_h10_cl value = -1 }
@@ -2306,7 +2306,7 @@ tli_week = {
 				set_variable = { name = tli_h11_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h11_au var:tli_h11_au = 1 }
+				limit = { has_variable = tli_h11_au var:tli_h11_au >= 1 }
 				set_variable = { name = tli_h11_og value = 1 }
 			}
 			set_variable = { name = tli_h11_cl value = -1 }
@@ -2324,7 +2324,7 @@ tli_week = {
 				set_variable = { name = tli_h12_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h12_au var:tli_h12_au = 1 }
+				limit = { has_variable = tli_h12_au var:tli_h12_au >= 1 }
 				set_variable = { name = tli_h12_og value = 1 }
 			}
 			set_variable = { name = tli_h12_cl value = -1 }
@@ -2342,7 +2342,7 @@ tli_week = {
 				set_variable = { name = tli_h13_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h13_au var:tli_h13_au = 1 }
+				limit = { has_variable = tli_h13_au var:tli_h13_au >= 1 }
 				set_variable = { name = tli_h13_og value = 1 }
 			}
 			set_variable = { name = tli_h13_cl value = -1 }
@@ -2360,7 +2360,7 @@ tli_week = {
 				set_variable = { name = tli_h14_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h14_au var:tli_h14_au = 1 }
+				limit = { has_variable = tli_h14_au var:tli_h14_au >= 1 }
 				set_variable = { name = tli_h14_og value = 1 }
 			}
 			set_variable = { name = tli_h14_cl value = -1 }
@@ -2378,7 +2378,7 @@ tli_week = {
 				set_variable = { name = tli_h15_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h15_au var:tli_h15_au = 1 }
+				limit = { has_variable = tli_h15_au var:tli_h15_au >= 1 }
 				set_variable = { name = tli_h15_og value = 1 }
 			}
 			set_variable = { name = tli_h15_cl value = -1 }
@@ -2396,7 +2396,7 @@ tli_week = {
 				set_variable = { name = tli_h16_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h16_au var:tli_h16_au = 1 }
+				limit = { has_variable = tli_h16_au var:tli_h16_au >= 1 }
 				set_variable = { name = tli_h16_og value = 1 }
 			}
 			set_variable = { name = tli_h16_cl value = -1 }
@@ -2414,7 +2414,7 @@ tli_week = {
 				set_variable = { name = tli_h17_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h17_au var:tli_h17_au = 1 }
+				limit = { has_variable = tli_h17_au var:tli_h17_au >= 1 }
 				set_variable = { name = tli_h17_og value = 1 }
 			}
 			set_variable = { name = tli_h17_cl value = -1 }
@@ -2432,7 +2432,7 @@ tli_week = {
 				set_variable = { name = tli_h18_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h18_au var:tli_h18_au = 1 }
+				limit = { has_variable = tli_h18_au var:tli_h18_au >= 1 }
 				set_variable = { name = tli_h18_og value = 1 }
 			}
 			set_variable = { name = tli_h18_cl value = -1 }
@@ -2450,7 +2450,7 @@ tli_week = {
 				set_variable = { name = tli_h19_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h19_au var:tli_h19_au = 1 }
+				limit = { has_variable = tli_h19_au var:tli_h19_au >= 1 }
 				set_variable = { name = tli_h19_og value = 1 }
 			}
 			set_variable = { name = tli_h19_cl value = -1 }
@@ -2468,7 +2468,7 @@ tli_week = {
 				set_variable = { name = tli_h20_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h20_au var:tli_h20_au = 1 }
+				limit = { has_variable = tli_h20_au var:tli_h20_au >= 1 }
 				set_variable = { name = tli_h20_og value = 1 }
 			}
 			set_variable = { name = tli_h20_cl value = -1 }
@@ -2486,7 +2486,7 @@ tli_week = {
 				set_variable = { name = tli_h21_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h21_au var:tli_h21_au = 1 }
+				limit = { has_variable = tli_h21_au var:tli_h21_au >= 1 }
 				set_variable = { name = tli_h21_og value = 1 }
 			}
 			set_variable = { name = tli_h21_cl value = -1 }
@@ -2504,7 +2504,7 @@ tli_week = {
 				set_variable = { name = tli_h22_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h22_au var:tli_h22_au = 1 }
+				limit = { has_variable = tli_h22_au var:tli_h22_au >= 1 }
 				set_variable = { name = tli_h22_og value = 1 }
 			}
 			set_variable = { name = tli_h22_cl value = -1 }
@@ -2522,7 +2522,7 @@ tli_week = {
 				set_variable = { name = tli_h23_og value = 3 }
 			}
 			if = {
-				limit = { has_variable = tli_h23_au var:tli_h23_au = 1 }
+				limit = { has_variable = tli_h23_au var:tli_h23_au >= 1 }
 				set_variable = { name = tli_h23_og value = 1 }
 			}
 			set_variable = { name = tli_h23_cl value = -1 }
@@ -6640,7 +6640,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_ammunition_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_ammunition_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -6657,7 +6657,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -6831,7 +6831,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -7354,7 +7354,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_small_arms_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_small_arms_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -7371,7 +7371,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -7545,7 +7545,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -8068,7 +8068,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_artillery_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_artillery_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -8085,7 +8085,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -8259,7 +8259,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -8782,7 +8782,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tanks_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_tanks_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -8799,7 +8799,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -8973,7 +8973,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -9496,7 +9496,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_aeroplanes_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_aeroplanes_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -9513,7 +9513,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -9687,7 +9687,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -10210,7 +10210,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_manowars_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_manowars_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -10227,7 +10227,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -10401,7 +10401,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -10924,7 +10924,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_ironclads_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_ironclads_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -10941,7 +10941,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -11115,7 +11115,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -11638,7 +11638,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_grain_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_grain_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -11655,7 +11655,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -11829,7 +11829,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -12352,7 +12352,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fish_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_fish_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -12369,7 +12369,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -12543,7 +12543,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -13066,7 +13066,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fabric_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_fabric_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -13083,7 +13083,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -13257,7 +13257,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -13780,7 +13780,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_wood_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_wood_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -13797,7 +13797,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -13971,7 +13971,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -14494,7 +14494,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_groceries_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_groceries_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -14511,7 +14511,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -14685,7 +14685,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -15208,7 +15208,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_clothes_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_clothes_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -15225,7 +15225,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -15399,7 +15399,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -15922,7 +15922,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_furniture_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_furniture_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -15939,7 +15939,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -16113,7 +16113,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -16636,7 +16636,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_paper_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_paper_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -16653,7 +16653,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -16827,7 +16827,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -17350,7 +17350,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_merchant_marine_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_merchant_marine_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -17367,7 +17367,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -17541,7 +17541,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -18064,7 +18064,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_clippers_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_clippers_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -18081,7 +18081,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -18255,7 +18255,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -18778,7 +18778,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_steamers_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_steamers_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -18795,7 +18795,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -18969,7 +18969,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -19492,7 +19492,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_silk_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_silk_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -19509,7 +19509,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -19683,7 +19683,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -20206,7 +20206,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_dye_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_dye_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -20223,7 +20223,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -20397,7 +20397,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -20920,7 +20920,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_sulfur_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_sulfur_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -20937,7 +20937,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -21111,7 +21111,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -21634,7 +21634,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_coal_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_coal_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -21651,7 +21651,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -21825,7 +21825,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -22348,7 +22348,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_iron_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_iron_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -22365,7 +22365,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -22539,7 +22539,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -23062,7 +23062,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_lead_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_lead_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -23079,7 +23079,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -23253,7 +23253,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -23776,7 +23776,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_copper_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_copper_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -23793,7 +23793,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -23967,7 +23967,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -24490,7 +24490,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_hardwood_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_hardwood_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -24507,7 +24507,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -24681,7 +24681,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -25204,7 +25204,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_rubber_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_rubber_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -25221,7 +25221,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -25395,7 +25395,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -25918,7 +25918,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_oil_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_oil_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -25935,7 +25935,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -26109,7 +26109,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -26632,7 +26632,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_engines_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_engines_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -26649,7 +26649,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -26823,7 +26823,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -27346,7 +27346,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_steel_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_steel_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -27363,7 +27363,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -27537,7 +27537,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -28060,7 +28060,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_glass_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_glass_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -28077,7 +28077,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -28251,7 +28251,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -28774,7 +28774,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fertilizer_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_fertilizer_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -28791,7 +28791,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -28965,7 +28965,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -29488,7 +29488,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tools_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_tools_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -29505,7 +29505,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -29679,7 +29679,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -30202,7 +30202,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_explosives_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_explosives_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -30219,7 +30219,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -30393,7 +30393,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -30916,7 +30916,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_porcelain_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_porcelain_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -30933,7 +30933,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -31107,7 +31107,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -31630,7 +31630,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_meat_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_meat_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -31647,7 +31647,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -31821,7 +31821,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -32344,7 +32344,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fruit_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_fruit_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -32361,7 +32361,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -32535,7 +32535,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -33058,7 +33058,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_liquor_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_liquor_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -33075,7 +33075,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -33249,7 +33249,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -33772,7 +33772,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_wine_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_wine_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -33789,7 +33789,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -33963,7 +33963,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -34486,7 +34486,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tea_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_tea_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -34503,7 +34503,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -34677,7 +34677,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -35200,7 +35200,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_coffee_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_coffee_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -35217,7 +35217,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -35391,7 +35391,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -35914,7 +35914,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_sugar_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_sugar_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -35931,7 +35931,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -36105,7 +36105,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -36628,7 +36628,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tobacco_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_tobacco_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -36645,7 +36645,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -36819,7 +36819,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -37342,7 +37342,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_opium_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_opium_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -37359,7 +37359,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -37533,7 +37533,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -38056,7 +38056,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_automobiles_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_automobiles_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -38073,7 +38073,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -38247,7 +38247,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -38770,7 +38770,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_telephones_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_telephones_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -38787,7 +38787,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -38961,7 +38961,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -39484,7 +39484,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_radios_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_radios_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -39501,7 +39501,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -39675,7 +39675,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -40198,7 +40198,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_luxury_clothes_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_luxury_clothes_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -40215,7 +40215,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -40389,7 +40389,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -40912,7 +40912,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_luxury_furniture_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_luxury_furniture_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -40929,7 +40929,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -41103,7 +41103,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -41626,7 +41626,7 @@ tli_week = {
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fine_art_aud }
-						set_variable = { name = tli_b_au value = 1 }
+						set_variable = { name = tli_b_au value = var:tl_fine_art_aud }
 					}
 					set_variable = { name = tli_dcg value = 1 }
 					set_variable = { name = tli_b_og value = 5 }
@@ -41643,7 +41643,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
@@ -41817,7 +41817,7 @@ tli_week = {
 						set_variable = { name = tli_b_og value = 2 }
 					}
 					if = {
-						limit = { var:tli_b_au = 1 }
+						limit = { var:tli_b_au >= 1 }
 						set_variable = { name = tli_b_og value = 1 }
 					}
 					set_variable = { name = tli_b_cl value = -1 }
