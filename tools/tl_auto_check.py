@@ -140,7 +140,7 @@ def check(paths):
                     bad.append("ks=%d, expected %d" % (int(a["ks"]), exp_ks))
             prev_ks = int(a["ks"])
         best, pick, nh = -1.0, 0, 0
-        order = []
+        order, elig = [], []
         for g, c in cs:
             st["cand"] += 1
             order.append(g)
@@ -172,9 +172,16 @@ def check(paths):
                 bad.append("%s r=%d, expected %d" % (g, int(c["r"]), r))
             if r == 4:
                 nh += 1
+            if r == 0:
+                elig.append((g, c))
             if r == 0 and c["w"] > best:
                 best, pick = c["w"], g
         n_open = len(vlock)
+        # S3 3.14.16 rules v6: every unlocked candidate is applied the same week, best Net first (ties: list order), up to the open cap
+        if rv >= 6:
+            picks = [g for g, c in sorted(elig, key=lambda gc: -gc[1]["w"])][:max(0, cap - n_open)]
+        else:
+            picks = [pick] if pick else []
         if md not in (1, 2, 3) or (killed and rv < 2):
             why = 5
         elif wk < int(a["pause"]):
@@ -198,13 +205,33 @@ def check(paths):
         if tw and (tw.get("lawchg") == 1 or tw.get("ownchg") == 1) and int(a["pause"]) != wk + PAUSE_WK:
             bad.append("law / owner change this week but pause=%d (expected %d)" % (int(a["pause"]), wk + PAUSE_WK))
         if why == 0:
-            st["picks"] += 1
+            st["picks"] += len(picks)
             c = dict(cs)[pick]
-            vlock[pick] = (wk, int(c["to"]))
+            for g in picks:
+                vlock[g] = (wk, int(dict(cs)[g]["to"]))
+            if rv >= 6 and int(a.get("napp", -1)) != len(picks):
+                bad.append("napp=%s, expected %d" % (a.get("napp"), len(picks)))
             if int(a["to"]) != int(c["to"]) or int(a["from"]) != int(c["L"]) or abs(a["net"] - c["w"]) > 0.02:
                 bad.append("pick fields differ from %s's candidate line" % pick)
         # S3 3.9.0 live apply
-        if why == 0 and md >= 2:
+        if why == 0 and md >= 2 and rv >= 6:
+            if [g for g, x in aps] != picks:
+                bad.append("AUTOAPPLY %s, expected %s" % (",".join(g for g, x in aps) or "-", ",".join(picks)))
+            else:
+                for k, (g, x) in enumerate(aps):
+                    c = dict(cs)[g]
+                    st["applied"] += 1
+                    if int(x["from"]) != int(c["L"]) or int(x["lvl"]) != int(c["to"]) or int(x.get("batch", -1)) != wk or int(x.get("k", -1)) != k + 1:
+                        bad.append("AUTOAPPLY %s from=%d lvl=%d batch=%s k=%s differs from its candidate (%d -> %d, batch %d, #%d)" % (
+                            g, int(x["from"]), int(x["lvl"]), x.get("batch"), x.get("k"), int(c["L"]), int(c["to"]), wk, k + 1))
+                    nxt = [v for v in lvls if v[0] > idx and v[2] == g]
+                    if not nxt:
+                        st["lvl_pending"] += 1
+                    elif (nxt[0][3], nxt[0][4]) != (int(x["from"]), int(x["lvl"])):
+                        bad.append("after AUTOAPPLY %s %d -> %d the next level check saw %d -> %d (%s)" % (g, int(x["from"]), int(x["lvl"]), nxt[0][3], nxt[0][4], nxt[0][1]))
+                    else:
+                        st["lvl_ok"] += 1
+        elif why == 0 and md >= 2:
             if len(aps) != 1:
                 bad.append("live pick but %d AUTOAPPLY lines" % len(aps))
             else:
@@ -365,6 +392,34 @@ def selftest():
     caught += (1 if res5[1] else 0) + (1 if res5[2] else 0)
     ok = ok and res5[0] == 0
     broken += ["v5 mode without chip", "v5 kill switch changed the mode"]
+    # S3 3.14.16 rules v6: all unlocked candidates the same week, best Net first, up to the cap (open 6 of 8 -> 2 applied)
+    D6 = ["May %d, 1860" % d for d in range(1, 29)]
+    c6 = [("glass", 3, 2, 40.0, 0), ("tools", 4, 3, 60.0, 0), ("paper", 4, 3, 90.0, 0), ("iron", 4, 3, 99.0, 1)]
+    g6 = ["[x]: tl AUTOINIT %s set=48" % D6[0]]
+    g6 += ["[x]: tl AUTOC %s %s gen=990 L=%d to=%d w=%.2f a=5.00 r=%d chg=%d nl=-1 nd=0 dir=2 hold=-1 k=0 c=4" % (D6[0], g, L_, t_, w_, r_, 3 if r_ else -1) for g, L_, t_, w_, r_ in c6]
+    g6 += ["[x]: tl AUTOAPPLY %s paper i from=4 lvl=3 gen=990 net=90.00 tre=5.00 batch=990 k=1" % D6[0],
+           "[x]: tl AUTOAPPLY %s tools i from=4 lvl=3 gen=990 net=60.00 tre=5.00 batch=990 k=2" % D6[0],
+           "[x]: tl AUTO %s mode=3 gen=990 wk=990 why=0 pick=3 from=4 to=3 net=90.00 tre=5.00 best=3 n1=4 nlock=1 nhold=0 open=2 pause=0 mat=1.00 ks=0 anet=0.00 na=0 rv=6 napp=2" % D6[0]]
+    NL = chr(10)
+    good6 = NL.join(g6) + NL
+    # open was 0 before: all three unlocked are expected; make the good log apply three
+    ap3 = "[x]: tl AUTOAPPLY %s glass i from=3 lvl=2 gen=990 net=40.00 tre=5.00 batch=990 k=3" % D6[0] + NL
+    good6 = good6.replace("open=2 pause", "open=3 pause").replace("napp=2", "napp=3").replace("batch=990 k=2" + NL, "batch=990 k=2" + NL + ap3)
+    bad6 = [good6.replace(ap3, ""),   # one left out
+            good6.replace("paper i from=4 lvl=3 gen=990 net=90.00 tre=5.00 batch=990 k=1", "paper i from=4 lvl=3 gen=990 net=90.00 tre=5.00 batch=989 k=1"),   # wrong batch
+            good6.replace("napp=3", "napp=1")]
+    res6 = []
+    for txt in [good6] + bad6:
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s6, m6, _ = check([fh.name])
+        os.unlink(fh.name)
+        res6.append(s6["bad"])
+        if txt is good6 and s6["bad"]:
+            print("rules v6 good log:", m6)
+    caught += sum(1 for x in res6[1:] if x)
+    ok = ok and res6[0] == 0
+    broken += ["v6 missing", "v6 batch", "v6 napp"]
     # S3 3.11.1 rules v3: a Test card (odd c) may not be a candidate
     g3 = good2.replace("rv=2", "rv=3").replace("k=0", "k=0 c=4")
     b3 = g3.replace("tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=4", "tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=5")

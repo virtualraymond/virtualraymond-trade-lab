@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.15 10:54"
+BUILD = "S3 3.14.16 11:08"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 
@@ -5793,6 +5793,10 @@ def gen_auto():
         w.l(cv("tl_au_nl", 1))
         w.c()
         w.l("set_variable = { name = %sauh value = { value = var:tl_scan_run multiply = 10 add = var:tl_au_l } }" % P)
+        w.o("if")   # S3 3.14.16 (Raymond: "no need for 1 card only at a time rule"): every unlocked candidate is marked; the decision applies them all, best Net first, up to the open cap
+        w.l("limit = { var:tl_au_r = 0 }")
+        w.l("set_variable = { name = %sauq value = { value = var:tl_au_l add = 1 } }" % P)
+        w.c()
         w.o("if")
         w.l("limit = { var:tl_au_r = 0 var:%svwi > var:tl_au_best }" % P)
         w.l(sv("tl_au_best", "var:%svwi" % P))
@@ -5867,10 +5871,38 @@ def gen_auto():
     w.o("else_if")
     w.l("limit = { var:tl_au_pg > 0 }")
     w.l(sv("tl_au_why", 0))
-    for gi, g in enumerate(AU_GOODS):
+    w.l(sv("tl_au_nap", 0))
+    for _n in ("tl_au_p1", "tl_au_f1", "tl_au_t1", "tl_au_n1v", "tl_au_a1"):
+        w.l(sv(_n, 0))
+    for rnd in range(AU_MAX_OPEN):
+      w.o("if")
+      w.l("limit = { var:tl_au_open < %d }" % AU_MAX_OPEN)
+      w.l(sv("tl_au_best", -1))
+      w.l(sv("tl_au_pg", 0))
+      for gi, g in enumerate(AU_GOODS):
+        P = "tl_%s_" % g
+        w.o("if")
+        w.l("limit = { has_variable = %sauq var:%svwi > var:tl_au_best }" % (P, P))
+        w.l(sv("tl_au_best", "var:%svwi" % P))
+        w.l(sv("tl_au_pg", gi + 1))
+        w.l(sv("tl_au_pf", "var:%sil" % P))
+        w.l("set_variable = { name = tl_au_pt value = { value = var:%sauq subtract = 1 } }" % P)
+        w.l(sv("tl_au_pn", "var:%svwi" % P))
+        w.l(sv("tl_au_pa", "var:%sani" % P))
+        w.c()
+      w.o("if")
+      w.l("limit = { var:tl_au_pg > 0 }")
+      w.l(cv("tl_au_nap", 1))
+      w.o("if")
+      w.l("limit = { var:tl_au_nap = 1 }")
+      for _a, _b in (("tl_au_p1", "tl_au_pg"), ("tl_au_f1", "tl_au_pf"), ("tl_au_t1", "tl_au_pt"), ("tl_au_n1v", "tl_au_pn"), ("tl_au_a1", "tl_au_pa")):
+          w.l(sv(_a, "var:" + _b))
+      w.c()
+      for gi, g in enumerate(AU_GOODS):
         P = "tl_%s_" % g
         w.o("if" if gi == 0 else "else_if")
         w.l("limit = { var:tl_au_pg = %d }" % (gi + 1))
+        w.l("remove_variable = %sauq" % P)
         w.l("set_variable = { name = %sauv value = { value = var:tl_wk multiply = 10 add = var:tl_au_pt } }" % P)
         w.o("if")
         w.l("limit = { has_variable = %sauh }" % P)
@@ -5889,11 +5921,16 @@ def gen_auto():
         w.l("change_variable = { name = %sapi add = 100000000000 }" % P)
         w.c()
         w.l("set_variable = { name = %saua value = { value = var:tl_wk multiply = 1000 add = 100 add = { value = var:tl_au_pf multiply = 10 } add = var:tl_au_pt } }" % P)
-        w.l('debug_log = "tl AUTOAPPLY %s %s i from=%s lvl=%s gen=%s net=%s tre=%s"' % (
-            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_pn", "|2"), V("tl_au_pa", "|2")))
+        w.l('debug_log = "tl AUTOAPPLY %s %s i from=%s lvl=%s gen=%s net=%s tre=%s batch=%s k=%s"' % (
+            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_wk", "|0"), V("tl_au_nap", "|0")))
         w.c()
         w.c()
-    w.l(cv("tl_au_open", 1))
+      w.l(cv("tl_au_open", 1))
+      w.c()   # pg > 0
+      w.c()   # open < cap
+    # the AUTO line reports the first (best) change of the week
+    for _a, _b in (("tl_au_pg", "tl_au_p1"), ("tl_au_pf", "tl_au_f1"), ("tl_au_pt", "tl_au_t1"), ("tl_au_pn", "tl_au_n1v"), ("tl_au_pa", "tl_au_a1")):
+        w.l(sv(_a, "var:" + _b))
     w.c()
     w.o("else_if")
     w.l("limit = { var:tl_au_nh > 0 }")
@@ -5905,11 +5942,17 @@ def gen_auto():
     w.o("if")
     w.l("limit = { var:tl_au_why > 0 }")
     w.l(sv("tl_au_pg", 0))
+    w.l(sv("tl_au_nap", 0))
     w.c()
-    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=5"' % (
+    for g in AU_GOODS:   # S3 3.14.16: marks not applied this week (cap, pause, mode) go
+        w.o("if")
+        w.l("limit = { has_variable = tl_%s_auq }" % g)
+        w.l("remove_variable = tl_%s_auq" % g)
+        w.c()
+    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=6 napp=%s"' % (
         D, V("tl_au_md", "|0"), V("tl_scan_run", "|0"), V("tl_wk", "|0"), V("tl_au_why", "|0"), V("tl_au_pg", "|0"), V("tl_au_pf", "|0"), V("tl_au_pt", "|0"),
         V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_au_bg", "|0"), V("tl_au_n1", "|0"), V("tl_au_nl", "|0"), V("tl_au_nh", "|0"),
-        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0")))
+        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0"), V("tl_au_nap", "|0")))
     w.c()
     w.c()
     return w.text()
