@@ -89,6 +89,7 @@ def check(paths):
     last_gen = None
     prev_ks = None
     prev_md = None
+    xw = None            # S3 3.14.19 rules v8: week of the open experimental full-hub cut (None = unknown / none seen)
     for date, a, cs, init_seen, aps, kill, idx in weeks:
         gen, wk = int(a["gen"]), int(a["wk"])
         if last_gen is not None and gen <= last_gen:      # reload: the save's locks are unknown
@@ -141,6 +142,14 @@ def check(paths):
                     bad.append("ks=%d, expected %d" % (int(a["ks"]), exp_ks))
             prev_ks = int(a["ks"])
         best, pick, nh = -1.0, 0, 0
+        # S3 3.14.19 rules v8: the experiment slot (one open experimental full-hub cut, 26 weeks)
+        xfree = int(a.get("xf", 1)) == 1
+        if rv >= 8 and xw is not None:
+            exp_xf = wk - xw >= LOCK_WK
+            if exp_xf != xfree:
+                bad.append("xf=%d, expected %d (experiment applied week %d)" % (int(a.get("xf", -1)), 1 if exp_xf else 0, xw))
+            xfree = exp_xf
+        xtaken = None
         order, elig = [], []
         for g, c in cs:
             st["cand"] += 1
@@ -165,10 +174,14 @@ def check(paths):
                     st["unverified"] += 1
             elif rv < 2 and int(c["hold"]) != (gen - 1) * 10 + to:
                 r = 4
-            elif rv >= 7 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D:
+            elif rv >= 7 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D and not (rv >= 8 and xfree and xtaken is None):
                 r = 6   # S3 3.14.17: toward tariff at a full hub with desirability after the change < 100
             else:
                 r = 0
+            if rv >= 8 and r == 0 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D:
+                xtaken = g   # S3 3.14.19: the week's experiment candidate (exempt from the stopgap)
+            if rv >= 8 and int(c.get("x", 0)) != (1 if xtaken == g else 0):
+                bad.append("%s x=%s, expected %d" % (g, c.get("x"), 1 if xtaken == g else 0))
             if int(c["dir"]) != d:
                 bad.append("%s direction %d, expected %d" % (g, int(c["dir"]), d))
             if r != int(c["r"]):
@@ -224,6 +237,11 @@ def check(paths):
                 for k, (g, x) in enumerate(aps):
                     c = dict(cs)[g]
                     st["applied"] += 1
+                    if rv >= 8:
+                        if int(x.get("exp", 0)) != (1 if xtaken == g else 0):
+                            bad.append("AUTOAPPLY %s exp=%s, expected %d" % (g, x.get("exp"), 1 if xtaken == g else 0))
+                        if xtaken == g:
+                            xw = wk
                     if int(x["from"]) != int(c["L"]) or int(x["lvl"]) != int(c["to"]) or int(x.get("batch", -1)) != wk or int(x.get("k", -1)) != k + 1:
                         bad.append("AUTOAPPLY %s from=%d lvl=%d batch=%s k=%s differs from its candidate (%d -> %d, batch %d, #%d)" % (
                             g, int(x["from"]), int(x["lvl"]), x.get("batch"), x.get("k"), int(c["L"]), int(c["to"]), wk, k + 1))
@@ -444,6 +462,26 @@ def selftest():
     caught += 1 if res7[1] else 0
     ok = ok and res7[0] == 0
     broken += ["v7 full-hub lock ignored"]
+    # S3 3.14.19 rules v8: the first full-hub d1 < 100 candidate is the experiment (x=1, exp=1) while the slot is free; a second one stays locked
+    g8 = g7.replace("rv=7", "rv=8").replace(" napp=3", " napp=3 xf=1 xc=1").replace(" k=0 c=4 fh", " k=0 c=4 x=0 fh")
+    g8 = g8.replace("glass gen=990 L=3 to=2 w=40.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 x=0 fh=-1 d1=0.00",
+                    "glass gen=990 L=3 to=2 w=40.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 x=1 fh=1 d1=60.00")
+    g8 = g8.replace("batch=990 k=1" + NL, "batch=990 k=1 exp=0" + NL).replace("batch=990 k=2" + NL, "batch=990 k=2 exp=0" + NL).replace("batch=990 k=3" + NL, "batch=990 k=3 exp=1" + NL)
+    b8a = g8.replace("glass gen=990 L=3 to=2 w=40.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 x=1", "glass gen=990 L=3 to=2 w=40.00 a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 x=0")   # untagged
+    b8b = g8.replace("batch=990 k=3 exp=1", "batch=990 k=3 exp=0")   # apply not tagged
+    assert b8a != g8 and b8b != g8 and "x=1 fh=1 d1=60.00" in g8
+    res8 = []
+    for txt in (g8, b8a, b8b):
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s8, m8, _ = check([fh.name])
+        os.unlink(fh.name)
+        res8.append(s8["bad"])
+        if txt is g8 and s8["bad"]:
+            print("rules v8 good log:", m8)
+    caught += sum(1 for x in res8[1:] if x)
+    ok = ok and res8[0] == 0
+    broken += ["v8 experiment untagged", "v8 apply untagged"]
     # S3 3.11.1 rules v3: a Test card (odd c) may not be a candidate
     g3 = good2.replace("rv=2", "rv=3").replace("k=0", "k=0 c=4")
     b3 = g3.replace("tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=4", "tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=5")

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.18 20:45"
+BUILD = "S3 3.14.19 22:00"
 LOGFULL_AUTO = False   # S3 3.14.17 turned on, 3.14.18 off after the thread check (see gen_week)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
@@ -99,7 +99,7 @@ def cv(name, add):
 # S3 3.14.14 C (owner, perf): bulky research log lines are written only while the global variable tl_logfull is set
 # (console: effect set_global_variable = { name = tl_logfull value = 1 }; off: effect remove_global_variable = tl_logfull).
 # Kept always: WEEK, ROW (tli_check oracle), SELFCHK, CAND, WHY, ADV, scan summaries, errors.
-QUIET_TAGS = ("WMKT", "HUBP", "DES", "SPRICE", "WORLD", "SCANROW", "GROW")
+QUIET_TAGS = ("WMKT", "HUBP", "DES", "SPRICE", "WORLD", "SCANROW", "GROW", "CAND", "WHY")   # S3 3.14.19: CAND / WHY detail lines only with full logging (SELFCHK stays)
 _QUIET_RE = re.compile(r'^debug_log = "tl (%s) ' % "|".join(QUIET_TAGS))
 
 class Out:
@@ -337,10 +337,19 @@ def auto_seen_block(w, g, var):
     w.l("limit = { var:tl_au_vs = 1 var:%s = var:tl_au_vf var:tl_lv = var:tl_au_vt }" % var)
     w.l("change_variable = { name = %s add = 100 }" % A)
     w.l(sv("tl_%s_aud" % g, 1))
+    w.o("if")   # S3 3.14.19: an experimental full-hub cut: the tracker tags it au=2
+    w.l("limit = { has_variable = tl_%s_aue }" % g)
+    w.l(sv("tl_%s_aud" % g, 2))
+    w.l("remove_variable = tl_%s_aue" % g)
+    w.c()
     w.l('debug_log = "tl AUTOSEEN %s %s %s -> %s"' % (D, g, V("tl_au_vf", "|0"), V("tl_au_vt", "|0")))
     w.c()
     w.o("else")   # S3 3.11.0: someone else changed it: a new change like any other (its own 26-week lock and evaluation), no lock on auto
     w.l("remove_variable = %s" % A)
+    w.o("if")
+    w.l("limit = { has_variable = tl_%s_aue }" % g)
+    w.l("remove_variable = tl_%s_aue" % g)
+    w.c()
     w.l('debug_log = "tl AUTOOTHER %s %s auto=%s -> %s now=%s -> %s"' % (D, g, V("tl_au_vf", "|0"), V("tl_au_vt", "|0"), V(var, "|0"), V("tl_lv", "|0")))
     w.c()
     w.c()
@@ -1609,6 +1618,7 @@ def _end(w):
         _sprice(w)
         _scanchk(w)
         _subv(w)
+        _hl_log(w)
     w.l("tl_des_log = yes")
     w.l("tl_adv_run = yes")
     for _f in ("tl_scan_go", "tl_scan_hubs"):
@@ -1785,6 +1795,35 @@ def _hubrow(w):
             w.c()
             w.c()
         if not PROD:
+            # S3 3.14.19 hub log (Raymond "yes, add the hub log"): this good's trade at this hub, per direction where it trades (amount > 0):
+            # desirability d = revenue per unit after the CURRENT rate x lot + 100 x subsidy - 25 x tariff (same formula as the stopgap / backtest).
+            # Candidates go into tl_hlc_* and the generic insertion after the goods loop keeps the top HL_N per hub x direction for the month.
+            for d, pr, q, rt in (("i", "tl_hp_i", "qi", "ir"), ("e", "tl_hp_e", "qe", "er")):
+                w.l(sv("tl_hlc_q", "scope:%s" % q))
+                w.o("if")
+                w.l("limit = { var:tl_hlc_q > 0 var:%s > 0 has_variable = %s%s }" % (pr, P, rt))
+                w.l(sv("tl_hlc_d", PRICE[g]))
+                w.o("if")
+                w.l("limit = { has_variable = %smp }" % P)
+                w.l(sv("tl_hlc_d", "var:%smp" % P))
+                w.c()
+                if d == "i":
+                    w.l("change_variable = { name = tl_hlc_d subtract = var:%s }" % pr)
+                else:
+                    w.l("set_variable = { name = tl_hlc_d value = { value = var:%s subtract = var:tl_hlc_d } }" % pr)
+                w.l("change_variable = { name = tl_hlc_d add = { value = var:%s%s multiply = -%s } }" % (P, rt, PRICE[g]))
+                w.l("change_variable = { name = tl_hlc_d multiply = %s }" % TQ[g])
+                w.o("if")
+                w.l("limit = { var:%s%s < 0 }" % (P, rt))
+                w.l("change_variable = { name = tl_hlc_d add = { value = var:%s%s multiply = -100 } }" % (P, rt))
+                w.c()
+                w.o("else")
+                w.l("change_variable = { name = tl_hlc_d add = { value = var:%s%s multiply = -25 } }" % (P, rt))
+                w.c()
+                w.l(sv("tl_hlc_%s" % d, 1))
+                w.l(sv("tl_hlc_%sd" % d, "var:tl_hlc_d"))
+                w.l(sv("tl_hlc_%sq" % d, "var:tl_hlc_q"))
+                w.c()
             # S3 3.13.2 H01 probe, log only (no decision reads these): national price mp vs the hub state's own price sp, both against the hub import price pin.
             # tl_ha_i / tl_ha_e (advantage scratch of this call, already consumed above) are reused as rev_nat / rev_state; sp is read straight from the scope.
             w.o("if")
@@ -1801,7 +1840,108 @@ def _hubrow(w):
                 w.c()
             w.c()
         w.c()
+    if not PROD:
+        _hl_insert(w)
     w.c()
+    w.c()
+
+HL_N = 3   # S3 3.14.19 hub log: top trades kept per hub x direction
+HL_F = ("g", "d", "q", "w")
+def _hl_v(k, x, s_, f): return "tl_hl%d%s%d%s" % (k, x, s_, f)
+def _rm(n): return "if = { limit = { has_variable = %s } remove_variable = %s }" % (n, n)
+def _hl_insert(w):
+    """S3 3.14.19 (main build): put this call's candidates (tl_hlc_i / tl_hlc_e, set by the good's branch above) into the hub table of slot tl_hh.
+    Per hub slot and direction the HL_N highest desirabilities of the month, one entry per good (a good read again replaces its entry).
+    The table remembers the hub's state; if the slot now holds another state (hub order changed), the slot's table restarts."""
+    w.l(sv("tl_hlc_g", 0))
+    for gi, g in enumerate(ALL):
+        w.o("if")
+        w.l("limit = { scope:g = g:%s }" % g)
+        w.l(sv("tl_hlc_g", gi + 1))
+        w.c()
+    for k in range(1, HUBN + 1):
+        w.o("if")
+        w.l("limit = { var:tl_hh = %d }" % k)
+        w.o("if")
+        w.l("limit = { has_variable = tl_hl%d_st NOT = { var:tl_hl%d_st = var:tl_hub%d_st } }" % (k, k, k))
+        for x in ("i", "e"):
+            for s_ in range(1, HL_N + 1):
+                for f in HL_F:
+                    w.l(_rm(_hl_v(k, x, s_, f)))
+        w.c()
+        w.l(sv("tl_hl%d_st" % k, "var:tl_hub%d_st" % k))
+        for x in ("i", "e"):
+            w.o("if")
+            w.l("limit = { has_variable = tl_hlc_%s var:tl_hlc_g > 0 }" % x)
+            # a good already in the table: drop its old entry (shift the lower slots up)
+            for s_ in range(1, HL_N + 1):
+                w.o("if")
+                w.l("limit = { has_variable = %s var:%s = var:tl_hlc_g }" % (_hl_v(k, x, s_, "g"), _hl_v(k, x, s_, "g")))
+                for t in range(s_, HL_N):
+                    w.o("if")
+                    w.l("limit = { has_variable = %s }" % _hl_v(k, x, t + 1, "g"))
+                    for f in HL_F:
+                        w.l(sv(_hl_v(k, x, t, f), "var:" + _hl_v(k, x, t + 1, f)))
+                    w.c()
+                    w.o("else")
+                    for f in HL_F:
+                        w.l(_rm(_hl_v(k, x, t, f)))
+                    w.c()
+                for f in HL_F:
+                    w.l(_rm(_hl_v(k, x, HL_N, f)))
+                w.c()
+            # insert by desirability (an empty slot counts as lowest)
+            for s_ in range(1, HL_N + 1):
+                w.o("if" if s_ == 1 else "else_if")
+                w.l("limit = { OR = { NOT = { has_variable = %s } var:tl_hlc_%sd > var:%s } }" % (_hl_v(k, x, s_, "g"), x, _hl_v(k, x, s_, "d")))
+                for t in range(HL_N, s_, -1):
+                    w.o("if")
+                    w.l("limit = { has_variable = %s }" % _hl_v(k, x, t - 1, "g"))
+                    for f in HL_F:
+                        w.l(sv(_hl_v(k, x, t, f), "var:" + _hl_v(k, x, t - 1, f)))
+                    w.c()
+                w.l(sv(_hl_v(k, x, s_, "g"), "var:tl_hlc_g"))
+                w.l(sv(_hl_v(k, x, s_, "d"), "var:tl_hlc_%sd" % x))
+                w.l(sv(_hl_v(k, x, s_, "q"), "var:tl_hlc_%sq" % x))
+                w.l(sv(_hl_v(k, x, s_, "w"), "var:tl_wk"))
+                w.c()
+            w.c()
+        w.c()
+    for x in ("i", "e"):
+        w.o("if")
+        w.l("limit = { has_variable = tl_hlc_%s }" % x)
+        w.l("remove_variable = tl_hlc_%s" % x)
+        w.c()
+
+def _hl_log(w):
+    """S3 3.14.19 (main build): every 4th week (tl_rot = 2, off the heavy week), at the scan end: one `tl HUBL` line per FULL hub
+    (free capacity < 1) with its top imports / exports of the last 4 weeks (g = index into the goods list, d = desirability, q = amount, w = week read),
+    then the whole table restarts."""
+    w.o("if")
+    w.l("limit = { has_variable = tl_rot var:tl_rot = 2 has_variable = tl_hub_nh }")
+    w.l(sv("tl_hl_nf", 0))
+    for k in range(1, HUBN + 1):
+        w.o("if")
+        w.l("limit = { var:tl_hub_nh >= %d has_variable = tl_hub%d_st has_variable = tl_hl%d_st }" % (k, k, k))
+        w.l("set_variable = { name = tl_hl_free value = { value = var:tl_hub%d_cap subtract = var:tl_hub%d_capu } }" % (k, k))
+        w.o("if")
+        w.l("limit = { var:tl_hl_free < 1 }")
+        w.l(cv("tl_hl_nf", 1))
+        parts = []
+        for x in ("i", "e"):
+            for s_ in range(1, HL_N + 1):
+                parts.append("%s%d=%s:%s:%s:%s" % (x, s_, V(_hl_v(k, x, s_, "g"), "|0"), V(_hl_v(k, x, s_, "d"), "|1"), V(_hl_v(k, x, s_, "q"), "|1"), V(_hl_v(k, x, s_, "w"), "|0")))
+        w.l('debug_log = "tl HUBL %s %d [THIS.GetCountry.MakeScope.Var(\'tl_hub%d_st\').GetState.GetStateRegion.GetNameNoFormatting] cap=%s capu=%s %s"' % (
+            D, k, k, V("tl_hub%d_cap" % k, "|0"), V("tl_hub%d_capu" % k, "|0"), " ".join(parts)))
+        w.c()
+        w.c()
+    w.l('debug_log = "tl HUBLS %s wk=%s hubs=%s full=%s n=%d"' % (D, V("tl_wk", "|0"), V("tl_hub_nh", "|0"), V("tl_hl_nf", "|0"), len(ALL)))
+    for k in range(1, HUBN + 1):
+        w.l(_rm("tl_hl%d_st" % k))
+        for x in ("i", "e"):
+            for s_ in range(1, HL_N + 1):
+                for f in HL_F:
+                    w.l(_rm(_hl_v(k, x, s_, f)))
     w.c()
 
 s += "\n# ---- step 2 scanner ----\n"
@@ -2129,7 +2269,10 @@ hubrow_call = _ex("tl_bridge_hub", _ROOT + ".AddScope('g', Goods.MakeScope).AddS
     + ("" if PROD else
        # S3 3.13.2 H01 log-only probe (main build): the state's own price of the good on the same callback.
        # Goods.GetStatePrice: gui/building_details_panel.gui:1354,2309 (same panel and Goods + state context as GetStateImportPrice :2294), gui/goods_local_prices_panel.gui:454
-       ".AddScope('sp', MakeScopeValue(Goods.GetStatePrice))")
+       ".AddScope('sp', MakeScopeValue(Goods.GetStatePrice))"
+       # S3 3.14.19 hub log: the good's import / export amount at this hub state (gui/goods_local_prices_panel.gui:310-349, same context)
+       ".AddScope('qi', MakeScopeValue(Goods.GetStateImports))"
+       ".AddScope('qe', MakeScopeValue(Goods.GetStateExports))")
     + ".AddScope('ae', MakeScopeValue(Goods.GetStateRelativeExportAdvantage)).End")
 gstart_call = _ex("tl_scan_gstart", _ROOT + ".End")
 gadd_call = _ex("tl_g_add", _ROOT + ".AddScope('g', Goods.MakeScope)"
@@ -5690,6 +5833,11 @@ def gen_auto():
         w.l("limit = { var:tl_au_t = 1 var:tl_au_u < var:tl_wk }")
         w.l('debug_log = "tl AUTOFAIL %s %s aua=%s il=%s"' % (D, g, V(A, "|0"), V("tl_%s_il" % g, "|0")))
         w.l("remove_variable = %s" % A)
+        w.o("if")   # S3 3.14.19: an experiment that did not take frees the experiment slot
+        w.l("limit = { has_variable = tl_%s_aue }" % g)
+        w.l("remove_variable = tl_%s_aue" % g)
+        w.l("remove_variable = tl_au_xw")
+        w.c()
         w.c()
         w.c()
     # pause after a trade law or market owner change (the tracker flags them in tli_week, which runs before this scan in the same week)
@@ -5727,6 +5875,17 @@ def gen_auto():
         w.l(sv(n, 0))
     w.l(sv("tl_au_best", -1))
     w.l("set_variable = { name = tl_au_prev value = { value = var:tl_scan_run subtract = 1 } }")
+    # S3 3.14.19: experiment slot: free unless an experimental cut was applied less than AU_LOCK_WK weeks ago (tl_au_xw = its week)
+    w.l(sv("tl_au_xc", 0))
+    w.l(sv("tl_au_xf", 1))
+    w.o("if")
+    w.l("limit = { has_variable = tl_au_xw }")
+    w.l("set_variable = { name = tl_au_xa value = { value = var:tl_wk subtract = var:tl_au_xw } }")
+    w.o("if")
+    w.l("limit = { var:tl_au_xa < %d }" % AU_LOCK_WK)
+    w.l(sv("tl_au_xf", 0))
+    w.c()
+    w.c()
     w.o("if")
     w.l("limit = { var:tl_au_md >= 1 var:tl_au_md <= 3 }")
     for gi, g in enumerate(AU_GOODS):
@@ -5805,6 +5964,7 @@ def gen_auto():
         # + 100 x subsidy - 25 x tariff (r1 = signed rate at the target level). Cards and Apply are unchanged. fh: -1 not checked, 0 hub has room, 1 full
         w.l(sv("tl_au_fh", -1))
         w.l(sv("tl_au_d1", 0))
+        w.l(sv("tl_au_x1", 0))
         w.o("if")
         w.l("limit = { var:tl_au_r = 0 var:tl_au_dir = 2 has_variable = %sbxi has_variable = %sbpi has_variable = %simp has_variable = tl_bti has_variable = tl_bsi var:%simp >= %s }" % (P, P, P, P, fnum(float(TQ[g]) / 2.0)))
         for k in range(1, HUBN + 1):
@@ -5838,7 +5998,17 @@ def gen_auto():
         w.c()
         w.o("if")
         w.l("limit = { var:tl_au_d1 < %d }" % AU_FULL_D)
+        # S3 3.14.19 (Raymond "yes", 21:41): at most ONE open experimental full-hub cut. The first such candidate of the week (list order)
+        # while no experiment is open is exempt from this lock (all other rules still apply); it is tagged (AUTOC x=1, AUTOAPPLY exp=1, tracker au=2).
+        w.o("if")
+        w.l("limit = { var:tl_au_xf = 1 var:tl_au_xc = 0 }")
+        w.l(sv("tl_au_xc", gi + 1))
+        w.l(sv("tl_au_x1", 1))
+        w.l(sv("%saux" % P, 1))
+        w.c()
+        w.o("else")
         w.l(sv("tl_au_r", 6))
+        w.c()
         w.c()
         w.c()
         w.c()
@@ -5860,9 +6030,9 @@ def gen_auto():
         w.l(sv("tl_au_pn", "var:%svwi" % P))
         w.l(sv("tl_au_pa", "var:%sani" % P))
         w.c()
-        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s k=%s c=%s fh=%s d1=%s"' % (
+        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s k=%s c=%s fh=%s d1=%s x=%s"' % (
             D, g, V("tl_scan_run", "|0"), V(P + "il", "|0"), V("tl_au_l", "|0"), V(P + "vwi", "|2"), V(P + "ani", "|2"), V("tl_au_r", "|0"),
-            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0"), V("tl_au_k", "|0"), V("tl_au_c", "|0"), V("tl_au_fh", "|0"), V("tl_au_d1", "|2")))
+            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0"), V("tl_au_k", "|0"), V("tl_au_c", "|0"), V("tl_au_fh", "|0"), V("tl_au_d1", "|2"), V("tl_au_x1", "|0")))
         w.c()
         w.o("else_if")
         w.l("limit = { has_variable = %sauh }" % P)
@@ -5885,7 +6055,7 @@ def gen_auto():
     for k in range(1, tli_gen.NS + 1):
         Q_ = "tli_s%d_" % k
         w.o("if")
-        w.l("limit = { has_variable = %sg has_variable = %sau has_variable = %san var:%sg > 0 var:%sau = 1 }" % (Q_, Q_, Q_, Q_, Q_))
+        w.l("limit = { has_variable = %sg has_variable = %sau has_variable = %san var:%sg > 0 var:%sau >= 1 }" % (Q_, Q_, Q_, Q_, Q_))
         w.l(cv("tl_au_net", "var:%san" % Q_))
         w.l(cv("tl_au_na", 1))
         w.c()
@@ -5975,8 +6145,15 @@ def gen_auto():
         w.l("change_variable = { name = %sapi add = 100000000000 }" % P)
         w.c()
         w.l("set_variable = { name = %saua value = { value = var:tl_wk multiply = 1000 add = 100 add = { value = var:tl_au_pf multiply = 10 } add = var:tl_au_pt } }" % P)
-        w.l('debug_log = "tl AUTOAPPLY %s %s i from=%s lvl=%s gen=%s net=%s tre=%s batch=%s k=%s"' % (
-            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_wk", "|0"), V("tl_au_nap", "|0")))
+        w.l(sv("tl_au_xe", 0))
+        w.o("if")
+        w.l("limit = { has_variable = %saux }" % P)
+        w.l(sv("tl_au_xe", 1))
+        w.l(sv("tl_au_xw", "var:tl_wk"))
+        w.l(sv("%saue" % P, 1))   # read by the level check: the tracker tags this change au=2 (experiment)
+        w.c()
+        w.l('debug_log = "tl AUTOAPPLY %s %s i from=%s lvl=%s gen=%s net=%s tre=%s batch=%s k=%s exp=%s"' % (
+            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_wk", "|0"), V("tl_au_nap", "|0"), V("tl_au_xe", "|0")))
         w.c()
         w.c()
       w.l(cv("tl_au_open", 1))
@@ -6003,10 +6180,14 @@ def gen_auto():
         w.l("limit = { has_variable = tl_%s_auq }" % g)
         w.l("remove_variable = tl_%s_auq" % g)
         w.c()
-    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=7 napp=%s"' % (
+        w.o("if")   # S3 3.14.19
+        w.l("limit = { has_variable = tl_%s_aux }" % g)
+        w.l("remove_variable = tl_%s_aux" % g)
+        w.c()
+    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=8 napp=%s xf=%s xc=%s"' % (
         D, V("tl_au_md", "|0"), V("tl_scan_run", "|0"), V("tl_wk", "|0"), V("tl_au_why", "|0"), V("tl_au_pg", "|0"), V("tl_au_pf", "|0"), V("tl_au_pt", "|0"),
         V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_au_bg", "|0"), V("tl_au_n1", "|0"), V("tl_au_nl", "|0"), V("tl_au_nh", "|0"),
-        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0"), V("tl_au_nap", "|0")))
+        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0"), V("tl_au_nap", "|0"), V("tl_au_xf", "|0"), V("tl_au_xc", "|0")))
     w.c()
     w.c()
     return w.text()

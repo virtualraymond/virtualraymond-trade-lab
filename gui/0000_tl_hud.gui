@@ -599,7 +599,7 @@ types tl_hud_types
 													state = {
 														name = tl_hubs2_a
 														trigger_on_create = yes
-														on_start = "[GetScriptedGui('tl_bridge_hub').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('s', State.MakeScope).AddScope('pi', MakeScopeValue(Goods.GetStateImportPrice)).AddScope('pe', MakeScopeValue(Goods.GetStateExportPrice)).AddScope('ai', MakeScopeValue(Goods.GetStateRelativeImportAdvantage)).AddScope('sp', MakeScopeValue(Goods.GetStatePrice)).AddScope('ae', MakeScopeValue(Goods.GetStateRelativeExportAdvantage)).End)]"
+														on_start = "[GetScriptedGui('tl_bridge_hub').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('g', Goods.MakeScope).AddScope('s', State.MakeScope).AddScope('pi', MakeScopeValue(Goods.GetStateImportPrice)).AddScope('pe', MakeScopeValue(Goods.GetStateExportPrice)).AddScope('ai', MakeScopeValue(Goods.GetStateRelativeImportAdvantage)).AddScope('sp', MakeScopeValue(Goods.GetStatePrice)).AddScope('qi', MakeScopeValue(Goods.GetStateImports)).AddScope('qe', MakeScopeValue(Goods.GetStateExports)).AddScope('ae', MakeScopeValue(Goods.GetStateRelativeExportAdvantage)).End)]"
 													}
 												}
 											}
