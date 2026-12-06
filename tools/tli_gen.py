@@ -21,7 +21,7 @@ import os, re, sys
 # I 0.7.0 (external review H13): (e) verdict NO EFFECT when |net per week since the change| < 1 (was the direct transfer |T| / wk);
 #   (f) co-intervention: a change on a good while the other direction of the SAME good is open marks both slots cannot-attribute (ca = 999);
 #   (g) a steady pre-change trend in the baseline ring (3 same-sign steps, |newest - oldest| >= tq) marks the new slot cannot-attribute.
-BUILD = "I 0.9.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.10.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -173,7 +173,9 @@ SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr
          "au",                     # S3 3.9.0 1 = the change was made by Trade Lab's automatic changes (card shows "Auto")
          "og", "cl", "cn",         # S3 3.10.0 origin (ORIGINS), the card's level (-1 none) and its predicted Net per week at the change
          "wl",                     # S3 3.14.2 (Trade Lab I 0.8.0) the card's Net per week at the LOW end (tl_<g>_vwl, replacement rule), WL_NA = none; slot only (history unchanged)
-         "ab"] + CKFB              # S3 3.14.4 Buyers per week since the change (B / wk), and the Buyers / Producers checkpoints
+         "ab"] + CKFB + [          # S3 3.14.4 Buyers per week since the change (B / wk), and the Buyers / Producers checkpoints
+         "c0", "cmn", "cmx", "cpv", "sh"]   # S3 3.14.20 (I 0.10.0) market shock: market trade capacity at the change (tl_cap), lowest 2-week-held
+                                   # level (max of this and last week), highest 2-week-held level (min of the two), last week's level, sh 0 none / 1 drop / 2 rise
 HISTF = ["g", "o", "n", "wk", "tre", "ind", "buy", "pro", "ab", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
          "at"] + CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"] + CKFB   # S3 3.7.0; au S3 3.9.0; buy / pro / ab / CKFB S3 3.14.4 (BP_NA on older rows); history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
 EXTF = CKF + CKFB + ["ab", "sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0; CKFB, ab S3 3.14.4)
@@ -206,6 +208,10 @@ DIRS = [
 #     under them sees one law change and closes its open slots)
 #   I 0.6.2 (S3 3.12.0 H08): 5 cannot judge - no data for the good (not in the market, or the level unreadable) for 2 weeks in a row;
 #   end 3 also covers a rewritten rate table (the law's base rates differ from last week's without a law change; WEEK lawchg=2)
+#   S3 3.14.20 (I 0.10.0): 7 cannot judge - market shock: while the slot was open, the market's trade capacity stayed (2 weeks running) at least
+#     30% below its level at the change (drop, sh 1) or at least 50% above it (rise, sh 2), and by at least 25 capacity. Applies to a slot that
+#     would end 0 / 1 / 2 (tag 6). Open shocked slots are left out of the live scorecard and the kill-switch sum at once.
+SHOCK_DROP, SHOCK_RISE, SHOCK_MIN = 0.7, 1.5, 25   # design_shock_elasticity_2026-12-06 Part A (Raymond's yes 2026-12-06: drops and rises)
 # S3 3.7.0 settled: sw = weeks since the traded volume of the slot's good and direction last changed (|change| < 0.01 counts as none).
 # S3 3.7.0 other changes: oc = other level changes (any good / direction) detected while the slot was open; a new slot starts with the
 #   decisions already detected earlier in the same scan (tli_decn), so changes in one scan count both ways.
@@ -469,6 +475,11 @@ def eff_hist_push():
     """tli_hist_push: in tli_x_* (a loaded slot) and var:tli_end; shift history down one row, write row 0, free the slot (var:tli_k)."""
     w = Out()
     w.o("tli_hist_push")
+    # S3 3.14.20: a shocked slot that would end normally (0 full, 1 changed again, 2 cut short) ends "cannot judge: market shock" (end 7, tag 6)
+    w.iff("var:tli_end <= 2 has_variable = tli_x_sh var:tli_x_sh >= 1")
+    w.l(sv("tli_end", 7))
+    w.l(sv("tli_x_tag", 6))
+    w.c()
     for h in range(NH - 1, 0, -1):
         w.iff("has_variable = tli_h%d_g" % (h - 1))
         for f in HISTF:
@@ -490,13 +501,14 @@ def eff_hist_push():
         w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
     w.l(sv("tli_h0_end", "var:tli_end"))
     # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
-    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s buy=%s pro=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s an=%s ab=%s %s sw=%s oc=%s cf=%s au=%s og=%s cl=%s cn=%s"' % (
+    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s buy=%s pro=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s an=%s ab=%s %s sw=%s oc=%s cf=%s au=%s og=%s cl=%s cn=%s' % (
         D, V("tli_h0_d", "|0"), V("tli_h0_g", "|0"), V("tli_h0_o", "|0"), V("tli_h0_n", "|0"), V("tli_h0_wk", "|0"),
         V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_buy", "|2"), V("tli_h0_pro", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
         V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1"),
         V("tli_h0_at", "|2"), V("tli_h0_an", "|2"), V("tli_h0_ab", "|2"),
         " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF + CKFB),
-        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0"), V("tli_h0_au", "|0"), V("tli_h0_og", "|0"), V("tli_h0_cl", "|0"), V("tli_h0_cn", "|2")))
+        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0"), V("tli_h0_au", "|0"), V("tli_h0_og", "|0"), V("tli_h0_cl", "|0"), V("tli_h0_cn", "|2"))
+        + ' sh=%s c0=%s cmn=%s cmx=%s"' % (V("tli_x_sh", "|0"), V("tli_x_c0", "|0"), V("tli_x_cmn", "|0"), V("tli_x_cmx", "|0")))   # S3 3.14.20
     # S3 3.8.0: a full import check that ended "no effect" (tag 1) or "costs money" (tag 3) blocks automatic steps in the same direction on that good
     # for 52 weeks: tli_<g>_nl = tl_wk x 10 + direction (1 toward subsidies, 2 toward tariffs); read by Trade Lab's tl_fx34
     w.l(sv("tli_cnl", 0))
@@ -575,6 +587,65 @@ def sc_acc(w, P, endv):
 
 SCF = ["%d_%s" % (o, f) for o in SCG for f in ("c", "e", "m", "g", "b")] + ["_dv", "_dn", "_pn", "_pm", "_pp", "_pr"]
 
+def shock_init(w, P):
+    """S3 3.14.20: start the market-shock watch of a slot at the market's trade capacity now (tl_cap, last scan; 0 = unknown, set later)."""
+    for f in ("c0", "cmn", "cmx", "cpv", "sh"):
+        w.l(sv(P + f, 0))
+    w.iff("has_variable = tl_cap")
+    for f in ("c0", "cmn", "cmx", "cpv"):
+        w.l(sv(P + f, "var:tl_cap"))
+    w.c()
+
+def shock_week(w, k):
+    """S3 3.14.20: one week of the market-shock watch of open slot k. A level counts only when held 2 weeks running: drop side max(now, last week),
+    rise side min(now, last week). A single cap = 0 reading (known glitch) is ignored that way; 2 weeks of 0 count as a drop (we cannot tell)."""
+    P = "tli_s%d_" % k
+    w.o("if")
+    w.l("limit = { has_variable = %sg var:%sg > 0 has_variable = tl_cap }" % (P, P))
+    w.iff("NOT = { has_variable = %sc0 }" % P)   # open before this build: watched from now on (partial window)
+    shock_init(w, P)
+    w.c()
+    w.o("if")
+    w.l("limit = { var:%sc0 <= 0 }" % P)          # no capacity known at the change: start at the first reading
+    for f in ("c0", "cmn", "cmx", "cpv"):
+        w.l(sv(P + f, "var:tl_cap"))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_shi", "var:tl_cap"))
+    w.l(sv("tli_slo", "var:tl_cap"))
+    w.iff("var:%scpv > var:tli_shi" % P)
+    w.l(sv("tli_shi", "var:%scpv" % P))
+    w.c()
+    w.iff("var:%scpv < var:tli_slo" % P)
+    w.l(sv("tli_slo", "var:%scpv" % P))
+    w.c()
+    w.iff("var:tli_shi < var:%scmn" % P)
+    w.l(sv(P + "cmn", "var:tli_shi"))
+    w.c()
+    w.iff("var:tli_slo > var:%scmx" % P)
+    w.l(sv(P + "cmx", "var:tli_slo"))
+    w.c()
+    w.l(sv(P + "cpv", "var:tl_cap"))
+    w.o("if")
+    w.l("limit = { var:%ssh = 0 }" % P)   # decided once; logged on the week it trips
+    w.l("set_variable = { name = tli_sth value = { value = var:%sc0 multiply = %s } }" % (P, SHOCK_DROP))
+    w.l("set_variable = { name = tli_sgp value = { value = var:%sc0 subtract = var:%scmn } }" % (P, P))
+    w.iff("var:%scmn <= var:tli_sth var:tli_sgp >= %d" % (P, SHOCK_MIN))
+    w.l(sv(P + "sh", 1))
+    w.c()
+    w.l("set_variable = { name = tli_sth value = { value = var:%sc0 multiply = %s } }" % (P, SHOCK_RISE))
+    w.l("set_variable = { name = tli_sgp value = { value = var:%scmx subtract = var:%sc0 } }" % (P, P))
+    w.iff("var:%ssh = 0 var:%scmx >= var:tli_sth var:tli_sgp >= %d" % (P, P, SHOCK_MIN))
+    w.l(sv(P + "sh", 2))
+    w.c()
+    w.iff("var:%ssh >= 1" % P)   # inside the sh = 0 branch: only the tripping week
+    w.l('debug_log = "tli SHOCK %s slot=%d g=%s d=%s sh=%s c0=%s cmn=%s cmx=%s cap=%s"' % (D, k, V(P + "g", "|0"), V(P + "d", "|0"), V(P + "sh", "|0"),
+        V(P + "c0", "|0"), V(P + "cmn", "|0"), V(P + "cmx", "|0"), V("tl_cap", "|0")))
+    w.c()
+    w.c()
+    w.c()  # else
+    w.c()
+
 def eff_open():
     """tli_open: in var:tli_gi (good index of the new decision), tli_dd direction, tli_o/tli_n levels, baseline scratch tli_b_*; picks a slot into var:tli_k."""
     w = Out()
@@ -620,6 +691,7 @@ def eff_open():
     w.l(sv("tli_x_oc", "var:tli_decn"))   # S3 3.7.0 (cf stays 0: a new slot has every checkpoint)
     for f in ("i0", "l0", "p0") + PREDF:
         w.l(sv("tli_x_" + f, "var:tli_b_" + f))
+    shock_init(w, "tli_x_")   # S3 3.14.20
     w.l("tli_slot_store = yes")
     w.c()
     return w.text()
@@ -1032,7 +1104,7 @@ def sc_week(w):
             w.o("if")
             w.l("limit = { has_variable = %sg var:%sg > 0 has_variable = %sog var:%sog = %d }" % (P, P, P, P, o))
             w.l(cv("tli_sc%d_c" % o, 1))
-            w.iff("NOT = { var:%stag = 5 } NOT = { var:%stag = 6 }" % (P, P))
+            w.iff("NOT = { var:%stag = 5 } NOT = { var:%stag = 6 } OR = { NOT = { has_variable = %ssh } var:%ssh = 0 }" % (P, P, P, P))   # S3 3.14.20: not a shocked one
             w.l(cv("tli_sc%d_e" % o, 1))
             w.l(cv("tli_sc%d_m" % o, "var:%san" % P))
             if o == 4:
@@ -1251,6 +1323,8 @@ def eff_week():
     w.l("limit = { var:tli_ownprev >= 0 var:tli_ownprev != var:tli_ownf }")
     w.l(sv("tli_ownchg", 1))
     w.c()
+    for k in range(1, NS + 1):   # S3 3.14.20 market-shock watch of the open slots
+        shock_week(w, k)
     # S3 3.7.0: a trade law change or a market owner change ends every open evaluation ("cannot judge"), before this week's
     # numbers enter; the checkpoints taken so far stay in the history row. Decisions found below (e.g. levels reset by the law) open new slots.
     w.o("if")
@@ -1854,7 +1928,7 @@ def ck_block(P, hist):
 def hist_block(h):
     P = "tli_h%d_" % h
     LOC[P + "tag"] = chain(P + "tag", [(t, "tli_htag%d" % t) for t in range(7)], "tli_q")
-    LOC[P + "end"] = "[%s]" % ("".join("SelectLocalization(%s, 'tli_end%d', " % (EQ(P + "end", e), e) for e in (1, 2, 3, 4, 5, 6)) + "'tli_empty'" + ")" * 6)
+    LOC[P + "end"] = "[%s]" % ("".join("SelectLocalization(%s, 'tli_end%d', " % (EQ(P + "end", e), e) for e in (1, 2, 3, 4, 5, 6, 7)) + "'tli_empty'" + ")" * 7)
     LOC[P + "lvl"] = "%s → #b %s#! #grey · [%s|0] weeks%s#!" % (lvl_col(P + "o"), lvl_col(P + "n"), JV(P + "wk"), LOC[P + "end"])
     LOC[P + "tip"] = ("After [%s|0] weeks. Treasury [%s|0+], industry [%s|0+].\\nPrice [%s|1] → [%s|1], %s [%s|0] → [%s|0]." % (
         JV(P + "wk"), JV(P + "tre"), JV(P + "ind"), JV(P + "pb"), JV(P + "pn"), dirword(P + "d"), JV(P + "i0"), JV(P + "imp")))
@@ -1897,6 +1971,7 @@ LOC["tli_end3"] = ", cannot judge: the trade law (or its rates) changed"
 LOC["tli_end4"] = ", cannot judge: the market owner changed"
 LOC["tli_end5"] = ", cannot judge: no data for this good for two weeks"
 LOC["tli_end6"] = ", cannot judge: Trade Lab was off"   # S3 3.14.9
+LOC["tli_end7"] = ", cannot judge: the market's trade capacity swung too far"   # S3 3.14.20 market shock
 LOC["tli_intro"] = "What really happened after each import or export change, next to what Trade Lab predicted. Checked every week for %d weeks (about 6 months), with checkpoints at weeks %s and %d. Hover a card for details." % (
     WEEKS, ", ".join(str(X) for X in CKPTS), WEEKS)
 LOC["tli_none"] = "#grey No changes yet. Change an import or export tariff or subsidy and it shows up here the next week.#!"

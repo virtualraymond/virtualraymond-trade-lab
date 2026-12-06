@@ -5847,6 +5847,786 @@ tli_week = {
 				set_variable = { name = tli_ownchg value = 1 }
 			}
 			if = {
+				limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s1_c0 } }
+					set_variable = { name = tli_s1_c0 value = 0 }
+					set_variable = { name = tli_s1_cmn value = 0 }
+					set_variable = { name = tli_s1_cmx value = 0 }
+					set_variable = { name = tli_s1_cpv value = 0 }
+					set_variable = { name = tli_s1_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s1_c0 value = var:tl_cap }
+						set_variable = { name = tli_s1_cmn value = var:tl_cap }
+						set_variable = { name = tli_s1_cmx value = var:tl_cap }
+						set_variable = { name = tli_s1_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s1_c0 <= 0 }
+					set_variable = { name = tli_s1_c0 value = var:tl_cap }
+					set_variable = { name = tli_s1_cmn value = var:tl_cap }
+					set_variable = { name = tli_s1_cmx value = var:tl_cap }
+					set_variable = { name = tli_s1_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s1_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s1_cpv }
+					}
+					if = {
+						limit = { var:tli_s1_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s1_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s1_cmn }
+						set_variable = { name = tli_s1_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s1_cmx }
+						set_variable = { name = tli_s1_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s1_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s1_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s1_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s1_c0 subtract = var:tli_s1_cmn } }
+						if = {
+							limit = { var:tli_s1_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s1_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s1_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s1_cmx subtract = var:tli_s1_c0 } }
+						if = {
+							limit = { var:tli_s1_sh = 0 var:tli_s1_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s1_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s1_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=1 g=[THIS.GetCountry.MakeScope.Var('tli_s1_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s1_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s1_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s1_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s1_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s1_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s2_c0 } }
+					set_variable = { name = tli_s2_c0 value = 0 }
+					set_variable = { name = tli_s2_cmn value = 0 }
+					set_variable = { name = tli_s2_cmx value = 0 }
+					set_variable = { name = tli_s2_cpv value = 0 }
+					set_variable = { name = tli_s2_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s2_c0 value = var:tl_cap }
+						set_variable = { name = tli_s2_cmn value = var:tl_cap }
+						set_variable = { name = tli_s2_cmx value = var:tl_cap }
+						set_variable = { name = tli_s2_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s2_c0 <= 0 }
+					set_variable = { name = tli_s2_c0 value = var:tl_cap }
+					set_variable = { name = tli_s2_cmn value = var:tl_cap }
+					set_variable = { name = tli_s2_cmx value = var:tl_cap }
+					set_variable = { name = tli_s2_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s2_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s2_cpv }
+					}
+					if = {
+						limit = { var:tli_s2_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s2_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s2_cmn }
+						set_variable = { name = tli_s2_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s2_cmx }
+						set_variable = { name = tli_s2_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s2_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s2_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s2_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s2_c0 subtract = var:tli_s2_cmn } }
+						if = {
+							limit = { var:tli_s2_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s2_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s2_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s2_cmx subtract = var:tli_s2_c0 } }
+						if = {
+							limit = { var:tli_s2_sh = 0 var:tli_s2_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s2_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s2_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=2 g=[THIS.GetCountry.MakeScope.Var('tli_s2_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s2_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s2_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s2_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s2_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s2_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s3_c0 } }
+					set_variable = { name = tli_s3_c0 value = 0 }
+					set_variable = { name = tli_s3_cmn value = 0 }
+					set_variable = { name = tli_s3_cmx value = 0 }
+					set_variable = { name = tli_s3_cpv value = 0 }
+					set_variable = { name = tli_s3_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s3_c0 value = var:tl_cap }
+						set_variable = { name = tli_s3_cmn value = var:tl_cap }
+						set_variable = { name = tli_s3_cmx value = var:tl_cap }
+						set_variable = { name = tli_s3_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s3_c0 <= 0 }
+					set_variable = { name = tli_s3_c0 value = var:tl_cap }
+					set_variable = { name = tli_s3_cmn value = var:tl_cap }
+					set_variable = { name = tli_s3_cmx value = var:tl_cap }
+					set_variable = { name = tli_s3_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s3_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s3_cpv }
+					}
+					if = {
+						limit = { var:tli_s3_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s3_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s3_cmn }
+						set_variable = { name = tli_s3_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s3_cmx }
+						set_variable = { name = tli_s3_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s3_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s3_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s3_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s3_c0 subtract = var:tli_s3_cmn } }
+						if = {
+							limit = { var:tli_s3_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s3_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s3_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s3_cmx subtract = var:tli_s3_c0 } }
+						if = {
+							limit = { var:tli_s3_sh = 0 var:tli_s3_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s3_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s3_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=3 g=[THIS.GetCountry.MakeScope.Var('tli_s3_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s3_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s3_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s3_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s3_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s3_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s4_c0 } }
+					set_variable = { name = tli_s4_c0 value = 0 }
+					set_variable = { name = tli_s4_cmn value = 0 }
+					set_variable = { name = tli_s4_cmx value = 0 }
+					set_variable = { name = tli_s4_cpv value = 0 }
+					set_variable = { name = tli_s4_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s4_c0 value = var:tl_cap }
+						set_variable = { name = tli_s4_cmn value = var:tl_cap }
+						set_variable = { name = tli_s4_cmx value = var:tl_cap }
+						set_variable = { name = tli_s4_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s4_c0 <= 0 }
+					set_variable = { name = tli_s4_c0 value = var:tl_cap }
+					set_variable = { name = tli_s4_cmn value = var:tl_cap }
+					set_variable = { name = tli_s4_cmx value = var:tl_cap }
+					set_variable = { name = tli_s4_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s4_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s4_cpv }
+					}
+					if = {
+						limit = { var:tli_s4_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s4_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s4_cmn }
+						set_variable = { name = tli_s4_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s4_cmx }
+						set_variable = { name = tli_s4_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s4_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s4_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s4_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s4_c0 subtract = var:tli_s4_cmn } }
+						if = {
+							limit = { var:tli_s4_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s4_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s4_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s4_cmx subtract = var:tli_s4_c0 } }
+						if = {
+							limit = { var:tli_s4_sh = 0 var:tli_s4_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s4_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s4_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=4 g=[THIS.GetCountry.MakeScope.Var('tli_s4_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s4_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s4_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s4_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s4_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s4_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s5_c0 } }
+					set_variable = { name = tli_s5_c0 value = 0 }
+					set_variable = { name = tli_s5_cmn value = 0 }
+					set_variable = { name = tli_s5_cmx value = 0 }
+					set_variable = { name = tli_s5_cpv value = 0 }
+					set_variable = { name = tli_s5_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s5_c0 value = var:tl_cap }
+						set_variable = { name = tli_s5_cmn value = var:tl_cap }
+						set_variable = { name = tli_s5_cmx value = var:tl_cap }
+						set_variable = { name = tli_s5_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s5_c0 <= 0 }
+					set_variable = { name = tli_s5_c0 value = var:tl_cap }
+					set_variable = { name = tli_s5_cmn value = var:tl_cap }
+					set_variable = { name = tli_s5_cmx value = var:tl_cap }
+					set_variable = { name = tli_s5_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s5_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s5_cpv }
+					}
+					if = {
+						limit = { var:tli_s5_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s5_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s5_cmn }
+						set_variable = { name = tli_s5_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s5_cmx }
+						set_variable = { name = tli_s5_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s5_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s5_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s5_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s5_c0 subtract = var:tli_s5_cmn } }
+						if = {
+							limit = { var:tli_s5_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s5_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s5_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s5_cmx subtract = var:tli_s5_c0 } }
+						if = {
+							limit = { var:tli_s5_sh = 0 var:tli_s5_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s5_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s5_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=5 g=[THIS.GetCountry.MakeScope.Var('tli_s5_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s5_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s5_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s5_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s5_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s5_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s6_c0 } }
+					set_variable = { name = tli_s6_c0 value = 0 }
+					set_variable = { name = tli_s6_cmn value = 0 }
+					set_variable = { name = tli_s6_cmx value = 0 }
+					set_variable = { name = tli_s6_cpv value = 0 }
+					set_variable = { name = tli_s6_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s6_c0 value = var:tl_cap }
+						set_variable = { name = tli_s6_cmn value = var:tl_cap }
+						set_variable = { name = tli_s6_cmx value = var:tl_cap }
+						set_variable = { name = tli_s6_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s6_c0 <= 0 }
+					set_variable = { name = tli_s6_c0 value = var:tl_cap }
+					set_variable = { name = tli_s6_cmn value = var:tl_cap }
+					set_variable = { name = tli_s6_cmx value = var:tl_cap }
+					set_variable = { name = tli_s6_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s6_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s6_cpv }
+					}
+					if = {
+						limit = { var:tli_s6_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s6_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s6_cmn }
+						set_variable = { name = tli_s6_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s6_cmx }
+						set_variable = { name = tli_s6_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s6_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s6_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s6_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s6_c0 subtract = var:tli_s6_cmn } }
+						if = {
+							limit = { var:tli_s6_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s6_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s6_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s6_cmx subtract = var:tli_s6_c0 } }
+						if = {
+							limit = { var:tli_s6_sh = 0 var:tli_s6_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s6_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s6_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=6 g=[THIS.GetCountry.MakeScope.Var('tli_s6_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s6_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s6_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s6_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s6_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s6_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s7_c0 } }
+					set_variable = { name = tli_s7_c0 value = 0 }
+					set_variable = { name = tli_s7_cmn value = 0 }
+					set_variable = { name = tli_s7_cmx value = 0 }
+					set_variable = { name = tli_s7_cpv value = 0 }
+					set_variable = { name = tli_s7_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s7_c0 value = var:tl_cap }
+						set_variable = { name = tli_s7_cmn value = var:tl_cap }
+						set_variable = { name = tli_s7_cmx value = var:tl_cap }
+						set_variable = { name = tli_s7_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s7_c0 <= 0 }
+					set_variable = { name = tli_s7_c0 value = var:tl_cap }
+					set_variable = { name = tli_s7_cmn value = var:tl_cap }
+					set_variable = { name = tli_s7_cmx value = var:tl_cap }
+					set_variable = { name = tli_s7_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s7_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s7_cpv }
+					}
+					if = {
+						limit = { var:tli_s7_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s7_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s7_cmn }
+						set_variable = { name = tli_s7_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s7_cmx }
+						set_variable = { name = tli_s7_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s7_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s7_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s7_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s7_c0 subtract = var:tli_s7_cmn } }
+						if = {
+							limit = { var:tli_s7_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s7_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s7_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s7_cmx subtract = var:tli_s7_c0 } }
+						if = {
+							limit = { var:tli_s7_sh = 0 var:tli_s7_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s7_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s7_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=7 g=[THIS.GetCountry.MakeScope.Var('tli_s7_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s7_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s7_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s7_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s7_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s7_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s8_c0 } }
+					set_variable = { name = tli_s8_c0 value = 0 }
+					set_variable = { name = tli_s8_cmn value = 0 }
+					set_variable = { name = tli_s8_cmx value = 0 }
+					set_variable = { name = tli_s8_cpv value = 0 }
+					set_variable = { name = tli_s8_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s8_c0 value = var:tl_cap }
+						set_variable = { name = tli_s8_cmn value = var:tl_cap }
+						set_variable = { name = tli_s8_cmx value = var:tl_cap }
+						set_variable = { name = tli_s8_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s8_c0 <= 0 }
+					set_variable = { name = tli_s8_c0 value = var:tl_cap }
+					set_variable = { name = tli_s8_cmn value = var:tl_cap }
+					set_variable = { name = tli_s8_cmx value = var:tl_cap }
+					set_variable = { name = tli_s8_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s8_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s8_cpv }
+					}
+					if = {
+						limit = { var:tli_s8_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s8_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s8_cmn }
+						set_variable = { name = tli_s8_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s8_cmx }
+						set_variable = { name = tli_s8_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s8_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s8_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s8_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s8_c0 subtract = var:tli_s8_cmn } }
+						if = {
+							limit = { var:tli_s8_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s8_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s8_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s8_cmx subtract = var:tli_s8_c0 } }
+						if = {
+							limit = { var:tli_s8_sh = 0 var:tli_s8_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s8_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s8_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=8 g=[THIS.GetCountry.MakeScope.Var('tli_s8_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s8_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s8_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s8_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s8_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s8_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s9_c0 } }
+					set_variable = { name = tli_s9_c0 value = 0 }
+					set_variable = { name = tli_s9_cmn value = 0 }
+					set_variable = { name = tli_s9_cmx value = 0 }
+					set_variable = { name = tli_s9_cpv value = 0 }
+					set_variable = { name = tli_s9_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s9_c0 value = var:tl_cap }
+						set_variable = { name = tli_s9_cmn value = var:tl_cap }
+						set_variable = { name = tli_s9_cmx value = var:tl_cap }
+						set_variable = { name = tli_s9_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s9_c0 <= 0 }
+					set_variable = { name = tli_s9_c0 value = var:tl_cap }
+					set_variable = { name = tli_s9_cmn value = var:tl_cap }
+					set_variable = { name = tli_s9_cmx value = var:tl_cap }
+					set_variable = { name = tli_s9_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s9_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s9_cpv }
+					}
+					if = {
+						limit = { var:tli_s9_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s9_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s9_cmn }
+						set_variable = { name = tli_s9_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s9_cmx }
+						set_variable = { name = tli_s9_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s9_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s9_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s9_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s9_c0 subtract = var:tli_s9_cmn } }
+						if = {
+							limit = { var:tli_s9_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s9_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s9_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s9_cmx subtract = var:tli_s9_c0 } }
+						if = {
+							limit = { var:tli_s9_sh = 0 var:tli_s9_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s9_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s9_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=9 g=[THIS.GetCountry.MakeScope.Var('tli_s9_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s9_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s9_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s9_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s9_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s9_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s10_c0 } }
+					set_variable = { name = tli_s10_c0 value = 0 }
+					set_variable = { name = tli_s10_cmn value = 0 }
+					set_variable = { name = tli_s10_cmx value = 0 }
+					set_variable = { name = tli_s10_cpv value = 0 }
+					set_variable = { name = tli_s10_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s10_c0 value = var:tl_cap }
+						set_variable = { name = tli_s10_cmn value = var:tl_cap }
+						set_variable = { name = tli_s10_cmx value = var:tl_cap }
+						set_variable = { name = tli_s10_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s10_c0 <= 0 }
+					set_variable = { name = tli_s10_c0 value = var:tl_cap }
+					set_variable = { name = tli_s10_cmn value = var:tl_cap }
+					set_variable = { name = tli_s10_cmx value = var:tl_cap }
+					set_variable = { name = tli_s10_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s10_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s10_cpv }
+					}
+					if = {
+						limit = { var:tli_s10_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s10_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s10_cmn }
+						set_variable = { name = tli_s10_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s10_cmx }
+						set_variable = { name = tli_s10_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s10_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s10_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s10_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s10_c0 subtract = var:tli_s10_cmn } }
+						if = {
+							limit = { var:tli_s10_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s10_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s10_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s10_cmx subtract = var:tli_s10_c0 } }
+						if = {
+							limit = { var:tli_s10_sh = 0 var:tli_s10_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s10_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s10_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=10 g=[THIS.GetCountry.MakeScope.Var('tli_s10_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s10_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s10_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s10_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s10_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s10_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s11_c0 } }
+					set_variable = { name = tli_s11_c0 value = 0 }
+					set_variable = { name = tli_s11_cmn value = 0 }
+					set_variable = { name = tli_s11_cmx value = 0 }
+					set_variable = { name = tli_s11_cpv value = 0 }
+					set_variable = { name = tli_s11_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s11_c0 value = var:tl_cap }
+						set_variable = { name = tli_s11_cmn value = var:tl_cap }
+						set_variable = { name = tli_s11_cmx value = var:tl_cap }
+						set_variable = { name = tli_s11_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s11_c0 <= 0 }
+					set_variable = { name = tli_s11_c0 value = var:tl_cap }
+					set_variable = { name = tli_s11_cmn value = var:tl_cap }
+					set_variable = { name = tli_s11_cmx value = var:tl_cap }
+					set_variable = { name = tli_s11_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s11_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s11_cpv }
+					}
+					if = {
+						limit = { var:tli_s11_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s11_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s11_cmn }
+						set_variable = { name = tli_s11_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s11_cmx }
+						set_variable = { name = tli_s11_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s11_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s11_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s11_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s11_c0 subtract = var:tli_s11_cmn } }
+						if = {
+							limit = { var:tli_s11_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s11_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s11_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s11_cmx subtract = var:tli_s11_c0 } }
+						if = {
+							limit = { var:tli_s11_sh = 0 var:tli_s11_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s11_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s11_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=11 g=[THIS.GetCountry.MakeScope.Var('tli_s11_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s11_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s11_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s11_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s11_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s11_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tl_cap }
+				if = {
+					limit = { NOT = { has_variable = tli_s12_c0 } }
+					set_variable = { name = tli_s12_c0 value = 0 }
+					set_variable = { name = tli_s12_cmn value = 0 }
+					set_variable = { name = tli_s12_cmx value = 0 }
+					set_variable = { name = tli_s12_cpv value = 0 }
+					set_variable = { name = tli_s12_sh value = 0 }
+					if = {
+						limit = { has_variable = tl_cap }
+						set_variable = { name = tli_s12_c0 value = var:tl_cap }
+						set_variable = { name = tli_s12_cmn value = var:tl_cap }
+						set_variable = { name = tli_s12_cmx value = var:tl_cap }
+						set_variable = { name = tli_s12_cpv value = var:tl_cap }
+					}
+				}
+				if = {
+					limit = { var:tli_s12_c0 <= 0 }
+					set_variable = { name = tli_s12_c0 value = var:tl_cap }
+					set_variable = { name = tli_s12_cmn value = var:tl_cap }
+					set_variable = { name = tli_s12_cmx value = var:tl_cap }
+					set_variable = { name = tli_s12_cpv value = var:tl_cap }
+				}
+				else = {
+					set_variable = { name = tli_shi value = var:tl_cap }
+					set_variable = { name = tli_slo value = var:tl_cap }
+					if = {
+						limit = { var:tli_s12_cpv > var:tli_shi }
+						set_variable = { name = tli_shi value = var:tli_s12_cpv }
+					}
+					if = {
+						limit = { var:tli_s12_cpv < var:tli_slo }
+						set_variable = { name = tli_slo value = var:tli_s12_cpv }
+					}
+					if = {
+						limit = { var:tli_shi < var:tli_s12_cmn }
+						set_variable = { name = tli_s12_cmn value = var:tli_shi }
+					}
+					if = {
+						limit = { var:tli_slo > var:tli_s12_cmx }
+						set_variable = { name = tli_s12_cmx value = var:tli_slo }
+					}
+					set_variable = { name = tli_s12_cpv value = var:tl_cap }
+					if = {
+						limit = { var:tli_s12_sh = 0 }
+						set_variable = { name = tli_sth value = { value = var:tli_s12_c0 multiply = 0.7 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s12_c0 subtract = var:tli_s12_cmn } }
+						if = {
+							limit = { var:tli_s12_cmn <= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s12_sh value = 1 }
+						}
+						set_variable = { name = tli_sth value = { value = var:tli_s12_c0 multiply = 1.5 } }
+						set_variable = { name = tli_sgp value = { value = var:tli_s12_cmx subtract = var:tli_s12_c0 } }
+						if = {
+							limit = { var:tli_s12_sh = 0 var:tli_s12_cmx >= var:tli_sth var:tli_sgp >= 25 }
+							set_variable = { name = tli_s12_sh value = 2 }
+						}
+						if = {
+							limit = { var:tli_s12_sh >= 1 }
+							debug_log = "tli SHOCK [TimeKeeper.GetCurrentDate.GetString] slot=12 g=[THIS.GetCountry.MakeScope.Var('tli_s12_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_s12_d').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_s12_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_s12_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_s12_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_s12_cmx').GetValue|0] cap=[THIS.GetCountry.MakeScope.Var('tl_cap').GetValue|0]"
+						}
+					}
+				}
+			}
+			if = {
 				limit = { OR = { var:tli_lawchg >= 1 var:tli_ownchg = 1 has_variable = tl_off_back } }
 				set_variable = { name = tli_end value = 3 }
 				if = {
@@ -42923,7 +43703,7 @@ tli_week = {
 			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } }
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s1_an }
 			}
@@ -42932,7 +43712,7 @@ tli_week = {
 			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } }
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s1_an }
 			}
@@ -42941,7 +43721,7 @@ tli_week = {
 			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } }
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s1_an }
 			}
@@ -42950,7 +43730,7 @@ tli_week = {
 			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } }
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s1_an }
 			}
@@ -42959,7 +43739,7 @@ tli_week = {
 			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } }
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s1_an }
 				if = {
@@ -42974,7 +43754,7 @@ tli_week = {
 			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } }
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s1_an }
 			}
@@ -42983,7 +43763,7 @@ tli_week = {
 			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } }
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s2_an }
 			}
@@ -42992,7 +43772,7 @@ tli_week = {
 			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } }
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s2_an }
 			}
@@ -43001,7 +43781,7 @@ tli_week = {
 			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } }
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s2_an }
 			}
@@ -43010,7 +43790,7 @@ tli_week = {
 			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } }
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s2_an }
 			}
@@ -43019,7 +43799,7 @@ tli_week = {
 			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } }
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s2_an }
 				if = {
@@ -43034,7 +43814,7 @@ tli_week = {
 			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } }
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s2_an }
 			}
@@ -43043,7 +43823,7 @@ tli_week = {
 			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } }
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s3_an }
 			}
@@ -43052,7 +43832,7 @@ tli_week = {
 			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } }
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s3_an }
 			}
@@ -43061,7 +43841,7 @@ tli_week = {
 			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } }
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s3_an }
 			}
@@ -43070,7 +43850,7 @@ tli_week = {
 			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } }
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s3_an }
 			}
@@ -43079,7 +43859,7 @@ tli_week = {
 			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } }
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s3_an }
 				if = {
@@ -43094,7 +43874,7 @@ tli_week = {
 			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } }
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s3_an }
 			}
@@ -43103,7 +43883,7 @@ tli_week = {
 			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } }
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s4_an }
 			}
@@ -43112,7 +43892,7 @@ tli_week = {
 			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } }
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s4_an }
 			}
@@ -43121,7 +43901,7 @@ tli_week = {
 			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } }
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s4_an }
 			}
@@ -43130,7 +43910,7 @@ tli_week = {
 			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } }
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s4_an }
 			}
@@ -43139,7 +43919,7 @@ tli_week = {
 			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } }
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s4_an }
 				if = {
@@ -43154,7 +43934,7 @@ tli_week = {
 			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } }
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s4_an }
 			}
@@ -43163,7 +43943,7 @@ tli_week = {
 			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } }
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s5_an }
 			}
@@ -43172,7 +43952,7 @@ tli_week = {
 			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } }
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s5_an }
 			}
@@ -43181,7 +43961,7 @@ tli_week = {
 			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } }
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s5_an }
 			}
@@ -43190,7 +43970,7 @@ tli_week = {
 			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } }
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s5_an }
 			}
@@ -43199,7 +43979,7 @@ tli_week = {
 			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } }
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s5_an }
 				if = {
@@ -43214,7 +43994,7 @@ tli_week = {
 			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } }
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s5_an }
 			}
@@ -43223,7 +44003,7 @@ tli_week = {
 			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } }
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s6_an }
 			}
@@ -43232,7 +44012,7 @@ tli_week = {
 			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } }
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s6_an }
 			}
@@ -43241,7 +44021,7 @@ tli_week = {
 			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } }
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s6_an }
 			}
@@ -43250,7 +44030,7 @@ tli_week = {
 			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } }
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s6_an }
 			}
@@ -43259,7 +44039,7 @@ tli_week = {
 			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } }
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s6_an }
 				if = {
@@ -43274,7 +44054,7 @@ tli_week = {
 			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } }
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s6_an }
 			}
@@ -43283,7 +44063,7 @@ tli_week = {
 			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } }
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s7_an }
 			}
@@ -43292,7 +44072,7 @@ tli_week = {
 			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } }
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s7_an }
 			}
@@ -43301,7 +44081,7 @@ tli_week = {
 			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } }
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s7_an }
 			}
@@ -43310,7 +44090,7 @@ tli_week = {
 			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } }
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s7_an }
 			}
@@ -43319,7 +44099,7 @@ tli_week = {
 			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } }
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s7_an }
 				if = {
@@ -43334,7 +44114,7 @@ tli_week = {
 			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } }
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s7_an }
 			}
@@ -43343,7 +44123,7 @@ tli_week = {
 			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } }
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s8_an }
 			}
@@ -43352,7 +44132,7 @@ tli_week = {
 			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } }
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s8_an }
 			}
@@ -43361,7 +44141,7 @@ tli_week = {
 			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } }
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s8_an }
 			}
@@ -43370,7 +44150,7 @@ tli_week = {
 			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } }
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s8_an }
 			}
@@ -43379,7 +44159,7 @@ tli_week = {
 			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } }
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s8_an }
 				if = {
@@ -43394,7 +44174,7 @@ tli_week = {
 			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } }
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s8_an }
 			}
@@ -43403,7 +44183,7 @@ tli_week = {
 			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } }
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s9_an }
 			}
@@ -43412,7 +44192,7 @@ tli_week = {
 			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } }
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s9_an }
 			}
@@ -43421,7 +44201,7 @@ tli_week = {
 			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } }
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s9_an }
 			}
@@ -43430,7 +44210,7 @@ tli_week = {
 			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } }
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s9_an }
 			}
@@ -43439,7 +44219,7 @@ tli_week = {
 			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } }
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s9_an }
 				if = {
@@ -43454,7 +44234,7 @@ tli_week = {
 			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } }
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s9_an }
 			}
@@ -43463,7 +44243,7 @@ tli_week = {
 			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } }
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s10_an }
 			}
@@ -43472,7 +44252,7 @@ tli_week = {
 			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } }
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s10_an }
 			}
@@ -43481,7 +44261,7 @@ tli_week = {
 			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } }
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s10_an }
 			}
@@ -43490,7 +44270,7 @@ tli_week = {
 			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } }
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s10_an }
 			}
@@ -43499,7 +44279,7 @@ tli_week = {
 			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } }
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s10_an }
 				if = {
@@ -43514,7 +44294,7 @@ tli_week = {
 			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } }
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s10_an }
 			}
@@ -43523,7 +44303,7 @@ tli_week = {
 			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } }
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s11_an }
 			}
@@ -43532,7 +44312,7 @@ tli_week = {
 			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } }
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s11_an }
 			}
@@ -43541,7 +44321,7 @@ tli_week = {
 			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } }
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s11_an }
 			}
@@ -43550,7 +44330,7 @@ tli_week = {
 			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } }
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s11_an }
 			}
@@ -43559,7 +44339,7 @@ tli_week = {
 			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } }
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s11_an }
 				if = {
@@ -43574,7 +44354,7 @@ tli_week = {
 			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } }
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s11_an }
 			}
@@ -43583,7 +44363,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } }
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
 				change_variable = { name = tli_sc0_e add = 1 }
 				change_variable = { name = tli_sc0_m add = var:tli_s12_an }
 			}
@@ -43592,7 +44372,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 1 }
 			change_variable = { name = tli_sc1_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } }
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
 				change_variable = { name = tli_sc1_e add = 1 }
 				change_variable = { name = tli_sc1_m add = var:tli_s12_an }
 			}
@@ -43601,7 +44381,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 2 }
 			change_variable = { name = tli_sc2_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } }
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
 				change_variable = { name = tli_sc2_e add = 1 }
 				change_variable = { name = tli_sc2_m add = var:tli_s12_an }
 			}
@@ -43610,7 +44390,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 3 }
 			change_variable = { name = tli_sc3_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } }
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
 				change_variable = { name = tli_sc3_e add = 1 }
 				change_variable = { name = tli_sc3_m add = var:tli_s12_an }
 			}
@@ -43619,7 +44399,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 4 }
 			change_variable = { name = tli_sc4_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } }
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
 				change_variable = { name = tli_sc4_e add = 1 }
 				change_variable = { name = tli_sc4_m add = var:tli_s12_an }
 				if = {
@@ -43634,7 +44414,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 5 }
 			change_variable = { name = tli_sc5_c add = 1 }
 			if = {
-				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } }
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s12_an }
 			}
@@ -43743,7 +44523,7 @@ tli_week = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 }
 			change_variable = { name = tli_open_n add = 1 }
 		}
-		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.9.0 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
+		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.10.0 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
 		if = {
 			limit = { NOT = { has_variable = tli_scan_gen } }
 			set_variable = { name = tli_scan_gen value = 0 }
@@ -44073,6 +44853,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s1_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s1_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s1_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s1_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s1_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s1_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s1_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s1_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 2 }
@@ -44140,6 +44925,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s2_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s2_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s2_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s2_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s2_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s2_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s2_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s2_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 3 }
@@ -44207,6 +44997,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s3_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s3_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s3_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s3_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s3_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s3_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s3_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s3_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 4 }
@@ -44274,6 +45069,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s4_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s4_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s4_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s4_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s4_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s4_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s4_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s4_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 5 }
@@ -44341,6 +45141,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s5_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s5_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s5_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s5_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s5_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s5_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s5_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s5_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 6 }
@@ -44408,6 +45213,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s6_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s6_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s6_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s6_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s6_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s6_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s6_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s6_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 7 }
@@ -44475,6 +45285,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s7_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s7_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s7_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s7_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s7_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s7_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s7_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s7_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 8 }
@@ -44542,6 +45357,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s8_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s8_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s8_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s8_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s8_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s8_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s8_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s8_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 9 }
@@ -44609,6 +45429,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s9_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s9_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s9_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s9_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s9_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s9_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s9_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s9_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 10 }
@@ -44676,6 +45501,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s10_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s10_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s10_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s10_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s10_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s10_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s10_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s10_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 11 }
@@ -44743,6 +45573,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s11_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s11_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s11_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s11_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s11_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s11_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s11_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s11_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 12 }
@@ -44810,6 +45645,11 @@ tli_slot_load = {
 		set_variable = { name = tli_x_c9p value = var:tli_s12_c9p }
 		set_variable = { name = tli_x_c13b value = var:tli_s12_c13b }
 		set_variable = { name = tli_x_c13p value = var:tli_s12_c13p }
+		set_variable = { name = tli_x_c0 value = var:tli_s12_c0 }
+		set_variable = { name = tli_x_cmn value = var:tli_s12_cmn }
+		set_variable = { name = tli_x_cmx value = var:tli_s12_cmx }
+		set_variable = { name = tli_x_cpv value = var:tli_s12_cpv }
+		set_variable = { name = tli_x_sh value = var:tli_s12_sh }
 	}
 }
 # tli_slot_store: var:tli_k = slot 1..12
@@ -44880,6 +45720,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s1_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s1_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s1_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s1_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s1_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s1_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s1_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s1_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 2 }
@@ -44947,6 +45792,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s2_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s2_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s2_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s2_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s2_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s2_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s2_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s2_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 3 }
@@ -45014,6 +45864,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s3_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s3_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s3_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s3_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s3_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s3_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s3_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s3_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 4 }
@@ -45081,6 +45936,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s4_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s4_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s4_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s4_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s4_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s4_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s4_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s4_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 5 }
@@ -45148,6 +46008,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s5_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s5_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s5_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s5_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s5_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s5_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s5_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s5_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 6 }
@@ -45215,6 +46080,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s6_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s6_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s6_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s6_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s6_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s6_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s6_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s6_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 7 }
@@ -45282,6 +46152,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s7_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s7_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s7_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s7_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s7_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s7_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s7_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s7_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 8 }
@@ -45349,6 +46224,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s8_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s8_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s8_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s8_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s8_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s8_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s8_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s8_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 9 }
@@ -45416,6 +46296,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s9_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s9_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s9_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s9_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s9_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s9_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s9_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s9_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 10 }
@@ -45483,6 +46368,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s10_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s10_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s10_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s10_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s10_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s10_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s10_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s10_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 11 }
@@ -45550,6 +46440,11 @@ tli_slot_store = {
 		set_variable = { name = tli_s11_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s11_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s11_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s11_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s11_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s11_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s11_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s11_sh value = var:tli_x_sh }
 	}
 	else_if = {
 		limit = { var:tli_k = 12 }
@@ -45617,10 +46512,20 @@ tli_slot_store = {
 		set_variable = { name = tli_s12_c9p value = var:tli_x_c9p }
 		set_variable = { name = tli_s12_c13b value = var:tli_x_c13b }
 		set_variable = { name = tli_s12_c13p value = var:tli_x_c13p }
+		set_variable = { name = tli_s12_c0 value = var:tli_x_c0 }
+		set_variable = { name = tli_s12_cmn value = var:tli_x_cmn }
+		set_variable = { name = tli_s12_cmx value = var:tli_x_cmx }
+		set_variable = { name = tli_s12_cpv value = var:tli_x_cpv }
+		set_variable = { name = tli_s12_sh value = var:tli_x_sh }
 	}
 }
 
 tli_hist_push = {
+	if = {
+		limit = { var:tli_end <= 2 has_variable = tli_x_sh var:tli_x_sh >= 1 }
+		set_variable = { name = tli_end value = 7 }
+		set_variable = { name = tli_x_tag value = 6 }
+	}
 	if = {
 		limit = { has_variable = tli_h22_g }
 		set_variable = { name = tli_h23_g value = var:tli_h22_g }
@@ -46773,7 +47678,7 @@ tli_hist_push = {
 	set_variable = { name = tli_h0_cl value = var:tli_x_cl }
 	set_variable = { name = tli_h0_cn value = var:tli_x_cn }
 	set_variable = { name = tli_h0_end value = var:tli_end }
-	debug_log = "tli HIST [TimeKeeper.GetCurrentDate.GetString] d=[THIS.GetCountry.MakeScope.Var('tli_h0_d').GetValue|0] g=[THIS.GetCountry.MakeScope.Var('tli_h0_g').GetValue|0] o=[THIS.GetCountry.MakeScope.Var('tli_h0_o').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tli_h0_n').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tli_h0_wk').GetValue|0] tre=[THIS.GetCountry.MakeScope.Var('tli_h0_tre').GetValue|2] ind=[THIS.GetCountry.MakeScope.Var('tli_h0_ind').GetValue|2] buy=[THIS.GetCountry.MakeScope.Var('tli_h0_buy').GetValue|2] pro=[THIS.GetCountry.MakeScope.Var('tli_h0_pro').GetValue|2] net=[THIS.GetCountry.MakeScope.Var('tli_h0_net').GetValue|2] tag=[THIS.GetCountry.MakeScope.Var('tli_h0_tag').GetValue|0] end=[THIS.GetCountry.MakeScope.Var('tli_h0_end').GetValue|0] i0=[THIS.GetCountry.MakeScope.Var('tli_h0_i0').GetValue|1] v=[THIS.GetCountry.MakeScope.Var('tli_h0_imp').GetValue|1] pk=[THIS.GetCountry.MakeScope.Var('tli_h0_pk').GetValue|0] pt=[THIS.GetCountry.MakeScope.Var('tli_h0_pt').GetValue|2] pw=[THIS.GetCountry.MakeScope.Var('tli_h0_pw').GetValue|2] py=[THIS.GetCountry.MakeScope.Var('tli_h0_py').GetValue|1] at=[THIS.GetCountry.MakeScope.Var('tli_h0_at').GetValue|2] an=[THIS.GetCountry.MakeScope.Var('tli_h0_an').GetValue|2] ab=[THIS.GetCountry.MakeScope.Var('tli_h0_ab').GetValue|2] c4d=[THIS.GetCountry.MakeScope.Var('tli_h0_c4d').GetValue|1] c4t=[THIS.GetCountry.MakeScope.Var('tli_h0_c4t').GetValue|2] c4n=[THIS.GetCountry.MakeScope.Var('tli_h0_c4n').GetValue|2] c9d=[THIS.GetCountry.MakeScope.Var('tli_h0_c9d').GetValue|1] c9t=[THIS.GetCountry.MakeScope.Var('tli_h0_c9t').GetValue|2] c9n=[THIS.GetCountry.MakeScope.Var('tli_h0_c9n').GetValue|2] c13d=[THIS.GetCountry.MakeScope.Var('tli_h0_c13d').GetValue|1] c13t=[THIS.GetCountry.MakeScope.Var('tli_h0_c13t').GetValue|2] c13n=[THIS.GetCountry.MakeScope.Var('tli_h0_c13n').GetValue|2] c4b=[THIS.GetCountry.MakeScope.Var('tli_h0_c4b').GetValue|2] c4p=[THIS.GetCountry.MakeScope.Var('tli_h0_c4p').GetValue|2] c9b=[THIS.GetCountry.MakeScope.Var('tli_h0_c9b').GetValue|2] c9p=[THIS.GetCountry.MakeScope.Var('tli_h0_c9p').GetValue|2] c13b=[THIS.GetCountry.MakeScope.Var('tli_h0_c13b').GetValue|2] c13p=[THIS.GetCountry.MakeScope.Var('tli_h0_c13p').GetValue|2] sw=[THIS.GetCountry.MakeScope.Var('tli_h0_sw').GetValue|0] oc=[THIS.GetCountry.MakeScope.Var('tli_h0_oc').GetValue|0] cf=[THIS.GetCountry.MakeScope.Var('tli_h0_cf').GetValue|0] au=[THIS.GetCountry.MakeScope.Var('tli_h0_au').GetValue|0] og=[THIS.GetCountry.MakeScope.Var('tli_h0_og').GetValue|0] cl=[THIS.GetCountry.MakeScope.Var('tli_h0_cl').GetValue|0] cn=[THIS.GetCountry.MakeScope.Var('tli_h0_cn').GetValue|2]"
+	debug_log = "tli HIST [TimeKeeper.GetCurrentDate.GetString] d=[THIS.GetCountry.MakeScope.Var('tli_h0_d').GetValue|0] g=[THIS.GetCountry.MakeScope.Var('tli_h0_g').GetValue|0] o=[THIS.GetCountry.MakeScope.Var('tli_h0_o').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tli_h0_n').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tli_h0_wk').GetValue|0] tre=[THIS.GetCountry.MakeScope.Var('tli_h0_tre').GetValue|2] ind=[THIS.GetCountry.MakeScope.Var('tli_h0_ind').GetValue|2] buy=[THIS.GetCountry.MakeScope.Var('tli_h0_buy').GetValue|2] pro=[THIS.GetCountry.MakeScope.Var('tli_h0_pro').GetValue|2] net=[THIS.GetCountry.MakeScope.Var('tli_h0_net').GetValue|2] tag=[THIS.GetCountry.MakeScope.Var('tli_h0_tag').GetValue|0] end=[THIS.GetCountry.MakeScope.Var('tli_h0_end').GetValue|0] i0=[THIS.GetCountry.MakeScope.Var('tli_h0_i0').GetValue|1] v=[THIS.GetCountry.MakeScope.Var('tli_h0_imp').GetValue|1] pk=[THIS.GetCountry.MakeScope.Var('tli_h0_pk').GetValue|0] pt=[THIS.GetCountry.MakeScope.Var('tli_h0_pt').GetValue|2] pw=[THIS.GetCountry.MakeScope.Var('tli_h0_pw').GetValue|2] py=[THIS.GetCountry.MakeScope.Var('tli_h0_py').GetValue|1] at=[THIS.GetCountry.MakeScope.Var('tli_h0_at').GetValue|2] an=[THIS.GetCountry.MakeScope.Var('tli_h0_an').GetValue|2] ab=[THIS.GetCountry.MakeScope.Var('tli_h0_ab').GetValue|2] c4d=[THIS.GetCountry.MakeScope.Var('tli_h0_c4d').GetValue|1] c4t=[THIS.GetCountry.MakeScope.Var('tli_h0_c4t').GetValue|2] c4n=[THIS.GetCountry.MakeScope.Var('tli_h0_c4n').GetValue|2] c9d=[THIS.GetCountry.MakeScope.Var('tli_h0_c9d').GetValue|1] c9t=[THIS.GetCountry.MakeScope.Var('tli_h0_c9t').GetValue|2] c9n=[THIS.GetCountry.MakeScope.Var('tli_h0_c9n').GetValue|2] c13d=[THIS.GetCountry.MakeScope.Var('tli_h0_c13d').GetValue|1] c13t=[THIS.GetCountry.MakeScope.Var('tli_h0_c13t').GetValue|2] c13n=[THIS.GetCountry.MakeScope.Var('tli_h0_c13n').GetValue|2] c4b=[THIS.GetCountry.MakeScope.Var('tli_h0_c4b').GetValue|2] c4p=[THIS.GetCountry.MakeScope.Var('tli_h0_c4p').GetValue|2] c9b=[THIS.GetCountry.MakeScope.Var('tli_h0_c9b').GetValue|2] c9p=[THIS.GetCountry.MakeScope.Var('tli_h0_c9p').GetValue|2] c13b=[THIS.GetCountry.MakeScope.Var('tli_h0_c13b').GetValue|2] c13p=[THIS.GetCountry.MakeScope.Var('tli_h0_c13p').GetValue|2] sw=[THIS.GetCountry.MakeScope.Var('tli_h0_sw').GetValue|0] oc=[THIS.GetCountry.MakeScope.Var('tli_h0_oc').GetValue|0] cf=[THIS.GetCountry.MakeScope.Var('tli_h0_cf').GetValue|0] au=[THIS.GetCountry.MakeScope.Var('tli_h0_au').GetValue|0] og=[THIS.GetCountry.MakeScope.Var('tli_h0_og').GetValue|0] cl=[THIS.GetCountry.MakeScope.Var('tli_h0_cl').GetValue|0] cn=[THIS.GetCountry.MakeScope.Var('tli_h0_cn').GetValue|2] sh=[THIS.GetCountry.MakeScope.Var('tli_x_sh').GetValue|0] c0=[THIS.GetCountry.MakeScope.Var('tli_x_c0').GetValue|0] cmn=[THIS.GetCountry.MakeScope.Var('tli_x_cmn').GetValue|0] cmx=[THIS.GetCountry.MakeScope.Var('tli_x_cmx').GetValue|0]"
 	set_variable = { name = tli_cnl value = 0 }
 	if = {
 		limit = { var:tli_end = 0 var:tli_x_d = 0 OR = { var:tli_x_tag = 1 var:tli_x_tag = 3 } has_variable = tl_wk }
@@ -47919,6 +48824,11 @@ tli_open = {
 	set_variable = { name = tli_x_c9p value = 0 }
 	set_variable = { name = tli_x_c13b value = 0 }
 	set_variable = { name = tli_x_c13p value = 0 }
+	set_variable = { name = tli_x_c0 value = 0 }
+	set_variable = { name = tli_x_cmn value = 0 }
+	set_variable = { name = tli_x_cmx value = 0 }
+	set_variable = { name = tli_x_cpv value = 0 }
+	set_variable = { name = tli_x_sh value = 0 }
 	set_variable = { name = tli_x_g value = var:tli_gi }
 	set_variable = { name = tli_x_o value = var:tli_o }
 	set_variable = { name = tli_x_n value = var:tli_n }
@@ -47938,12 +48848,24 @@ tli_open = {
 	set_variable = { name = tli_x_pt value = var:tli_b_pt }
 	set_variable = { name = tli_x_pw value = var:tli_b_pw }
 	set_variable = { name = tli_x_py value = var:tli_b_py }
+	set_variable = { name = tli_x_c0 value = 0 }
+	set_variable = { name = tli_x_cmn value = 0 }
+	set_variable = { name = tli_x_cmx value = 0 }
+	set_variable = { name = tli_x_cpv value = 0 }
+	set_variable = { name = tli_x_sh value = 0 }
+	if = {
+		limit = { has_variable = tl_cap }
+		set_variable = { name = tli_x_c0 value = var:tl_cap }
+		set_variable = { name = tli_x_cmn value = var:tl_cap }
+		set_variable = { name = tli_x_cmx value = var:tl_cap }
+		set_variable = { name = tli_x_cpv value = var:tl_cap }
+	}
 	tli_slot_store = yes
 }
 
 tli_boot = {
 	set_variable = { name = tli_booted value = 1 }
-	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.9.0"
+	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.10.0"
 }
 
 tli_pred = {

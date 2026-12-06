@@ -31321,10 +31321,10 @@ tl_week = {
 		}
 		if = {
 			limit = { has_variable = tl_not_owner }
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.19 22:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.20 00:15 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=no watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0]"
 		}
 		else = {
-			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.19 22:00 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0] hcap=[THIS.GetCountry.MakeScope.Var('tl_hcap').GetValue|0]"
+			debug_log = "tl WEEK [TimeKeeper.GetCurrentDate.GetString] S3 3.14.20 00:15 wk=[THIS.GetCountry.MakeScope.Var('tl_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tl_law').GetValue|0] ownlaw=[THIS.GetCountry.MakeScope.Var('tl_ownlaw').GetValue|0] owner=yes watched=[THIS.GetCountry.MakeScope.Var('tl_wn').GetValue|0] age=[THIS.GetCountry.MakeScope.Var('tl_age').GetValue|0] short=[THIS.GetCountry.MakeScope.Var('tl_nsh').GetValue|0] heavy=[THIS.GetCountry.MakeScope.Var('tl_nheavy').GetValue|0] hcap=[THIS.GetCountry.MakeScope.Var('tl_hcap').GetValue|0]"
 		}
 		tli_week = yes
 		if = {
@@ -31404,7 +31404,7 @@ tl_boot = {
 		limit = { NOT = { has_journal_entry = je_tl_lab } }
 		add_journal_entry = { type = je_tl_lab }
 	}
-	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.19 22:00"
+	debug_log = "tl BOOT [TimeKeeper.GetCurrentDate.GetString] S3 3.14.20 00:15"
 	tl_week = yes
 }
 
@@ -118140,62 +118140,62 @@ tl_fx35 = {
 		set_variable = { name = tl_au_net value = 0 }
 		set_variable = { name = tl_au_na value = 0 }
 		if = {
-			limit = { has_variable = tli_s1_g has_variable = tli_s1_au has_variable = tli_s1_an var:tli_s1_g > 0 var:tli_s1_au >= 1 }
+			limit = { has_variable = tli_s1_g has_variable = tli_s1_au has_variable = tli_s1_an var:tli_s1_g > 0 var:tli_s1_au >= 1 OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s1_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s2_g has_variable = tli_s2_au has_variable = tli_s2_an var:tli_s2_g > 0 var:tli_s2_au >= 1 }
+			limit = { has_variable = tli_s2_g has_variable = tli_s2_au has_variable = tli_s2_an var:tli_s2_g > 0 var:tli_s2_au >= 1 OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s2_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s3_g has_variable = tli_s3_au has_variable = tli_s3_an var:tli_s3_g > 0 var:tli_s3_au >= 1 }
+			limit = { has_variable = tli_s3_g has_variable = tli_s3_au has_variable = tli_s3_an var:tli_s3_g > 0 var:tli_s3_au >= 1 OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s3_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s4_g has_variable = tli_s4_au has_variable = tli_s4_an var:tli_s4_g > 0 var:tli_s4_au >= 1 }
+			limit = { has_variable = tli_s4_g has_variable = tli_s4_au has_variable = tli_s4_an var:tli_s4_g > 0 var:tli_s4_au >= 1 OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s4_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s5_g has_variable = tli_s5_au has_variable = tli_s5_an var:tli_s5_g > 0 var:tli_s5_au >= 1 }
+			limit = { has_variable = tli_s5_g has_variable = tli_s5_au has_variable = tli_s5_an var:tli_s5_g > 0 var:tli_s5_au >= 1 OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s5_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s6_g has_variable = tli_s6_au has_variable = tli_s6_an var:tli_s6_g > 0 var:tli_s6_au >= 1 }
+			limit = { has_variable = tli_s6_g has_variable = tli_s6_au has_variable = tli_s6_an var:tli_s6_g > 0 var:tli_s6_au >= 1 OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s6_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s7_g has_variable = tli_s7_au has_variable = tli_s7_an var:tli_s7_g > 0 var:tli_s7_au >= 1 }
+			limit = { has_variable = tli_s7_g has_variable = tli_s7_au has_variable = tli_s7_an var:tli_s7_g > 0 var:tli_s7_au >= 1 OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s7_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s8_g has_variable = tli_s8_au has_variable = tli_s8_an var:tli_s8_g > 0 var:tli_s8_au >= 1 }
+			limit = { has_variable = tli_s8_g has_variable = tli_s8_au has_variable = tli_s8_an var:tli_s8_g > 0 var:tli_s8_au >= 1 OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s8_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s9_g has_variable = tli_s9_au has_variable = tli_s9_an var:tli_s9_g > 0 var:tli_s9_au >= 1 }
+			limit = { has_variable = tli_s9_g has_variable = tli_s9_au has_variable = tli_s9_an var:tli_s9_g > 0 var:tli_s9_au >= 1 OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s9_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s10_g has_variable = tli_s10_au has_variable = tli_s10_an var:tli_s10_g > 0 var:tli_s10_au >= 1 }
+			limit = { has_variable = tli_s10_g has_variable = tli_s10_au has_variable = tli_s10_an var:tli_s10_g > 0 var:tli_s10_au >= 1 OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s10_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s11_g has_variable = tli_s11_au has_variable = tli_s11_an var:tli_s11_g > 0 var:tli_s11_au >= 1 }
+			limit = { has_variable = tli_s11_g has_variable = tli_s11_au has_variable = tli_s11_an var:tli_s11_g > 0 var:tli_s11_au >= 1 OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s11_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}
 		if = {
-			limit = { has_variable = tli_s12_g has_variable = tli_s12_au has_variable = tli_s12_an var:tli_s12_g > 0 var:tli_s12_au >= 1 }
+			limit = { has_variable = tli_s12_g has_variable = tli_s12_au has_variable = tli_s12_an var:tli_s12_g > 0 var:tli_s12_au >= 1 OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
 			change_variable = { name = tl_au_net add = var:tli_s12_an }
 			change_variable = { name = tl_au_na add = 1 }
 		}

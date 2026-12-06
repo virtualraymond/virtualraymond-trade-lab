@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.19 22:00"
+BUILD = "S3 3.14.20 00:15"
 LOGFULL_AUTO = False   # S3 3.14.17 turned on, 3.14.18 off after the thread check (see gen_week)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
@@ -6055,7 +6055,8 @@ def gen_auto():
     for k in range(1, tli_gen.NS + 1):
         Q_ = "tli_s%d_" % k
         w.o("if")
-        w.l("limit = { has_variable = %sg has_variable = %sau has_variable = %san var:%sg > 0 var:%sau >= 1 }" % (Q_, Q_, Q_, Q_, Q_))
+        # S3 3.14.20: an evaluation in a market shock (tracker sh >= 1) is left out of the sum
+        w.l("limit = { has_variable = %sg has_variable = %sau has_variable = %san var:%sg > 0 var:%sau >= 1 OR = { NOT = { has_variable = %ssh } var:%ssh = 0 } }" % (Q_, Q_, Q_, Q_, Q_, Q_, Q_))
         w.l(cv("tl_au_net", "var:%san" % Q_))
         w.l(cv("tl_au_na", 1))
         w.c()

@@ -33,7 +33,7 @@ LINE = re.compile(r": tli HIST ([A-Z][a-z]+ \d+, \d+) (.*)$")
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
 FULL_WEEKS = 26
 CARD_WEEKS = 13
-END_WORDS = {1: "changed again", 2: "all slots busy", 3: "cannot judge (trade law changed)", 4: "cannot judge (market owner changed)", 6: "cannot judge (Trade Lab was off)"}
+END_WORDS = {1: "changed again", 2: "all slots busy", 3: "cannot judge (trade law changed)", 4: "cannot judge (market owner changed)", 6: "cannot judge (Trade Lab was off)", 7: "cannot judge (market shock)"}
 LV = ["max tariff", "high tariff", "low tariff", "none", "low subvention", "high subvention", "max subvention"]
 
 
