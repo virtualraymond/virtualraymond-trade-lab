@@ -83530,10 +83530,6 @@ tl_fx38 = {
 				remove_variable = tl_v2_f9
 			}
 			if = {
-				limit = { has_variable = tl_v2_flr }
-				remove_variable = tl_v2_flr
-			}
-			if = {
 				limit = { has_variable = tl_v2_ft }
 				remove_variable = tl_v2_ft
 			}
