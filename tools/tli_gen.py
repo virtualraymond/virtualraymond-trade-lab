@@ -21,7 +21,7 @@ import os, re, sys
 # I 0.7.0 (external review H13): (e) verdict NO EFFECT when |net per week since the change| < 1 (was the direct transfer |T| / wk);
 #   (f) co-intervention: a change on a good while the other direction of the SAME good is open marks both slots cannot-attribute (ca = 999);
 #   (g) a steady pre-change trend in the baseline ring (3 same-sign steps, |newest - oldest| >= tq) marks the new slot cannot-attribute.
-BUILD = "I 0.10.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.11.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -43,8 +43,11 @@ CKF = ["c%d%s" % (X, f) for X in CKPTS for f in "dtn"]   # c<X>d volume change v
 CKFB = ["c%d%s" % (X, f) for X in CKPTS for f in "bp"]  # S3 3.14.4 (I 0.9.0): c<X>b Buyers / week, c<X>p Producers / week at the checkpoint
 BP_NA = 99999999    # S3 3.14.4: "no Buyers / Producers split stored" (rows and frozen checkpoints written before I 0.9.0)
 BASE_WEEKS = 4      # baseline ring
-NS = 12             # open slots
-NH = 24             # history rows
+SPLIT = False       # S3 3.16.0: True = 8 automatic slots 1..8 + 8 yours 9..16; False = 12 shared, yours never cut short an automatic one (variable budget)
+NS = 16 if SPLIT else 12   # open slots
+NH = 24             # history rows (S3 3.16.0: 12 automatic 0..11 + 12 yours 12..23)
+NA_AUTO = 8         # S3 3.16.0: slots 1..NA_AUTO hold automatic changes (origin 1), the rest your own
+NH_AUTO = 12        # S3 3.16.0: history rows 0..NH_AUTO-1 hold automatic changes, the rest your own
 PRICE_RANGE = 0.75  # common/defines/00_defines.txt PRICE_RANGE
 
 def gread(rel):
@@ -179,6 +182,19 @@ SLOTF = ["g", "o", "n", "wk", "nb", "law", "i0", "l0", "p0", "T", "Gv", "B", "Pr
 HISTF = ["g", "o", "n", "wk", "tre", "ind", "buy", "pro", "ab", "net", "tag", "end", "i0", "imp", "pb", "pn", "d", "pk", "pt", "pw", "py", "an",
          "at"] + CKF + ["sw", "oc", "cf", "au", "og", "cl", "cn"] + CKFB   # S3 3.7.0; au S3 3.9.0; buy / pro / ab / CKFB S3 3.14.4 (BP_NA on older rows); history cf 99 = finished before 3.7.0 (13-week result, no checkpoints)
 EXTF = CKF + CKFB + ["ab", "sw", "oc", "cf", "au", "og", "cl", "cn"]   # S3 3.7.0 fields copied slot -> history (au S3 3.9.0; CKFB, ab S3 3.14.4)
+# S3 3.16.0 (I 0.11.0) post-mortem, slot and history: pp card price change forecast (steady, money; FNA none), e1 traders' earnings after the change
+# as forecast (revenue per traded quantity, the game's desirability base; FNA none), em the same measured at the last checkpoint, yr / mo date of the
+# change (yr 0 = before the update), id unique change id (the open row), k2..k5 step marks (0 no forecast, 1 right, 2 wrong: earnings, imports,
+# price, money), cz cause code (CAUSES), cx its factor, f1 / f2 the two main context flags (FLAGS). Slot only: sy situation type (1..10, 0 none),
+# fz flags at the change (1 hub full, 2 short at the price cap, 4 a cut while trade was still rising, 8 the government buys > 25%), b0 / q0 buy orders
+# and production at the change.
+ROWF = ["pp", "e1", "em", "yr", "mo", "id", "k2", "k3", "k4", "k5", "cz", "cx", "f1", "f2"]
+SLOTX = ["sy", "fz", "b0", "q0"]
+SLOTF += ROWF + SLOTX
+HISTF += ROWF
+EXTF += ROWF
+FNA = 9999999
+ROWF_DEF = {"pp": FNA, "e1": FNA, "em": FNA}
 MIG_S = ("pk", "pt", "pw", "py", "at", "an")   # set to 0 on slots / history rows written before S3 3.6.0
 MIG_H = ("pk", "pt", "pw", "py", "an")
 PREDF = ("pk", "pt", "pw", "py")
@@ -473,6 +489,44 @@ def eff_slot_io():
         w.c()
     return w.text()
 
+def grp_slots(gi):
+    if not SPLIT:
+        return list(range(1, NS + 1))
+    return list(range(1, NA_AUTO + 1)) if gi == 0 else list(range(NA_AUTO + 1, NS + 1))
+
+def is_auto(P):
+    return "has_variable = %sog var:%sog = 1" % (P, P)
+
+def grp_rows(gi):
+    return list(range(0, NH_AUTO)) if gi == 0 else list(range(NH_AUTO, NH))
+
+def write_row(w, r):
+    """S3 3.16.0: write history row r from the loaded slot tli_x_* and var:tli_end (was row 0 only), with the HIST log line."""
+    H = "tli_h%d_" % r
+    for f in ("g", "o", "n", "wk", "tag", "i0", "imp", "pb", "pn", "d") + PREDF:
+        w.l(sv(H + f, "var:tli_x_" + f))
+    w.l(sv(H + "tre", "var:tli_x_T"))
+    w.l(cv(H + "tre", "var:tli_x_Gv"))
+    w.l(sv(H + "ind", "var:tli_x_B"))
+    w.l(cv(H + "ind", "var:tli_x_Pr"))
+    w.l(sv(H + "buy", "var:tli_x_B"))   # S3 3.14.4: industry split (ind stays B + Pr)
+    w.l(sv(H + "pro", "var:tli_x_Pr"))
+    w.l(sv(H + "net", "var:%stre" % H))
+    w.l(cv(H + "net", "var:%sind" % H))
+    w.l(sv(H + "an", "var:tli_x_an"))
+    w.l(sv(H + "at", "var:tli_x_at"))
+    for f in EXTF:
+        w.l(sv(H + f, "var:tli_x_" + f))
+    w.l(sv(H + "end", "var:tli_end"))
+    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s buy=%s pro=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s an=%s ab=%s %s sw=%s oc=%s cf=%s au=%s og=%s cl=%s cn=%s' % (
+        D, V(H + "d", "|0"), V(H + "g", "|0"), V(H + "o", "|0"), V(H + "n", "|0"), V(H + "wk", "|0"),
+        V(H + "tre", "|2"), V(H + "ind", "|2"), V(H + "buy", "|2"), V(H + "pro", "|2"), V(H + "net", "|2"), V(H + "tag", "|0"), V(H + "end", "|0"),
+        V(H + "i0", "|1"), V(H + "imp", "|1"), V(H + "pk", "|0"), V(H + "pt", "|2"), V(H + "pw", "|2"), V(H + "py", "|1"),
+        V(H + "at", "|2"), V(H + "an", "|2"), V(H + "ab", "|2"),
+        " ".join("%s=%s" % (f, V(H + f, "|1" if f.endswith("d") else "|2")) for f in CKF + CKFB),
+        V(H + "sw", "|0"), V(H + "oc", "|0"), V(H + "cf", "|0"), V(H + "au", "|0"), V(H + "og", "|0"), V(H + "cl", "|0"), V(H + "cn", "|2"))
+        + ' sh=%s c0=%s cmn=%s cmx=%s row=%d"' % (V("tli_x_sh", "|0"), V("tli_x_c0", "|0"), V("tli_x_cmn", "|0"), V("tli_x_cmx", "|0"), r))   # S3 3.14.20; row S3 3.16.0
+
 def eff_hist_push():
     """tli_hist_push: in tli_x_* (a loaded slot) and var:tli_end; shift history down one row, write row 0, free the slot (var:tli_k)."""
     w = Out()
@@ -482,35 +536,22 @@ def eff_hist_push():
     w.l(sv("tli_end", 7))
     w.l(sv("tli_x_tag", 6))
     w.c()
-    for h in range(NH - 1, 0, -1):
-        w.iff("has_variable = tli_h%d_g" % (h - 1))
-        for f in HISTF:
-            w.l(sv("tli_h%d_%s" % (h, f), "var:tli_h%d_%s" % (h - 1, f)))
+    # S3 3.16.0: cause of a slot that cannot be judged (law, owner, no data, Trade Lab off, shock) or has no history; the steps are kept
+    w.iff("OR = { var:tli_end >= 3 var:tli_x_tag = 6 }")
+    w.l(sv("tli_x_cz", 1))
+    w.c()
+    w.iff("var:tli_x_tag = 5")
+    w.l(sv("tli_x_cz", 2))
+    w.c()
+    w.l(sv("tli_grp", 1))
+    w.iff("var:tli_x_og = 1")
+    w.l(sv("tli_grp", 0))
+    w.c()
+    w.l("tli_fx05 = yes")   # S3 3.16.0: shift the rows of this group down one (the oldest of the group leaves)
+    for gi in (0, 1):
+        w.iff("var:tli_grp = %d" % gi)
+        write_row(w, grp_rows(gi)[0])
         w.c()
-    for f in ("g", "o", "n", "wk", "tag", "i0", "imp", "pb", "pn", "d") + PREDF:
-        w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
-    w.l(sv("tli_h0_tre", "var:tli_x_T"))
-    w.l(cv("tli_h0_tre", "var:tli_x_Gv"))
-    w.l(sv("tli_h0_ind", "var:tli_x_B"))
-    w.l(cv("tli_h0_ind", "var:tli_x_Pr"))
-    w.l(sv("tli_h0_buy", "var:tli_x_B"))   # S3 3.14.4: industry split (ind stays B + Pr)
-    w.l(sv("tli_h0_pro", "var:tli_x_Pr"))
-    w.l(sv("tli_h0_net", "var:tli_h0_tre"))
-    w.l(cv("tli_h0_net", "var:tli_h0_ind"))
-    w.l(sv("tli_h0_an", "var:tli_x_an"))
-    w.l(sv("tli_h0_at", "var:tli_x_at"))
-    for f in EXTF:
-        w.l(sv("tli_h0_" + f, "var:tli_x_" + f))
-    w.l(sv("tli_h0_end", "var:tli_end"))
-    # final tag at 13 weeks drops "so far" (GUI reads end = 0 and tag 2 as GOOD)
-    w.l('debug_log = "tli HIST %s d=%s g=%s o=%s n=%s wk=%s tre=%s ind=%s buy=%s pro=%s net=%s tag=%s end=%s i0=%s v=%s pk=%s pt=%s pw=%s py=%s at=%s an=%s ab=%s %s sw=%s oc=%s cf=%s au=%s og=%s cl=%s cn=%s' % (
-        D, V("tli_h0_d", "|0"), V("tli_h0_g", "|0"), V("tli_h0_o", "|0"), V("tli_h0_n", "|0"), V("tli_h0_wk", "|0"),
-        V("tli_h0_tre", "|2"), V("tli_h0_ind", "|2"), V("tli_h0_buy", "|2"), V("tli_h0_pro", "|2"), V("tli_h0_net", "|2"), V("tli_h0_tag", "|0"), V("tli_h0_end", "|0"),
-        V("tli_h0_i0", "|1"), V("tli_h0_imp", "|1"), V("tli_h0_pk", "|0"), V("tli_h0_pt", "|2"), V("tli_h0_pw", "|2"), V("tli_h0_py", "|1"),
-        V("tli_h0_at", "|2"), V("tli_h0_an", "|2"), V("tli_h0_ab", "|2"),
-        " ".join("%s=%s" % (f, V("tli_h0_" + f, "|1" if f.endswith("d") else "|2")) for f in CKF + CKFB),
-        V("tli_h0_sw", "|0"), V("tli_h0_oc", "|0"), V("tli_h0_cf", "|0"), V("tli_h0_au", "|0"), V("tli_h0_og", "|0"), V("tli_h0_cl", "|0"), V("tli_h0_cn", "|2"))
-        + ' sh=%s c0=%s cmn=%s cmx=%s"' % (V("tli_x_sh", "|0"), V("tli_x_c0", "|0"), V("tli_x_cmn", "|0"), V("tli_x_cmx", "|0")))   # S3 3.14.20
     # S3 3.8.0: a full import check that ended "no effect" (tag 1) or "costs money" (tag 3) blocks automatic steps in the same direction on that good
     # for 52 weeks: tli_<g>_nl = tl_wk x 10 + direction (1 toward subsidies, 2 toward tariffs); read by Trade Lab's tl_fx34
     w.l(sv("tli_cnl", 0))
@@ -522,6 +563,7 @@ def eff_hist_push():
     w.c()
     w.c()
     sc_acc(w, "tli_x_", "tli_end")   # S3 3.10.0 scorecard, finished part
+    w.l("tli_fx07 = yes")   # S3 3.16.0 track record by situation + the WHY line
     # free the slot and the good's pointer
     w.l(sv("tli_cg", "var:tli_x_g"))
     w.l(sv("tli_cd", "var:tli_x_d"))
@@ -649,36 +691,52 @@ def shock_week(w, k):
     w.c()
 
 def eff_open():
-    """tli_open: in var:tli_gi (good index of the new decision), tli_dd direction, tli_o/tli_n levels, baseline scratch tli_b_*; picks a slot into var:tli_k."""
+    """tli_open: in var:tli_gi (good index of the new decision), tli_dd direction, tli_o/tli_n levels, baseline scratch tli_b_*; picks a slot into var:tli_k.
+    S3 3.16.0: automatic changes (origin 1) use slots 1..NA_AUTO, your own the rest; when the group is full its own oldest is cut short (end 2)."""
     w = Out()
     w.o("tli_open")
     w.l(sv("tli_k", 0))
-    for k in range(1, NS + 1):
-        w.o("if")
-        w.o("limit")
-        w.l("var:tli_k = 0")
-        w.o("OR")
-        w.l("NOT = { has_variable = tli_s%d_g }" % k)
-        w.l("var:tli_s%d_g = 0" % k)
-        w.c()
-        w.c()
-        w.l(sv("tli_k", k))
-        w.c()
-    w.o("if")
-    w.l("limit = { var:tli_k = 0 }")
-    # all busy: cut short the slot tracked longest (ties: lowest slot number)
-    w.l(sv("tli_best", -1))
-    for k in range(1, NS + 1):
-        w.iff("var:tli_s%d_wk > var:tli_best" % k)
-        w.l(sv("tli_best", "var:tli_s%d_wk" % k))
-        w.l(sv("tli_k", k))
-        w.c()
-    w.l(sv("tli_kn", "var:tli_k"))
-    w.l("tli_slot_load = yes")
-    w.l(sv("tli_end", 2))
-    w.l("tli_hist_push = yes")
-    w.l(sv("tli_k", "var:tli_kn"))
+    w.l(sv("tli_grp", 1))
+    w.iff("var:tli_b_og = 1")
+    w.l(sv("tli_grp", 0))
     w.c()
+    for gi in (0, 1):
+        w.iff("var:tli_grp = %d" % gi)
+        for k in grp_slots(gi):
+            w.o("if")
+            w.o("limit")
+            w.l("var:tli_k = 0")
+            w.o("OR")
+            w.l("NOT = { has_variable = tli_s%d_g }" % k)
+            w.l("var:tli_s%d_g = 0" % k)
+            w.c()
+            w.c()
+            w.l(sv("tli_k", k))
+            w.c()
+        w.o("if")
+        w.l("limit = { var:tli_k = 0 }")
+        # all busy: cut short the slot of this group tracked longest (ties: lowest slot number)
+        w.l(sv("tli_best", -1))
+        for k in grp_slots(gi):
+            w.iff(("var:tli_s%d_wk > var:tli_best" % k) + ("" if SPLIT else " NOT = { %s }" % is_auto("tli_s%d_" % k)))
+            w.l(sv("tli_best", "var:tli_s%d_wk" % k))
+            w.l(sv("tli_k", k))
+            w.c()
+        if not SPLIT:   # every open slot automatic (cannot happen while automatic keeps at most 8 open): the oldest
+            w.iff("var:tli_k = 0")
+            for k in grp_slots(gi):
+                w.iff("var:tli_s%d_wk > var:tli_best" % k)
+                w.l(sv("tli_best", "var:tli_s%d_wk" % k))
+                w.l(sv("tli_k", k))
+                w.c()
+            w.c()
+        w.l(sv("tli_kn", "var:tli_k"))
+        w.l("tli_slot_load = yes")
+        w.l(sv("tli_end", 2))
+        w.l("tli_hist_push = yes")
+        w.l(sv("tli_k", "var:tli_kn"))
+        w.c()
+        w.c()
     for f in SLOTF:
         w.l(sv("tli_x_" + f, 0))
     w.l(sv("tli_x_g", "var:tli_gi"))
@@ -839,6 +897,7 @@ def dir_block(w, g, X):
     w.l(sv("tli_o", "var:%s%s" % (P, X["il"])))
     w.l(sv("tli_n", "var:%s" % X["lv"]))
     pred_copy(w, g, X)
+    eff_rate(w, "tli_o", "tli_fro", X["bt"], X["bs"])   # S3 3.16.0: the old level's signed rate (earnings before the change)
     w.l(sv("tli_b_au", 0))
     if X["d"] == 0:
         w.iff("has_variable = tl_%s_aud" % g)
@@ -870,6 +929,8 @@ def dir_block(w, g, X):
     w.c()
     w.l("tli_open = yes")
     w.l(sv(SL, "var:tli_k"))
+    freeze_in(w, g, X)   # S3 3.16.0: freeze the situation at the change (tli_fx03, on the new slot)
+    w.l("tli_fx03 = yes")
     # I 0.7.0 (H13 f, g): mark cannot-attribute with ca = 999 (rule 2 x ca > wk gives tag 4); no new variable (tli_t2 is the tag scratch)
     w.l(sv("tli_t2", 0))
     OX = DIRS[1 - X["d"]]
@@ -926,6 +987,10 @@ def dir_block(w, g, X):
     w.l(sv("tli_ln", "var:" + X["line"]))
     w.l(sv("tli_rt", "var:" + X["rate"]))
     w.l("tli_calc = yes")
+    hub_in(w, g, X)   # S3 3.16.0 step check at weeks 4, 9, 13 and 26 (tli_fx02, on the loaded slot; stored below)
+    w.iff("OR = { %s }" % " ".join("var:tli_x_wk = %d" % X_ for X_ in CKPTS + (WEEKS,)))
+    w.l("tli_fx02 = yes")
+    w.c()
     w.l('debug_log = "tli W %s %s d=%s slot=%s k=%s v=%s bo=%s so=%s cons=%s prod=%s G=%s r=%s li=%s pd=%s att=%s dP=%s T=%s Gv=%s B=%s Pr=%s sT=%s sGv=%s sB=%s sPr=%s ca=%s lim=%s tag=%s sw=%s oc=%s"' % (
         D, g, X["d"], V("tli_k", "|0"), V("tli_x_wk", "|0"), V("tli_vol", "|2"), V("tli_bo", "|2"), V("tli_so", "|2"),
         V("tli_cons", "|2"), V("tli_prod", "|2"), V("tli_G", "|2"), V("tli_rt", "|4"), V("tli_ln", "|2"), V("tli_pd", "|5"),
@@ -1157,6 +1222,62 @@ def sc_week(w):
     w.l('debug_log = "tli SCORE %s %s %s"' % (D, " ".join("%s=%s" % (v, V("tli_" + v, "|2")) for v in vals),
                                              " ".join("f%s=%s" % (f, V("tli_scf" + f, "|2")) for f in SCF)))
 
+def sc_more(w):
+    """S3 3.16.0 summary cards. Automatic: open count (tli_open_a), weeks since the newest automatic change (tli_aus_lw, -1 none), finished
+    automatic rows changed in the last 18 months (so finished within about a year): worked _w, cost money _b, about even _e, cannot judge _j,
+    measured / forecast Net per week sums _m / _p over the judged ones with a forecast. Yours: following the advice (origins 2, 3, 6, 7) count
+    tli_scp_n and average tli_scp_a (finished plus open, like the scorecard)."""
+    floor_in(w)
+    w.l("set_variable = { name = tli_qfn value = { value = var:tli_qf multiply = -1 } }")
+    w.l(sv("tli_aus_lw", -1))
+    for k in range(1, NS + 1):
+        w.iff("has_variable = tli_s%d_g var:tli_s%d_g > 0 %s OR = { var:tli_aus_lw < 0 var:tli_s%d_wk < var:tli_aus_lw }" % (k, k, is_auto("tli_s%d_" % k), k))
+        w.l(sv("tli_aus_lw", "var:tli_s%d_wk" % k))
+        w.c()
+    w.l("set_variable = { name = tli_nowm value = { value = var:tli_yr multiply = 12 add = var:tli_mo } }")
+    for f in "wbejmp":
+        w.l(sv("tli_aus_" + f, 0))
+    for h in grp_rows(0):
+        H = "tli_h%d_" % h
+        w.l(sv("tli_rowm", 0))
+        w.iff("has_variable = %syr" % H)
+        w.l("set_variable = { name = tli_rowm value = { value = var:%syr multiply = 12 add = var:%smo add = 18 } }" % (H, H))
+        w.c()
+        w.iff("has_variable = %sg var:%sg > 0 has_variable = %syr var:%syr > 0 var:tli_nowm <= var:tli_rowm" % (H, H, H, H))
+        w.o("if")
+        w.l("limit = { OR = { var:%scz = 1 var:%scz = 2 var:%send >= 3 var:%swk < 4 } }" % (H, H, H, H))
+        w.l(cv("tli_aus_j", 1))
+        w.c()
+        w.o("else")
+        w.o("if")
+        w.l("limit = { var:%san >= var:tli_qf }" % H)
+        w.l(cv("tli_aus_w", 1))
+        w.c()
+        w.o("else_if")
+        w.l("limit = { var:%san <= var:tli_qfn }" % H)
+        w.l(cv("tli_aus_b", 1))
+        w.c()
+        w.o("else")
+        w.l(cv("tli_aus_e", 1))
+        w.c()
+        w.iff("var:%spk >= 1 var:%spk <= 2" % (H, H))
+        w.l(cv("tli_aus_m", "var:%san" % H))
+        w.l(cv("tli_aus_p", "var:%spw" % H))
+        w.c()
+        w.c()
+        w.c()
+    for f, src in (("n", "c"), ("e", "e"), ("m", "m")):
+        w.l(sv("tli_scp_" + f, 0))
+        for o in (2, 3, 6, 7):
+            w.l(cv("tli_scp_" + f, "var:tli_sc%d_%s" % (o, src)))
+    w.l(sv("tli_scp_a", 0))
+    w.iff("var:tli_scp_e > 0")
+    w.l("set_variable = { name = tli_scp_a value = { value = var:tli_scp_m divide = var:tli_scp_e } }")
+    w.c()
+    w.l('debug_log = "tli SUMM %s open_a=%s open_y=%s lw=%s w=%s b=%s e=%s j=%s m=%s p=%s scp_n=%s scp_a=%s"' % (
+        D, V("tli_open_a", "|0"), V("tli_open_y", "|0"), V("tli_aus_lw", "|0"), V("tli_aus_w", "|0"), V("tli_aus_b", "|0"), V("tli_aus_e", "|0"),
+        V("tli_aus_j", "|0"), V("tli_aus_m", "|2"), V("tli_aus_p", "|2"), V("tli_scp_n", "|0"), V("tli_scp_a", "|2")))
+
 def rate_sum(w, out):
     """I 0.6.2: out = weighted sum of the four base rates (exact fixed-point constants), a checksum of the law's rate table."""
     w.l(sv(out, "var:tli_bti"))
@@ -1172,6 +1293,7 @@ def eff_week():
     w.l(sv("tli_wk", 0))
     w.c()
     w.l(cv("tli_wk", 1))
+    w.l("tli_fx04 = yes")   # S3 3.16.0: today's year and month (tli_yr, tli_mo)
     # slots and history rows written before S3 3.6.0 have no prediction: pk 0 (none)
     for k in range(1, NS + 1):
         w.iff("has_variable = tli_s%d_g NOT = { has_variable = tli_s%d_pk }" % (k, k))
@@ -1367,6 +1489,9 @@ def eff_week():
         w.l("tli_hist_push = yes")
         w.c()
     w.c()
+    w.iff("NOT = { has_variable = tli_v11 }")   # S3 3.16.0 (I 0.11.0): fields, history groups, slot groups
+    w.l("tli_fx06 = yes")
+    w.c()
     # I 0.7.0+ (review H08, S3 3.13.2): a trade law change (lawchg 1 = the law, 2 = its rate table) starts a fresh baseline: every good's ring counts rn / ern go to 0,
     # before the decisions of this week (a decision on the law change itself has no same-law baseline) and again after this week was pushed
     # (the change week's own volume still reflects the old law), so the first usable baseline weeks are the ones AFTER the change week.
@@ -1377,10 +1502,20 @@ def eff_week():
     w.c()  # exists market
     sc_week(w)
     w.l(sv("tli_open_n", 0))
+    w.l(sv("tli_open_a", 0))   # S3 3.16.0 open per origin group
+    w.l(sv("tli_open_y", 0))
     for k in range(1, NS + 1):
         w.iff("has_variable = tli_s%d_g var:tli_s%d_g > 0" % (k, k))
         w.l(cv("tli_open_n", 1))
+        w.o("if")
+        w.l("limit = { %s }" % is_auto("tli_s%d_" % k))
+        w.l(cv("tli_open_a", 1))
         w.c()
+        w.o("else")
+        w.l(cv("tli_open_y", 1))
+        w.c()
+        w.c()
+    sc_more(w)
     w.l('debug_log = "tli WEEK %s %s wk=%s law=%s lawchg=%s owner=%s ownchg=%s open=%s"' % (
         D, BUILD, V("tli_wk", "|0"), V("tli_law", "|0"), V("tli_lawchg", "|0"),
         V("tli_ownf", "|0"), V("tli_ownchg", "|0"), V("tli_open_n", "|0")))
@@ -1391,6 +1526,632 @@ def eff_week():
     w.l(cv("tli_scan_gen", 1))
     w.l(sv("tli_scan_due", "var:tli_scan_gen"))
     w.c()
+    w.c()
+    return w.text()
+
+def hub_in(w, g, X):
+    """S3 3.16.0: hub price and hub index of this good and direction (Trade Lab tl_<g>_bpi / bxi, exports bpe / bxe; -1 / 0 when not read)"""
+    bp, bx = ("bpi", "bxi") if X["d"] == 0 else ("bpe", "bxe")
+    w.l(sv("tli_fhp", -1))
+    w.l(sv("tli_fhx", 0))
+    w.iff("has_variable = tl_%s_%s has_variable = tl_%s_%s" % (g, bp, g, bx))
+    w.l(sv("tli_fhp", "var:tl_%s_%s" % (g, bp)))
+    w.l(sv("tli_fhx", "var:tl_%s_%s" % (g, bx)))
+    w.c()
+
+def freeze_in(w, g, X):
+    """S3 3.16.0 inputs of tli_fx03 for one good and direction (the rest is good scratch already set by good_block)"""
+    P = "tli_%s_" % g
+    hub_in(w, g, X)
+    w.l(sv("tli_frn", "var:" + X["rate"]))
+    w.l(sv("tli_fpp", FNA))
+    if X["d"] == 0:
+        w.iff("has_variable = tl_%s_vdp var:tli_b_pk >= 1 var:tli_b_pk <= 2 NOT = { var:tli_b_og = 6 }" % g)
+        w.l(sv("tli_fpp", "var:tl_%s_vdp" % g))
+        w.c()
+    # a cut while trade was still rising: the volume rose by at least half a lot over the weeks before the change (the game keeps new trade 8 weeks)
+    RN = P + X["rn"]
+    w.l(sv("tli_frc", 0))
+    w.iff("var:tli_n < var:tli_o var:%s >= 2" % RN)
+    w.l(sv("tli_frs", "var:%s%s0" % (P, X["q"])))
+    for i in (1, 2, 3):
+        w.iff("var:%s = %d" % (RN, i + 1))
+        w.l("change_variable = { name = tli_frs subtract = var:%s%s%d }" % (P, X["q"], i))
+        w.c()
+    w.iff("var:%s > %d" % (RN, BASE_WEEKS))
+    w.l("change_variable = { name = tli_frs subtract = var:%s%s%d }" % (P, X["q"], BASE_WEEKS - 1))
+    w.c()
+    w.l("set_variable = { name = tli_frt value = { value = var:tli_tq multiply = 0.5 } }")
+    w.iff("var:tli_frs >= var:tli_frt")
+    w.l(sv("tli_frc", 1))
+    w.c()
+    w.c()
+
+def sy_code(w, out, new, old, vol, tq, full):
+    """S3 3.16.0 situation type (same rule as generate.py sy_code): actions 1 subsidy up, 2 subsidy cut, 3 tariff up, 4 tariff cut, 5 start trade
+    (toward more trade with less than one lot traded); type = 2 x (action - 1) + 1 + hub full -> 1..10 (0 = the level did not move)."""
+    w.l(sv(out, 0))
+    w.o("if")
+    w.l("limit = { var:%s > var:%s }" % (new, old))
+    w.o("if")
+    w.l("limit = { var:%s < var:%s }" % (vol, tq))
+    w.l(sv(out, 9))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:%s > 3 }" % new)
+    w.l(sv(out, 1))
+    w.c()
+    w.o("else")
+    w.l(sv(out, 7))
+    w.c()
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:%s < var:%s }" % (new, old))
+    w.o("if")
+    w.l("limit = { var:%s > 3 }" % old)
+    w.l(sv(out, 3))
+    w.c()
+    w.o("else")
+    w.l(sv(out, 5))
+    w.c()
+    w.c()
+    w.o("if")
+    w.l("limit = { var:%s >= 1 var:%s = 1 }" % (out, full))
+    w.l(cv(out, 1))
+    w.c()
+
+SY_NAMES = {1: "subsidy up, hub has room", 2: "subsidy up, full hub", 3: "subsidy cut, hub has room", 4: "subsidy cut, full hub",
+            5: "tariff up, hub has room", 6: "tariff up, full hub", 7: "tariff cut, hub has room", 8: "tariff cut, full hub",
+            9: "start trade, hub has room", 10: "start trade, full hub"}
+# S3 3.16.0 cause codes (cz) and context flags (f1 / f2); texts in the GUI section below
+CAUSES = {0: "too early", 1: "cannot judge", 2: "no history", 10: "outside: demand moved", 11: "outside: production moved",
+          12: "outside: another change on this good", 20: "hub space taken", 21: "traders never came", 22: "imports moved more", 26: "imports moved less",
+          23: "price rose, government paid", 24: "trade could not shrink yet", 25: "short at the cap", 31: "unexplained: earnings", 32: "unexplained: imports",
+          33: "unexplained: price", 34: "unexplained: money", 40: "as forecast", 41: "worked, other reason", 42: "about even", 44: "no forecast, cost money",
+          45: "no forecast, worked"}
+FLAGS = {1: "market shock", 2: "another change on this good", 3: "demand moved", 4: "production moved", 5: "hub full", 6: "short at the price cap",
+         7: "government buys a lot", 8: "trade was still rising", 9: "other changes"}
+
+def absv(w, out, src):
+    w.l(sv(out, src))
+    w.iff("var:%s < 0" % out)
+    w.l("change_variable = { name = %s multiply = -1 }" % out)
+    w.c()
+
+def floor_in(w):
+    w.l(sv("tli_qf", 1000))
+    w.iff("has_variable = tl_v2_flr var:tl_v2_flr >= 1")
+    w.l(sv("tli_qf", "var:tl_v2_flr"))
+    w.c()
+
+def earn(w, out, rate):
+    """traders' earnings per traded quantity on this week's prices: imports home price - hub price - rate x base, exports hub - home - rate x base; x tq"""
+    w.l(sv(out, FNA))
+    w.iff("var:tli_fhp >= 0")
+    w.l(sv("tli_fP", "var:tli_pd"))
+    w.l(cv("tli_fP", 1))
+    w.l("change_variable = { name = tli_fP multiply = var:tli_base }")
+    w.o("if")
+    w.l("limit = { var:tli_x_d = 1 }")
+    w.l(sv(out, "var:tli_fhp"))
+    w.l("change_variable = { name = %s subtract = var:tli_fP }" % out)
+    w.c()
+    w.o("else")
+    w.l(sv(out, "var:tli_fP"))
+    w.l("change_variable = { name = %s subtract = var:tli_fhp }" % out)
+    w.c()
+    w.l("change_variable = { name = %s subtract = { value = var:%s multiply = var:tli_base } }" % (out, rate))
+    w.l("change_variable = { name = %s multiply = var:tli_tq }" % out)
+    w.c()
+
+def ratio_ok(w, out, meas, fc, tol):
+    """out = 1 when meas is within tol of fc, or between half and double fc (same sign); else 2"""
+    w.l(sv(out, 2))
+    w.l(sv("tli_qa", "var:" + meas))
+    w.l("change_variable = { name = tli_qa subtract = var:%s }" % fc)
+    absv(w, "tli_qa", "var:tli_qa")
+    w.iff("var:tli_qa <= var:%s" % tol)
+    w.l(sv(out, 1))
+    w.c()
+    w.l("set_variable = { name = tli_qh value = { value = var:%s multiply = 0.5 } }" % fc)
+    w.l("set_variable = { name = tli_q2x value = { value = var:%s multiply = 2 } }" % fc)
+    w.iff("var:%s > 0 var:%s >= var:tli_qh var:%s <= var:tli_q2x" % (fc, meas, meas))
+    w.l(sv(out, 1))
+    w.c()
+    w.iff("var:%s < 0 var:%s <= var:tli_qh var:%s >= var:tli_q2x" % (fc, meas, meas))
+    w.l(sv(out, 1))
+    w.c()
+
+def eff_fx02():
+    """S3 3.16.0 tli_fx02: the step check of the loaded slot tli_x_* at weeks 4, 9, 13 and 26. in: good scratch (tli_pd tli_base tli_tq tli_bo tli_prod),
+    tli_rt (rate now), tli_fhp (hub price now, -1 none). out: em, k2..k5, f1 f2, cz cx (the caller stores the slot)."""
+    w = Out()
+    w.o("tli_fx02")
+    floor_in(w)
+    # step 2: traders' earnings now, on the same side of the game's keep (25) and grow (50) lines as forecast, +-3
+    earn(w, "tli_x_em", "tli_rt")
+    w.l(sv("tli_x_k2", 0))
+    w.iff("var:tli_x_e1 < %d var:tli_x_em < %d" % (FNA - 1, FNA - 1))
+    w.l(sv("tli_x_k2", 1))
+    w.iff("OR = { AND = { var:tli_x_e1 < 22 var:tli_x_em >= 28 } AND = { var:tli_x_e1 >= 28 var:tli_x_em < 22 } "
+          "AND = { var:tli_x_e1 < 47 var:tli_x_em >= 53 } AND = { var:tli_x_e1 >= 53 var:tli_x_em < 47 } }")
+    w.l(sv("tli_x_k2", 2))
+    w.c()
+    w.c()
+    # step 3: imports (or exports) against the 13-week forecast: half to double, or within half a lot
+    w.l(sv("tli_qd", "var:tli_x_imp"))
+    w.l("change_variable = { name = tli_qd subtract = var:tli_x_i0 }")
+    w.l(sv("tli_qx", 0))
+    w.l(sv("tli_x_k3", 0))
+    w.iff("var:tli_x_pk >= 1 var:tli_x_pk <= 2 NOT = { var:tli_x_og = 6 }")   # Apply A (og 6) froze no volume forecast
+    w.l("set_variable = { name = tli_qt value = { value = var:tli_tq multiply = 0.5 } }")
+    ratio_ok(w, "tli_x_k3", "tli_qd", "tli_x_py", "tli_qt")
+    w.iff("OR = { var:tli_x_py >= 0.01 var:tli_x_py <= -0.01 }")
+    w.l("set_variable = { name = tli_qx value = { value = var:tli_qd divide = var:tli_x_py } }")
+    w.c()
+    w.c()
+    # step 4: home price change (now - before) against the card's forecast: half to double, or within 1% of the price before
+    w.l(sv("tli_qm", "var:tli_x_pn"))
+    w.l("change_variable = { name = tli_qm subtract = var:tli_x_pb }")
+    w.l(sv("tli_qy", 0))
+    w.l(sv("tli_x_k4", 0))
+    w.iff("var:tli_x_pp < %d" % (FNA - 1))
+    absv(w, "tli_qt", "var:tli_x_pb")
+    w.l("change_variable = { name = tli_qt multiply = 0.01 }")
+    ratio_ok(w, "tli_x_k4", "tli_qm", "tli_x_pp", "tli_qt")
+    w.iff("OR = { var:tli_x_pp >= 0.0001 var:tli_x_pp <= -0.0001 }")
+    w.l("set_variable = { name = tli_qy value = { value = var:tli_qm divide = var:tli_x_pp } }")
+    w.c()
+    w.c()
+    # step 5: Net and treasury per week within the small-change floor of the forecast
+    w.l(sv("tli_qn", 0))
+    w.l(sv("tli_x_k5", 0))
+    w.iff("var:tli_x_pk >= 1 var:tli_x_pk <= 2")
+    w.l(sv("tli_x_k5", 1))
+    w.l(sv("tli_qa", "var:tli_x_an"))
+    w.l("change_variable = { name = tli_qa subtract = var:tli_x_pw }")
+    absv(w, "tli_qa", "var:tli_qa")
+    w.l(sv("tli_qb", "var:tli_x_at"))
+    w.l("change_variable = { name = tli_qb subtract = var:tli_x_pt }")
+    absv(w, "tli_qb", "var:tli_qb")
+    w.iff("OR = { var:tli_qa > var:tli_qf var:tli_qb > var:tli_qf }")
+    w.l(sv("tli_x_k5", 2))
+    w.c()
+    w.iff("OR = { var:tli_x_pw >= 1 var:tli_x_pw <= -1 }")
+    w.l("set_variable = { name = tli_qn value = { value = var:tli_x_an divide = var:tli_x_pw } }")
+    w.c()
+    w.c()
+    # context flags
+    for i in range(1, 10):
+        w.l(sv("tli_q%d" % i, 0))
+    w.iff("has_variable = tli_x_sh var:tli_x_sh >= 1")
+    w.l(sv("tli_q1", 1))
+    w.c()
+    w.iff("var:tli_x_ca >= 999")
+    w.l(sv("tli_q2", 1))
+    w.c()
+    w.iff("var:tli_x_b0 >= 1")   # demand: buy orders moved > 15% (> 30% when the forecast price move explains the direction)
+    w.l(sv("tli_qr", "var:tli_bo"))
+    w.l("change_variable = { name = tli_qr subtract = var:tli_x_b0 }")
+    w.l("change_variable = { name = tli_qr divide = var:tli_x_b0 }")
+    absv(w, "tli_qa", "var:tli_qr")
+    w.iff("var:tli_qa > 0.15")
+    w.l(sv("tli_q3", 1))
+    w.iff("var:tli_qa <= 0.3 var:tli_x_pp < %d OR = { AND = { var:tli_x_pp < 0 var:tli_qr > 0 } AND = { var:tli_x_pp > 0 var:tli_qr < 0 } }" % (FNA - 1))
+    w.l(sv("tli_q3", 0))
+    w.c()
+    w.c()
+    w.c()
+    w.iff("var:tli_x_q0 >= 1")   # production moved > 15% (another mod switching production methods, new factories)
+    w.l(sv("tli_qr", "var:tli_prod"))
+    w.l("change_variable = { name = tli_qr subtract = var:tli_x_q0 }")
+    w.l("change_variable = { name = tli_qr divide = var:tli_x_q0 }")
+    absv(w, "tli_qa", "var:tli_qr")
+    w.iff("var:tli_qa > 0.15")
+    w.l(sv("tli_q4", 1))
+    w.c()
+    w.c()
+    for i, bit in ((5, 1), (6, 2), (8, 4), (7, 8)):
+        w.iff("var:tli_x_fz >= 1")
+        w.l("set_variable = { name = tli_qa value = { value = var:tli_x_fz divide = %d floor = yes modulo = 2 } }" % bit)
+        w.iff("var:tli_qa = 1")
+        w.l(sv("tli_q%d" % i, 1))
+        w.c()
+        w.c()
+    w.iff("var:tli_x_lim >= 1")
+    w.l(sv("tli_q6", 1))
+    w.c()
+    w.iff("var:tli_x_oc >= 1")
+    w.l(sv("tli_q9", 1))
+    w.c()
+    w.l(sv("tli_x_f1", 0))
+    w.l(sv("tli_x_f2", 0))
+    for i in range(1, 10):
+        w.iff("var:tli_q%d = 1" % i)
+        w.o("if")
+        w.l("limit = { var:tli_x_f1 = 0 }")
+        w.l(sv("tli_x_f1", i))
+        w.c()
+        w.o("else_if")
+        w.l("limit = { var:tli_x_f2 = 0 }")
+        w.l(sv("tli_x_f2", i))
+        w.c()
+        w.c()
+    # cause: cannot judge > about even > outside > as forecast > first broken step + flag > unexplained
+    w.l(sv("tli_x_cz", 0))
+    w.l(sv("tli_x_cx", 0))
+    absv(w, "tli_qa", "var:tli_x_an")
+    w.l(sv("tli_qw", 0))
+    w.iff("OR = { var:tli_x_k2 = 2 var:tli_x_k3 = 2 var:tli_x_k4 = 2 var:tli_x_k5 = 2 }")
+    w.l(sv("tli_qw", 1))
+    w.c()
+    w.l(sv("tli_qp", 0))
+    w.iff("var:tli_x_pk >= 1 var:tli_x_pk <= 2")
+    w.l(sv("tli_qp", 1))
+    w.c()
+    w.l(sv("tli_qo", "var:tli_qw"))   # outside causes count where something went wrong (a step, or a loss without a forecast)
+    w.iff("var:tli_qp = 0 var:tli_x_an < 0")
+    w.l(sv("tli_qo", 1))
+    w.c()
+    chain = [("var:tli_x_tag = 5", [sv("tli_x_cz", 2)]),
+             ("OR = { var:tli_x_tag = 6 var:tli_q1 = 1 }", [sv("tli_x_cz", 1)]),
+             ("var:tli_qa < var:tli_qf", [sv("tli_x_cz", 42)]),
+             ("var:tli_qo = 1 var:tli_q2 = 1", [sv("tli_x_cz", 12)]),
+             ("var:tli_qo = 1 var:tli_q3 = 1", [sv("tli_x_cz", 10)]),
+             ("var:tli_qo = 1 var:tli_q4 = 1", [sv("tli_x_cz", 11)])]
+    for i, (lim, body) in enumerate(chain):
+        w.o("if" if i == 0 else "else_if")
+        w.l("limit = { %s }" % lim)
+        for b_ in body:
+            w.l(b_)
+        w.c()
+    w.o("else_if")   # no forecast: the flags only
+    w.l("limit = { var:tli_qp = 0 }")
+    w.o("if")
+    w.l("limit = { var:tli_x_an > 0 }")
+    w.l(sv("tli_x_cz", 45))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_q5 = 1 var:tli_x_n < var:tli_x_o }")
+    w.l(sv("tli_x_cz", 20))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_q6 = 1 }")
+    w.l(sv("tli_x_cz", 25))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_cz", 44))
+    w.c()
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_qw = 0 }")
+    w.l(sv("tli_x_cz", 40))
+    w.c()
+    w.o("else_if")   # a lucky hit: the money came, but not by the forecast's path
+    w.l("limit = { var:tli_x_an >= var:tli_qf OR = { var:tli_x_k3 = 2 var:tli_x_k4 = 2 } NOT = { var:tli_x_k5 = 2 } }")
+    w.l(sv("tli_x_cz", 41))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_x_k2 = 2 }")
+    w.o("if")
+    w.l("limit = { var:tli_x_n > var:tli_x_o }")
+    w.l(sv("tli_x_cz", 21))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_cz", 31))
+    w.iff("OR = { var:tli_x_e1 >= 1 var:tli_x_e1 <= -1 }")
+    w.l("set_variable = { name = tli_x_cx value = { value = var:tli_x_em divide = var:tli_x_e1 } }")
+    w.c()
+    w.c()
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_x_k3 = 2 }")
+    w.o("if")
+    w.l("limit = { var:tli_qd < var:tli_x_py var:tli_q5 = 1 }")
+    w.l(sv("tli_x_cz", 20))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_x_n < var:tli_x_o var:tli_q8 = 1 var:tli_qd > var:tli_x_py }")
+    w.l(sv("tli_x_cz", 24))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_q5 = 0 }")
+    absv(w, "tli_qb", "var:tli_qx")
+    w.o("if")
+    w.l("limit = { var:tli_qb >= 1 }")
+    w.l(sv("tli_x_cz", 22))
+    w.l(sv("tli_x_cx", "var:tli_qx"))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_cz", 26))
+    w.iff("OR = { var:tli_qd >= 0.01 var:tli_qd <= -0.01 }")
+    w.l("set_variable = { name = tli_x_cx value = { value = var:tli_x_py divide = var:tli_qd } }")
+    w.c()
+    w.c()
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_cz", 32))
+    w.l(sv("tli_x_cx", "var:tli_qx"))
+    w.c()
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_x_k4 = 2 }")
+    w.o("if")
+    w.l("limit = { var:tli_q7 = 1 var:tli_qm > var:tli_x_pp }")
+    w.l(sv("tli_x_cz", 23))
+    w.c()
+    w.o("else_if")
+    w.l("limit = { var:tli_q6 = 1 }")
+    w.l(sv("tli_x_cz", 25))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_cz", 33))
+    w.l(sv("tli_x_cx", "var:tli_qy"))
+    w.c()
+    w.c()
+    w.o("else")   # money
+    w.o("if")
+    w.l("limit = { var:tli_q6 = 1 }")
+    w.l(sv("tli_x_cz", 25))
+    w.c()
+    w.o("else")
+    w.l(sv("tli_x_cz", 34))
+    w.l(sv("tli_x_cx", "var:tli_qn"))
+    w.c()
+    w.c()
+    w.iff("var:tli_x_cx > 999")
+    w.l(sv("tli_x_cx", 999))
+    w.c()
+    w.iff("var:tli_x_cx < -999")
+    w.l(sv("tli_x_cx", -999))
+    w.c()
+    w.l('debug_log = "tli STEP %s id=%s g=%s d=%s wk=%s e1=%s em=%s k2=%s py=%s dv=%s k3=%s pp=%s pm=%s k4=%s pw=%s an=%s pt=%s at=%s k5=%s flr=%s fl=%s f1=%s f2=%s cz=%s cx=%s pk=%s og=%s o=%s n=%s tag=%s pb=%s tq=%s"' % (
+        D, V("tli_x_id", "|0"), V("tli_x_g", "|0"), V("tli_x_d", "|0"), V("tli_x_wk", "|0"), V("tli_x_e1", "|2"), V("tli_x_em", "|2"), V("tli_x_k2", "|0"),
+        V("tli_x_py", "|1"), V("tli_qd", "|1"), V("tli_x_k3", "|0"), V("tli_x_pp", "|3"), V("tli_qm", "|3"), V("tli_x_k4", "|0"),
+        V("tli_x_pw", "|2"), V("tli_x_an", "|2"), V("tli_x_pt", "|2"), V("tli_x_at", "|2"), V("tli_x_k5", "|0"), V("tli_qf", "|0"),
+        "".join(V("tli_q%d" % i, "|0") for i in range(1, 10)), V("tli_x_f1", "|0"), V("tli_x_f2", "|0"), V("tli_x_cz", "|0"), V("tli_x_cx", "|2"),
+        V("tli_x_pk", "|0"), V("tli_x_og", "|0"), V("tli_x_o", "|0"), V("tli_x_n", "|0"), V("tli_x_tag", "|0"), V("tli_x_pb", "|3"), V("tli_tq", "|2")))
+    w.c()
+    return w.text()
+
+def eff_fx03():
+    """S3 3.16.0 tli_fx03: freeze the situation at a change on the slot just opened (tli_x_*). in: tli_o tli_n tli_dd, tli_fhp / tli_fhx (hub),
+    tli_fro / tli_frn (old / new rate), tli_frc (cut while trade rose), tli_fpp (card price forecast), good scratch tli_pd tli_base tli_tq tli_bo tli_prod tli_cons tli_G."""
+    w = Out()
+    w.o("tli_fx03")
+    w.l(sv("tli_x_yr", "var:tli_yr"))
+    w.l(sv("tli_x_mo", "var:tli_mo"))
+    w.iff("NOT = { has_variable = tli_cid }")
+    w.l(sv("tli_cid", 0))
+    w.c()
+    w.l(cv("tli_cid", 1))
+    w.l(sv("tli_x_id", "var:tli_cid"))
+    w.l(sv("tli_x_pp", "var:tli_fpp"))
+    # traders' earnings before (old rate) and after as forecast (the same prices, the new rate)
+    earn(w, "tli_fe0", "tli_fro")
+    w.l(sv("tli_x_e1", FNA))
+    w.iff("var:tli_fe0 < %d" % (FNA - 1))
+    w.l(sv("tli_x_e1", "var:tli_fro"))
+    w.l("change_variable = { name = tli_x_e1 subtract = var:tli_frn }")
+    w.l("change_variable = { name = tli_x_e1 multiply = var:tli_base }")
+    w.l("change_variable = { name = tli_x_e1 multiply = var:tli_tq }")
+    w.l(cv("tli_x_e1", "var:tli_fe0"))
+    w.c()
+    # hub full at the change (Trade Lab's hub table, tl_fx05)
+    w.l(sv("tli_fhf", 0))
+    w.iff("var:tli_fhx >= 1")
+    w.l(sv("tl_ar_hx", "var:tli_fhx"))
+    w.l("tl_fx05 = yes")
+    w.iff("var:tl_ar_hok = 1 var:tl_ar_hcap > 0 var:tl_ar_hcapu >= var:tl_ar_hcap")
+    w.l(sv("tli_fhf", 1))
+    w.c()
+    w.c()
+    sy_code(w, "tli_x_sy", "tli_n", "tli_o", "tli_x_i0", "tli_tq", "tli_fhf")
+    w.l(sv("tli_x_fz", "var:tli_fhf"))
+    w.iff("var:tli_pd >= 0.7499")
+    w.l(cv("tli_x_fz", 2))
+    w.c()
+    w.iff("var:tli_frc = 1")
+    w.l(cv("tli_x_fz", 4))
+    w.c()
+    w.l("set_variable = { name = tli_frt value = { value = var:tli_cons multiply = 0.25 } }")
+    w.iff("var:tli_cons > 0 var:tli_G > var:tli_frt")
+    w.l(cv("tli_x_fz", 8))
+    w.c()
+    w.l(sv("tli_x_b0", "var:tli_bo"))
+    w.l(sv("tli_x_q0", "var:tli_prod"))
+    w.l(sv("tli_x_em", FNA))
+    w.l("tli_slot_store = yes")
+    w.l('debug_log = "tli FRZ %s id=%s slot=%s g=%s d=%s o=%s n=%s og=%s yr=%s mo=%s sy=%s fz=%s e0=%s e1=%s pp=%s b0=%s q0=%s hp=%s hx=%s"' % (
+        D, V("tli_x_id", "|0"), V("tli_k", "|0"), V("tli_x_g", "|0"), V("tli_x_d", "|0"), V("tli_x_o", "|0"), V("tli_x_n", "|0"), V("tli_x_og", "|0"),
+        V("tli_x_yr", "|0"), V("tli_x_mo", "|0"), V("tli_x_sy", "|0"), V("tli_x_fz", "|0"), V("tli_fe0", "|2"), V("tli_x_e1", "|2"), V("tli_x_pp", "|3"),
+        V("tli_x_b0", "|1"), V("tli_x_q0", "|1"), V("tli_fhp", "|3"), V("tli_fhx", "|0")))
+    w.c()
+    return w.text()
+
+def eff_fx04():
+    """S3 3.16.0 tli_fx04: today's year and month (tli_yr, tli_mo), a game_date chain as Smart Tax's zwta_set_now"""
+    w = Out()
+    w.o("tli_fx04")
+    w.l(sv("tli_yr", 1836))
+    w.l(sv("tli_mo", 1))
+    years = list(range(1960, 1835, -1))
+    for i, y in enumerate(years):
+        w.o("if" if i == 0 else "else_if")
+        w.l("limit = { game_date >= %d.1.1 }" % y)
+        w.l(sv("tli_yr", y))
+        for j, m in enumerate(range(12, 1, -1)):
+            w.l("%s = { limit = { game_date >= %d.%d.1 } %s }" % ("if" if j == 0 else "else_if", y, m, sv("tli_mo", m)))
+        w.c()
+    w.c()
+    return w.text()
+
+def eff_fx05():
+    """S3 3.16.0 tli_fx05: shift the history rows of group var:tli_grp (0 automatic, 1 yours) down one; the group's last row leaves"""
+    w = Out()
+    w.o("tli_fx05")
+    for gi in (0, 1):
+        rows = grp_rows(gi)
+        w.iff("var:tli_grp = %d" % gi)
+        for h in reversed(rows[1:]):
+            w.iff("has_variable = tli_h%d_g" % (h - 1))
+            for f in HISTF:
+                w.l(sv("tli_h%d_%s" % (h, f), "var:tli_h%d_%s" % (h - 1, f)))
+            w.c()
+        w.c()
+    w.c()
+    return w.text()
+
+OLD_NS = 12
+def eff_fx06():
+    """S3 3.16.0 tli_fx06: one-time migration to I 0.11.0. New fields on every slot and history row (before the update: no forecast, yr 0, sy 0),
+    history regrouped by origin (automatic rows 0..11, yours 12..23, newest first, at most 12 each), open slots moved to their group's slots."""
+    w = Out()
+    w.o("tli_fx06")
+    w.l(sv("tli_v11", 1))
+    w.iff("NOT = { has_variable = tli_cid }")
+    w.l(sv("tli_cid", 0))
+    w.c()
+    for k in range(1, OLD_NS + 1):
+        w.iff("has_variable = tli_s%d_g" % k)
+        for f in ROWF + SLOTX:
+            w.l(sv("tli_s%d_%s" % (k, f), ROWF_DEF.get(f, 0)))
+        w.l(cv("tli_cid", 1))
+        w.l(sv("tli_s%d_id" % k, "var:tli_cid"))
+        w.c()
+    for h in range(NH):
+        w.iff("has_variable = tli_h%d_g" % h)
+        for f in ROWF:
+            w.l(sv("tli_h%d_%s" % (h, f), ROWF_DEF.get(f, 0)))
+        w.l(cv("tli_cid", 1))
+        w.l(sv("tli_h%d_id" % h, "var:tli_cid"))
+        w.iff("var:tli_h%d_end >= 3" % h)
+        w.l(sv("tli_h%d_cz" % h, 1))
+        w.c()
+        w.c()
+    # history: copy to temporary rows, empty the rows, push them back oldest first into their group
+    for h in range(NH):
+        w.iff("has_variable = tli_h%d_g" % h)
+        for f in HISTF:
+            w.l(sv("tli_m%d_%s" % (h, f), "var:tli_h%d_%s" % (h, f)))
+        w.l(sv("tli_h%d_g" % h, 0))
+        w.c()
+    w.l(sv("tli_mga", 0))
+    w.l(sv("tli_mgy", 0))
+    for h in range(NH - 1, -1, -1):
+        M = "tli_m%d_" % h
+        w.iff("has_variable = %sg var:%sg > 0" % (M, M))
+        w.l(sv("tli_grp", 1))
+        w.iff("has_variable = %sog var:%sog = 1" % (M, M))
+        w.l(sv("tli_grp", 0))
+        w.c()
+        w.l("tli_fx05 = yes")
+        for gi in (0, 1):
+            r = grp_rows(gi)[0]
+            w.iff("var:tli_grp = %d" % gi)
+            for f in HISTF:
+                w.l(sv("tli_h%d_%s" % (r, f), "var:%s%s" % (M, f)))
+            w.l(cv("tli_mga" if gi == 0 else "tli_mgy", 1))
+            w.c()
+        w.c()
+    for h in range(NH):
+        w.iff("has_variable = tli_m%d_g" % h)
+        for f in HISTF:
+            w.l("remove_variable = tli_m%d_%s" % (h, f))
+        w.c()
+    # open slots: yours out of 1..8 first, then automatic ones out of 9..12
+    w.l(sv("tli_mcut", 0))
+    for gi, src, cond in () if not SPLIT else ((1, range(1, NA_AUTO + 1), "OR = { NOT = { has_variable = tli_s%d_og } NOT = { var:tli_s%d_og = 1 } }"),
+                          (0, range(NA_AUTO + 1, OLD_NS + 1), "has_variable = tli_s%d_og var:tli_s%d_og = 1")):
+        for k in src:
+            w.iff(("has_variable = tli_s%d_g var:tli_s%d_g > 0 " % (k, k)) + cond % (k, k))
+            w.l(sv("tli_k", k))
+            w.l("tli_slot_load = yes")
+            w.l(sv("tli_kn", 0))
+            for j in grp_slots(gi):
+                w.iff("var:tli_kn = 0 OR = { NOT = { has_variable = tli_s%d_g } var:tli_s%d_g = 0 }" % (j, j))
+                w.l(sv("tli_kn", j))
+                w.c()
+            w.o("if")
+            w.l("limit = { var:tli_kn > 0 }")
+            w.l(sv("tli_k", "var:tli_kn"))
+            w.l("tli_slot_store = yes")
+            w.l(sv("tli_s%d_g" % k, 0))
+            w.l(sv("tli_cg", "var:tli_x_g"))
+            w.l(sv("tli_cd", "var:tli_x_d"))
+            w.l("tli_fx08 = yes")
+            w.c()
+            w.o("else")
+            w.l(sv("tli_k", k))
+            w.l(sv("tli_end", 2))
+            w.l("tli_hist_push = yes")
+            w.l(cv("tli_mcut", 1))
+            w.c()
+            w.c()
+    w.l('debug_log = "tli MIG %s I 0.11.0 auto_rows=%s your_rows=%s cut=%s ids=%s"' % (D, V("tli_mga", "|0"), V("tli_mgy", "|0"), V("tli_mcut", "|0"), V("tli_cid", "|0")))
+    w.c()
+    return w.text()
+
+def eff_fx07():
+    """S3 3.16.0 tli_fx07 (from tli_hist_push, slot loaded in tli_x_*, var:tli_end): the track record of the situation type and the WHY line.
+    Counted: a type (sy >= 1, so changes made since the update), judged (not tag 5 / 6, end 0..2), at least 4 weeks, not about even.
+    tli_tr<sy>_n finished, _w worked (Net per week at least the floor), _m / _f measured / forecast Net per week over those with a forecast, _r = 100 x m / f."""
+    w = Out()
+    w.o("tli_fx07")
+    floor_in(w)
+    w.l(sv("tli_qd", "var:tli_x_imp"))
+    w.l("change_variable = { name = tli_qd subtract = var:tli_x_i0 }")
+    w.l(sv("tli_qm", "var:tli_x_pn"))
+    w.l("change_variable = { name = tli_qm subtract = var:tli_x_pb }")
+    w.l(sv("tli_qt", 0))
+    w.iff("has_variable = tli_x_sy var:tli_x_sy >= 1 NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } var:tli_end <= 2 var:tli_x_wk >= 4 "
+          "NOT = { var:tli_x_cz = 42 } NOT = { var:tli_x_cz = 1 }")
+    w.l(sv("tli_qt", 1))
+    for t in range(1, 11):
+        T = "tli_tr%d_" % t
+        w.iff("var:tli_x_sy = %d" % t)
+        w.iff("NOT = { has_variable = %sn }" % T)
+        for f in "nwmfr":
+            w.l(sv(T + f, 0))
+        w.c()
+        w.l(cv(T + "n", 1))
+        w.iff("var:tli_x_an >= var:tli_qf")
+        w.l(cv(T + "w", 1))
+        w.c()
+        w.iff("var:tli_x_pk >= 1 var:tli_x_pk <= 2")
+        w.l(cv(T + "m", "var:tli_x_an"))
+        w.l(cv(T + "f", "var:tli_x_pw"))
+        w.c()
+        w.l(sv(T + "r", 0))
+        w.iff("var:%sf >= 1" % T)
+        w.l("set_variable = { name = %sr value = { value = var:%sm multiply = 100 divide = var:%sf } }" % (T, T, T))
+        w.c()
+        w.c()
+    w.c()
+    w.l('debug_log = "tli WHY %s id=%s g=%s d=%s o=%s n=%s og=%s au=%s sy=%s yr=%s mo=%s wk=%s end=%s tag=%s pk=%s e1=%s em=%s k2=%s py=%s dv=%s k3=%s pp=%s pm=%s k4=%s pw=%s an=%s pt=%s at=%s k5=%s fz=%s oc=%s sh=%s f1=%s f2=%s cz=%s cx=%s flr=%s track=%s"' % (
+        D, V("tli_x_id", "|0"), V("tli_x_g", "|0"), V("tli_x_d", "|0"), V("tli_x_o", "|0"), V("tli_x_n", "|0"), V("tli_x_og", "|0"), V("tli_x_au", "|0"),
+        V("tli_x_sy", "|0"), V("tli_x_yr", "|0"), V("tli_x_mo", "|0"), V("tli_x_wk", "|0"), V("tli_end", "|0"), V("tli_x_tag", "|0"), V("tli_x_pk", "|0"),
+        V("tli_x_e1", "|2"), V("tli_x_em", "|2"), V("tli_x_k2", "|0"), V("tli_x_py", "|1"), V("tli_qd", "|1"), V("tli_x_k3", "|0"),
+        V("tli_x_pp", "|3"), V("tli_qm", "|3"), V("tli_x_k4", "|0"), V("tli_x_pw", "|2"), V("tli_x_an", "|2"), V("tli_x_pt", "|2"), V("tli_x_at", "|2"),
+        V("tli_x_k5", "|0"), V("tli_x_fz", "|0"), V("tli_x_oc", "|0"), V("tli_x_sh", "|0"), V("tli_x_f1", "|0"), V("tli_x_f2", "|0"), V("tli_x_cz", "|0"),
+        V("tli_x_cx", "|2"), V("tli_qf", "|0"), V("tli_qt", "|0")))
+    w.c()
+    return w.text()
+
+def eff_fx08():
+    """S3 3.16.0 tli_fx08: point good var:tli_cg, direction var:tli_cd at slot var:tli_kn (a moved slot)"""
+    w = Out()
+    w.o("tli_fx08")
+    for g in GOODS:
+        w.iff("var:tli_cg = %d" % GI[g])
+        w.o("if")
+        w.l("limit = { var:tli_cd = 1 }")
+        w.l(sv("tli_%s_eslot" % g, "var:tli_kn"))
+        w.c()
+        w.o("else")
+        w.l(sv("tli_%s_slot" % g, "var:tli_kn"))
+        w.c()
+        w.c()
     w.c()
     return w.text()
 
@@ -1406,7 +2167,8 @@ def eff_fx01():
     w.c()
     return w.text()
 
-FX_BODY = {"tli_fx01": eff_fx01()}
+FX_BODY = {"tli_fx01": eff_fx01(), "tli_fx02": eff_fx02(), "tli_fx03": eff_fx03(), "tli_fx04": eff_fx04(), "tli_fx05": eff_fx05(),
+           "tli_fx06": eff_fx06(), "tli_fx07": eff_fx07(), "tli_fx08": eff_fx08()}   # S3 3.16.0: fx02..fx08
 
 def eff_boot():
     w = Out()
@@ -1825,7 +2587,9 @@ def slot_block(k):
             ind(tb(P + "facts")) + "\n}")
     body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), adv_line(P), grid,
                       tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), ck_block(P, False), pred_block(P)])
+    SLOT_DETAIL[k] = "\n".join([adv_line(P), grid, tb(P + "flat", vis=EQ(P + "tag", 1)), tb(P + "nohist", vis=EQ(P + "tag", 5)), pred_block(P), ck_block(P, False)])
     return card(GT(P + "g", "0.5"), body)
+SLOT_DETAIL, HIST_DETAIL = {}, {}
 
 # ---- S3 3.6.0: Trade Lab's prediction next to what really happened (mock-up approved by Raymond before loading) ----
 def HASPRED(P):
@@ -1981,6 +2745,7 @@ def hist_block(h):
     LOC[P + "facts"] = "#grey %s [%s|0] → [%s|0] · Price [%s|1] → [%s|1]#!" % (dirword(P + "d", "c"), JV(P + "i0"), JV(P + "imp"), JV(P + "pb"), JV(P + "pn"))
     body = "\n".join([header(P, P + "tag"), tb(P + "lvl"), adv_line(P), new_, old_, ind_old, tb(P + "facts"),
                       tb(P + "pline", vis=HASPRED(P)), ck_block(P, True)])
+    HIST_DETAIL[h] = "\n".join([adv_line(P), new_, old_, ind_old, tb(P + "facts"), tb(P + "pline", vis=HASPRED(P)), ck_block(P, True)])
     return card(GT(P + "g", "0.5"), body, P + "tip")
 
 LOC["tli_empty"] = ""
@@ -2036,6 +2801,203 @@ TAB_GUI = (
     "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n\t\tvisible = \"[%s]\"\n\t\tdivider_clean = {}\n" % _hist_any +
     ind(tb("tli_hist_title"), 2) + "\n" +
     "\n".join(ind(hist_block(h), 2) for h in range(NH)) + "\n\t}\n")
+
+# ======================= S3 3.16.0 (I 0.11.0): folded rows on the Automatic and Yours tabs =======================
+# One open row at a time: the row button sends chip 100000 + slot (open evaluations) or 100100 + history row to Trade Lab's tl_set_chip;
+# tl_settings_apply sets tli_oid to that row's change id (or clears it when it was the open one). A row is open while its id equals tli_oid.
+ROW_CHIP_SLOT, ROW_CHIP_HIST = 100000, 100100
+def JVV(a, b, fn): return "%s(%s, %s)" % (fn, JV(a), JV(b))
+def NEG(n): return "Multiply_CFixedPoint(%s, '(CFixedPoint)-1')" % JV(n)
+BADGES = {"auto": ("AUTO", (0.137, 0.255, 0.369), (0.812, 0.894, 1.0)),
+          "applied": ("APPLIED", (0.420, 0.325, 0.125), (1.0, 0.945, 0.8)),
+          "advised": ("AS ADVISED", (0.353, 0.290, 0.165), (0.953, 0.902, 0.769)),
+          "call": ("YOUR CALL", (0.478, 0.243, 0.078), (1.0, 0.886, 0.784)),
+          "none": ("NO ADVICE", (0.290, 0.267, 0.212), (0.91, 0.878, 0.8))}
+BADGE_OG = {"auto": (1,), "applied": (2, 6, 7), "advised": (3,), "call": (4,), "none": (0, 5)}
+BW = 92
+def badge(P, which):
+    t, bg, fg = BADGES[which]
+    vis = EQ(P + "og", BADGE_OG[which][0])
+    for o in BADGE_OG[which][1:]:
+        vis = OR(vis, EQ(P + "og", o))
+    if which == "none":
+        vis = OR(vis, NOT("GetPlayer.MakeScope.Var('%sog').IsSet" % P))
+    return ("widget = {\n\tvisible = \"[%s]\"\n\tposition = { 0 3 }\n\tsize = { %d 20 }\n\talwaystransparent = yes\n" % (vis, BW) +
+            "\ticon = {\n\t\tsize = { 100%% 100%% }\n\t\talwaystransparent = yes\n\t\ttexture = \"gfx/interface/backgrounds/white.dds\"\n\t\tcolor = { %.3f %.3f %.3f 1 }\n\t}\n" % bg +
+            "\ttextbox = {\n\t\tsize = { 100%% 100%% }\n\t\talwaystransparent = yes\n\t\talign = center|nobaseline\n\t\tfontsize = 13\n\t\tcolor = { %.3f %.3f %.3f 1 }\n\t\traw_text = \"#b %s#!\"\n\t}\n}" % (fg + (t,)))
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+for _i, _m in enumerate(MONTHS):
+    LOC["tli_mon%d" % (_i + 1)] = _m
+LOC["tli_before"] = "before the update"
+def date_key(P):
+    """'Mar 1861' without a thousands separator: the century is text, the rest a small number ([x|0] of 61 or 5)"""
+    LOC[P + "y18"] = "%s 18[Subtract_CFixedPoint(%s, '(CFixedPoint)1800')|0]" % (chain(P + "mo", [(m, "tli_mon%d" % m) for m in range(1, 13)], "tli_q"), JV(P + "yr"))
+    LOC[P + "y19"] = "%s 19[Subtract_CFixedPoint(%s, '(CFixedPoint)1900')|0]" % (chain(P + "mo", [(m, "tli_mon%d" % m) for m in range(1, 13)], "tli_q"), JV(P + "yr"))
+    LOC[P + "y190"] = "%s 190[Subtract_CFixedPoint(%s, '(CFixedPoint)1900')|0]" % (chain(P + "mo", [(m, "tli_mon%d" % m) for m in range(1, 13)], "tli_q"), JV(P + "yr"))
+    LOC[P + "date"] = "[SelectLocalization(%s, 'tli_before', SelectLocalization(%s, '%sy18', SelectLocalization(%s, '%sy190', '%sy19')))]" % (
+        LTq(P + "yr", "0.5"), LTq(P + "yr", "1899.5"), P, LTq(P + "yr", "1909.5"), P, P)
+    return P + "date"
+
+CAUSE_LONG = {0: "Too early: the first check is at week 4.",
+              1: "Cannot judge: something outside the change ended or spoiled the check, so it is left out of the record.",
+              2: "There was no history before this change, so it cannot be measured.",
+              10: "Outside cause: demand for this good moved more than the change explains.",
+              11: "Outside cause: home production of this good moved by more than 15%.",
+              12: "Outside cause: the other direction of this good changed too, so the effects are mixed.",
+              20: "Other goods' traders took the hub space",
+              21: "Traders never came; their earnings stayed below what they need",
+              22: "Imports moved [%s|1] times more than expected",
+              26: "Imports moved [%s|1] times less than expected",
+              23: "The price rose and the government paid more",
+              24: "Trade could not shrink yet; the game keeps new trade for 8 weeks",
+              25: "The good was short, so unmet demand was not counted",
+              31: "Unexplained: traders' earnings missed by [%s|1]x",
+              32: "Unexplained: imports missed by [%s|1]x",
+              33: "Unexplained: the price change missed by [%s|1]x",
+              34: "Unexplained: Net missed by [%s|1]x",
+              40: "It went as forecast.",
+              41: "Worked, but not for the forecast's reason",
+              42: "About even: the result is smaller than the small-change floor.",
+              44: "No forecast to compare, and it cost money; none of the known causes fits.",
+              45: "No forecast to compare; it worked."}
+CAUSE_SHORT = {0: "first check at week 4", 1: "cannot judge", 2: "no history", 10: "demand moved", 11: "production moved", 12: "mixed with another change",
+               20: "hub space taken", 21: "traders never came", 22: "imports [%s|1]x expected", 26: "imports 1/[%s|1] of expected", 23: "government paid more",
+               24: "trade could not shrink yet", 25: "short at the cap", 31: "earnings off, unexplained", 32: "imports off, unexplained",
+               33: "price off, unexplained", 34: "Net off, unexplained", 40: "as forecast", 41: "worked, other reason", 42: "about even",
+               44: "no forecast", 45: "no forecast"}
+FLAG_TXT = {1: "a market shock", 2: "another change on this good", 3: "demand moved", 4: "home production moved", 5: "hub full at the change",
+            6: "short at the price cap", 7: "the government buys over a quarter", 8: "trade was still rising (a cut can wait 8 weeks)", 9: "other changes during the check"}
+for _f, _t in FLAG_TXT.items():
+    LOC["tli_fl%d" % _f] = _t
+LOC["tli_dot"] = " · "
+def cause_key(P, short):
+    tag = "cs" if short else "cl"
+    src = CAUSE_SHORT if short else CAUSE_LONG
+    for c, t in src.items():
+        LOC["%s%s%d" % (P, tag, c)] = (t % JV(P + "cx")) if "%s" in t else t
+    return chain(P + "cz", [(c, "%s%s%d" % (P, tag, c)) for c in sorted(src)], "tli_empty")
+
+MARK = {0: "#grey –#!", 1: "@green_checkmark!", 2: "@red_cross!"}
+for _k, _t in MARK.items():
+    LOC["tli_mk%d" % _k] = _t
+def mark(P, k):
+    return chain(P + k, [(0, "tli_mk0"), (1, "tli_mk1"), (2, "tli_mk2")], "tli_mk0")
+def num_or_dash(key, var, fmt):
+    LOC[key + "_v"] = "[%s|%s]" % (JV(var), fmt)
+    return "[SelectLocalization(%s, 'tli_dash', '%s_v')]" % (GT(var, FNA - 1), key)
+
+LOC["tli_why_h"] = "#b Why it went this way#!"
+LOC["tli_exp1"] = "#grey Taken as Good for the country.#!"
+LOC["tli_exp2"] = "#grey Experiment: labelled Probably good when taken.#!"
+LOC["tli_cause_h"] = "#b Most likely cause:#!"
+LOC["tli_row_tip"] = "Click to open or close this change. One change is open at a time."
+LOC["tli_cut"] = " · cut short to make room"
+LOC["tli_vd_ab"] = "#grey ABOUT EVEN#!"
+LOC["tli_vd_cj"] = "#grey CANNOT JUDGE#!"
+LOC["tli_vd_te"] = "#grey TOO EARLY#!"
+LOC["tli_vd_gs"] = "@green_checkmark! #P GOOD SO FAR#!"
+LOC["tli_vd_gd"] = "@green_checkmark! #P GOOD#!"
+LOC["tli_vd_cm"] = "@red_cross! #N COSTS MONEY#!"
+LOC["tli_vd_ca"] = "#grey CHANGED AGAIN#!"
+FLR = "tl_v2_flr"
+def verdict(P, hist):
+    """line-1 verdict: Net per week against the small-change floor (the track record's rule), after the cannot-judge / too-early cases"""
+    even = AND(JVV(P + "an", FLR, "LessThan_CFixedPoint"), "GreaterThan_CFixedPoint(%s, %s)" % (JV(P + "an"), NEG(FLR)))
+    money = "SelectLocalization(%s, 'tli_vd_ab', SelectLocalization(%s, '%s', 'tli_vd_cm'))" % (even, GT(P + "an", 0), "tli_vd_gd" if hist else "tli_vd_gs")
+    if hist:
+        cj = OR(OR(EQ(P + "cz", 1), EQ(P + "cz", 2)), OR(GT(P + "end", 2.5), OR(EQ(P + "tag", 5), EQ(P + "tag", 6))))
+        return "[SelectLocalization(%s, 'tli_vd_cj', SelectLocalization(%s, 'tli_vd_ca', SelectLocalization(%s, 'tli_vd_te', %s)))]" % (
+            cj, EQ(P + "end", 1), LTq(P + "wk", 3.5), money)
+    cj = OR(OR(EQ(P + "tag", 5), EQ(P + "tag", 6)), GT(P + "sh", 0.5))
+    return "[SelectLocalization(%s, 'tli_vd_cj', SelectLocalization(%s, 'tli_vd_te', %s))]" % (cj, LTq(P + "wk", 3.5), money)
+
+def why_steps(P, hist):
+    """the five steps of the post-mortem with their marks (FNA = not measured / no forecast: a dash)"""
+    o = []
+    if hist:
+        LOC[P + "s1ok"] = "@green_checkmark! 1. The level stayed at %s" % lvl_col(P + "n")
+        LOC[P + "s1ch"] = "@red_cross! 1. The level changed again after [%s|0] weeks" % JV(P + "wk")
+        LOC[P + "s1lw"] = "@red_cross! 1. The trade law or the market owner changed"
+        LOC[P + "s1"] = "[SelectLocalization(%s, '%ss1ch', SelectLocalization(%s, '%ss1lw', '%ss1ok'))]" % (
+            EQ(P + "end", 1), P, OR(EQ(P + "end", 3), EQ(P + "end", 4)), P, P)
+    else:
+        LOC[P + "s1"] = "@green_checkmark! 1. The level stays at %s" % lvl_col(P + "n")
+    LOC[P + "s2"] = "%s 2. Traders' earnings a lot: forecast %s, measured %s #grey (the game keeps trade above 25, grows it above 50)#!" % (
+        mark(P, "k2"), num_or_dash(P + "s2a", P + "e1", "0"), num_or_dash(P + "s2b", P + "em", "0"))
+    LOC[P + "s3"] = "%s 3. %s: forecast [%s|0+], measured [Subtract_CFixedPoint(%s, %s)|0+]" % (
+        mark(P, "k3"), dirword(P + "d", "c"), JV(P + "py"), JV(P + "imp"), JV(P + "i0"))
+    LOC[P + "s3n"] = "#grey –#! 3. %s: no forecast, measured [Subtract_CFixedPoint(%s, %s)|0+]" % (dirword(P + "d", "c"), JV(P + "imp"), JV(P + "i0"))
+    LOC[P + "s4"] = "%s 4. Home price: forecast %s, measured [Subtract_CFixedPoint(%s, %s)|2+]" % (
+        mark(P, "k4"), num_or_dash(P + "s4a", P + "pp", "2+"), JV(P + "pn"), JV(P + "pb"))
+    LOC[P + "s5"] = "%s 5. Net a week: forecast [%s|0+], measured [%s|0+]; treasury forecast [%s|0+], measured [%s|0+]" % (
+        mark(P, "k5"), JV(P + "pw"), JV(P + "an"), JV(P + "pt"), JV(P + "at"))
+    LOC[P + "s5n"] = "#grey –#! 5. Net a week: no forecast, measured [%s|0+]; treasury [%s|0+]" % (JV(P + "an"), JV(P + "at"))
+    o.append(tb("tli_why_h", fs=16))
+    o.append(tb(P + "s1", fs=16))
+    o.append(tb(P + "s2", fs=16))
+    o.append(tb(P + "s3", fs=16, vis=NOT(EQ(P + "k3", 0))))
+    o.append(tb(P + "s3n", fs=16, vis=EQ(P + "k3", 0)))
+    o.append(tb(P + "s4", fs=16))
+    o.append(tb(P + "s5", fs=16, vis=NOT(EQ(P + "k5", 0))))
+    o.append(tb(P + "s5n", fs=16, vis=EQ(P + "k5", 0)))
+    LOC[P + "ctx2"] = " · %s" % chain(P + "f2", [(f, "tli_fl%d" % f) for f in FLAG_TXT], "tli_empty")
+    LOC[P + "ctx"] = "#grey Context: %s[SelectLocalization(%s, '%sctx2', 'tli_empty')]#!" % (
+        chain(P + "f1", [(f, "tli_fl%d" % f) for f in FLAG_TXT], "tli_empty"), GT(P + "f2", 0.5), P)
+    o.append(tb(P + "ctx", fs=16, vis=GT(P + "f1", 0.5)))
+    LOC[P + "cause"] = "#b Most likely cause:#! %s" % cause_key(P, False)
+    o.append(tb(P + "cause", fs=16))
+    return "\n".join(o)
+
+def row_card(P, chipk, hist, detail, vis, auto_tab):
+    """a folded change: two lines in a button (badge, good, levels, verdict / date, week, Net against the forecast, short cause); opened in place
+    while its id is tli_oid"""
+    wkl = ("[%s|0] weeks" % JV(P + "wk")) if hist else ("week [%s|0] of %d" % (JV(P + "wk"), WEEKS))
+    LOC[P + "l1"] = "#b %s#! %s  %s → #b %s#!" % (name_of(P + "g"), dirword(P + "d", "col"), lvl_col(P + "o"), lvl_col(P + "n"))
+    LOC[P + "said"] = " #grey (said [%s|0+])#!" % JV(P + "pw")
+    LOC[P + "l2"] = "#grey %s · %s · Net#! [%s|0+]#grey /wk#![SelectLocalization(%s, '%ssaid', 'tli_empty')] #grey · %s#!%s" % (
+        LOC[date_key(P)], wkl, JV(P + "an"), HASPRED(P), P, cause_key(P, True),
+        ("[SelectLocalization(%s, 'tli_cut', 'tli_empty')]" % EQ(P + "end", 2)) if hist else "")
+    LOC[P + "vd"] = verdict(P, hist)
+    badges = [badge(P, "auto")] if auto_tab else [badge(P, b_) for b_ in ("applied", "advised", "call", "none")]
+    btn = ("button = {\n\tsize = { 488 50 }\n\tusing = default_button_action\n\ttooltip = \"tli_row_tip\"\n" +
+           "\tonclick = \"[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)%d')).End)]\"\n" % chipk +
+           "\n".join(ind(b_) for b_ in badges) + "\n" +
+           ind("textbox = {\n\tposition = { %d 0 }\n\tsize = { %d 26 }\n\talwaystransparent = yes\n\tfontsize = 18\n\tfontsize_min = 12\n\telide = right\n\talign = left|nobaseline\n\ttext = \"%sl1\"\n}" % (BW + 6, 488 - BW - 6 - 150, P)) + "\n" +
+           ind("textbox = {\n\tparentanchor = right\n\tsize = { 150 26 }\n\talwaystransparent = yes\n\tfontsize = 15\n\tfontsize_min = 11\n\telide = right\n\talign = right|nobaseline\n\ttext = \"%svd\"\n}" % P) + "\n" +
+           ind("textbox = {\n\tposition = { 0 25 }\n\tsize = { 488 24 }\n\talwaystransparent = yes\n\tfontsize = 15\n\tfontsize_min = 11\n\telide = right\n\talign = left|nobaseline\n\ttext = \"%sl2\"\n}" % P) + "\n}")
+    opened = AND(GT(P + "id", 0.5), JVV(P + "id", "tli_oid", "EqualTo_CFixedPoint"))
+    extra = []
+    if auto_tab:
+        extra = [tb("tli_exp1", fs=16, vis=EQ(P + "au", 1)), tb("tli_exp2", fs=16, vis=EQ(P + "au", 2))]
+    det = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n\tignoreinvisible = yes\n\tspacing = 2\n" % opened +
+           ind("\n".join(extra + [why_steps(P, hist), detail])) + "\n}")
+    return card(vis, btn + "\n" + det)
+
+LOC["tli_meas_h"] = "#b Being measured ([%s|0])#!"
+LOC["tli_meas_ha"] = "#b Being measured ([%s|0])#!" % JV("tli_open_a")
+LOC["tli_meas_hy"] = "#b Being measured ([%s|0])#!" % JV("tli_open_y")
+LOC["tli_fin_h"] = "#b Finished#! #grey · newest first#!"
+LOC["tli_none_a"] = "#grey No automatic changes yet. Turn automatic changes on in Settings, or wait for the next weekly check.#!"
+LOC["tli_none_y"] = "#grey None of your own changes yet. Change an import or export tariff or subsidy (or press Apply) and it shows up here the next week.#!"
+def tab_rows(auto_tab):
+    gi = 0 if auto_tab else 1
+    isA = lambda P: "And(%s, %s)" % ("GetPlayer.MakeScope.Var('%sog').IsSet" % P, EQ(P + "og", 1))
+    slots = []
+    for k in range(1, NS + 1):
+        P = "tli_s%d_" % k
+        own = isA(P) if auto_tab else NOT(isA(P))
+        slots.append(row_card(P, ROW_CHIP_SLOT + k, False, SLOT_DETAIL[k], AND(GT(P + "g", "0.5"), own), auto_tab))
+    rows = [row_card("tli_h%d_" % h, ROW_CHIP_HIST + h, True, HIST_DETAIL[h], GT("tli_h%d_g" % h, "0.5"), auto_tab) for h in grp_rows(gi)]
+    anyh = GT("tli_h%d_g" % grp_rows(gi)[0], "0.5")
+    openn = "tli_open_a" if auto_tab else "tli_open_y"
+    return ("\t" + tb("tli_none_a" if auto_tab else "tli_none_y", vis=AND(NOT(GT(openn, 0.5)), NOT(anyh))).replace("\n", "\n\t") + "\n" +
+            "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n\t\tvisible = \"[%s]\"\n" % GT(openn, 0.5) +
+            ind(tb("tli_meas_ha" if auto_tab else "tli_meas_hy"), 2) + "\n" + "\n".join(ind(x, 2) for x in slots) + "\n\t}\n" +
+            "\tflowcontainer = {\n\t\tdirection = vertical\n\t\tignoreinvisible = yes\n\t\tspacing = 4\n\t\tvisible = \"[%s]\"\n\t\tdivider_clean = {}\n" % anyh +
+            ind(tb("tli_fin_h"), 2) + "\n" + "\n".join(ind(x, 2) for x in rows) + "\n\t}\n")
+TAB_GUI_AUTO = tab_rows(True)
+TAB_GUI_YOURS = tab_rows(False)
 
 files["localization/english/tli_l_english.yml"] = "\n".join([
     "l_english:",

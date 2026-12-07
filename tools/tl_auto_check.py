@@ -27,6 +27,11 @@ S3 3.15.0 rules v9 (rv=9): candidates are only goods with country label 1 / 2 (l
 r 7 = the option costs the treasury (a < 0) and -a > cap, r 8 = it costs and the weekly balance nfi < 0 (8 first); r 6 / fh / d1 are gone; x=1 exactly
 when r = 0 and country = 2 (AUTOAPPLY exp=1 likewise; no single experiment slot: xf 1, xc 0); the AUTO line carries nfi and cap.
 
+S3 3.16.0 rules v10 (rv=10): only the ORDER in which a week's eligible candidates (r = 0) are applied changes (eligibility, r 7 / 8, x / exp, lab, caps stay as v9).
+Country label = tens digit of lab (1 Good, 2 Probably good). Good first, by Net w descending; then Probably good by tn ascending (AUTOC tn= = finished changes of the
+candidate's situation type sy=, capped at 20, missing = 0), then w descending. Exact key (higher first, ties: AUTOC list order): Good w + 2500000;
+Probably good w/100 - 2500000 - tn*100000. AUTOAPPLY lines carry key= (checked against the computed key within 0.02) and sy=.
+
 Usage: python tools/tl_auto_check.py [LOG ...]   (default: logs/tl_capture.log; several logs oldest first, e.g. debug.5.log .. debug.log)
        python tools/tl_auto_check.py --selftest
 """
@@ -38,6 +43,14 @@ LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|AUTOAPPLY|AUTOKILL|AUTOBACK|SE
 LVL = re.compile(r"^(\w+) imp (-?\d+) -> (-?\d+)")
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
 LOCK_WK, NOFX_WK, MAX_OPEN, PAUSE_WK = 26, 52, 4, 4
+
+
+def v10_key(c):
+    """S3 3.16.0 rules v10 apply-order key (higher first): Good w + 2.5M; Probably good w/100 - 2.5M - tn*100000."""
+    cty = (int(c.get("lab", 0)) // 10) % 10
+    if cty == 1:
+        return c["w"] + 2500000.0
+    return c["w"] / 100.0 - 2500000.0 - min(int(c.get("tn", 0)), 20) * 100000.0
 
 
 def kv(t):
@@ -224,10 +237,14 @@ def check(paths):
                 best, pick = c["w"], g
         n_open = len(vlock)
         # S3 3.14.16 rules v6: every unlocked candidate is applied the same week, best Net first (ties: list order), up to the open cap
-        if rv >= 6:
+        if rv >= 10:
+            picks = [g for g, c in sorted(elig, key=lambda gc: -v10_key(gc[1]))][:max(0, cap - n_open)]
+        elif rv >= 6:
             picks = [g for g, c in sorted(elig, key=lambda gc: -gc[1]["w"])][:max(0, cap - n_open)]
         else:
             picks = [pick] if pick else []
+        if rv >= 10 and picks:
+            pick = picks[0]   # S3 3.16.0: the AUTO line reports the first applied change (best key), not the best Net
         if md not in (1, 2, 3) or (killed and rv < 2):
             why = 5
         elif wk < int(a["pause"]):
@@ -273,6 +290,8 @@ def check(paths):
                             bad.append("AUTOAPPLY %s exp=%s, expected %d" % (g, x.get("exp"), 1 if xe else 0))
                         if rv == 8 and xtaken == g:
                             xw = wk
+                        if rv >= 10 and "key" in x and abs(x["key"] - v10_key(c)) > 0.02:
+                            bad.append("AUTOAPPLY %s key=%s, expected %.2f" % (g, x["key"], v10_key(c)))
                         if rv >= 9 and int(x.get("lab", -1)) != int(c.get("lab", 0)):
                             bad.append("AUTOAPPLY %s lab=%s differs from its candidate's lab=%s" % (g, x.get("lab"), int(c.get("lab", 0))))
                     if int(x["from"]) != int(c["L"]) or int(x["lvl"]) != int(c["to"]) or int(x.get("batch", -1)) != wk or int(x.get("k", -1)) != k + 1:
@@ -565,6 +584,38 @@ def selftest():
     caught += sum(1 for x in res9[1:] if x)
     ok = ok and res9[0] == 0
     broken += ["v9 variant %d" % i for i in range(len(bad9))]
+    # S3 3.16.0 rules v10: Good first (Net desc), then Probably good by fewest finished changes (tn), then Net
+    def c10(g, w_, lab, tn_, x=0):
+        return ("[x]: tl AUTOC %s %s gen=700 L=4 to=3 w=%.2f a=5.00 r=0 chg=-1 nl=-1 nd=0 dir=2 hold=-1 k=0 c=4 fh=-1 d1=0.00 x=%d lab=%d sy=7 tn=%d" % (D9[0], g, w_, x, lab, tn_))
+    def ap10(g, w_, lab, k_, key, exp=0):
+        return "[x]: tl AUTOAPPLY %s %s i from=4 lvl=3 gen=700 net=%.2f tre=5.00 batch=700 k=%d exp=%d lab=%d key=%.2f sy=7" % (D9[0], g, w_, k_, exp, lab, key)
+    cs10 = [c10("glass", 40, 111, 0), c10("paper", 90, 121, 5, 1), c10("tools", 60, 121, 2, 1), c10("coal", 75, 111, 0), c10("iron", 30, 121, 2, 1)]
+    # order: coal (w75 Good), glass (w40 Good), then tn 2: tools (w60), iron (w30), then tn 5: paper (w90)
+    def g10_(order):
+        keyof = {"glass": (40, 111, 2500040.0, 0), "paper": (90, 121, -2500000 + 0.9 - 500000, 1), "tools": (60, 121, -2500000 + 0.6 - 200000, 1),
+                 "coal": (75, 111, 2500075.0, 0), "iron": (30, 121, -2500000 + 0.3 - 200000, 1)}
+        aps_ = [ap10(g, keyof[g][0], keyof[g][1], k + 1, keyof[g][2], keyof[g][3]) for k, g in enumerate(order)]
+        pk = keyof[order[0]]   # the AUTO line reports the first applied change (the game copies k=1 into pick / from / to / net)
+        au = ("[x]: tl AUTO %s mode=3 gen=700 wk=700 why=0 pick=%d from=4 to=3 net=%.2f tre=5.00 best=%d n1=5 nlock=0 nhold=0 open=5 pause=0 mat=1.00 ks=0 anet=0.00 na=0 "
+              "rv=10 napp=5 xf=1 xc=0 nfi=10.00 cap=20.00" % (D9[0], 4, pk[0], 4))
+        return NL.join(["[x]: tl AUTOINIT %s set=48" % D9[0]] + cs10 + aps_ + [au]) + NL
+    good10 = g10_(["coal", "glass", "tools", "iron", "paper"])
+    bad10 = [g10_(["coal", "tools", "glass", "iron", "paper"]),                                       # Probably good before a Good one
+             g10_(["coal", "glass", "paper", "tools", "iron"]),                                       # Probably good in Net order, not fewest-cases order
+             good10.replace("key=2500075.00", "key=2500070.00"),                                      # wrong key=
+             good10.replace("net=75.00 tre=5.00 best=4", "net=90.00 tre=5.00 best=4")]                # AUTO line reports the best Net, not the first applied
+    res10 = []
+    for txt in [good10] + bad10:
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s10, m10, _ = check([fh.name])
+        os.unlink(fh.name)
+        res10.append(s10["bad"])
+        if txt is good10 and s10["bad"]:
+            print("rules v10 good log:", m10)
+    caught += sum(1 for x in res10[1:] if x)
+    ok = ok and res10[0] == 0
+    broken += ["v10 PG before Good", "v10 PG Net order", "v10 wrong key", "v10 AUTO pick best Net"]
     # S3 3.11.1 rules v3: a Test card (odd c) may not be a candidate
     g3 = good2.replace("rv=2", "rv=3").replace("k=0", "k=0 c=4")
     b3 = g3.replace("tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=4", "tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=5")

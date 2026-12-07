@@ -36,7 +36,7 @@ FC_SHR_ITERS = 22    # review H04: bisection steps of the shrink (lots now <= SI
 
 # fields copied into the three records (b best, a option a, o option b); candidate fields are v2_c_<f>
 FIELDS = ["l", "row", "vr", "key", "e1", "D", "r1", "y", "yc", "yl", "yh", "kind", "Imm", "Tc", "Tc_lo", "Tc_hi", "Tmin", "inside",
-          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate", "short", "sun", "repl", "Wlo", "Wl", "opt"]   # S3 3.15.0: Wl, opt   # S3 3.12.0: shortage card, unsure (needs the shortage term); S3 3.14.1: replacement risk applied
+          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate", "short", "sun", "repl", "Wlo", "Wl", "opt", "dps"]   # S3 3.16.0: dps = steady home price change x DPK (central scenario; 0 without money rows)   # S3 3.15.0: Wl, opt   # S3 3.12.0: shortage card, unsure (needs the shortage term); S3 3.14.1: replacement risk applied
 KEYCLAMP = 400000000
 DPK = 100         # S3 3.12.0 (review C03): price changes v2_dp / v2_dps / v2_sP are kept x DPK
 
@@ -312,7 +312,7 @@ def _cand():
                    S("v2_reason", 35))
     nomon += S("v2_yc", 0) + S("v2_yl", 0) + S("v2_yh", 0) + S("v2_kind", 0) + S("v2_Imm", 0) + S("v2_Tc", 0) + S("v2_Tl", 0) + S("v2_Th", 0)
     nomon += S("v2_Tmin", 0) + S("v2_inside", 0) + S("v2_Dn", 0) + S("v2_cost", 0) + S("v2_Sett", 0) + S("v2_buyers", 0)
-    nomon += S("v2_producers", 0) + S("v2_treasury", 0) + S("v2_W", 0) + S("v2_key", 0) + S("v2_Wlo", 0) + S("v2_Wl", 0) + S("v2_opt", 0)
+    nomon += S("v2_producers", 0) + S("v2_treasury", 0) + S("v2_W", 0) + S("v2_key", 0) + S("v2_Wlo", 0) + S("v2_Wl", 0) + S("v2_opt", 0) + S("v2_cdps", 0)
     work = IF(OR(EQ("v2_row", 4), EQ("v2_row", 5), EQ("v2_row", 6), EQ("v2_row", 7), EQ("v2_row", 8), EQ("v2_row", 10)), mon, nomon)
     # record the candidate
     rec = S("v2_c_l", "v2_l")
@@ -322,7 +322,7 @@ def _cand():
             + S("v2_c_Tmin", "v2_Tmin") + S("v2_c_inside", "v2_inside") + S("v2_c_Dn", "v2_Dn") + S("v2_c_cost", "v2_cost")
             + S("v2_c_Sett", "v2_Sett") + S("v2_c_buyers", "v2_buyers") + S("v2_c_producers", "v2_producers")
             + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate") + S("v2_c_short", "v2_short") + S("v2_c_sun", "v2_sun") + S("v2_c_repl", "v2_rpl") + S("v2_c_Wlo", "v2_Wlo")
-            + S("v2_c_Wl", "v2_Wl") + S("v2_c_opt", "v2_opt"))
+            + S("v2_c_Wl", "v2_Wl") + S("v2_c_opt", "v2_opt") + S("v2_c_dps", "v2_cdps"))   # S3 3.16.0
     track = []
     track += S("v2_grp", 0) + IF(LT("v2_r1", "r0"), S("v2_grp", 1))     # 1 = raise trade, 0 = reduce trade
     track += IF(EQ("v2_grp", 1), S("v2_anyr", 1), S("v2_anyd", 1))
@@ -853,6 +853,10 @@ def compare(inp, mode="trunc"):
                     return 'num', "best %s sign sim %.4f oracle %.4f" % (fld, bsim[fld], bo[key])   # S3 3.12.0: no tolerance hides a sign error
                 if abs(bsim[fld] - bo[key]) > tol:
                     return 'num', "best %s sim %.4f oracle %.4f (scale %.1f)" % (fld, bsim[fld], bo[key], scale)
+            if bo.get('dps') is not None and 'dps' in bsim:   # S3 3.16.0: the frozen price forecast (tracker step 4)
+                dsim = bsim['dps'] / DPK
+                if abs(dsim - bo['dps']) > 0.002 * inp['P0'] + 0.01 * abs(bo['dps']):
+                    return 'num', "best dps sim %.5f oracle %.5f (P0 %.2f)" % (dsim, bo['dps'], inp['P0'])
             if bo['repl'] == 1 and bo['row'] == 6:    # S3 3.14.2 Wlo: present only with the replacement rule on a row 6 card, same tolerance as the other money numbers
                 if bo['Wlo'] is None:
                     return 'struct', "best Wlo oracle None with repl 1"
