@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.16.0 11:28"
+BUILD = "S3 3.16.1 15:16"
 LOGFULL_AUTO = False   # S3 3.14.17 turned on, 3.14.18 off after the thread check (see gen_week)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
@@ -5138,7 +5138,7 @@ V2_MUTED = 99000999977        # same, code 99
 V2_STALE = 101000999977       # hold + stale digit (changed this week, v2 reason 38)
 V2_BLOCK = 101077             # cm 10, cp 10 (posture 1 = blocked: not the market owner), code 0
 V2_PAUSE_E = 999977           # exports: rec 7, shown 7, cm 99, cp 99, code 0 (no advice)
-V2_KEEP = ("tl_v2_ny", "tl_v2_nx", "tl_v2_on")   # persistent: tab counts and the "v2 packs written" marker
+V2_KEEP = ("tl_v2_ny", "tl_v2_nx", "tl_v2_on", "tl_v2_flr")   # persistent: tab counts and the "v2 packs written" marker; S3 3.16.1 the floor (the tracker rows' verdict and the post-mortem read it between scans)
 V2_UI_FIELDS = ("l", "row", "Imm", "Tc", "Dn", "Sett", "treasury", "W", "buyers", "yc", "repl", "Wlo", "dps")   # S3 3.16.0 dps   # S3 3.14.2: repl, Wlo (display line under the Net row)
 V2_CLAMP = 2000000
 TOF_VARS = ("vta", "vTa", "vWa", "vla", "vsa")   # S3 3.15.0 trade-off option A (only while the card is a trade-off); vsa S3 3.16.0
