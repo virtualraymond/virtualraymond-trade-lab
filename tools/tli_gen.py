@@ -186,8 +186,10 @@ WL_NA = 9999999   # S3 3.14.2: "no low-end Net on the card" (money values are cl
 # S3 3.10.0 origin of a change (og): who made it. 0 unknown, 1 Auto (Trade Lab on its own), 2 Apply (you pressed Apply on Trade Lab's card),
 #   3 you set by hand exactly the level the card advised (pk 1 / 2), 4 you chose another level than the card (pk 3), 5 no card for it (pk 0; all exports).
 #   Trade Lab's calls = 1..3, your own calls = 4..5. cl / cn = the card's level and predicted Net per week (tl_<g>_vwi) at the change (-1 / 0 without a card).
-ORIGINS = {1: "Auto", 2: "Apply", 3: "You, as advised", 4: "You, other level", 5: "You, no advice"}
-SCG = (0, 1, 2, 3, 4, 5)
+# S3 3.15.0: 6 Apply A on a trade-off card (the treasury's option), 7 Apply B (the country's option); both are Trade Lab's calls.
+ORIGINS = {1: "Auto", 2: "Apply", 3: "You, as advised", 4: "You, other level", 5: "You, no advice", 6: "Trade-off, treasury pick", 7: "Trade-off, country pick"}
+SCG = (0, 1, 2, 3, 4, 5, 6, 7)
+SC_T, SC_Y = (1, 2, 3, 6, 7), (4, 5)   # Trade Lab's calls / your own calls
 # pk: 0 Trade Lab had no card for this good (or exports, or the card is a trap / hold / muted / blocked), 1 Go card for exactly this level,
 #     2 Test card ("~" estimate) for exactly this level, 3 the card pointed to a different level (no prediction for what was done).
 # pt: card Treasury per week (tl_<g>_ani, v2 Sett, settled week), pw: card Net per week (tl_<g>_vwi, v2 W),
@@ -730,6 +732,17 @@ def pred_copy(w, g, X):
         w.l(sv("tli_pL", "var:%svwl" % P))
         w.c()
     w.l("tli_pred = yes")
+    if X["d"] == 0:
+        # S3 3.15.0: Apply A of a trade-off card: the prediction frozen is option A's (level tl_<g>_vta, treasury vTa, Net vWa; no volume forecast)
+        P = "tl_%s_" % g
+        w.iff("has_variable = %sadi var:%sadi = 6 has_variable = %svta has_variable = %svTa has_variable = %svWa var:%svta = var:tli_n" % (P, P, P, P, P, P))
+        w.l(sv("tli_pl", "var:%svta" % P))
+        w.l(sv("tli_b_pk", 2))
+        w.l(sv("tli_b_pt", "var:%svTa" % P))
+        w.l(sv("tli_b_pw", "var:%svWa" % P))
+        w.l(sv("tli_b_py", 0))
+        w.l(sv("tli_b_wl", WL_NA))
+        w.c()
 
 # Trade Lab card code (digits 1e9.. of tl_<g>_api, generate.py V2_CODE_LVL) -> target level; even = Go, odd = Test
 CODE_LVL = {2: 0, 3: 0, 4: 1, 5: 1, 6: 2, 7: 2, 12: 3, 13: 3, 18: 4, 19: 4, 20: 5, 21: 5, 22: 6, 23: 6}
@@ -842,6 +855,9 @@ def dir_block(w, g, X):
     w.c()
     w.iff("has_variable = tl_%s_ad%s" % (g, "i" if X["d"] == 0 else "e"))
     w.l(sv("tli_b_og", 2))
+    w.iff("var:tl_%s_ad%s >= 6" % (g, "i" if X["d"] == 0 else "e"))   # S3 3.15.0: Apply A / Apply B on a trade-off card
+    w.l(sv("tli_b_og", "var:tl_%s_ad%s" % (g, "i" if X["d"] == 0 else "e")))
+    w.c()
     w.c()
     w.iff("var:tli_b_au >= 1")
     w.l(sv("tli_b_og", 1))
@@ -1115,7 +1131,7 @@ def sc_week(w):
                 w.c()
             w.c()
             w.c()
-    for grp, os_ in (("t", (1, 2, 3)), ("y", (4, 5))):
+    for grp, os_ in (("t", SC_T), ("y", SC_Y)):
         for f, src in (("n", "c"), ("e", "e"), ("m", "m")):
             w.l(sv("tli_sc%s_%s" % (grp, f), 0))
             for o in os_:
@@ -1244,6 +1260,13 @@ def eff_week():
         w.l(sv(P + "cl", -1))
         w.l(sv(P + "cn", 0))
         w.c()
+    w.o("if")   # S3 3.15.0: origins 6 / 7 on a save whose scorecard was started before
+    w.l("limit = { has_variable = tli_sc_init NOT = { has_variable = tli_scf7_c } }")
+    for o in (6, 7):
+        for f in ("c", "e", "m", "g", "b"):
+            w.l(sv("tli_scf%d_%s" % (o, f), 0))
+    w.l('debug_log = "tli SCOREMIG %s origins 6 7"' % D)
+    w.c()
     w.o("if")
     w.l("limit = { NOT = { has_variable = tli_sc_init } }")
     w.l(sv("tli_sc_init", 1))
@@ -1986,8 +2009,8 @@ LOC["tli_sc_tip"] = ("Measured numbers are real: Net per week since each change,
                      "prediction for the path not taken. Trade Lab's predictions tend to be too small because the world reacts, so these estimates "
                      "favour your own calls.")
 LOC["tli_sc_h"] = "#b Who did better#! #grey (measured Net per week, average per change)#!"
-LOC["tli_sc_t"] = "Trade Lab's calls: [%s|0] · [%s|0+] #grey (Auto [%s|0], Apply [%s|0], set by hand as advised [%s|0])#!" % (
-    JV("tli_sct_n"), JV("tli_sct_a"), JV("tli_sc1_c"), JV("tli_sc2_c"), JV("tli_sc3_c"))
+LOC["tli_sc_t"] = "Trade Lab's calls: [%s|0] · [%s|0+] #grey (Auto [%s|0], Apply [%s|0], set by hand as advised [%s|0], trade-off picks [%s|0])#!" % (
+    JV("tli_sct_n"), JV("tli_sct_a"), JV("tli_sc1_c"), JV("tli_sc2_c"), JV("tli_sc3_c"), "Subtract_CFixedPoint(%s, Multiply_CFixedPoint(%s, '(CFixedPoint)-1'))" % (JV("tli_sc6_c"), JV("tli_sc7_c")))   # S3 3.15.0
 LOC["tli_sc_y"] = "Your own calls: [%s|0] · [%s|0+] #grey (other level than advised [%s|0], no advice [%s|0])#!" % (
     JV("tli_scy_n"), JV("tli_scy_a"), JV("tli_sc4_c"), JV("tli_sc5_c"))
 LOC["tli_sc_f"] = "#grey Finished: Trade Lab's calls [%s|0] good, [%s|0] cost money · yours [%s|0] good, [%s|0] cost money#!" % (

@@ -36,7 +36,7 @@ FC_SHR_ITERS = 22    # review H04: bisection steps of the shrink (lots now <= SI
 
 # fields copied into the three records (b best, a option a, o option b); candidate fields are v2_c_<f>
 FIELDS = ["l", "row", "vr", "key", "e1", "D", "r1", "y", "yc", "yl", "yh", "kind", "Imm", "Tc", "Tc_lo", "Tc_hi", "Tmin", "inside",
-          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate", "short", "sun", "repl", "Wlo"]   # S3 3.12.0: shortage card, unsure (needs the shortage term); S3 3.14.1: replacement risk applied
+          "Dn", "cost", "Sett", "buyers", "producers", "treasury", "W", "rate", "short", "sun", "repl", "Wlo", "Wl", "opt"]   # S3 3.15.0: Wl, opt   # S3 3.12.0: shortage card, unsure (needs the shortage term); S3 3.14.1: replacement risk applied
 KEYCLAMP = 400000000
 DPK = 100         # S3 3.12.0 (review C03): price changes v2_dp / v2_dps / v2_sP are kept x DPK
 
@@ -239,6 +239,13 @@ def _money():
             + S("v2_Wlo", ("*", ("*", ("*", "v2_B1l", 1.0 / DPK), "v2_ldps"), -1))
             + S("v2_Wlo", ("+", "v2_Wlo", ("*", ("*", "prod", 1.0 / DPK), "v2_ldps")))
             + S("v2_Wlo", ("+", "v2_Wlo", "v2_lst")))
+    # S3 3.15.0 (tl_v2.money_candidate): Wl = Net at the low end of the range (yl: steady treasury v2_lst, price change v2_ldps), never above W;
+    # opt = an option of the W ranking (money numbers, not a move toward tariffs on rows 5 / 10)
+    b += IF(EQ("dirE", 1), S("v2_B1w", ("+", "B", "v2_yl")), S("v2_B1w", "B"))
+    b += S("v2_Wl", ("*", ("*", ("*", "v2_B1w", 1.0 / DPK), "v2_ldps"), -1))
+    b += S("v2_Wl", ("+", "v2_Wl", ("*", ("*", "prod", 1.0 / DPK), "v2_ldps"))) + S("v2_Wl", ("+", "v2_Wl", "v2_lst"))
+    b += IF(GT("v2_Wl", "v2_W"), S("v2_Wl", "v2_W"))
+    b += S("v2_opt", 1) + IF(AND(GT("v2_r1", "r0"), OR(EQ("v2_row", 5), EQ("v2_row", 10))), S("v2_opt", 0))
     # verdict
     b += S("v2_vr", 0) + S("v2_reason", 0)
     b += S("v2_saves", 0)
@@ -305,7 +312,7 @@ def _cand():
                    S("v2_reason", 35))
     nomon += S("v2_yc", 0) + S("v2_yl", 0) + S("v2_yh", 0) + S("v2_kind", 0) + S("v2_Imm", 0) + S("v2_Tc", 0) + S("v2_Tl", 0) + S("v2_Th", 0)
     nomon += S("v2_Tmin", 0) + S("v2_inside", 0) + S("v2_Dn", 0) + S("v2_cost", 0) + S("v2_Sett", 0) + S("v2_buyers", 0)
-    nomon += S("v2_producers", 0) + S("v2_treasury", 0) + S("v2_W", 0) + S("v2_key", 0) + S("v2_Wlo", 0)
+    nomon += S("v2_producers", 0) + S("v2_treasury", 0) + S("v2_W", 0) + S("v2_key", 0) + S("v2_Wlo", 0) + S("v2_Wl", 0) + S("v2_opt", 0)
     work = IF(OR(EQ("v2_row", 4), EQ("v2_row", 5), EQ("v2_row", 6), EQ("v2_row", 7), EQ("v2_row", 8), EQ("v2_row", 10)), mon, nomon)
     # record the candidate
     rec = S("v2_c_l", "v2_l")
@@ -314,13 +321,11 @@ def _cand():
             + S("v2_c_kind", "v2_kind") + S("v2_c_Imm", "v2_Imm") + S("v2_c_Tc", "v2_Tc") + S("v2_c_Tc_lo", "v2_Tl") + S("v2_c_Tc_hi", "v2_Th")
             + S("v2_c_Tmin", "v2_Tmin") + S("v2_c_inside", "v2_inside") + S("v2_c_Dn", "v2_Dn") + S("v2_c_cost", "v2_cost")
             + S("v2_c_Sett", "v2_Sett") + S("v2_c_buyers", "v2_buyers") + S("v2_c_producers", "v2_producers")
-            + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate") + S("v2_c_short", "v2_short") + S("v2_c_sun", "v2_sun") + S("v2_c_repl", "v2_rpl") + S("v2_c_Wlo", "v2_Wlo"))
+            + S("v2_c_treasury", "v2_treasury") + S("v2_c_W", "v2_W") + S("v2_c_rate", "v2_rate") + S("v2_c_short", "v2_short") + S("v2_c_sun", "v2_sun") + S("v2_c_repl", "v2_rpl") + S("v2_c_Wlo", "v2_Wlo")
+            + S("v2_c_Wl", "v2_Wl") + S("v2_c_opt", "v2_opt"))
     track = []
     track += S("v2_grp", 0) + IF(LT("v2_r1", "r0"), S("v2_grp", 1))     # 1 = raise trade, 0 = reduce trade
     track += IF(EQ("v2_grp", 1), S("v2_anyr", 1), S("v2_anyd", 1))
-    # S3 3.12.0 (review C01): an experiment needs Net (W) >= 0 and its weekly downside cost inside the budget (v2_bud, when v2_budok = 1)
-    gate = IF(LT("v2_W", 0), S("v2_vr", 0) + S("v2_reason", 27),
-              IF(AND(EQ("v2_budok", 1), GT("v2_cost", "v2_bud")), S("v2_vr", 0) + S("v2_reason", 15)))
     # S3 3.12.0 shortage hint: imports in shortage, steps toward more trade: rows 5 / 10 that the game would start or grow become shortage
     # cards (strategic verdict, key W, always shown); the others reason 28. v2_szr keeps the most subsidised step's why (the loop runs toward subsidy).
     short = S("v2_short", 0) + S("v2_sun", 0)
@@ -328,21 +333,29 @@ def _cand():
                 IF(EQ("v2_sg1", 0), S("v2_szr", "v2_sw1"))
                 + IF(OR(EQ("v2_row", 5), EQ("v2_row", 10)),
                      IF(EQ("v2_sg1", 1), S("v2_vr", 3) + S("v2_reason", 0) + S("v2_short", 1) + S("v2_key", "v2_W") + IF(EQ("v2_sg0", 0), S("v2_sun", 1)),
-                        S("v2_vr", 0) + S("v2_reason", 28))))
-    track += work + IF(EQ("v2_vr", 4), gate) + short + rec
+                        S("v2_vr", 0) + S("v2_reason", 28)))
+                + S("v2_opt", 0))    # S3 3.15.0: in shortage mode a step toward more trade is a shortage card or reason 28, never an option
+    track += work + short + rec
+    # S3 3.15.0: record b = the best W option (then Sett; ties keep the lower level), record a = the best treasury (Sett, then W);
+    # every option's W / Sett also go into v2_ow<l> / v2_ot<l> (v2_ok<l> = 1) for the near-tie pass of the driver
+    store = []
+    for l in range(7):
+        store += IF(EQ("v2_l", l), S("v2_ok%d" % l, 1) + S("v2_ow%d" % l, "v2_W") + S("v2_ot%d" % l, "v2_Sett"))
     keep = IF(EQ("v2_short", 1),
               IF(OR(EQ("v2_bsh", 0), GT("v2_r1", "v2_b_r1")), CALL(FX["cpb"]) + S("v2_bvr", "v2_vr") + S("v2_bkey", "v2_key") + S("v2_bsh", 1)),
-              IF(AND(EQ("v2_bsh", 0), GT("v2_vr", 0), OR(GT("v2_vr", "v2_bvr"), AND(EQ("v2_vr", "v2_bvr"), GT("v2_key", "v2_bkey")))),
-                 CALL(FX["cpb"]) + S("v2_bvr", "v2_vr") + S("v2_bkey", "v2_key")))
+              IF(AND(EQ("v2_bsh", 0), EQ("v2_opt", 1)),
+                 IF(OR(EQ("v2_hasW", 0), GT("v2_W", "v2_bW"), AND(EQ("v2_W", "v2_bW"), GT("v2_Sett", "v2_bT"))),
+                    CALL(FX["cpb"]) + S("v2_bW", "v2_W") + S("v2_bT", "v2_Sett") + S("v2_hasW", 1))
+                 + IF(OR(EQ("v2_hasA", 0), GT("v2_Sett", "v2_aT"), AND(EQ("v2_Sett", "v2_aT"), GT("v2_W", "v2_aW"))),
+                      CALL(FX["cpa"]) + S("v2_aT", "v2_Sett") + S("v2_aW", "v2_W") + S("v2_hasA", 1))
+                 + store))
     track += keep
-    track += IF(AND(EQ("v2_vr", 0), GT("v2_reason", 0)),
+    track += IF(AND(EQ("v2_opt", 0), EQ("v2_short", 0), GT("v2_reason", 0)),
                 IF(EQ("v2_grp", 1), IF(GT("v2_reason", "v2_rzr"), S("v2_rzr", "v2_reason")),
                    IF(GT("v2_reason", "v2_rzd"), S("v2_rzd", "v2_reason"))))
-    opt = IF(AND(OR(EQ("v2_row", 5), EQ("v2_row", 10)), EQ("v2_grp", 1), GT("v2_vr", 0), EQ("v2_short", 0)),
-             IF(OR(EQ("v2_hasA", 0), GT("v2_r1", "v2_a_r1")), CALL(FX["cpa"]) + S("v2_hasA", 1))
-             + IF(GE("v2_e1", "v2_eP1"), IF(OR(EQ("v2_hasB", 0), GT("v2_r1", "v2_o_r1")), CALL(FX["cpo"]) + S("v2_hasB", 1))))
-    track += opt
-    return b + IF(NE("v2_row", 1), track)
+    # S3 3.15.0 re-run (v2_rr = 1, from the driver): only the numbers of this level into the candidate fields, no bookkeeping
+    rerun = work + S("v2_short", 0) + S("v2_sun", 0) + rec
+    return b + IF(NE("v2_row", 1), IF(EQ("v2_rr", 1), rerun, track))
 
 
 @proc(FX["pre"], inputs=())
@@ -535,9 +548,18 @@ def _drive():
     out: v2_R, records b/a/o, v2_optA, v2_optB, v2_skey, v2_acost"""
     b = S("v2_R", 0) + S("v2_bvr", 0) + S("v2_bkey", -1000000000) + S("v2_hasA", 0) + S("v2_hasB", 0) + S("v2_rzr", 0) + S("v2_rzd", 0)
     b += S("v2_bsh", 0) + S("v2_szr", 0) + S("v2_snone", 0) + S("v2_b_r1", 0) + S("v2_b_short", 0) + S("v2_b_sun", 0)   # S3 3.12.0 shortage hint
+    b += S("v2_hasW", 0) + S("v2_bW", 0) + S("v2_bT", 0) + S("v2_aT", 0) + S("v2_aW", 0) + S("v2_rr", 0) + S("v2_tof", 0) + S("v2_wtop", -1)   # S3 3.15.0
+    b += S("v2_blt", 0) + S("v2_blc", 0) + S("v2_alt", 0) + S("v2_alc", 0)
+    for l in range(7):
+        b += S("v2_ok%d" % l, 0) + S("v2_ow%d" % l, 0) + S("v2_ot%d" % l, 0)
+    for _n in FIELDS:      # S3 3.15.0: the labels read record b after the loop
+        if _n not in ("r1", "row", "short", "sun", "cost"):
+            b += S("v2_b_" + _n, 0)
+    for _n in FIELDS:      # S3 3.15.0: the re-run copies the candidate fields (written by tl_fx12 for every level that reaches it)
+        b += S("v2_c_" + _n, 0)
     for _n in ("b_row", "a_l", "o_l", "a_r1", "o_r1", "a_cost", "b_cost", "fenv"):
         b += S("v2_" + _n, 0)
-    for _n in FIELDS:      # S3 3.12.0: record a may be copied into b (C01)
+    for _n in FIELDS:      # record a may be copied into b
         if _n not in ("l", "r1", "cost"):
             b += S("v2_a_" + _n, 0)
     b += S("v2_anyr", 0) + S("v2_anyd", 0) + S("v2_optA", 0) + S("v2_optB", 0) + S("v2_skey", 0) + S("v2_acost", 0)
@@ -548,21 +570,51 @@ def _drive():
         loop += IF(AND(NE("v2_L", l), EQ("v2_vl%d" % l, 1)),
                    IF(blk, S("v2_anyd", 1) + S("v2_rzd", 25),
                       S("v2_l", l) + S("v2_r1", "v2_rt%d" % l) + CALL(FX["cand"])))
-    # S3 3.12.0 (C01): a two-option card shows option a, so option a becomes the selected record b (level, verdict, money, key, cost)
     a2b = []
     for f in FIELDS:
         a2b += S("v2_b_" + f, "v2_a_" + f)
-    a2b += S("v2_bvr", "v2_a_vr") + S("v2_bkey", "v2_a_key")
-    fin = IF(GT("v2_bvr", 0),
-             IF(AND(OR(EQ("v2_b_row", 5), EQ("v2_b_row", 10)), EQ("v2_hasA", 1), OR(EQ("v2_bvr", 4), EQ("v2_bvr", 3)), EQ("v2_bsh", 0)),
-                S("v2_optA", 1) + IF(AND(EQ("v2_hasB", 1), NE("v2_o_l", "v2_a_l")), S("v2_optB", 1)) + a2b)
-             + S("v2_R", 56) + S("v2_R", ("-", "v2_R", "v2_bvr"))
-             + S("v2_skey", ("*", "v2_bvr", 1000000000)) + S("v2_ck", "v2_bkey")
-             + IF(GT("v2_ck", KEYCLAMP), S("v2_ck", KEYCLAMP)) + IF(LT("v2_ck", -KEYCLAMP), S("v2_ck", -KEYCLAMP))
-             + S("v2_skey", ("+", "v2_skey", "v2_ck")) + S("v2_skey", ("+", "v2_skey", KEYCLAMP))
-             + S("v2_acost", "v2_b_cost"),
-             chain([(EQ("v2_anyr", 1), S("v2_R", "v2_rzr") + IF(EQ("v2_R", 0), S("v2_R", 13))),
-                    (EQ("v2_anyd", 1), S("v2_R", "v2_rzd") + IF(EQ("v2_R", 0), S("v2_R", 22)))], S("v2_R", 11)))
+
+    def labels(p):
+        """S3 3.15.0 (tl_v2.labels) of record p: v2_<p>lt treasury 1 saves / 2 about even / 3 costs; v2_<p>lc country 1 good / 2 probably / 3 about even / 4 bad"""
+        o = chain([(GE("v2_%s_Sett" % p, "v2_flr"), S("v2_%slt" % p, 1)), (LE("v2_%s_Sett" % p, "v2_nflr"), S("v2_%slt" % p, 3))], S("v2_%slt" % p, 2))
+        o += chain([(GE("v2_%s_W" % p, "v2_flr"), IF(GE("v2_%s_Wl" % p, V2.WL_ZERO), S("v2_%slc" % p, 1), S("v2_%slc" % p, 2))),
+                    (LE("v2_%s_W" % p, "v2_nflr"), S("v2_%slc" % p, 4))], S("v2_%slc" % p, 3))
+        return o
+
+    def qual(p, out):
+        """tl_v2.qualifies: (W >= f or Sett >= f) and W > -f"""
+        return S(out, 0) + IF(AND(OR(GE("v2_%s_W" % p, "v2_flr"), GE("v2_%s_Sett" % p, "v2_flr")), GT("v2_%s_W" % p, "v2_nflr")), S(out, 1))
+
+    # near ties inside the floor go to the treasury: n = the best Sett (then W, lower level first) among the options with W >= best W - floor
+    near = S("v2_thr", ("-", "v2_bW", "v2_flr")) + S("v2_nl", -1) + S("v2_nT", 0) + S("v2_nW", 0)
+    for l in range(7):
+        near += IF(AND(EQ("v2_ok%d" % l, 1), GE("v2_ow%d" % l, "v2_thr"),
+                       OR(EQ("v2_nl", -1), GT("v2_ot%d" % l, "v2_nT"), AND(EQ("v2_ot%d" % l, "v2_nT"), GT("v2_ow%d" % l, "v2_nW")))),
+                   S("v2_nl", l) + S("v2_nT", "v2_ot%d" % l) + S("v2_nW", "v2_ow%d" % l))
+    near += S("v2_wtop", "v2_b_l")
+    rt_of_nl = chain([(EQ("v2_nl", l), S("v2_r1", "v2_rt%d" % l)) for l in range(6)], S("v2_r1", "v2_rt6"))
+    near += IF(NE("v2_nl", "v2_b_l"),
+               IF(EQ("v2_nl", "v2_a_l"), a2b,
+                  S("v2_l", "v2_nl") + rt_of_nl + S("v2_rr", 1) + CALL(FX["cand"]) + S("v2_rr", 0) + CALL(FX["cpb"])))
+    near += labels("b") + labels("a") + qual("b", "v2_qb") + qual("a", "v2_qa")
+    near += S("v2_dT", ("-", "v2_a_Sett", "v2_b_Sett")) + S("v2_dW", ("-", "v2_b_W", "v2_a_W"))
+    pick = chain([(EQ("v2_qb", 1),
+                   S("v2_R", 51) + IF(AND(NE("v2_a_l", "v2_b_l"), GE("v2_a_Sett", "v2_flr"), GE("v2_dT", "v2_flr"), GE("v2_dW", "v2_flr")),
+                                      S("v2_R", 55) + S("v2_tof", 1))),
+                  (EQ("v2_qa", 1), a2b + S("v2_blt", "v2_alt") + S("v2_blc", "v2_alc") + S("v2_R", 51))],
+                 chain([(LE("v2_bW", "v2_nflr"), S("v2_R", 27)),
+                        (AND(LT("v2_b_Sett", "v2_flr"), GT("v2_b_Sett", "v2_nflr"), LT("v2_b_W", "v2_flr"), GT("v2_b_W", "v2_nflr")),
+                         IF(OR(EQ("v2_b_row", 6), AND(EQ("v2_b_row", 10), LE("v2_b_yc", 0))), S("v2_R", 13), S("v2_R", 22)))],
+                       S("v2_R", 14)))
+    near += pick
+    card = (S("v2_ck", "v2_b_W") + IF(GT("v2_ck", KEYCLAMP), S("v2_ck", KEYCLAMP)) + IF(LT("v2_ck", -KEYCLAMP), S("v2_ck", -KEYCLAMP))
+            + S("v2_skey", ("*", "v2_bvr", 1000000000)) + S("v2_skey", ("+", "v2_skey", "v2_ck")) + S("v2_skey", ("+", "v2_skey", KEYCLAMP))
+            + S("v2_acost", "v2_b_cost"))
+    fin = S("v2_nflr", ("*", "v2_flr", -1))
+    fin += chain([(EQ("v2_bsh", 1), S("v2_R", 53) + S("v2_bvr", 3) + labels("b") + card),
+                  (EQ("v2_hasW", 1), near + IF(OR(EQ("v2_R", 51), EQ("v2_R", 55)), S("v2_bvr", 5) + card))],
+                 chain([(EQ("v2_anyr", 1), S("v2_R", "v2_rzr") + IF(EQ("v2_R", 0), S("v2_R", 13))),
+                        (EQ("v2_anyd", 1), S("v2_R", "v2_rzd") + IF(EQ("v2_R", 0), S("v2_R", 22)))], S("v2_R", 11)))
     snone = IF(AND(EQ("dirE", 0), GT("shortage", 0), EQ("v2_bsh", 0)), IF(EQ("v2_anyr", 1), S("v2_snone", "v2_szr"), S("v2_snone", 4)))
     body = CALL(FX["pre"]) + loop + fin + snone
     b += chain([(EQ("v2_muted", 1), S("v2_R", 36)),
@@ -648,6 +700,7 @@ def run_sim(inp, mode="trunc"):
     sim.setv("v2_pm", -1.0 if pm is None else pm)
     sim.setv("v2_tr", d.get('tr', 0.0))
     sim.setv("v2_mat", d['mat'])
+    sim.setv("v2_flr", d['flr'] if d.get('flr') is not None else d['mat'])   # S3 3.15.0 floor (tl_v2.evaluate_good default: mat)
     sim.setv("v2_budok", 0 if d.get('bud') is None else 1)      # S3 3.12.0 (C01): experiment budget (weekly)
     sim.setv("v2_bud", d.get('bud') or 0.0)
     sim.setv("v2_L", L)
@@ -685,7 +738,8 @@ def fc_oracle(fc):
 def sim_result(sim):
     f = sim.getf
     out = dict(R=int(round(f("v2_R"))), optA=int(round(f("v2_optA"))), optB=int(round(f("v2_optB"))), skey=f("v2_skey"), acost=f("v2_acost"),
-               snone=int(round(sim.v.get("v2_snone", 0) / 100000.0)) if "v2_snone" in sim.v else 0)
+               snone=int(round(sim.v.get("v2_snone", 0) / 100000.0)) if "v2_snone" in sim.v else 0,
+               tof=int(round(f("v2_tof"))), blt=int(round(f("v2_blt"))), blc=int(round(f("v2_blc"))), alt=int(round(f("v2_alt"))), alc=int(round(f("v2_alc"))))
     for pf in ("b", "a", "o"):
         if sim.v.get("v2_%s_l" % pf) is not None:
             out[pf] = {fld: f("v2_%s_%s" % (pf, fld)) for fld in FIELDS if ("v2_%s_%s" % (pf, fld)) in sim.v}
@@ -695,7 +749,7 @@ def sim_result(sim):
 def _check_defined():
     errs = []
     base = {"P0", "P", "B", "Sl", "V0", "r0", "dirE", "shortage", "G", "Gc", "prod", "k", "shortage", "v2_tq", "v2_muted", "v2_e0ok", "v2_e0", "v2_xoff", "v2_nohub", "v2_chg", "v2_pm",
-            "v2_tr", "v2_mat", "v2_L", "v2_budok", "v2_bud"} | {"v2_rt%d" % l for l in range(7)} | {"v2_vl%d" % l for l in range(7)}
+            "v2_tr", "v2_mat", "v2_L", "v2_budok", "v2_bud", "v2_flr"} | {"v2_rt%d" % l for l in range(7)} | {"v2_vl%d" % l for l in range(7)}
     base |= {"v2_" + n for n in ("I", "E", "pin", "hok", "cap", "capu", "hx", "myid", "osh")} | {"v2_%s%d" % (f, k) for f in ("hm", "hi", "hn", "hc", "hs", "hj", "ht") for k in range(1, HUBN + 1)}
     # the driver's shortage name: generate.py sets v2_shortage from tl_ae_shortage (kept separate so the oracle harness owns it)
     out, errors = ir.check_defined(FX["drive"], base)
@@ -763,8 +817,18 @@ def _close(a, b, tol=0.002, ab=0.06):
 
 
 def _same(o, r):
-    return (r['R'] == o['R'] and r['optA'] == (1 if o['opt_a'] else 0) and r['optB'] == (1 if o['opt_b'] else 0)
-            and r.get('snone', 0) == o.get('short_none', 0) and (o['best'] is None or int(round(r['b'].get('short', 0))) == o['best'].get('short', 0)))
+    """S3 3.15.0: card code, trade-off flag, shortage reason, the shown record's level and labels, and option A's level on a trade-off"""
+    if not (r['R'] == o['R'] and r['tof'] == (1 if o.get('opt_t') else 0) and r.get('snone', 0) == o.get('short_none', 0)):
+        return False
+    if o['R'] in (51, 53, 55) and o['best'] is not None:
+        if int(round(r['b']['l'])) != o['best']['level'] or int(round(r['b'].get('short', 0))) != o['best'].get('short', 0):
+            return False
+        if (r['blt'], r['blc']) != (o['best']['lt'], o['best']['lc']):
+            return False
+    if o.get('opt_t'):
+        if int(round(r['a']['l'])) != o['opt_t']['level'] or (r['alt'], r['alc']) != (o['opt_t']['lt'], o['opt_t']['lc']):
+            return False
+    return True
 
 
 def compare(inp, mode="trunc"):
@@ -783,7 +847,7 @@ def compare(inp, mode="trunc"):
             scale = max(abs(bo[k]) for k in ("buyers", "producers", "treasury", "Tc", "Imm", "Sett")) + 1.0
             noise = 3e-6 * inp['B'] * 0.75 * inp['P0']      # S3 3.12.0: price changes kept x 100 per sloped part (was 3e-5: two rounded g values)
             for fld, key in (("Imm", "Imm"), ("Tc", "Tc"), ("Tmin", "Tmin"), ("Dn", "Dn"), ("Sett", "Sett"), ("W", "W"),
-                             ("buyers", "buyers"), ("producers", "producers"), ("treasury", "treasury"), ("yc", "yc")):
+                             ("buyers", "buyers"), ("producers", "producers"), ("treasury", "treasury"), ("yc", "yc"), ("Wl", "Wl")):
                 tol = 0.5 + 0.01 * scale + noise
                 if bsim[fld] * bo[key] < 0 and min(abs(bsim[fld]), abs(bo[key])) > 0.5 + 0.002 * scale:
                     return 'num', "best %s sign sim %.4f oracle %.4f" % (fld, bsim[fld], bo[key])   # S3 3.12.0: no tolerance hides a sign error
@@ -805,7 +869,8 @@ def compare(inp, mode="trunc"):
             n['e0'] = inp['e0'] + de
         if _same(V2.evaluate_good(_oin(n)), r):
             return 'border', "R sim %s oracle %s" % (r['R'], o['R'])
-    return 'struct', "R sim %s oracle %s opt %s/%s vs %s/%s" % (r['R'], o['R'], r['optA'], r['optB'], bool(o['opt_a']), bool(o['opt_b']))
+    return 'struct', "R sim %s oracle %s tof %s vs %s bl %s vs %s" % (r['R'], o['R'], r['tof'], bool(o.get('opt_t')), r['b'].get('l') if 'b' in r else None,
+                                                                    o['best']['level'] if o['best'] else None)
 
 
 def _trend_check(rng, n=400):

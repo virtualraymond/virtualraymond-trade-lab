@@ -768,7 +768,43 @@ def money_candidate(c, r1, cl):
     out['vr'] = vr
     out['reason'] = reason
     out['key'] = out['W'] if vr == V_STRATEGIC else Tc['c']
+    # S3 3.15.0 (two labels, owner Dec 7 2026): Wl = the card's Net at the low end of the volume range (the same three parts as W at yl), never above W;
+    # it decides "Good for the country" (Wl >= 0) against "Probably good" (Wl < 0). opt = the candidate is an option for the W ranking:
+    # it has money numbers and is not a move toward tariffs whose trade change cannot be told (rows 5 / 10 toward tariffs: reasons 25 / 29).
+    st_l, dps_l = sc['lo'][2], sc['lo'][3]
+    B1l = B + yl if d == 'e' else B
+    out['Wl'] = min(out['W'], -dps_l * B1l + dps_l * c.get('Q', 0.0) + st_l)
+    out['opt'] = row in (4, 5, 6, 7, 8, 10) and not (rev and row in (5, 10))
     return out
+
+
+# S3 3.15.0 labels: treasury 1 Saves money / 2 About even / 3 Costs money; country 1 Good / 2 Probably good / 3 About even / 4 Bad
+T_LABEL = {1: "Saves money", 2: "About even", 3: "Costs money"}
+C_LABEL = {1: "Good for the country", 2: "Probably good", 3: "About even", 4: "Bad for the country"}
+WL_ZERO = -1.0          # "Wl >= 0" with one money unit of slack: Wl is often exactly 0 (the low end is "trade does not start"), the script sits a few 1e-4 off
+FLOOR_MAX = 1000.0      # floor = min(1,000, 1 % of weekly income) a week (owner card Dec 7 2026), at least 1
+
+
+def floor_of(income):
+    if income is None:
+        return FLOOR_MAX
+    return max(1.0, min(FLOOR_MAX, 0.01 * income))
+
+
+def labels(T, W, Wl, f):
+    lt = 1 if T >= f else (3 if T <= -f else 2)
+    if W >= f:
+        lc = 1 if Wl >= WL_ZERO else 2
+    elif W <= -f:
+        lc = 4
+    else:
+        lc = 3
+    return lt, lc
+
+
+def qualifies(m, f):
+    """a shown option needs a positive label (W >= f or T >= f) and must not be Bad for the country"""
+    return (m['W'] >= f or m['Sett'] >= f) and m['W'] > -f
 
 
 def import_valid_mask(valid, L, raise_on):
@@ -846,41 +882,71 @@ def evaluate_good(inp):
                 m['short_unsure'] = 0 if cl.get('sg0') else 1
             elif cl['row'] in (5, 10):
                 m['vr'], m['reason'] = 0, 28
-        # S3 3.12.0 (review C01): an experiment must pass the rules of a visible card before it can be ranked or shown:
-        # Net for the country (W) at least 0, and its weekly downside cost inside the experiment budget (when the budget is known)
-        if m['vr'] == V_EXPERIMENT and not m['short']:
-            if m['W'] < 0:
-                m['vr'], m['reason'] = 0, 27
-            elif inp.get('bud') is not None and m['cost'] > inp['bud']:
-                m['vr'], m['reason'] = 0, 15
+        # S3 3.15.0: the old verdict (vr, reason) stays in the record for the logs; the choice uses the option flag and W / Sett.
+        # In shortage mode the steps toward more trade are shortage cards or reason 28 (never options).
+        if shortmode and grp == 'raise':
+            m['opt'] = False
         res['cands'][l] = m
-        if m['vr'] == 0:
+        if m['short']:
+            if best is None or r1 > best['r1']:    # the cheapest shortage step wins over every other card
+                best = m
+        elif not m['opt']:
             if m['reason'] > rz[grp]:
                 rz[grp] = m['reason']
-        elif m['short']:
-            if best is None or not best['short'] or r1 > best['r1']:    # the cheapest shortage step wins over every other card
-                best = m
-        else:
-            if best is None or (not best['short'] and (m['vr'], m['key']) > (best['vr'], best['key'])):
-                best = m
-        if cl['row'] in (5, 10) and not m['rev'] and cl['e1'] > 0 and m['vr'] > 0 and not m['short']:   # S3 3.12.0: options only from eligible records
-            if oa is None or r1 > oa['r1']:
-                oa = m
-            if cl['e1'] >= E_BASE * P0 and (ob is None or r1 > ob['r1']):
-                ob = m
     res.update(best=best, reason_raise=rz['raise'], reason_reduce=rz['reduce'], any_raise=anyvalid['raise'],
                any_reduce=anyvalid['reduce'])
     # S3 3.12.0 shortage hint: why no shortage card (the most subsidised step's reason; 4 = no step toward more trade allowed)
     res['short_none'] = 0
     if inp['dir'] == 'i' and inp['sh'] > 0 and inp.get('fc') is not None and (best is None or not best['short']):
         res['short_none'] = rz_short[0] if anyvalid['raise'] else 4
-    if best is not None:
-        if best['row'] in (5, 10) and oa is not None and best['vr'] in (V_EXPERIMENT, V_STRATEGIC) and not best['short']:
-            res['opt_a'] = oa
-            res['opt_b'] = ob if (ob is not None and ob['level'] != oa['level']) else None
-            best = oa     # S3 3.12.0 (C01): the shown option IS the selected record (level, verdict, money, rank, budget)
-            res['best'] = best
-        res['R'] = CARD_CODE[best['vr']]
+    # S3 3.15.0 (owner Dec 7 2026): rank the options by Net W. Near ties inside the floor go to the treasury: N = the options whose W is within the floor
+    # of the best W; B = the best treasury (Sett) in N (then W, then the lower level index). A = the best treasury of all options.
+    # Trade-off card (R 55): B qualifies, A is another level that saves money (T >= f), beats B's treasury by >= f, and B beats A's W by >= f.
+    # Clean card (R 51): B if it qualifies (a positive label and not Bad for the country), else A if A qualifies. Otherwise no card:
+    # 27 every option is Bad for the country, 22 too small to matter, 14 does not pay for itself.
+    f = inp.get('flr')
+    if f is None:
+        f = inp['mat']
+    res['flr'] = f
+    res['opt_t'] = None
+    opts = [res['cands'][l] for l in sorted(res['cands']) if res['cands'][l].get('opt') and not res['cands'][l]['short']]
+    if best is not None:            # a shortage card
+        best['lt'], best['lc'] = labels(best['Sett'], best['W'], best['Wl'], f)
+        res['R'] = 53
+    elif opts:
+        def better(a, b, k1, k2):
+            return b is None or a[k1] > b[k1] or (a[k1] == b[k1] and a[k2] > b[k2])
+        wtop = None
+        for o in opts:
+            if better(o, wtop, 'W', 'Sett'):
+                wtop = o
+        B_, A_ = None, None
+        for o in opts:
+            if o['W'] >= wtop['W'] - f and better(o, B_, 'Sett', 'W'):
+                B_ = o
+            if better(o, A_, 'Sett', 'W'):
+                A_ = o
+        res['wtop'] = wtop['level']
+        for o in (B_, A_):
+            o['lt'], o['lc'] = labels(o['Sett'], o['W'], o['Wl'], f)
+        if qualifies(B_, f):
+            best = B_
+            if A_ is not B_ and A_['Sett'] >= f and A_['Sett'] - B_['Sett'] >= f and B_['W'] - A_['W'] >= f:
+                res['opt_t'] = A_
+                res['R'] = 55
+            else:
+                res['R'] = 51
+        elif qualifies(A_, f):
+            best = A_
+            res['R'] = 51
+        else:
+            if wtop['W'] <= -f:
+                res['R'] = 27
+            elif abs(B_['Sett']) < f and abs(B_['W']) < f:
+                res['R'] = 13 if (B_['row'] == 6 or (B_['row'] == 10 and B_['yc'] <= 0)) else 22   # nothing would change / too small to matter
+            else:
+                res['R'] = 14
+        res['best'] = best
     else:
         if anyvalid['raise']:
             res['R'] = rz['raise'] or 13
@@ -1079,27 +1145,33 @@ def _selftest():
         inp['S'] = inp['B'] * rng2.uniform(0.25, 2.6)
         inp['mp'] = None
         r = evaluate_good(inp)
-        ck("R is a known code", r['R'] in REASON or r['R'] in CARD_CODE.values(), str(r['R']))
+        ck("R is a known code", r['R'] in REASON or r['R'] in (51, 53, 55), str(r['R']))
         counts[r['R']] = counts.get(r['R'], 0) + 1
         b = r['best']
-        if b is not None:
-            ck("card code matches verdict", r['R'] == CARD_CODE[b['vr']])
-            if b['vr'] == V_SAVES:
-                ck("Saves: immediate gain at least materiality, no negative case", b['Imm'] >= inp['mat'] and b['Tmin'] >= 0 and b['Dn'] >= 0 and not b['rev'] or b['Imm'] >= inp['mat'], str(b))
-                ck("Saves is not an unsure case", b['row'] in (4, 6, 7, 8))
-            if b['vr'] == V_EXPERIMENT:
-                ck("Experiment costs are non-negative", b['cost'] >= 0)
+        f = r.get('flr', inp['mat'])
+        if r['R'] in (51, 55):
+            # S3 3.15.0 rules: the shown option qualifies, is the best treasury among the options within the floor of the best W (or option A),
+            # the labels follow the floor, a trade-off has both gaps and option A saves money
+            opts = [m for m in r['cands'].values() if m.get('opt') and not m['short']]
+            ck("shown option qualifies", qualifies(b, f), str((b['W'], b['Sett'], f)))
+            ck("shown option is an option", b.get('opt') and not b['short'])
+            wtop = max(m['W'] for m in opts)
+            A = max(opts, key=lambda m: (m['Sett'], m['W'], -m['level']))
+            nb = max([m for m in opts if m['W'] >= wtop - f], key=lambda m: (m['Sett'], m['W'], -m['level']))
+            ck("shown = near-tie best, else option A", b is nb or (b is A and not qualifies(nb, f)))
+            ck("labels follow the floor", (b['lt'], b['lc']) == labels(b['Sett'], b['W'], b['Wl'], f))
+            ck("Wl never above W", b['Wl'] <= b['W'] + 1e-9)
+            if r['R'] == 55:
+                a = r['opt_t']
+                ck("trade-off gaps", a is not b and a['Sett'] >= f and a['Sett'] - b['Sett'] >= f and b['W'] - a['W'] >= f)
+            else:
+                ck("no trade-off when the gaps are small", not (A is not b and A['Sett'] >= f and A['Sett'] - b['Sett'] >= f and b['W'] - A['W'] >= f and b is nb))
+            ck("never Bad for the country", b['lc'] != 4)
             ck("W is the sum of its three parts", abs(b['W'] - (b['buyers'] + b['producers'] + b['treasury'])) < 1e-6 * (1 + abs(b['W'])))
-            # W never changes the verdict: change only the home production Q (it moves W's producers part only)
-            i2 = dict(inp)
-            i2['Q'] = inp['Q'] * 3 + 100.0
-            r2 = evaluate_good(i2)
-            # S3 3.12.0: experiments need W >= 0 to be eligible, so W may change which experiment (or whether one) is shown; a Saves card never changes
-            if b['vr'] == V_SAVES:
-                ck("home production (W) never changes a Saves card", r2['R'] == r['R'] and (r2['best'] or {}).get('level') == b['level'])
-            if r2['best'] is not None and r2['best']['vr'] == V_EXPERIMENT:
-                ck("an experiment shown has W >= 0", r2['best']['W'] >= 0)
-    ck("property test covers cards and reasons", any(c in counts for c in CARD_CODE.values()) and len(counts) >= 6, str(counts))
+        elif r['R'] in (27, 22, 14) and r.get('wtop') is not None:
+            opts = [m for m in r['cands'].values() if m.get('opt') and not m['short']]
+            ck("no shown option qualifies", not any(qualifies(m, f) and (m['W'] >= max(o['W'] for o in opts) - f or m is max(opts, key=lambda m: (m['Sett'], m['W'], -m['level']))) for m in opts))
+    ck("property test covers cards and reasons", 51 in counts and 55 in counts and len(counts) >= 6, str(counts))
 
     # ---- S3 3.5.0 forecast v3 ----
     FC = dict(I=1000.0, E=1000.0, pin=40.0, hok=1, cap=200.0, capu=150.0, weak=None)
@@ -1208,7 +1280,7 @@ def _selftest():
                          cap=rng2.choice([0.0, 50.0, 300.0]), capu=0.0, weak=rng2.choice([None, rng2.uniform(-20, 300)]))
         inp['fc']['capu'] = inp['fc']['cap'] - rng2.choice([0.0, 0.5, 3.0, 40.0])
         r = evaluate_good(inp)
-        ck("v3 R is a known code", r['R'] in REASON or r['R'] in CARD_CODE.values(), str(r['R']))
+        ck("v3 R is a known code", r["R"] in REASON or r["R"] in (51, 53, 55), str(r["R"]))
         for l, m in r['cands'].items():
             if inp['dir'] == 'i' and m['D'] > 0 and m['row'] in (6, 8, 10):
                 ck("v3 import growth is whole lots", abs(m['y_est'] / inp['tq'] - round(m['y_est'] / inp['tq'])) < 1e-9 and m['y_est'] >= 0)
@@ -1278,10 +1350,9 @@ def _selftest():
                     e0=e0, sh=shortage, k=1, pm=pm, tr=0, mat=1, mp=price,
                     fc=dict(I=worlds[0], E=worlds[1], pin=price - rt[L] * 40 - e0, hok=1, cap=hub[0], capu=hub[1], hx=1, myid=1, weak=None, trades=[]))
     r = evaluate_good(rv())
-    ck("C01 one selected record: level 5 shown and ranked", r['best']['level'] == 5 and r['best']['vr'] == V_EXPERIMENT and r['best']['W'] > 0
-       and r['R'] == 52 and (r['opt_a'] is None or r['opt_a']['level'] == 5), str((r['best']['level'], r['opt_a'] and r['opt_a']['level'])))
-    ck("C01 level 6 (Net < 0) not eligible", r['cands'][6]['vr'] == 0 and r['cands'][6]['reason'] == 27)
-    ck("C01 budget gate", evaluate_good(dict(rv(), bud=0.0))['best'] is None or evaluate_good(dict(rv(), bud=0.0))['best']['cost'] <= 0)
+    # S3 3.15.0: the C01 case now ranks by W: level 5 (Net > 0) wins, level 6 (Net < 0) is an option that loses
+    ck("C01 (3.15.0) best W shown", r['R'] in (51, 55) and r['best']['level'] == 5 and r['best']['W'] > 0 and r['cands'][6]['W'] < r['best']['W'],
+       str((r['R'], r['best'] and r['best']['level'])))
     m = evaluate_good(rv(S=550, V=370, G=790, L=6, e0=1, allowed=(5,), worlds=(10_000, 5_000), hub=(200, 80), pm=.8))['cands'][5]
     yy = -50
     inside = m['u1'] * (370 + yy) - m['u0'] * 370 - 1.1 * 790 * dP(1000, 550, 40, yy, "i")

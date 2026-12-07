@@ -42,15 +42,16 @@ def sim_card(a):
 a = sample()
 r = v.evaluate_good(a)
 s, rs = sim_card(a)
-check("C01 reference: level 5, Worth an experiment, Net > 0", r['R'] == 52 and r['best']['level'] == 5 and r['best']['W'] > 0, (r['R'], r['best'] and r['best']['level']))
-check("C01 reference: level 6 rejected for Net < 0 (reason 27)", r['cands'][6]['vr'] == 0 and r['cands'][6]['reason'] == 27)
-check("C01 script: same card (R 52, level 5, verdict 4)", rs['R'] == 52 and int(rs['b']['l']) == 5 and int(rs['b']['vr']) == 4, (rs['R'], rs.get('b', {}).get('l')))
-check("C01 script: the shown option is the selected record", rs['optA'] == 0 or (int(rs['a']['l']) == int(rs['b']['l']) and int(rs['a']['vr']) == int(rs['b']['vr'])))
-check("C01 script: forecast pack level / verdict = 5 / 4 (what Apply, auto and the tracker read)",
-      int(s.getf("v2_b_l")) == 5 and int(s.getf("v2_bvr")) == 4)
+# S3 3.15.0 (owner Dec 7 2026, two labels): options are ranked by Net W. Level 5 (+387 a week) is the best W and is shown; level 6 (Net < 0,
+# more treasury) is an option that loses on W (with the test floor = materiality 1 it is the treasury side of a trade-off card).
+check("C01 reference (3.15.0): level 5 shown, Net > 0, level 6 Net < 0 loses", r['R'] in (51, 55) and r['best']['level'] == 5 and r['best']['W'] > 0
+      and r['cands'][6]['W'] < 0, (r['R'], r['best'] and r['best']['level']))
+check("C01 script: same card (R, level 5, labels)", rs['R'] == r['R'] and int(rs['b']['l']) == 5 and (rs['blt'], rs['blc']) == (r['best']['lt'], r['best']['lc']),
+      (rs['R'], rs.get('b', {}).get('l')))
+check("C01 script: forecast pack level / rank = 5 / 5 (what Apply, auto and the tracker read)", int(s.getf("v2_b_l")) == 5 and int(s.getf("v2_bvr")) == 5)
 r0 = v.evaluate_good(dict(a, bud=0.0))
 s0, rs0 = sim_card(dict(a, bud=0.0))
-check("C01 budget 0: no experiment that costs money", (r0['best'] is None or r0['best']['cost'] <= 0) and r0['R'] == rs0['R'], (r0['R'], rs0['R']))
+check("C01 (3.15.0) the experiment budget no longer gates a card (the cost cap is automatic's)", r0['R'] == r['R'] == rs0['R'], (r0['R'], rs0['R']))
 
 # C02: every good x direction x level x verdict x override round-trips through the forecast pack as the script decodes it
 effects = (ROOT / "common/scripted_effects/tl_effects.txt").read_text(encoding="utf-8-sig")
@@ -256,21 +257,22 @@ def repl_case(extra="", capu=None):
 
 
 i0, o0, rs0, s0 = repl_case("")
-check("repl fixture: the old line (no fstr) is the live card: Saves money now, level 3, Net +330 (reference)",
-      i0["fc"]["strong"] is None and o0["R"] == 51 and o0["best"]["level"] == 3 and abs(o0["best"]["W"] - 330.0) < 1e-6 and o0["best"]["repl"] == 0, (o0["R"], o0["best"]["level"]))
-check("repl fixture: the old line, script agrees", rs0["R"] == 51 and int(rs0["b"]["l"]) == 3 and int(rs0["b"]["repl"]) == 0 and abs(rs0["b"]["W"] - 330.0) < 1, (rs0["R"], rs0["b"]["W"]))
+check("repl fixture (3.15.0): the old line (no fstr): the best Net is the subsidy step to level 5 (Net +1361), not the cut (+330)",
+      i0["fc"]["strong"] is None and o0["R"] == 51 and o0["best"]["level"] == 5 and o0["cands"][3]["W"] < o0["best"]["W"] and o0["cands"][3]["repl"] == 0, (o0["R"], o0["best"]["level"]))
+check("repl fixture: the old line, script agrees", rs0["R"] == 51 and int(rs0["b"]["l"]) == 5 and abs(rs0["b"]["W"] - o0["best"]["W"]) < 1, (rs0["R"], rs0["b"]["W"]))
 for fstr, name in ((58.4, "the real rival (fabric D 58.4)"), (141.0, "just below 2 x D after (D after = 71.2)")):
     i1, o1, rs1, _ = repl_case(" fsok=1 fstr=%.4f" % fstr)
-    check("repl fixture, %s: unchanged, Saves, no replacement" % name, i1["fc"]["strong"] == fstr and o1["R"] == 51 and o1["cands"][3]["vr"] == v.V_SAVES and o1["cands"][3]["repl"] == 0
-          and rs1["R"] == 51 and int(rs1["b"]["repl"]) == 0, (o1["R"], rs1["R"]))
+    check("repl fixture, %s: unchanged, the cut keeps Saves, no replacement" % name, i1["fc"]["strong"] == fstr and o1["R"] == 51 and o1["cands"][3]["vr"] == v.V_SAVES and o1["cands"][3]["repl"] == 0
+          and rs1["R"] == 51 and int(rs1["b"]["l"]) == o1["best"]["level"], (o1["R"], rs1["R"]))
 for fstr in (143.0, 300.0, 1500.0):
     i2, o2, rs2, s2 = repl_case(" fsok=1 fstr=%.4f" % fstr)
     c3 = o2["cands"][3]
     check("repl fixture, strong rival D %g: not Saves (vr %s), Dn %.0f < 0, central forecast and Tc unchanged (reference)" % (fstr, c3["vr"], c3["Dn"]),
           c3["vr"] != v.V_SAVES and c3["Dn"] < 0 and c3["repl"] == 1 and c3["yc"] == 0 and abs(c3["Tc"] - 4290.0) < 1e-6 and c3["yl"] == -44.0, (c3["vr"], c3["Dn"], c3["yl"]))
     b2 = o2["best"]
-    check("repl fixture, strong rival D %g: no Saves card for the cut (R %d, best level %s), script agrees on the card and on candidate 3's low end and Dn" % (fstr, o2["R"], b2 and b2["level"]),
-          o2["R"] != 51 and (b2 is None or b2["level"] != 3) and rs2["R"] == o2["R"], (o2["R"], rs2["R"]))
+    l3 = v.labels(c3["Sett"], c3["W"], c3["Wl"], o2["flr"])
+    check("repl fixture, strong rival D %g (3.15.0): the cut's bad case is negative (Probably good at best), the card is not the cut (R %d, level %s), script agrees" % (fstr, o2["R"], b2 and b2["level"]),
+          c3["Wl"] < 0 and l3[1] != 1 and (b2 is None or b2["level"] != 3) and rs2["R"] == o2["R"], (o2["R"], rs2["R"]))
     sc3 = ir.run_sim(dict(i2, fc=dict({k: x for k, x in i2["fc"].items() if k not in ("strong", "weak")}, trades=[(1, 1, 90.0), (3, 1, 0.0), (2, 1, fstr)], hx=1, myid=1), valid=[False, False, False, True, False, False, False]))
     check("repl fixture, strong rival D %g: the script prices candidate 3 like the reference (yl -44, Dn %.0f, flag 1)" % (fstr, c3["Dn"]),
           abs(sc3.getf("v2_c_yl") + 44.0) < 1e-4 and abs(sc3.getf("v2_c_Dn") - c3["Dn"]) <= 1.0 + 0.01 * abs(c3["Dn"]) and int(sc3.getf("v2_c_repl")) == 1 and int(round(sc3.getf("v2_c_vr"))) != 5
@@ -326,7 +328,7 @@ check("Wlo glass, fstr below 2 x D after (rule off): repl 0, Wlo absent (oracle 
 check("Wlo glass: card numbers with the rule on are the same as with it off (W, Tc, Dn, Sett, Imm, key, verdict, level)",
       all(gb[k] == gb2[k] for k in ("W", "Tc", "Dn", "Sett", "Imm", "vr", "level", "key", "yc", "yh")) and gb["yl"] == -397.5 and gb2["yl"] == 0, ([k for k in ("W", "Tc", "Dn", "Sett", "Imm", "vr", "level", "key", "yc", "yh") if gb[k] != gb2[k]]))
 gi3, go3, grs3 = glass_case("400.0000", capu=40.0)     # free hub: the rule is off whatever the rival
-check("Wlo glass, a free hub (83 / 40) with a strong rival: Wlo absent, no replacement", go3["R"] == 51 and go3["best"]["repl"] == 0 and go3["best"]["Wlo"] is None and int(grs3["b"]["repl"]) == 0, (go3["R"], go3["best"]["Wlo"]))
+check("Wlo glass, a free hub (83 / 40) with a strong rival: Wlo absent, no replacement", go3["R"] in (51, 55) and go3["best"]["repl"] == 0 and go3["best"]["Wlo"] is None and int(grs3["b"]["repl"]) == 0, (go3["R"], go3["best"]["Wlo"]))
 
 # ---- S3 3.14.6: HARD RULE, an import in shortage never moves toward tariffs / less subsidy (Qing, June 1, 1838 iron: R 51, bl 0 = max tariff, sh 0.11, price at the cap) ----
 IRON_JUN = ("tl SELFCHK June 1, 1838 iron i L=6 P0=40.00000 mp=70.00000 B=830.90938 S=369.80240 V0=10.00000 tq=5.00000 e0ok=1 e0=24.10937 sh=0.10990 G=512.46480 Gc=649.94100 Q=359.80240 k=1.00000 pm=-1.00000 tr=0.00000 mat=60.06167 xoff=0 muted=0 chg=0 vl=1111110 rt0=0.50000 rt1=0.25000 rt2=0.12500 rt3=0.00000 rt4=-0.05000 rt5=-0.10000 rt6=-0.20000 bud=15015.41848 nohub=0 fosh=0.00000 fI=505.00 fE=400.00 fpin=53.89063 fhok=1 fcap=288.00 fcapu=288.00 fwok=1 fwk=-42.3519 fsok=1 fstr=74.5888 | R=51 optA=0 optB=0 bl=0 brow=4 bvr=5 bImm=280.000 bTc=2140.000 bTmin=2140.000 bDn=80.000 bSett=80.000 bW=80.000 bbuy=0.000 bprod=0.000 btre=80.000 byc=-10.000 al=0 ol=0 skey=5400002140 bsh=0 sun=0 snone=4 brepl=0 bwlo=-999.000")
@@ -357,8 +359,9 @@ ji2, jo2, jrs2 = both(IRON_JUN, **{"L": 3})     # level 3 (rate 0): subsidy step
 check("shortage rule: same good from level 3 (candidates on both sides): the card, if any, is toward subsidy; no candidate toward tariff",
       toward_tariff(ji2, jo2, jrs2) == (False, False, False) and set(jo2["cands"]) <= {4, 5, 6} and len(jo2["cands"]) > 0 and jo2["R"] == jrs2["R"], (jo2["R"], jrs2["R"], sorted(jo2["cands"])))
 mi, mo, mrs = both(IRON_MAY)
-check("shortage rule: May 25, 1838 iron (sh 0) unchanged: R 54, level 0, Trap, tariff candidates evaluated (oracle and script)",
-      mo["R"] == 54 and mo["best"]["level"] == 0 and mrs["R"] == 54 and int(round(mrs["b"]["l"])) == 0 and len(mo["cands"]) >= 4, (mo["R"], mrs["R"]))
+check("shortage rule: May 25, 1838 iron (sh 0) (3.15.0): tariff candidates evaluated, the max-tariff trap (Bad, Net -379) is not the card, script agrees",
+      len(mo["cands"]) >= 4 and (mo["best"] is None or mo["best"]["level"] != 0) and mo["cands"][0]["W"] < 0 and mrs["R"] == mo["R"]
+      and (mo["best"] is None or int(round(mrs["b"]["l"])) == mo["best"]["level"]), (mo["R"], mrs["R"]))
 ei, eo_, ers = both(IRON_JUN, "e", L=3)
 check("shortage rule: an EXPORT with sh > 0 is untouched: candidates on both sides still evaluated, script agrees",
       ei["dir"] == "e" and ei["sh"] > 0 and set(eo_["cands"]) == {0, 1, 2, 4, 5} and eo_["R"] == ers["R"], (eo_["R"], ers["R"], sorted(eo_["cands"])))

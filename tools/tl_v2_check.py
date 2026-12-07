@@ -6,6 +6,8 @@ The main build logs, for every watched good x direction and every scan, the inpu
              vl=<7 bits> rt0=.. .. rt6=.. | R=.. optA=.. optB=.. bl=.. brow=.. bvr=.. bImm=.. bTc=.. bTmin=.. bDn=.. bSett=.. bW=.. bbuy=.. bprod=.. btre=.. byc=.. al=.. ol=.. skey=..
 S3 3.14.1: the inputs add fsok=.. fstr=.. (strongest other watched trade at the hub, replacement risk; none = rule off), the results brepl=..
 S3 3.14.2: the results add bwlo=.. (the card's Net at the low end of the range, only on a row 6 card with the replacement rule; -999 = absent).
+S3 3.15.0: the inputs add flr=.. (the floor); the results drop optA / optB and add tof=.. (1 = trade-off card, R 55), bWl blt blc (shown option's bad-case
+Net and its treasury / country labels) and aSett aW alt alc (option A of a trade-off). Card codes 51 (clean winner), 53 (shortage), 55 (trade-off).
 This tool rebuilds the inputs, runs the oracle tl_v2.evaluate_good and compares the card code R, the level and the money numbers
 (tolerance: the game's fixed-point arithmetic keeps 5 decimals; numbers must agree within 1 % + 0.5 or a few thousandths of B x P0).
 Usage: python tl_v2_check.py <debug.log or a file of SELFCHK lines> [more files]      (exit 1 when a line disagrees)
@@ -39,6 +41,7 @@ def to_input(d, ins):
                 e0=(f("e0") if int(f("e0ok")) == 1 else None), sh=f("sh"), G=f("G"), Gc=f("Gc"), Q=f("Q"), k=f("k"),
                 pm=(None if pm < 0 else pm), tr=f("tr"), mat=f("mat"), muted=int(f("muted")) == 1, xoff=int(f("xoff")) == 1,
                 chg=int(f("chg")) == 1, bud=(f("bud") if "bud" in ins else None), nohub=("nohub" in ins and int(f("nohub")) == 1),   # S3 3.12.0: experiment budget (C01 gate)
+                flr=(f("flr") if "flr" in ins else None),   # S3 3.15.0 floor (lines of older builds: the oracle uses mat)
                 # S3 3.5.0 forecast v3 inputs; lines of older builds have none -> the oracle uses the v2 heading volume (fc None)
                 fc=(dict(I=f("fI"), E=f("fE"), pin=f("fpin"), hok=int(f("fhok")), cap=f("fcap"), capu=f("fcapu"),
                          weak=(f("fwk") if int(f("fwok")) == 1 else None), osh=(f("fosh") if "fosh" in ins else 0.0),
@@ -55,6 +58,12 @@ def close(a, b, scale=1.0):
 
 
 BORDER = [0]
+
+
+def _label_border(m, fl):
+    """S3 3.15.0: a label may flip when a number sits within the fixed-point noise of the floor (or of 0 for the bad case)"""
+    eps = 0.5 + 0.01 * fl
+    return (min(abs(abs(m["Sett"]) - fl), abs(abs(m["W"]) - fl)) <= eps) or abs(m["Wl"] - V2.WL_ZERO) <= 0.5 + 0.01 * abs(m["Wl"])
 
 
 def check_line(parsed):
@@ -88,7 +97,7 @@ def _check_once(parsed):
     b = r["best"]
     if "bsh" in res and b is not None and int(float(res["bsh"])) != b.get("short", 0):
         bad.append("shortage card game=%s oracle=%d" % (res["bsh"], b.get("short", 0)))
-    if b is not None and R in (51, 52, 53, 54) and R == r["R"] and "bl" in res:   # S3 3.14.2: a cut log line (no bl) is not checked
+    if b is not None and R in (51, 52, 53, 54, 55) and R == r["R"] and "bl" in res:   # S3 3.14.2: a cut log line (no bl) is not checked
         scale = inp["B"] * inp["P0"] * 0.75
         if int(float(res["bl"])) != b["level"]:
             bad.append("level game=%s oracle=%d" % (res["bl"], b["level"]))
@@ -105,8 +114,25 @@ def _check_once(parsed):
                 bad.append("bwlo game=%s oracle=absent" % res["bwlo"])
             elif not close(gw, ow, scale):
                 bad.append("bwlo game=%s oracle=%.3f" % (res["bwlo"], ow))
-        if int(float(res.get("optA", 0))) != (1 if r["opt_a"] is not None else 0) or int(float(res.get("optB", 0))) != (1 if r["opt_b"] is not None else 0):
-            bad.append("options game=%s/%s oracle=%d/%d" % (res.get("optA"), res.get("optB"), r["opt_a"] is not None, r["opt_b"] is not None))
+        if "tof" in res:   # S3 3.15.0: trade-off flag, labels, bad-case Net and option A
+            fl = r["flr"]
+            if int(float(res["tof"])) != (1 if r["R"] == 55 else 0):
+                bad.append("tof game=%s oracle R=%d" % (res["tof"], r["R"]))
+            if "bWl" in res and not close(float(res["bWl"]), b["Wl"], scale):
+                bad.append("bWl game=%s oracle=%.3f" % (res["bWl"], b["Wl"]))
+            lt, lc = V2.labels(b["Sett"], b["W"], b["Wl"], fl)
+            if "blt" in res and (int(float(res["blt"])), int(float(res["blc"]))) != (lt, lc) and not _label_border(b, fl):
+                bad.append("labels game=%s/%s oracle=%d/%d" % (res["blt"], res["blc"], lt, lc))
+            a = r.get("opt_t")
+            if r["R"] == 55 and a is not None:
+                if int(float(res.get("al", -1))) != a["level"]:
+                    bad.append("A level game=%s oracle=%d" % (res.get("al"), a["level"]))
+                for key, fld in (("aSett", "Sett"), ("aW", "W")):
+                    if key in res and not close(float(res[key]), a[fld], scale):
+                        bad.append("%s game=%s oracle=%.3f" % (key, res[key], a[fld]))
+                at, ac = V2.labels(a["Sett"], a["W"], a["Wl"], fl)
+                if "alt" in res and (int(float(res["alt"])), int(float(res["alc"]))) != (at, ac) and not _label_border(a, fl):
+                    bad.append("A labels game=%s/%s oracle=%d/%d" % (res["alt"], res["alc"], at, ac))
     return bad
 
 
@@ -141,14 +167,22 @@ def selftest():
     b = r["best"]
     ins = "L=3 P0=40 mp=%.5f B=14364 S=9337 V0=5300 tq=5 e0ok=1 e0=7.77 sh=0 G=120 Gc=0 Q=900 k=1 pm=-1 tr=0 mat=1 xoff=0 muted=0 chg=0 vl=1111111 " + ""
     ins = ins % inp["mp"] + " ".join("rt%d=%s" % (i, x) for i, x in enumerate(inp["rates"]))
-    res = "R=%d optA=%d optB=%d bl=%d" % (r["R"], r["opt_a"] is not None, r["opt_b"] is not None, b["level"] if b else 0)
+    res = "R=%d tof=%d bl=%d" % (r["R"], 1 if r["R"] == 55 else 0, b["level"] if b else 0)
     if b:
         res += " " + " ".join("%s=%.5f" % (k, b[f]) for k, f in (("bImm", "Imm"), ("bTc", "Tc"), ("bTmin", "Tmin"), ("bDn", "Dn"), ("bSett", "Sett"), ("bW", "W"),
                                                               ("bbuy", "buyers"), ("bprod", "producers"), ("btre", "treasury")))
-    line = "tl SELFCHK 1836.1.1 opium i %s | %s" % (ins, res)
+        lt, lc = V2.labels(b["Sett"], b["W"], b["Wl"], r["flr"])
+        res += " bWl=%.5f blt=%d blc=%d" % (b["Wl"], lt, lc)
+        a = r.get("opt_t")
+        if r["R"] == 55 and a is not None:   # option A of a trade-off
+            at, ac = V2.labels(a["Sett"], a["W"], a["Wl"], r["flr"])
+            res += " al=%d aSett=%.5f aW=%.5f alt=%d alc=%d" % (a["level"], a["Sett"], a["W"], at, ac)
+    line ="tl SELFCHK 1836.1.1 opium i %s | %s" % (ins, res)
     parsed = parse(line)
     assert parsed and not check_line(parsed), check_line(parsed)
     if b:   # S3 3.14.2: bwlo -999 = absent matches the oracle's None; a number where the oracle has none (and the reverse) is a mismatch
+        assert r["R"] in (51, 53, 55), r["R"]
+        assert check_line(parse(line.replace("blc=%d" % lc, "blc=%d" % (lc % 4 + 1)))), "a wrong country label must be reported"
         assert b.get("Wlo") is None
         assert not check_line(parse(line + " bwlo=-999.000")), "absent Wlo must match"
         assert check_line(parse(line + " bwlo=-3752.116")), "a Wlo the oracle does not have must be reported"

@@ -338,8 +338,9 @@ def selftest():
 # ---------------------------------------------------------------------------------------------------------------------
 JLINE = re.compile(r": tli (HIST|SCORE|SCOREINIT|MISS|DEC) ([A-Z][a-z]+ \d+, \d+) (.*)$")
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-ORIGINS = ["unknown (migrated)", "Auto", "Apply", "you, as advised", "you, other level", "you, no advice"]
-FKEYS = ["f%d_%s" % (o, s) for o in range(6) for s in "cemgb"] + ["f_dv", "f_dn", "f_pn", "f_pm", "f_pp", "f_pr"]
+ORIGINS = ["unknown (migrated)", "Auto", "Apply", "you, as advised", "you, other level", "you, no advice", "trade-off, treasury pick", "trade-off, country pick"]   # 6 / 7: S3 3.15.0
+SC_T, SC_Y = (1, 2, 3, 6, 7), (4, 5)
+FKEYS = ["f%d_%s" % (o, s) for o in range(8) for s in "cemgb"] + ["f_dv", "f_dn", "f_pn", "f_pm", "f_pp", "f_pr"]
 
 
 def jfloat(s):
@@ -356,7 +357,7 @@ def jdate(s):
 
 def jrow(kv, date):
     og = int(kv.get("og", 0))
-    return {"og": og if 0 <= og <= 5 else 0, "tag": int(kv.get("tag", 0)), "end": int(kv.get("end", 0)), "an": kv.get("an", 0.0),
+    return {"og": og if 0 <= og <= 7 else 0, "tag": int(kv.get("tag", 0)), "end": int(kv.get("end", 0)), "an": kv.get("an", 0.0),
             "pk": int(kv.get("pk", 0)), "pw": kv.get("pw", 0.0), "cl": int(kv.get("cl", -1)), "cn": kv.get("cn", 0.0), "date": date}
 
 
@@ -454,7 +455,7 @@ def judge_log(paths):
                     g = lambda k: s.get(k, 0.0)
                     # 2: totals add up
                     if "sct_n" in s:
-                        for pre, grp in (("sct", (1, 2, 3)), ("scy", (4, 5))):
+                        for pre, grp in (("sct", SC_T), ("scy", SC_Y)):
                             for fld, src in (("n", "c"), ("e", "e"), ("m", "m")):
                                 tot = sum(g("sc%d_%s" % (o, src)) for o in grp)
                                 if abs(g("%s_%s" % (pre, fld)) - tot) > 0.05:
@@ -493,7 +494,7 @@ def judge_log(paths):
                             msgs.append("ms_n=%.2f, replay gives %.2f" % (s["ms_n"], st["msn"]))
                         if "ms_t" in s and abs(s["ms_t"] - (g("ms_h") + g("ms_n"))) > 0.02:
                             msgs.append("ms_t=%.2f, ms_h+ms_n=%.2f" % (s["ms_t"], g("ms_h") + g("ms_n")))
-                        for o in range(6):
+                        for o in range(8):
                             for f in "ce":
                                 if "sc%d_%s" % (o, f) in s and g("sc%d_%s" % (o, f)) < g("f%d_%s" % (o, f)) - 0.001:
                                     msgs.append("sc%d_%s=%g is below f%d_%s=%g" % (o, f, g("sc%d_%s" % (o, f)), o, f, g("f%d_%s" % (o, f))))
@@ -513,7 +514,7 @@ def judgement(paths):
         return "%+.2f" % (sum(xs) / len(xs)) if xs else "-"
 
     print("Decisions by origin (finished rows: %d)" % len(rows))
-    for o in range(6):
+    for o in range(8):
         ro = [h for h in rows if h["og"] == o]
         jd = [h for h in ro if h["tag"] not in (5, 6)]
         pr = [h for h in jd if h["pk"] in (1, 2)]
@@ -524,7 +525,7 @@ def judgement(paths):
               "right direction %s | GOOD %d, COSTS MONEY %d" % (
                   o, ORIGINS[o], len(ro), len(jd), avg([h["an"] for h in jd]), len(pr), avg([h["pw"] for h in pr]),
                   avg([h["an"] for h in pr]), ("%d%%" % round(100.0 * hit / len(pr))) if pr else "-", good, cost))
-    for name, grp in (("Trade Lab's calls (1-3)", (1, 2, 3)), ("Your calls (4-5)", (4, 5))):
+    for name, grp in (("Trade Lab's calls (1-3, 6-7)", SC_T), ("Your calls (4-5)", SC_Y)):
         jd = [h for h in rows if h["og"] in grp and h["tag"] not in (5, 6)]
         print("%s: %d judged, avg measured %s" % (name, len(jd), avg([h["an"] for h in jd])))
     od = [h for h in rows if h["og"] == 4 and h["cl"] >= 0 and h["tag"] not in (5, 6)]
@@ -591,11 +592,11 @@ def judgement_selftest():
 
     def score(date):
         d = {}
-        for o in range(6):
+        for o in range(8):
             d["sc%d_c" % o] = F["f%d_c" % o] + 1
             d["sc%d_e" % o] = F["f%d_e" % o] + 1
             d["sc%d_m" % o] = F["f%d_m" % o] + 0.5
-        for pre, grp in (("sct", (1, 2, 3)), ("scy", (4, 5))):
+        for pre, grp in (("sct", SC_T), ("scy", SC_Y)):
             d[pre + "_n"] = sum(d["sc%d_c" % o] for o in grp)
             d[pre + "_e"] = sum(d["sc%d_e" % o] for o in grp)
             d[pre + "_m"] = sum(d["sc%d_m" % o] for o in grp)

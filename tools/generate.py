@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.14.20 00:15"
+BUILD = "S3 3.15.0 10:57"
 LOGFULL_AUTO = False   # S3 3.14.17 turned on, 3.14.18 off after the thread check (see gen_week)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
@@ -298,8 +298,15 @@ def level_block(w, g, kind, s):
     w.l('debug_log = "tl LVL %s %s %s %s -> %s"' % (D, g, "imp" if s == "i" else "exp", V(var, "|0"), V("tl_lv", "|0")))
     if s == "i":
         auto_seen_block(w, g, var)
-    w.iff("has_variable = tl_%s_ab%s var:tl_%s_ab%s = var:tl_lv" % (g, s, g, s))
+    # S3 3.15.0: the Apply marker is level + 10 x pick (0 a plain card, 6 option A of a trade-off, 7 option B); ad = 1 or the pick (tracker origin 6 / 7)
+    w.iff("has_variable = tl_%s_ab%s" % (g, s))
+    w.l("set_variable = { name = tl_lvt value = { value = var:tl_%s_ab%s modulo = 10 } }" % (g, s))
+    w.iff("var:tl_lvt = var:tl_lv")
+    w.l("set_variable = { name = tl_%s_ad%s value = { value = var:tl_%s_ab%s divide = 10 floor = yes } }" % (g, s, g, s))
+    w.iff("var:tl_%s_ad%s < 1" % (g, s))
     w.l(sv("tl_%s_ad%s" % (g, s), 1))
+    w.c()
+    w.c()
     w.c()
     w.l(sv(chg, "var:tl_wk"))
     if not PROD:
@@ -2547,7 +2554,7 @@ DESIRE_CAL = 0     # 0 = uncalibrated, 1 = calibrated (a, u used); defined here 
 _SLOT_POOL = ["tl_gvf%02d" % i for i in range(1, 33)] + ["tl_svx%02d" % i for i in range(3, 17)]
 # S3 3.4.0: the four readers mp / pw / imp / exp (tl_gvf07..10) were never read by any GUI or script; their names now read the v2 import card fields
 # vw (country line W), vb (buyers), vpm (measured pass-through, 0 = not measured), vy (yc or the trap's treasury). Same names, new bodies: no restart.
-_SLOT_KEYS = (["pack_i", "pack_e", "n0_i", "n0_e", "x_i", "x_e", "vw", "vb", "vpm", "vy", "G1", "Gc", "L_i", "L_e", "pct", "inc", "glo", "ghi"] +
+_SLOT_KEYS = (["pack_i", "pack_e", "n0_i", "n0_e", "x_i", "x_e", "vw", "vb", "vlb", "vy", "G1", "Gc", "L_i", "L_e", "pct", "inc", "glo", "ghi"] +
               ["%s_%s" % (k, d) for d in "ie" for k in ("rec", "shown", "cm", "cp", "verb", "mode", "cmP", "cmL", "cpP", "cpL", "ms", "abs", "y")])
 assert len(_SLOT_KEYS) <= len(_SLOT_POOL), (len(_SLOT_KEYS), len(_SLOT_POOL))
 SLOT = dict(zip(_SLOT_KEYS, _SLOT_POOL))
@@ -2596,7 +2603,8 @@ for _d in "ie":
     _svt += _sv_reader(SLOT["n0_" + _d], _add_var("an" + _d), comment="n0 of the shown candidate, direction %s" % _d)
     _svt += _sv_reader(SLOT["x_" + _d], _add_var("ax" + _d), comment="pessimistic x (-1 none), direction %s" % _d)
     _svt += _sv_reader(SLOT["L_" + _d], _add_var("il" if _d == "i" else "el"), comment="current level index, direction %s" % _d)
-for _vn, _k in (("vwi", "vw"), ("vbi", "vb"), ("vpm", "vpm"), ("vyi", "vy"), ("G1", "G1"), ("Gc", "Gc")):
+# S3 3.15.0: the vpm reader (pass-through, always assumed since 3.12.0, read by no GUI) now reads the card labels tl_<g>_vlb (same name, new body)
+for _vn, _k in (("vwi", "vw"), ("vbi", "vb"), ("vlb", "vlb"), ("vyi", "vy"), ("G1", "G1"), ("Gc", "Gc")):
     _svt += _sv_reader(SLOT[_k], _add_var(_vn), comment="bridged variable tl_<g>_%s" % _vn)
 _svt += _sv_reader(SLOT["pct"], _pct, comment="bridged price vs base price, percent")
 _svt += "# weekly income (player variable tl_inc)\n%s = {\n\tvalue = 0\n\tevery_country = {\n\t\tlimit = { is_player = yes has_variable = tl_inc }\n\t\tadd = var:tl_inc\n\t}\n}\n" % SLOT["inc"]
@@ -2739,8 +2747,27 @@ for _gi, _g in enumerate(ALL):
             _w.c()
         _w.l("change_variable = { name = %s add = 100000000000 }" % _n)
         _w.l(sv("tl_%s_ab%s" % (_g, _dc), "var:tl_int_dir"))   # S3 3.10.0: Apply marker (level set), read by the next weekly level check
-        _w.l('debug_log = "tl APPLY %s %s %s lvl=%s"' % (D, _g, _dc, V("tl_int_dir", "|0")))
+        if _dc == "i":   # S3 3.15.0: option B of a trade-off card (Apply B) = marker + 70 (tracker origin 7)
+            _w.iff("has_variable = tl_%s_vta" % _g)
+            _w.l("change_variable = { name = tl_%s_abi add = 70 }" % _g)
+            _w.c()
+        _w.l('debug_log = "tl APPLY %s %s %s lvl=%s pick=%s"' % (D, _g, _dc, V("tl_int_dir", "|0"), V("tl_%s_ab%s" % (_g, _dc), "|0")))
         _w.c()
+    # S3 3.15.0 Apply A: chip 3000 + good index sets option A of a trade-off card (tl_<g>_vta) while the card is live; marker + 60 (tracker origin 6)
+    _n = "tl_%s_api" % _g
+    _w.o("if")
+    _w.l("limit = { var:tl_int_lvl = %d has_variable = %s var:%s >= 2000000000 var:%s < 24000000000 has_variable = tl_%s_vta }" % (3000 + _gi, _n, _n, _n, _g))
+    _w.l(sv("tl_int_dir", "var:tl_%s_vta" % _g))
+    for _lv in range(7):
+        _w.o("if" if _lv == 0 else "else_if")
+        _w.l("limit = { var:tl_int_dir = %d }" % _lv)
+        _w.l("set_import_tariff_level = { goods = g:%s level = %s }" % (_g, _LVKEY[_lv]))
+        _w.c()
+    _w.l("change_variable = { name = %s add = 100000000000 }" % _n)
+    _w.l(sv("tl_%s_abi" % _g, "var:tl_int_dir"))
+    _w.l("change_variable = { name = tl_%s_abi add = 60 }" % _g)
+    _w.l('debug_log = "tl APPLY %s %s i lvl=%s pick=%s"' % (D, _g, V("tl_int_dir", "|0"), V("tl_%s_abi" % _g, "|0")))
+    _w.c()
 _w.c()
 # S3 3.14.9 (owner): chip 11 = Trade Lab on/off (master switch), chip 12 = Watch all goods on/off
 _w.o("if")
@@ -2842,6 +2869,18 @@ CARD_WORDS = dict(
     short_none="%s is short. Even maximum subsidies would not bring more imports: %s.",
     short_why={1: "traders still lose money", 2: "no free trade capacity", 3: "no trade hub", 4: "the law doesn't allow it"},
     tag_trap="@red_cross! #N TRAP#!",
+    # S3 3.15.0 two labels per option (owner Dec 7 2026, mock-up "1. Advice tab"): country (Net W, bad case W_low) and treasury (settled treasury T),
+    # each against the floor min(1,000, 1% of weekly income)
+    lab_c={1: "#P GOOD FOR THE COUNTRY#!", 2: "#blue_value PROBABLY GOOD FOR THE COUNTRY#!", 3: "#grey ABOUT EVEN FOR THE COUNTRY#!", 4: "#N BAD FOR THE COUNTRY#!"},
+    lab_t={1: "#P SAVES MONEY#!", 2: "#grey ABOUT EVEN#!", 3: "#N COSTS MONEY#!"},
+    lab_tip="Two labels, each against a floor of @money!1,000 a week or 1% of your weekly income, the lower.\n"
+            "#b Country#! (Net: buyers, producers and treasury together): Good = Net above the floor, and not negative even in the bad case. "
+            "Probably good = Net above the floor, but negative in the bad case. About even = within the floor either way. Bad = Net below minus the floor.\n"
+            "#b Treasury#! (settled week): Saves money, About even or Costs money, against the same floor.",
+    tof_tag="#b TRADE-OFF: YOU PICK#!",
+    tof_note="#grey The best option for the treasury and the best for the country are different. Automatic changes leave this to you.#!",
+    tof_line="Treasury %s a week · #b Net#! %s a week",
+    floor_note="#grey Changes under @money!1,000 a week (or 1% of income, the lower) are not shown.#!",
     arrow="→",
     about="~",
     up="@arrow_up!", down="@arrow_down!", zero="#grey 0#!",
@@ -2959,14 +2998,27 @@ def _v2_bar_tt():
         return "[SelectLocalization(%s, '%s_p', SelectLocalization(%s, '%s_n', 'tl_tt_z'))]" % (GE(slot, 0.5), key, LT(slot, -0.5), key)
     pre = "[Select_CString(%s, '%s', '')]" % (test, W["about"])
     saves = "Or(%s, And(%s, %s))" % (go, "Not(%s)" % strat, GE(n0, 0))
-    _k("tl_tt_rec_i", "%s [SelectLocalization(%s, 'tl_tt_tag_s', 'tl_tt_tag_f')]\\n[%s] %s #b [%s]#!\\n%s" % (
-        W["bar_head"], saves, lvl(L), W["arrow"], lvl(rec), W["bar_money"] % (signed(n0, "tl_tt_tre", pre), signed(vw, "tl_tt_net", pre))))
+    # S3 3.15.0: the two labels of the card (tl_<g>_vlb via the goods-scope reader) replace SAVES MONEY / FOR INDUSTRY
+    lb = SV(SLOT["vlb"])
+    ec, et = "'tl_lab_none'", "'tl_lab_none'"
+    for c in (4, 3, 2, 1):
+        ec = "SelectLocalization(%s, 'tl_lab_c%d', %s)" % (OR(AND(GT_(lb, 10 * c - 0.5), LT_(lb, 10 * c + 9.5)), AND(GT_(lb, 100 + 10 * c - 0.5), LT_(lb, 100 + 10 * c + 9.5))), c, ec)
+    for t in (3, 2, 1):
+        e = None
+        for v in [r + 10 * c + t for r in (0, 100) for c in (1, 2, 3, 4)]:
+            x = "EqualTo_CFixedPoint(%s, '(CFixedPoint)%d')" % (lb, v)
+            e = x if e is None else OR(e, x)
+        et = "SelectLocalization(%s, 'tl_lab_t%d', %s)" % (e, t, et)
+    _k("tl_tt_rec_i", "%s [%s]  [%s]\\n[%s] %s #b [%s]#!\\n%s" % (
+        W["bar_head"], ec, et, lvl(L), W["arrow"], lvl(rec), W["bar_money"] % (signed(n0, "tl_tt_tre", pre), signed(vw, "tl_tt_net", pre))))
     _k("tl_tt_trap_i", "%s %s\\n[%s] %s #N [%s]#![AddLocalizationIf(%s, 'tl_tt_wtrap')]\\n%s" % (
         W["bar_head"], W["tag_trap"], lvl(L), W["arrow"], lvl(shown), wtrap, W["bar_money"] % (signed(n0, "tl_tt_xtre", ""), signed(vw, "tl_tt_xnet", ""))))
     _k("tl_tt_tag_s", W["tag_saves"])
     _k("tl_tt_tag_f", W["tag_ind"])
     _k("tl_tt_z", W["zero"])
     _k("tl_tt_wtrap", "\\n" + W["tt_wtrap"])
+def GT_(v, k): return "GreaterThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (v, k)
+def LT_(v, k): return "LessThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (v, k)
 def _geq(v, k): return "GreaterThanOrEqualTo_CFixedPoint(%s, '(CFixedPoint)%s')" % (v, k)
 def _ltq(v, k): return "LessThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (v, k)
 def _orl16(xs):
@@ -3611,58 +3663,85 @@ def _age_line(P):
     a = sub(val("tl_wk"), val(P + "rd"))
     return tb("#grey Market data read [%s|0] week(s) ago; goods are read in turn, a few each week.#!" % a, AND(isset(P + "rd"), ge(a, "1")), fs=16)
 _tries, _tries_s, _traps = [], [], []
-# Three try-card copies per good (Go / experiment / strategic): the pack range tests sit once on the card, not on every line.
+# S3 3.15.0 label digits: tl_<g>_vlb / vla = 100 x rev + 10 x country label + treasury label (written by v2_ui_import)
+def lab_c(x, c):
+    return OR(AND(gt(x, "%s" % (10 * c - 0.5)), lt(x, "%s" % (10 * c + 9.5))), AND(gt(x, "%s" % (100 + 10 * c - 0.5)), lt(x, "%s" % (100 + 10 * c + 9.5))))
+def lab_t(x, t):
+    return _ors([eq(x, "%d" % (r + 10 * c + t)) for r in (0, 100) for c in (1, 2, 3, 4)])
+for _c, _t in CWD["lab_c"].items():
+    _ck("tl_lab_c%d" % _c, _t)
+for _c, _t in CWD["lab_t"].items():
+    _ck("tl_lab_t%d" % _c, _t)
+_ck("tl_lab_none", "")
+_ck("tl_lab_tip", CWD["lab_tip"])
+def lab_text(x):
+    """the two tags of one option (country, treasury), as one text"""
+    ec, et = "'tl_lab_none'", "'tl_lab_none'"
+    for c in (4, 3, 2, 1):
+        ec = "SelectLocalization(%s, 'tl_lab_c%d', %s)" % (lab_c(x, c), c, ec)
+    for t in (3, 2, 1):
+        et = "SelectLocalization(%s, 'tl_lab_t%d', %s)" % (lab_t(x, t), t, et)
+    return "[%s]  [%s]" % (ec, et)
+def _tags_row(left, tags_text, tw, fs_l=19):
+    """S3 3.15.0: a line with text on the left and the two tags on the right (tags shrink to 11 and elide when the line is tight)"""
+    return ["\t\twidget = {", "\t\t\tsize = { %d 26 }" % CW,
+            "\t\t\ttextbox = {", "\t\t\t\tautoresize = yes", "\t\t\t\talign = left|nobaseline", "\t\t\t\tfontsize = %d" % fs_l, "\t\t\t\traw_text = \"%s\"" % left, "\t\t\t}",
+            "\t\t\ttextbox = {", "\t\t\t\tparentanchor = right", "\t\t\t\tsize = { %d 26 }" % max(150, CW - tw), "\t\t\t\talign = right|nobaseline",
+            "\t\t\t\tfontsize = 15", "\t\t\t\tfontsize_min = 11", "\t\t\t\telide = right", "\t\t\t\ttooltip = \"tl_lab_tip\"", "\t\t\t\traw_text = \"%s\"" % tags_text, "\t\t\t}",
+            "\t\t}"]
+def _signed_key(key, x):
+    """coloured signed money of x as a per-good loc key choice (up / down / zero)"""
+    p, n, z = cw_signed(x, MUL(x, -1))
+    _ck(key + "1", p)
+    _ck(key + "2", n)
+    return "[SelectLocalization(%s, '%s1', SelectLocalization(%s, '%s2', 'tl_ct_z'))]" % (gt(x, "0.5"), key, lt(x, "-0.5"), key)
+# Card copies per good (S3 3.15.0): clean winner with a Go code (no "~"), clean winner with a Test code ("~": Probably good, or a shortage card), trade-off card.
 for _g in ALL:
     _P = "tl_%s_" % _g
     _pk, _L, _vy, _St = val(_P + "api"), val(_P + "il"), val(_P + "vyi"), val(_P + "ani")
+    _lb = val(_P + "vlb")
     _shrink = lt(_vy, "-0.5")
     _nml = ENAME[_g].lower()
     _title = CWD["title"] % ENAME[_g]
+    _tw = int(len(ENAME[_g] + " imports") * 9.5) + 12
     _change = tb("[%s] %s #b [%s]#!" % (lv_cur(_L), CWD["arrow"], lv_card(_pk)))
     _apply = ["\t\t" + l for l in chip(200, 1000 + 2 * ALL.index(_g), "Apply this change",
               "Sets this level for you now, the same as clicking it on the tariff bar. You can change it back on the tariff bar.", "GetVariableSystem.Exists('tl_never')", h=34, fs=18)]
     _tip = _card_tip(_g, False)
-    _vis = AND(V2ON, code_in(_P, "i", 2, 24))
-    # v2 row of a Test card (experiment / strategic: rows 5, 8, 10): row 10 = not traded (V0 = tl_<g>_imp below half a trade step, as v2's
-    # "traded"), row 5 = traded with central change 0 (yc = 0), else row 8 (yc > 0). No new variable.
+    _tof = isset(_P + "vta")
+    _vis = AND(AND(V2ON, code_in(_P, "i", 2, 24)), NOT(_tof))
     _r10 = lt(val(_P + "imp"), "%s" % (float(TQ[_g]) / 2.0 if float(TQ[_g]) > 0 else 0.5))
     _r5 = AND(NOT(_r10), lt(_vy, "0.5"))
     _subt = ge(_pk, "%d" % (18 * _E9))          # target is a subvention (codes 18..23)
-    # Go card ("Saves money now"): always toward tariff; numbers without "~"
-    _b = _row1(_title, [(CWD["tag_saves"], None)]) + _change
-    _b += tb("[%s]" % _rev_phrase(lt(_pk, "%d" % (8 * _E9)), _pkin(_pk, "stop"), _shrink), lt(_pk, "%d" % (14 * _E9)))
-    _b += _grid(_P, False) + _lo_lines(_P) + _age_line(_P) + _apply
-    _tries += card(AND(_vis, _pkin(_pk, "go")), _b, _tip)
-    # experiment card: tag by its Treasury number, numbers with "~"
-    _b = _row1(_title, [(CWD["tag_saves"], ge(_St, "0")), (CWD["tag_ind"], lt(_St, "0"))]) + _change
-    _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_cheap"] % _nml))),
-             OR(_r5, OR(AND(_r10, AND(_subt, lt(_vy, "2"))), AND(NOT(_r10), lt(_vy, "2")))))
-    _b += tb(CWD["ph_cheap_rng"] % (_nml, "[%s|D]" % _vy), AND(NOT(_r5), AND(NOT(_r10), ge(_vy, "2"))))
-    _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
-    _b += _grid(_P, True) + _lo_lines(_P) + _age_line(_P) + _apply
-    _tries += card(AND(_vis, AND(_pkin(_pk, "test"), NOT(_pkin(_pk, "strat")))), _b, _tip)
-    # strategic card ("Costs money, strategic"): listed after the others
-    _b = _row1(_title, [(CWD["tag_short"], _pkin(_pk, "short")), (CWD["tag_ind"], NOT(_pkin(_pk, "short")))]) + _change
-    _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_strat"] % _nml))),
-             OR(_r5, OR(NOT(_r10), AND(_subt, lt(_vy, "2")))))
-    _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_r10, ge(_vy, "2")))
-    _b += _grid(_P, True) + _lo_lines(_P) + _age_line(_P) + _apply
-    _tries_s += card(AND(_vis, _pkin(_pk, "strat")), _b, _tip)
-    # trap card (code 25): flag digit 4 / 5 = trade stops; target level in the shown digit
-    _tb = _row1(_title, [(CWD["tag_trap"], None)])
-    _tb += tb("[%s] %s #N [%s]#!" % (lv_cur(_L), CWD["arrow"], lv_trap(_pk)))
-    # S3 3.5.1: first the line that names the losing number (Treasury a week; else industry (rule a); else the 13-week treasury total)
-    _tl = "#N @money![%s|D]#!" % MUL(_St, -1)
-    _tneg = lt(_St, "-0.5")
-    _tgov = lt(sub(_St, val(_P + "vti")), "-0.5")
-    _tb += tb(CWD["tr_tre"] % _tl + CWD["tr_gov"] % _nml, AND(_tneg, _tgov))
-    _tb += tb(CWD["tr_tre"] % _tl, AND(_tneg, NOT(_tgov)))
-    _tb += tb(CWD["tr_ind"], AND(NOT(_tneg), lt(val(_P + "vwi"), "-0.5")))
-    _tb += tb(CWD["tr_13"], AND(NOT(_tneg), NOT(lt(val(_P + "vwi"), "-0.5"))))
-    _ttar = _pkin(_pk, "ttlt3")
-    _tb += tb("[%s]" % _rev_phrase(_ttar, ge(_pk, "%d" % (25 * _E9 + 4 * _E8)), _shrink), OR(_ttar, _pkin(_pk, "ttgt3")))
-    _tb += _grid(_P, False) + _age_line(_P)
-    _traps += card(AND(V2ON, code_in(_P, "i", 25, 26)), _tb, _card_tip(_g, True))
+    _rev = gt(_lb, "99.5")                      # target below the current level (toward tariffs / less subsidy)
+    _short = _pkin(_pk, "short")
+    for _est in (False, True):
+        _b = _tags_row(_title, lab_text(_lb), _tw) + _change
+        # toward tariffs / less subsidy: the hold / shrink / stop phrase (target a tariff or None; none fits a smaller subsidy)
+        _b += tb("[%s]" % _rev_phrase(lt(_pk, "%d" % (8 * _E9)), _pkin(_pk, "stop"), _shrink), AND(_rev, lt(_pk, "%d" % (14 * _E9))))
+        # toward subsidy: shortage / start / cheaper phrases
+        _b += tb(CWD["ph_short"], AND(NOT(_rev), _short))
+        _ns = AND(NOT(_rev), NOT(_short))
+        _b += tb("[%s]" % SEL(_r5, Q(CWD["ph_short"]), SEL(_r10, Q(CWD["ph_start"]), Q(CWD["ph_cheap"] % _nml))),
+                 AND(_ns, OR(_r5, OR(AND(_r10, AND(_subt, lt(_vy, "2"))), AND(NOT(_r10), lt(_vy, "2"))))))
+        _b += tb(CWD["ph_cheap_rng"] % (_nml, "[%s|D]" % _vy), AND(_ns, AND(NOT(_r5), AND(NOT(_r10), ge(_vy, "2")))))
+        _b += tb(CWD["ph_start_rng"] % ("[%s|D]" % _vy), AND(_ns, AND(_r10, ge(_vy, "2"))))
+        _b += _grid(_P, _est) + _lo_lines(_P) + _age_line(_P) + _apply
+        _tries += card(AND(_vis, _pkin(_pk, "test" if _est else "go")), _b, _tip)
+    # trade-off card (owner "Leave trade-offs to me"): A = best for the treasury (tl_<g>_vta / vTa / vWa / vla), B = the shown option (best for the country)
+    _la = val(_P + "vla")
+    _b = _tags_row("%s #grey · now [%s]#!" % (_title, lv_cur(_L)), CWD["tof_tag"], _tw + 150)
+    _b += tb(CWD["tof_note"], fs=16)
+    _b += _tags_row("A. %s #b [%s]#!" % (CWD["arrow"], lv_cur(val(_P + "vta"))), lab_text(_la), 150, fs_l=18)
+    _b += tb(CWD["tof_line"] % (_signed_key("tl_ta_%s_t" % _g, val(_P + "vTa")), _signed_key("tl_ta_%s_w" % _g, val(_P + "vWa"))), fs=17)
+    _b += ["\t\t" + l for l in chip(200, 3000 + ALL.index(_g), "Apply A",
+           "Sets option A (best for the treasury) for you now, the same as clicking it on the tariff bar.", "GetVariableSystem.Exists('tl_never')", h=34, fs=18)]
+    _b += _tags_row("B. %s #b [%s]#!" % (CWD["arrow"], lv_card(_pk)), lab_text(_lb), 150, fs_l=18)
+    _b += tb(CWD["tof_line"] % (_signed_key("tl_tb_%s_t" % _g, _St), _signed_key("tl_tb_%s_w" % _g, val(_P + "vwi"))), fs=17)
+    _b += _age_line(_P)
+    _b += ["\t\t" + l for l in chip(200, 1000 + 2 * ALL.index(_g), "Apply B",
+           "Sets option B (best for the country) for you now, the same as clicking it on the tariff bar.", "GetVariableSystem.Exists('tl_never')", h=34, fs=18)]
+    _tries_s += card(AND(AND(V2ON, code_in(_P, "i", 2, 24)), _tof), _b, _tip)
 _tries += _tries_s
 CT_LOC = "".join(_CT)
 _NTRY = val("tl_v2_ny")    # S3 3.4.0: counts of the v2 import cards shown (written by v2_ui_import / tl_fx24)
@@ -3718,6 +3797,7 @@ for _g in ALL:
     _vs = val("tl_%s_vsr" % _g)
     for _k, _t in CWD["short_why"].items():
         _s_try += tb(CWD["short_none"] % (ENAME[_g], _t), AND(_LIST, AND(isset("tl_%s_vsr" % _g), AND(gt(_vs, "%s" % (_k - 0.5)), lt(_vs, "%s" % (_k + 0.5))))), ind="\t")
+_s_try += tb(CWD["floor_note"], _LIST, ind="\t", fs=16)   # S3 3.15.0 floor line (mock-up footer)
 _s_trap = []
 _s_trap += tb("These changes would show more money in the game, but cost you more than they bring in. Leave them as they are.", AND(_LIST, gt(_NTRAP, "0.5")), ind="\t")
 _s_trap += tb("No traps this week.", AND(_LIST, lt(_NTRAP, "0.5")), ind="\t")
@@ -3740,13 +3820,13 @@ _s_set += chip(300, 5, "[%s]" % SEL(RAISE_ON, Q("Suggest raising tariffs: on"), 
                "When on, I also suggest raising tariffs that would earn money without hurting your own buildings. Off by default. Applies at the next weekly check.", RAISE_ON, h=34, fs=18)
 _s_set += chip(300, 6, "[%s]" % SEL(EXP_OFF, Q("Advice on exports: off"), Q("Advice on exports: on")),
                "When off, I only give advice on imports. Applies right away.", EXP_OFF, h=34, fs=18)
-_s_set += tb("Automatic changes: [%s]" % SEL(AUTO_LIVE, Q("On (at most one a week, including experiments). Only you can switch it off or to rehearsal."),
+_s_set += tb("Automatic changes: [%s]" % SEL(AUTO_LIVE, Q("On (up to 8 open changes, experiments included; never a trade-off). Only you can switch it off or to rehearsal."),
                                              SEL(AUTO_REH, Q("Rehearsal (shows what it would do, changes nothing)"), Q("Off"))), ind="\t")   # S3 3.8.0 / 3.11.0
 # S3 3.14.5: no kill-switch notice (the kill switch no longer changes the mode)
 _s_set += ["\tflowcontainer = {", "\t\tspacing = 3"]
 _s_set += chip(110, 7, "Off", "Trade Lab makes no automatic changes. Changes already made stay and keep being checked. Applies at the next weekly check.", AND(NOT(AUTO_REH), NOT(AUTO_LIVE)), h=34, fs=18)
 _s_set += chip(150, 8, "Rehearsal", "Each week Trade Lab picks the one change it would make on its own and shows it on the Your changes tab. It changes nothing. Applies at the next weekly check.", AUTO_REH, h=34, fs=18)
-_s_set += chip(110, 9, "Live", "At most one change a week: an import change marked Saves money now, or a test worth trying, with Net of 0 or more, on a good not changed in the last 26 weeks. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check.", AUTO_LIVE, h=34, fs=18)
+_s_set += chip(110, 9, "Live", "Up to 8 open changes at a time, best Net first: import changes labelled Good for the country, and Probably good ones as experiments. Never a trade-off card (you pick those). A change that costs the treasury must fit the cost limit above, and while your weekly balance is negative only changes that do not cost the treasury are made. Never on a good changed in the last 26 weeks. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check.", AUTO_LIVE, h=34, fs=18)
 _s_set += chip(108, 11, "[%s]" % SEL(isset("tl_off"), Q("Trade Lab: off"), Q("Trade Lab: on")), "Off: Trade Lab stops all weekly work (checks, cards, automatic changes, tracking) and costs no speed. Your saved data and tariff levels stay. Turning it back on starts fresh: changes still being measured end as cannot judge, and automatic changes wait one week. Applies at the next weekly check.", NOT(isset("tl_off")), h=34, fs=15)   # S3 3.14.9 (fits the 488-px row: 110+150+110+108+3x3)
 _s_set += ["\t}"]
 _s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show detailed numbers")),
@@ -3889,7 +3969,16 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Tracker slot / history fields `og` (origin: 0 unknown, 1 Auto, 2 Apply, 3 by hand as advised, 4 other level than the card, 5 no card), `cl` / `cn` (card level and predicted Net per week at the change). Apply marker: `tl_<g>_ab<i|e>` (level set by Apply, until the next level check) -> `tl_<g>_ad<i|e>` (seen this week, read by tli DEC).
 - Advice left unused: per good streak `tli_<g>_ms` / target `tli_<g>_mt` (Go card, same target, nothing done); from week 2 the card's Net per week goes to `tli_ms_h` (auto live) or `tli_ms_n`; log `tli MISS`.
 - Scorecard: finished totals `tli_scf*` (added at every history push; seeded once from the history rows, `tli SCOREINIT`), weekly `tli_sc*` with the open evaluations (`tli SCORE`). Checker: `python tools/tli_score.py --judgement <logs>` (0 mismatches), `--selftest`.
-- `tl_fx34` is used by the v2 IR (tools/tl_v2_ir.py): grep the generated tl_effects.txt, not only generate.py, before taking a stub. `tl_fx36` = v2 downside inside the range (S3 3.12.0), `tl_fx37` = v2 price probe for the stepwise lots (S3 3.14.0, review H04). Free: tl_fx38..40.
+- `tl_fx34` is used by the v2 IR (tools/tl_v2_ir.py): grep the generated tl_effects.txt, not only generate.py, before taking a stub. `tl_fx36` = v2 downside inside the range (S3 3.12.0), `tl_fx37` = v2 price probe for the stepwise lots (S3 3.14.0, review H04). tl_fx38 / tl_fx39 = the advice steps; free: tl_fx40.
+
+## Two labels, ranking by Net, trade-offs (S3 3.15.0, owner Dec 7 2026)
+- Floor `tl_v2_flr` = min(1,000, 1% of weekly income), at least 1 (tl_v2.floor_of); IR input `tl_ae_v2_flr`. Every valid level is evaluated; each option carries T = Sett (settled treasury / week), W = Net / week, W_low = `Wl` (Net at the low end of the volume range, never above W).
+- Labels (tl_v2.labels): treasury 1 Saves money (T >= f), 2 About even, 3 Costs money (T <= -f); country 1 Good (W >= f and Wl >= -1), 2 Probably good (W >= f, Wl < -1), 3 About even, 4 Bad (W <= -f).
+- Choice (tl_v2.evaluate_good): B = best treasury among the options whose W is within the floor of the best W (near ties go to the treasury); A = best treasury overall. B must qualify ((W >= f or T >= f) and W > -f), else A if it qualifies, else no card (27 / 13 / 22 / 14). Trade-off (R 55) when A != B, A saves money, A.T - B.T >= f and B.W - A.W >= f. Shortage card (R 53) unchanged. Card codes 51 / 53 / 55.
+- Per good while it has a card: `tl_<g>_vlb` = 100 x rev (target below the current level) + 10 x country + treasury; trade-off option A: `vta` (level), `vTa`, `vWa`, `vla` (labels). Go code = country Good or About even; Test code ("~") = Probably good or shortage. The goods-scope reader of the old `vpm` slot now reads `vlb` (tariff-bar hover).
+- Apply A = chip 3000 + good index (sets `vta`); Apply B = the normal Apply chip. Apply marker `tl_<g>_abi` = level + 10 x pick (6 A, 7 B); the level check writes `tl_<g>_adi` = 1 or the pick. Tracker origins 6 (trade-off, treasury pick: prediction frozen from option A) and 7 (country pick); both count as Trade Lab's calls (`tli_gen.SC_T`).
+- Automatic (AUTO `rv=9`): candidates = clean winners (no `vta`, no shortage flag) whose country label is Good or Probably good (Probably good = experiment, x=1 / exp=1 / tracker au=2, modes 1 and 3 only); up to 8 open, best Net first; a costing option (Sett < 0) needs -Sett <= cost cap (`tl_ar_budget`, AUTOC r=7) and a non-negative weekly balance (`net_fixed_income`, r=8). The 3.14.17 full-hub stopgap and the 3.14.19 single experiment slot are retired. AUTOC / AUTOAPPLY carry `lab=`, AUTO carries `nfi=` / `cap=`.
+- Logs: WHY adds tof / lab / al / alab / asett / aw / flr / wl; SELFCHK adds input `flr=` and results `tof bWl blt blc aSett aW alt alc` (optA / optB removed). Checker: `python tools/tl_v2_check.py <logs>`.
 """
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"
@@ -4931,7 +5020,7 @@ def gen_v2_effects():
     w.o("tl_fx28")
     w.l(cv("tl_v2_nev", 1))
     w.o("if")
-    w.l("limit = { var:tl_ae_v2_R >= 51 var:tl_ae_v2_R <= 54 }")
+    w.l("limit = { var:tl_ae_v2_R >= 51 var:tl_ae_v2_R <= 55 }")   # S3 3.15.0: 55 trade-off card
     w.l(cv("tl_v2_ncard", 1))
     w.c()
     for c in RCODES:
@@ -4970,6 +5059,7 @@ V2_PAUSE_E = 999977           # exports: rec 7, shown 7, cm 99, cp 99, code 0 (n
 V2_KEEP = ("tl_v2_ny", "tl_v2_nx", "tl_v2_on")   # persistent: tab counts and the "v2 packs written" marker
 V2_UI_FIELDS = ("l", "row", "Imm", "Tc", "Dn", "Sett", "treasury", "W", "buyers", "yc", "repl", "Wlo")   # S3 3.14.2: repl, Wlo (display line under the Net row)
 V2_CLAMP = 2000000
+TOF_VARS = ("vta", "vTa", "vWa", "vla")   # S3 3.15.0 trade-off option A (only while the card is a trade-off)
 
 
 def _v2_clamp(w, n):
@@ -5069,16 +5159,19 @@ def gen_v2_ui_effects():
 
 
 def v2_ui_import(w, g, P):
-    """S3 3.4.0 (both builds, pass 2, after the v2 driver of the import direction): write the import pack and the card numbers from the v2 result."""
-    w.l("# ---- S3 3.4.0: import card of %s from the v2 result (shown record = option a of a two-option card, else the best record b)" % g)
+    """S3 3.4.0 (both builds, pass 2, after the v2 driver of the import direction): write the import pack and the card numbers from the v2 result.
+    S3 3.15.0: the shown option is always the record b (best for the country, near ties to the treasury; on a trade-off card R 55 it is option B and
+    the record a is option A, the best for the treasury). Two labels per option: tl_<g>_vlb = 100 x rev (target below the current level) + 10 x country
+    label (1 Good, 2 Probably good, 3 About even, 4 Bad) + treasury label (1 Saves money, 2 About even, 3 Costs money). Go code = country label Good or
+    About even, Test code ("~") = Probably good or a shortage card. Trade-off: tl_<g>_vta (A level), vTa (A treasury), vWa (A Net), vla (A labels)."""
+    w.l("# ---- S3 3.15.0: import card of %s from the v2 result (shown = record b; a trade-off card also carries record a as option A)" % g)
     for f in V2_UI_FIELDS:
         w.l(sv("tl_v2_s" + f, 0))
-    for src, cond in (("b", "var:tl_ae_v2_R >= 51 var:tl_ae_v2_optA = 0"), ("a", "var:tl_ae_v2_R >= 51 var:tl_ae_v2_optA = 1")):
-        w.o("if")
-        w.l("limit = { %s }" % cond)
-        for f in V2_UI_FIELDS:
-            w.l(sv("tl_v2_s" + f, "var:tl_ae_v2_%s_%s" % (src, f)))
-        w.c()
+    w.o("if")
+    w.l("limit = { var:tl_ae_v2_R >= 51 }")
+    for f in V2_UI_FIELDS:
+        w.l(sv("tl_v2_s" + f, "var:tl_ae_v2_b_%s" % f))
+    w.c()
     w.l(sv("tl_v2_wl", "var:tl_v2_sl"))
     w.l(sv("tl_v2_wL", "var:%sil" % P))
     w.l(sv("tl_v2_wF", 0))
@@ -5096,7 +5189,7 @@ def v2_ui_import(w, g, P):
     w.c()
     w.c()
     w.l(sv("tl_v2_wpk", V2_HOLD))
-    w.l(sv("tl_v2_kv", 0))   # numbers written: 0 none, 1 card, 2 trap
+    w.l(sv("tl_v2_kv", 0))   # numbers written: 0 none, 1 card
     w.o("if")
     w.l("limit = { var:tl_ae_owner = 0 }")
     w.l(sv("tl_v2_wpk", V2_BLOCK))
@@ -5110,58 +5203,29 @@ def v2_ui_import(w, g, P):
     w.l(sv("tl_v2_wpk", V2_STALE))
     w.c()
     w.o("else_if")
-    w.l("limit = { var:tl_ae_v2_R = 51 }")
+    w.l("limit = { OR = { var:tl_ae_v2_R = 51 var:tl_ae_v2_R = 55 } }")
     w.o("if")
-    w.l("limit = { var:tl_v2_sW < 0 }")   # rule (a); S3 3.6.1: any negative Net (was: below minus materiality)
-    w.l(sv("tl_v2_wk", 3))
-    w.l("change_variable = { name = tl_v2_wF add = 1 }")
-    w.l("tl_fx29 = yes")
-    w.l(sv("tl_v2_kv", 2))
-    w.l(cv("tl_v2_nx", 1))
-    w.c()
-    w.o("else_if")
-    w.l("limit = { var:tl_v2_sl < 3 var:tl_v2_sl < var:tl_v2_wL var:tl_ae_raise_on = 0 }")   # rule (b)
+    w.l("limit = { var:tl_v2_sl < 3 var:tl_v2_sl < var:tl_v2_wL var:tl_ae_raise_on = 0 }")   # rule (b): a tariff raise while "Suggest raising tariffs" is off
     w.l(cv("tl_v2_hid", 1))
     w.c()
     w.o("else")
+    w.l(sv("tl_v2_wk", 2))
+    w.o("if")
+    w.l("limit = { OR = { var:tl_ae_v2_blc = 1 var:tl_ae_v2_blc = 3 } }")
     w.l(sv("tl_v2_wk", 1))
+    w.c()
     w.l("tl_fx29 = yes")
     w.l(sv("tl_v2_kv", 1))
     w.l(cv("tl_v2_ny", 1))
     w.c()
     w.c()
     w.o("else_if")
-    w.l("limit = { var:tl_ae_v2_R = 52 }")   # rule (c): shown by tl_fx24 if admitted
-    w.l(sv("tl_v2_kv", 1))
-    w.c()
-    w.o("else_if")
-    w.l("limit = { var:tl_ae_v2_R = 53 }")
-    w.o("if")   # S3 3.12.0 shortage hint (owner Dec 5 2026): a shortage card is always shown with its honest Net, flag 3 (FOR A SHORTAGE; auto skips it)
-    w.l("limit = { var:tl_ae_v2_bsh = 1 }")
+    w.l("limit = { var:tl_ae_v2_R = 53 var:tl_ae_v2_bsh = 1 }")   # S3 3.12.0 shortage hint: always shown with its honest Net, flag 3 (FOR A SHORTAGE; auto skips it)
     w.l(sv("tl_v2_wk", 2))
     w.l("change_variable = { name = tl_v2_wF add = 3 }")
     w.l("tl_fx29 = yes")
     w.l(sv("tl_v2_kv", 1))
     w.l(cv("tl_v2_ny", 1))
-    w.c()
-    w.o("else_if")   # rule (d), S3 3.5.2 (owner Dec 5 2026: "net is negative surprised that it is recommending"): a strategic card whose country line W is clearly negative is not shown
-    w.l("limit = { var:tl_v2_sW < 0 }")   # S3 3.6.1: any negative Net (was: below minus materiality)
-    w.l(cv("tl_v2_hid", 1))
-    w.c()
-    w.o("else")
-    w.l(sv("tl_v2_wk", 2))
-    w.l("change_variable = { name = tl_v2_wF add = 2 }")
-    w.l("tl_fx29 = yes")
-    w.l(sv("tl_v2_kv", 1))
-    w.l(cv("tl_v2_ny", 1))
-    w.c()
-    w.c()
-    w.o("else_if")
-    w.l("limit = { var:tl_ae_v2_R = 54 }")
-    w.l(sv("tl_v2_wk", 3))
-    w.l("tl_fx29 = yes")
-    w.l(sv("tl_v2_kv", 2))
-    w.l(cv("tl_v2_nx", 1))
     w.c()
     w.l(sv("%sapi" % P, "var:tl_v2_wpk"))
     w.o("if")
@@ -5193,11 +5257,36 @@ def v2_ui_import(w, g, P):
     w.l("limit = { has_variable = %svwl }" % P)
     w.l("remove_variable = %svwl" % P)
     w.c()
+    # S3 3.15.0 labels of the shown option (+ 100 when the target is below the current level: toward tariffs / less subsidy)
+    w.l(sv("%svlb" % P, "var:tl_ae_v2_blt"))
+    w.l("change_variable = { name = %svlb add = { value = var:tl_ae_v2_blc multiply = 10 } }" % P)
+    w.o("if")
+    w.l("limit = { var:tl_v2_sl < var:tl_v2_wL }")
+    w.l("change_variable = { name = %svlb add = 100 }" % P)
+    w.c()
+    # S3 3.15.0 trade-off: option A (best for the treasury) next to the shown option B
+    w.o("if")
+    w.l("limit = { var:tl_ae_v2_R = 55 var:tl_ae_v2_tof = 1 }")
+    w.l(sv("%svta" % P, "var:tl_ae_v2_a_l"))
+    w.l(sv("%svTa" % P, "var:tl_ae_v2_a_Sett"))
+    w.l(sv("%svWa" % P, "var:tl_ae_v2_a_W"))
+    w.l(sv("%svla" % P, "var:tl_ae_v2_alt"))
+    w.l("change_variable = { name = %svla add = { value = var:tl_ae_v2_alc multiply = 10 } }" % P)
+    _v2_clamp(w, P + "vTa")
+    _v2_clamp(w, P + "vWa")
+    w.c()
+    w.o("else")
+    for n in TOF_VARS:
+        w.o("if")
+        w.l("limit = { has_variable = %s%s }" % (P, n))
+        w.l("remove_variable = %s%s" % (P, n))
+        w.c()
+    w.c()
     w.c()
     w.o("else")
     w.l(sv("%sani" % P, 0))
     w.l(sv("%saxi" % P, 0))
-    for n in ("vyi", "vwi", "vbi", "vti", "vwl"):
+    for n in ("vyi", "vwi", "vbi", "vti", "vwl", "vlb") + TOF_VARS:
         w.o("if")
         w.l("limit = { has_variable = %s%s }" % (P, n))
         w.l("remove_variable = %s%s" % (P, n))
@@ -5254,6 +5343,7 @@ def v2_glue(w, g, d, P, il, vol, rt, bpv, bxv, myid):
     w.c()
     w.l(sv("tl_ae_v2_L", "var:tl_ar_L"))
     w.l(sv("tl_ae_v2_mat", "var:tl_v2_mat"))
+    w.l(sv("tl_ae_v2_flr", "var:tl_v2_flr"))   # S3 3.15.0 floor
     w.l(sv("tl_ae_v2_budok", 1))                       # S3 3.12.0 (review C01): an experiment's weekly cost must fit the budget before it is ranked
     w.l(sv("tl_ae_v2_bud", "var:tl_ar_budget"))
     w.l(sv("tl_ae_v2_chg", 0))
@@ -5341,8 +5431,8 @@ def _v2_insert(w, myid, gi):
     w.l(sv("tl_v2_ii", myid))
     w.l(sv("tl_v2_ik", "var:tl_ae_v2_skey"))
     w.l(sv("tl_v2_ic", "var:tl_ae_v2_acost"))
-    # forecast fields of the shown option (a when the card has two options, else the best record b)
-    for src, cond in (("b", "var:tl_ae_v2_optA = 0"), ("a", "var:tl_ae_v2_optA = 1")):
+    # forecast fields of the shown option (S3 3.15.0: always the record b)
+    for src, cond in (("b", "always = yes"),):
         w.o("if")
         w.l("limit = { %s }" % cond)
         if not PROD:
@@ -5374,9 +5464,10 @@ def _v2_logs(w, g, d):
         w.o("if" if _have else "else")
         if _have:
             w.l("limit = { var:tl_ae_v2_lgk = 1 }")
-        w.l('debug_log = "tl WHY %s %s %s R=%s row=%s vr=%s l=%s optA=%s optB=%s imm=%s tc=%s tmin=%s dn=%s sett=%s w=%s e0=%s p=%s reason_up=%s reason_dn=%s wlo=%s"' % (
-            D, g, d, f("tl_ae_v2_R", 0), f("tl_ae_v2_b_row", 0), f("tl_ae_v2_bvr", 0), f("tl_ae_v2_b_l", 0), f("tl_ae_v2_optA", 0), f("tl_ae_v2_optB", 0),
-            f("tl_ae_v2_b_Imm", 0), f("tl_ae_v2_b_Tc", 0), f("tl_ae_v2_b_Tmin", 0), f("tl_ae_v2_b_Dn", 0), f("tl_ae_v2_b_Sett", 0), f("tl_ae_v2_b_W", 0),
+        w.l('debug_log = "tl WHY %s %s %s R=%s row=%s vr=%s l=%s tof=%s lab=%s%s al=%s alab=%s%s asett=%s aw=%s flr=%s imm=%s tc=%s tmin=%s dn=%s sett=%s w=%s wl=%s e0=%s p=%s reason_up=%s reason_dn=%s wlo=%s"' % (
+            D, g, d, f("tl_ae_v2_R", 0), f("tl_ae_v2_b_row", 0), f("tl_ae_v2_bvr", 0), f("tl_ae_v2_b_l", 0), f("tl_ae_v2_tof", 0), f("tl_ae_v2_blc", 0), f("tl_ae_v2_blt", 0),
+            f("tl_ae_v2_a_l", 0), f("tl_ae_v2_alc", 0), f("tl_ae_v2_alt", 0), f("tl_ae_v2_a_Sett", 0), f("tl_ae_v2_a_W", 0), f("tl_ae_v2_flr", 0),
+            f("tl_ae_v2_b_Imm", 0), f("tl_ae_v2_b_Tc", 0), f("tl_ae_v2_b_Tmin", 0), f("tl_ae_v2_b_Dn", 0), f("tl_ae_v2_b_Sett", 0), f("tl_ae_v2_b_W", 0), f("tl_ae_v2_b_Wl", 0),
             f("tl_ae_v2_e0", 3), f("tl_ae_v2_pm", 3), f("tl_ae_v2_rzr", 0), f("tl_ae_v2_rzd", 0), f("tl_ae_v2_lgw", 0) if _have else "na"))
         w.c()
     rts = " ".join("rt%d=%s" % (l, f("tl_ae_v2_rt%d" % l, 5)) for l in range(7))
@@ -5386,6 +5477,7 @@ def _v2_logs(w, g, d):
         f("tl_ae_v2_e0", 5), f("tl_ae_shortage", 5), f("tl_ae_G", 5), f("tl_ae_Gc", 5), f("tl_ae_prod", 5), f("tl_ae_k", 5), f("tl_ae_v2_pm", 5), f("tl_ae_v2_tr", 5),
         f("tl_ae_v2_mat", 5), f("tl_ae_v2_xoff", 0), f("tl_ae_v2_muted", 0), f("tl_ae_v2_chg", 0), vls, rts))
     ins += " bud=%s" % f("tl_ae_v2_bud", 5)   # S3 3.12.0 (C01 gate)
+    ins += " flr=%s" % f("tl_ae_v2_flr", 5)   # S3 3.15.0 floor
     ins += " nohub=%s" % f("tl_ae_v2_nohub", 0)   # S3 3.12.2 (B3)
     ins += " fosh=%s" % f("tl_ae_v2_osh", 5)   # S3 3.13.1 (E3)
     # S3 3.5.0 forecast v3 inputs (tl_v2_check.py rebuilds the oracle's fc from them; wok/wk = weakest other trade at the hub from tl_fx31)
@@ -5393,13 +5485,15 @@ def _v2_logs(w, g, d):
         f("tl_ae_v2_cap", 2), f("tl_ae_v2_capu", 2), f("tl_ae_v2_wok", 0), f("tl_ae_v2_wk", 4))
     # S3 3.14.1 replacement risk: the strongest OTHER watched trade at the candidate's hub (fsok 1 = exists; tl_v2_check reads it as fc['strong'], lines without it = rule off)
     ins += " fsok=%s fstr=%s" % (f("tl_ae_v2_sok", 0), f("tl_ae_v2_sk", 4))
-    res = ("R=%s optA=%s optB=%s bl=%s brow=%s bvr=%s bImm=%s bTc=%s bTmin=%s bDn=%s bSett=%s bW=%s bbuy=%s bprod=%s btre=%s byc=%s al=%s ol=%s skey=%s" % (
-        f("tl_ae_v2_R", 0), f("tl_ae_v2_optA", 0), f("tl_ae_v2_optB", 0), f("tl_ae_v2_b_l", 0), f("tl_ae_v2_b_row", 0), f("tl_ae_v2_bvr", 0),
+    res = ("R=%s tof=%s bl=%s brow=%s bvr=%s bImm=%s bTc=%s bTmin=%s bDn=%s bSett=%s bW=%s bbuy=%s bprod=%s btre=%s byc=%s al=%s ol=%s skey=%s" % (
+        f("tl_ae_v2_R", 0), f("tl_ae_v2_tof", 0), f("tl_ae_v2_b_l", 0), f("tl_ae_v2_b_row", 0), f("tl_ae_v2_bvr", 0),
         f("tl_ae_v2_b_Imm", 3), f("tl_ae_v2_b_Tc", 3), f("tl_ae_v2_b_Tmin", 3), f("tl_ae_v2_b_Dn", 3), f("tl_ae_v2_b_Sett", 3), f("tl_ae_v2_b_W", 3),
         f("tl_ae_v2_b_buyers", 3), f("tl_ae_v2_b_producers", 3), f("tl_ae_v2_b_treasury", 3), f("tl_ae_v2_b_yc", 3), f("tl_ae_v2_a_l", 0), f("tl_ae_v2_o_l", 0),
         f("tl_ae_v2_skey", 0)))
     res += " bsh=%s sun=%s snone=%s" % (f("tl_ae_v2_bsh", 0), f("tl_ae_v2_b_sun", 0), f("tl_ae_v2_snone", 0))   # S3 3.12.0 shortage hint
     res += " brepl=%s" % f("tl_ae_v2_b_repl", 0)   # S3 3.14.1: the shown card's low end was lowered by the replacement risk (full hub, strong rival)
+    res += " bWl=%s blt=%s blc=%s aSett=%s aW=%s alt=%s alc=%s" % (f("tl_ae_v2_b_Wl", 3), f("tl_ae_v2_blt", 0), f("tl_ae_v2_blc", 0), f("tl_ae_v2_a_Sett", 3),
+                                                                 f("tl_ae_v2_a_W", 3), f("tl_ae_v2_alt", 0), f("tl_ae_v2_alc", 0))   # S3 3.15.0 labels and option A
     res += " bwlo=%s" % f("tl_ae_v2_lgw", 3)   # S3 3.14.2: Net at the low end of the best card (row 6 with the replacement rule), -999 = absent
     w.l('debug_log = "tl SELFCHK %s %s %s %s | %s"' % (D, g, d, ins, res))
 
@@ -5677,6 +5771,21 @@ def gen_adv_run():
         w.c()
         w.l(sv("tl_v2_nmat", "var:tl_v2_mat"))
         w.l("change_variable = { name = tl_v2_nmat multiply = -1 }")
+        # S3 3.15.0 floor (owner Dec 7 2026: "1,000 or 1% of income, lower"): labels, ranking ties and the trade-off gaps use it; at least 1
+        w.l(sv("tl_v2_flr", 1000))
+        w.o("if")
+        w.l("limit = { has_variable = tl_inc }")
+        w.l(sv("tl_v2_ft", "var:tl_inc"))
+        w.l("change_variable = { name = tl_v2_ft multiply = 0.01 }")
+        w.o("if")
+        w.l("limit = { var:tl_v2_ft < 1000 }")
+        w.l(sv("tl_v2_flr", "var:tl_v2_ft"))
+        w.c()
+        w.c()
+        w.o("if")
+        w.l("limit = { var:tl_v2_flr < 1 }")
+        w.l(sv("tl_v2_flr", 1))
+        w.c()
         w.l("tl_fx25 = yes")
         w.l("tl_fx33 = yes")   # S3 3.5.0 forecast v3: per-hub table of the weakest trades (read by tl_fx31 for every good)
     w.c()   # step NB+1
@@ -5740,7 +5849,7 @@ _ADV_ALL_TXT = gen_adv_all()
 _V2_EFF_TXT = gen_v2_effects()
 _v2txt = V2I.build_text() + _V2_EFF_TXT + _ADV_ALL_TXT
 _names2 = set(re.findall(r"name = (tl_ae_v2_\w+|tl_v2_\w+)", _v2txt)) | {"tl_pmv", "tl_pn", "tl_ps1", "tl_ps2", "tl_ps3", "tl_ps4", "tl_pmx", "tl_pmn", "tl_pms", "tl_v2_mat", "tl_v2_mt",
-                                                                       "tl_v2_nmat", "tl_v2_hid", "tl_v2_wf", "tl_v2_wl", "tl_v2_wv", "tl_v2_wid"}
+                                                                       "tl_v2_nmat", "tl_v2_hid", "tl_v2_wf", "tl_v2_wl", "tl_v2_wv", "tl_v2_wid", "tl_v2_flr", "tl_v2_ft"}
 V2_SCRATCH = sorted(_names2 - (set() if PROD else set(FT_PERSIST)) - set(V2_KEEP))   # S3 3.4.0: prod keeps no forecast table (log-only); both builds keep V2_KEEP
 files["common/scripted_effects/tl_effects.txt"] += (
     "\n# ======== Stage 2 step 3: advisor (tl_adv_run; generated by gen_adv in tools/generate.py) ========\n" + gen_adv() + "\n" + _ADV_ALL_TXT + "\n" + gen_adv_run() +
@@ -5833,10 +5942,9 @@ def gen_auto():
         w.l("limit = { var:tl_au_t = 1 var:tl_au_u < var:tl_wk }")
         w.l('debug_log = "tl AUTOFAIL %s %s aua=%s il=%s"' % (D, g, V(A, "|0"), V("tl_%s_il" % g, "|0")))
         w.l("remove_variable = %s" % A)
-        w.o("if")   # S3 3.14.19: an experiment that did not take frees the experiment slot
+        w.o("if")   # S3 3.14.19 (3.15.0: no experiment slot any more)
         w.l("limit = { has_variable = tl_%s_aue }" % g)
         w.l("remove_variable = tl_%s_aue" % g)
-        w.l("remove_variable = tl_au_xw")
         w.c()
         w.c()
         w.c()
@@ -5875,16 +5983,21 @@ def gen_auto():
         w.l(sv(n, 0))
     w.l(sv("tl_au_best", -1))
     w.l("set_variable = { name = tl_au_prev value = { value = var:tl_scan_run subtract = 1 } }")
-    # S3 3.14.19: experiment slot: free unless an experimental cut was applied less than AU_LOCK_WK weeks ago (tl_au_xw = its week)
+    # S3 3.15.0: the single experiment slot (3.14.19) and the full-hub stopgap (3.14.17) are retired: every clean winner labelled Good or
+    # Probably good for the country may be taken, up to the open cap. Old saves: the slot week goes.
     w.l(sv("tl_au_xc", 0))
     w.l(sv("tl_au_xf", 1))
     w.o("if")
     w.l("limit = { has_variable = tl_au_xw }")
-    w.l("set_variable = { name = tl_au_xa value = { value = var:tl_wk subtract = var:tl_au_xw } }")
-    w.o("if")
-    w.l("limit = { var:tl_au_xa < %d }" % AU_LOCK_WK)
-    w.l(sv("tl_au_xf", 0))
+    w.l("remove_variable = tl_au_xw")
     w.c()
+    # weekly balance (proven reader net_fixed_income, as tl ECON): below 0 = only options that do not cost the treasury (Sett >= 0)
+    w.l(sv("tl_au_nfi", "net_fixed_income"))
+    # cost cap: an option that costs the treasury must fit the weekly cost cap of Settings (tl_ar_budget, the same cap as the advice)
+    w.l(sv("tl_au_cap", 0))
+    w.o("if")
+    w.l("limit = { has_variable = tl_ar_budget }")
+    w.l(sv("tl_au_cap", "var:tl_ar_budget"))
     w.c()
     w.o("if")
     w.l("limit = { var:tl_au_md >= 1 var:tl_au_md <= 3 }")
@@ -5893,21 +6006,23 @@ def gen_auto():
         w.l(sv("tl_au_ok", 0))
         w.o("if")
         w.o("limit")
-        for n in ("api", "vwi", "ani", "il", "vi"):
+        for n in ("api", "vwi", "ani", "il", "vi", "vlb"):
             w.l("has_variable = %s%s" % (P, n))
         w.l("NOT = { has_variable = tl_not_owner }")
         w.l("var:%sapi >= 2000000000 var:%sapi < 24000000000" % (P, P))
-        w.l("var:%svwi >= 0" % P)   # S3 3.11.0: Net >= 0 only (the treasury condition is gone)
+        w.l("NOT = { has_variable = %svta }" % P)   # S3 3.15.0: never a trade-off (owner: "Leave trade-offs to me")
         w.l("has_variable = %srd var:%srd = var:tl_wk" % (P, P))   # S3 3.14.11: only goods read in detail this week
         w.l("NOT = { is_target_in_variable_list = { name = tl_mute_list target = g:%s } }" % g)
         w.c()
         w.l("set_variable = { name = tl_au_c value = { value = var:%sapi divide = 1000000000 floor = yes } }" % P)
         w.l("set_variable = { name = tl_au_f value = { value = var:%sapi divide = 100000000 floor = yes modulo = 10 } }" % P)   # S3 3.12.0: flag digit
+        # S3 3.15.0: country label (tens digit of tl_<g>_vlb) 1 Good or 2 Probably good (an experiment, tagged as before)
+        w.l("set_variable = { name = tl_au_lc value = { value = var:%svlb divide = 10 floor = yes modulo = 10 } }" % P)
         w.o("if")
-        w.l("limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 }")   # S3 3.12.0: a shortage card (flag 3) is never taken by auto
-        w.l("set_variable = { name = tl_au_e value = { value = var:tl_au_c modulo = 2 } }")
+        w.l("limit = { var:tl_au_c >= 2 var:tl_au_c <= 23 var:tl_au_f != 3 var:tl_au_lc >= 1 var:tl_au_lc <= 2 }")   # S3 3.12.0: a shortage card (flag 3) is never taken by auto
+        w.l("set_variable = { name = tl_au_e value = { value = var:tl_au_lc subtract = 1 } }")
         w.o("if")
-        w.l("limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }")   # S3 3.12.3: Test cards again in modes 1 / 3 (review C01 / C02 fixed in 3.12.0)
+        w.l("limit = { OR = { var:tl_au_e = 0 var:tl_au_md = 1 var:tl_au_md = 3 } }")   # Probably good (experiment) in modes 1 / 3 only, as Test cards before
         # target = rec digit (the digits below 1e9 fit 32-bit math; same decode as the Apply button)
         w.l("set_variable = { name = tl_au_l value = { value = var:%sapi subtract = { value = var:tl_au_c multiply = 1000000000 } modulo = 10 } }" % P)
         w.l(sv("tl_au_b", 0))
@@ -5959,58 +6074,25 @@ def gen_auto():
         w.l("limit = { has_variable = %sauv }" % P)
         w.l(sv("tl_au_r", 3))
         w.c()
-        # S3 3.14.17 stopgap (Raymond "yes to both"): an import change that lowers the trade's desirability (toward tariff) at a full hub
-        # is taken by auto only if desirability after the change d1 >= AU_FULL_D. d1 = (home price - hub import price - r1 x P0) x lot
-        # + 100 x subsidy - 25 x tariff (r1 = signed rate at the target level). Cards and Apply are unchanged. fh: -1 not checked, 0 hub has room, 1 full
-        w.l(sv("tl_au_fh", -1))
+        w.l(sv("tl_au_fh", -1))   # S3 3.15.0: the full-hub stopgap is retired (log fields fh / d1 kept, always -1 / 0)
         w.l(sv("tl_au_d1", 0))
         w.l(sv("tl_au_x1", 0))
         w.o("if")
-        w.l("limit = { var:tl_au_r = 0 var:tl_au_dir = 2 has_variable = %sbxi has_variable = %sbpi has_variable = %simp has_variable = tl_bti has_variable = tl_bsi var:%simp >= %s }" % (P, P, P, P, fnum(float(TQ[g]) / 2.0)))
-        for k in range(1, HUBN + 1):
-            w.o("if")
-            w.l("limit = { var:%sbxi = %d has_variable = tl_hub%d_cap has_variable = tl_hub%d_capu }" % (P, k, k, k))
-            w.l(sv("tl_au_fh", 0))
-            w.l("set_variable = { name = tl_au_hf value = { value = var:tl_hub%d_cap subtract = var:tl_hub%d_capu } }" % (k, k))
-            w.o("if")
-            w.l("limit = { var:tl_au_hf < 1 }")
-            w.l(sv("tl_au_fh", 1))
-            w.c()
-            w.c()
-        w.o("if")
-        w.l("limit = { var:tl_au_fh = 1 }")
-        w.l(sv("tl_cur_lvl", "var:tl_au_l"))
-        w.l("tl_rate_imp = yes")
-        w.l(sv("tl_au_d1", PRICE[g]))
-        w.o("if")
-        w.l("limit = { has_variable = %smp }" % P)
-        w.l(sv("tl_au_d1", "var:%smp" % P))
+        w.l("limit = { var:tl_au_r = 0 var:%sani < 0 }" % P)
+        w.l("set_variable = { name = tl_au_cst value = { value = var:%sani multiply = -1 } }" % P)
+        w.o("if")   # r 8: the weekly balance is negative: only options that do not cost the treasury
+        w.l("limit = { var:tl_au_nfi < 0 }")
+        w.l(sv("tl_au_r", 8))
         w.c()
-        w.l("change_variable = { name = tl_au_d1 subtract = var:%sbpi }" % P)
-        w.l("change_variable = { name = tl_au_d1 add = { value = var:tl_cur_rate multiply = -%s } }" % PRICE[g])
-        w.l("change_variable = { name = tl_au_d1 multiply = %s }" % TQ[g])
-        w.o("if")
-        w.l("limit = { var:tl_cur_rate < 0 }")
-        w.l("change_variable = { name = tl_au_d1 add = { value = var:tl_cur_rate multiply = -100 } }")
+        w.o("else_if")   # r 7: the option costs more than the weekly cost cap
+        w.l("limit = { var:tl_au_cst > var:tl_au_cap }")
+        w.l(sv("tl_au_r", 7))
         w.c()
-        w.o("else")
-        w.l("change_variable = { name = tl_au_d1 add = { value = var:tl_cur_rate multiply = -25 } }")
         w.c()
-        w.o("if")
-        w.l("limit = { var:tl_au_d1 < %d }" % AU_FULL_D)
-        # S3 3.14.19 (Raymond "yes", 21:41): at most ONE open experimental full-hub cut. The first such candidate of the week (list order)
-        # while no experiment is open is exempt from this lock (all other rules still apply); it is tagged (AUTOC x=1, AUTOAPPLY exp=1, tracker au=2).
-        w.o("if")
-        w.l("limit = { var:tl_au_xf = 1 var:tl_au_xc = 0 }")
-        w.l(sv("tl_au_xc", gi + 1))
+        w.o("if")   # Probably good = experiment: tagged (AUTOC x=1, AUTOAPPLY exp=1, tracker au=2)
+        w.l("limit = { var:tl_au_r = 0 var:tl_au_lc = 2 }")
         w.l(sv("tl_au_x1", 1))
         w.l(sv("%saux" % P, 1))
-        w.c()
-        w.o("else")
-        w.l(sv("tl_au_r", 6))
-        w.c()
-        w.c()
-        w.c()
         w.c()
         w.o("if")
         w.l("limit = { var:tl_au_r > 0 }")
@@ -6030,9 +6112,9 @@ def gen_auto():
         w.l(sv("tl_au_pn", "var:%svwi" % P))
         w.l(sv("tl_au_pa", "var:%sani" % P))
         w.c()
-        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s k=%s c=%s fh=%s d1=%s x=%s"' % (
+        w.l('debug_log = "tl AUTOC %s %s gen=%s L=%s to=%s w=%s a=%s r=%s chg=%s nl=%s nd=%s dir=%s hold=%s k=%s c=%s fh=%s d1=%s x=%s lab=%s"' % (
             D, g, V("tl_scan_run", "|0"), V(P + "il", "|0"), V("tl_au_l", "|0"), V(P + "vwi", "|2"), V(P + "ani", "|2"), V("tl_au_r", "|0"),
-            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0"), V("tl_au_k", "|0"), V("tl_au_c", "|0"), V("tl_au_fh", "|0"), V("tl_au_d1", "|2"), V("tl_au_x1", "|0")))
+            V("tl_au_x", "|0"), V("tl_au_y", "|0"), V("tl_au_z", "|0"), V("tl_au_dir", "|0"), V("tl_au_hp", "|0"), V("tl_au_k", "|0"), V("tl_au_c", "|0"), V("tl_au_fh", "|0"), V("tl_au_d1", "|2"), V("tl_au_x1", "|0"), V(P + "vlb", "|0")))
         w.c()
         w.o("else_if")
         w.l("limit = { has_variable = %sauh }" % P)
@@ -6150,11 +6232,10 @@ def gen_auto():
         w.o("if")
         w.l("limit = { has_variable = %saux }" % P)
         w.l(sv("tl_au_xe", 1))
-        w.l(sv("tl_au_xw", "var:tl_wk"))
         w.l(sv("%saue" % P, 1))   # read by the level check: the tracker tags this change au=2 (experiment)
         w.c()
-        w.l('debug_log = "tl AUTOAPPLY %s %s i from=%s lvl=%s gen=%s net=%s tre=%s batch=%s k=%s exp=%s"' % (
-            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_wk", "|0"), V("tl_au_nap", "|0"), V("tl_au_xe", "|0")))
+        w.l('debug_log = "tl AUTOAPPLY %s %s i from=%s lvl=%s gen=%s net=%s tre=%s batch=%s k=%s exp=%s lab=%s"' % (
+            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_wk", "|0"), V("tl_au_nap", "|0"), V("tl_au_xe", "|0"), V(P + "vlb", "|0")))
         w.c()
         w.c()
       w.l(cv("tl_au_open", 1))
@@ -6185,10 +6266,10 @@ def gen_auto():
         w.l("limit = { has_variable = tl_%s_aux }" % g)
         w.l("remove_variable = tl_%s_aux" % g)
         w.c()
-    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=8 napp=%s xf=%s xc=%s"' % (
+    w.l('debug_log = "tl AUTO %s mode=%s gen=%s wk=%s why=%s pick=%s from=%s to=%s net=%s tre=%s best=%s n1=%s nlock=%s nhold=%s open=%s pause=%s mat=%s ks=%s anet=%s na=%s rv=9 napp=%s xf=%s xc=%s nfi=%s cap=%s"' % (
         D, V("tl_au_md", "|0"), V("tl_scan_run", "|0"), V("tl_wk", "|0"), V("tl_au_why", "|0"), V("tl_au_pg", "|0"), V("tl_au_pf", "|0"), V("tl_au_pt", "|0"),
         V("tl_au_pn", "|2"), V("tl_au_pa", "|2"), V("tl_au_bg", "|0"), V("tl_au_n1", "|0"), V("tl_au_nl", "|0"), V("tl_au_nh", "|0"),
-        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0"), V("tl_au_nap", "|0"), V("tl_au_xf", "|0"), V("tl_au_xc", "|0")))
+        V("tl_au_open", "|0"), V("tl_au_pause", "|0"), V("tl_au_mat", "|2"), V("tl_au_ks", "|0"), V("tl_au_net", "|2"), V("tl_au_na", "|0"), V("tl_au_nap", "|0"), V("tl_au_xf", "|0"), V("tl_au_xc", "|0"), V("tl_au_nfi", "|2"), V("tl_au_cap", "|2")))
     w.c()
     w.c()
     return w.text()

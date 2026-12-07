@@ -23,6 +23,10 @@ Step 1 itself (which cards qualify) is not in the log in full; the checker only 
 After a save reload (the scan number goes back) the locks of the reloaded save are unknown to the checker until it has seen 26
 continuous weeks or an AUTOINIT line; r = 3 / open are then accepted as logged and counted as "unverified".
 
+S3 3.15.0 rules v9 (rv=9): candidates are only goods with country label 1 / 2 (lab = 100*rev + 10*country + treasury; 2 only in modes 1 / 3), card code 2..23;
+r 7 = the option costs the treasury (a < 0) and -a > cap, r 8 = it costs and the weekly balance nfi < 0 (8 first); r 6 / fh / d1 are gone; x=1 exactly
+when r = 0 and country = 2 (AUTOAPPLY exp=1 likewise; no single experiment slot: xf 1, xc 0); the AUTO line carries nfi and cap.
+
 Usage: python tools/tl_auto_check.py [LOG ...]   (default: logs/tl_capture.log; several logs oldest first, e.g. debug.5.log .. debug.log)
        python tools/tl_auto_check.py --selftest
 """
@@ -106,6 +110,13 @@ def check(paths):
         md = int(a["mode"])
         rv = int(a.get("rv", 1))   # S3 3.11.0 rules version 2: only the 26-week locks (r 1 / 3), cap 8, Test cards, kill -> rehearsal
         cap = 8 if rv >= 2 else MAX_OPEN
+        ccap, nfi = a.get("cap", 0.0), a.get("nfi", 0.0)   # S3 3.15.0 rules v9: weekly cost cap and weekly balance
+        xset = set()   # v9: goods tagged as experiments this week
+        if rv >= 9:
+            if int(a.get("xf", -1)) != 1 or int(a.get("xc", -1)) != 0:
+                bad.append("xf=%s xc=%s, expected 1 / 0 (no experiment slot in rules v9)" % (a.get("xf"), a.get("xc")))
+            if "nfi" not in a or "cap" not in a:
+                bad.append("AUTO line without nfi / cap in rules v9")
         # S3 3.14.5 rules v5 (Raymond: "switching to rehearsal should only be done by me ever"): the mode changes only after a chip press
         if rv >= 5 and prev_md is not None and md != prev_md and not a.get("_mchg"):
             bad.append("mode changed %d -> %d without a chip press" % (prev_md, md))
@@ -144,7 +155,7 @@ def check(paths):
         best, pick, nh = -1.0, 0, 0
         # S3 3.14.19 rules v8: the experiment slot (one open experimental full-hub cut, 26 weeks)
         xfree = int(a.get("xf", 1)) == 1
-        if rv >= 8 and xw is not None:
+        if rv == 8 and xw is not None:
             exp_xf = wk - xw >= LOCK_WK
             if exp_xf != xfree:
                 bad.append("xf=%d, expected %d (experiment applied week %d)" % (int(a.get("xf", -1)), 1 if exp_xf else 0, xw))
@@ -160,6 +171,18 @@ def check(paths):
                 bad.append("%s is not a step-1 candidate (w=%s a=%s L=%s to=%s)" % (g, c["w"], c["a"], int(c["L"]), int(c["to"])))
             to, L = int(c["to"]), int(c["L"])
             d = 1 if to > L else 2
+            cty = (int(c.get("lab", 0)) // 10) % 10
+            if rv >= 9:
+                if "lab" not in c:
+                    bad.append("%s has no lab field" % g)
+                elif cty not in (1, 2):
+                    bad.append("%s country label %d is not a candidate (only 1 Good / 2 Probably good)" % (g, cty))
+                elif cty == 2 and md not in (1, 3):
+                    bad.append("%s Probably good but mode=%d (only modes 1 / 3)" % (g, md))
+                if not 2 <= int(c.get("c", 0)) <= 23:
+                    bad.append("%s card code c=%s outside 2..23" % (g, c.get("c")))
+                if int(c.get("fh", -1)) != -1 or float(c.get("d1", 0)) != 0:
+                    bad.append("%s fh=%s d1=%s, expected -1 / 0.00 in rules v9" % (g, c.get("fh"), c.get("d1")))
             chg, nl, nd = int(c["chg"]), int(c["nl"]), int(c["nd"])
             k = int(c.get("k", 0)) if rv < 2 else 0
             if (k // d) % 2 == 1:
@@ -174,14 +197,21 @@ def check(paths):
                     st["unverified"] += 1
             elif rv < 2 and int(c["hold"]) != (gen - 1) * 10 + to:
                 r = 4
-            elif rv >= 7 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D and not (rv >= 8 and xfree and xtaken is None):
+            elif 7 <= rv < 9 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D and not (rv >= 8 and xfree and xtaken is None):
                 r = 6   # S3 3.14.17: toward tariff at a full hub with desirability after the change < 100
             else:
                 r = 0
-            if rv >= 8 and r == 0 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D:
+            if rv >= 9 and r == 0 and c["a"] < 0:
+                r = 8 if nfi < 0 else (7 if -c["a"] > ccap else 0)   # S3 3.15.0: a costing option: 8 balance < 0, 7 over the cost cap
+            if rv == 8 and r == 0 and d == 2 and int(c.get("fh", -1)) == 1 and float(c.get("d1", 0)) < FULL_D:
                 xtaken = g   # S3 3.14.19: the week's experiment candidate (exempt from the stopgap)
-            if rv >= 8 and int(c.get("x", 0)) != (1 if xtaken == g else 0):
+            if rv == 8 and int(c.get("x", 0)) != (1 if xtaken == g else 0):
                 bad.append("%s x=%s, expected %d" % (g, c.get("x"), 1 if xtaken == g else 0))
+            if rv >= 9:
+                if r == 0 and cty == 2:
+                    xset.add(g)
+                if int(c.get("x", 0)) != (1 if g in xset else 0):
+                    bad.append("%s x=%s, expected %d (r=0 and Probably good)" % (g, c.get("x"), 1 if g in xset else 0))
             if int(c["dir"]) != d:
                 bad.append("%s direction %d, expected %d" % (g, int(c["dir"]), d))
             if r != int(c["r"]):
@@ -238,10 +268,13 @@ def check(paths):
                     c = dict(cs)[g]
                     st["applied"] += 1
                     if rv >= 8:
-                        if int(x.get("exp", 0)) != (1 if xtaken == g else 0):
-                            bad.append("AUTOAPPLY %s exp=%s, expected %d" % (g, x.get("exp"), 1 if xtaken == g else 0))
-                        if xtaken == g:
+                        xe = (g in xset) if rv >= 9 else (xtaken == g)
+                        if int(x.get("exp", 0)) != (1 if xe else 0):
+                            bad.append("AUTOAPPLY %s exp=%s, expected %d" % (g, x.get("exp"), 1 if xe else 0))
+                        if rv == 8 and xtaken == g:
                             xw = wk
+                        if rv >= 9 and int(x.get("lab", -1)) != int(c.get("lab", 0)):
+                            bad.append("AUTOAPPLY %s lab=%s differs from its candidate's lab=%s" % (g, x.get("lab"), int(c.get("lab", 0))))
                     if int(x["from"]) != int(c["L"]) or int(x["lvl"]) != int(c["to"]) or int(x.get("batch", -1)) != wk or int(x.get("k", -1)) != k + 1:
                         bad.append("AUTOAPPLY %s from=%d lvl=%d batch=%s k=%s differs from its candidate (%d -> %d, batch %d, #%d)" % (
                             g, int(x["from"]), int(x["lvl"]), x.get("batch"), x.get("k"), int(c["L"]), int(c["to"]), wk, k + 1))
@@ -482,6 +515,56 @@ def selftest():
     caught += sum(1 for x in res8[1:] if x)
     ok = ok and res8[0] == 0
     broken += ["v8 experiment untagged", "v8 apply untagged"]
+    # S3 3.15.0 rules v9: country labels 1 / 2 only, Probably good = experiment (x=1 / exp=1), r 7 cost cap, r 8 negative balance, no r 6
+    D9 = ["June %d, 1860" % d for d in range(1, 29)]
+    def c9(i, g, gen9, L_, to_, w_, a_, r_, lab, x=0):
+        return ("[x]: tl AUTOC %s %s gen=%d L=%d to=%d w=%.2f a=%.2f r=%d chg=-1 nl=-1 nd=0 dir=%d hold=-1 k=0 c=4 fh=-1 d1=0.00 x=%d lab=%d" % (
+            D9[i], g, gen9, L_, to_, w_, a_, r_, 1 if to_ > L_ else 2, x, lab))
+    def ap9(i, g, gen9, L_, to_, w_, a_, k_, lab, exp=0):
+        return "[x]: tl AUTOAPPLY %s %s i from=%d lvl=%d gen=%d net=%.2f tre=%.2f batch=%d k=%d exp=%d lab=%d" % (D9[i], g, L_, to_, gen9, w_, a_, gen9, k_, exp, lab)
+    def au9(i, gen9, pickg, n1, nap, op, nfi9, cap9):
+        return ("[x]: tl AUTO %s mode=3 gen=%d wk=%d why=0 pick=%d from=%d to=%d net=%.2f tre=%.2f best=%d n1=%d nlock=0 nhold=0 open=%d pause=0 mat=1.00 ks=0 anet=0.00 na=0 "
+                "rv=9 napp=%d xf=1 xc=0 nfi=%.2f cap=%.2f" % (D9[i], gen9, gen9, 2, pickg[0], pickg[1], pickg[2], pickg[3], 2, n1, op, nap, nfi9, cap9))
+    g9 = ["[x]: tl AUTOINIT %s set=48" % D9[0],
+          # week 0: balance +10, cap 20: glass / paper good, tools Probably good (experiment), coal a costing option within the cap (r 0), iron costs 30 > cap (r 7)
+          c9(0, "glass", 800, 3, 2, 40, 5, 0, 111), c9(0, "paper", 800, 4, 3, 90, 5, 0, 111), c9(0, "tools", 800, 4, 3, 60, 2, 0, 121, x=1),
+          c9(0, "coal", 800, 4, 3, 75, -10, 0, 113), c9(0, "iron", 800, 4, 3, 70, -30, 7, 113),
+          ap9(0, "paper", 800, 4, 3, 90, 5, 1, 111), ap9(0, "coal", 800, 4, 3, 75, -10, 2, 113), ap9(0, "tools", 800, 4, 3, 60, 2, 3, 121, exp=1),
+          ap9(0, "glass", 800, 3, 2, 40, 5, 4, 111),
+          au9(0, 800, (4, 3, 90.0, 5.0), 5, 4, 4, 10.0, 20.0),
+          # week 1: balance -5: steel (a >= 0) applied, wood costs money -> r 8 (takes precedence over 7: -3 is within the cap anyway)
+          c9(1, "steel", 801, 5, 4, 50, 4, 0, 111), c9(1, "wood", 801, 4, 3, 80, -3, 8, 113),
+          ap9(1, "steel", 801, 5, 4, 50, 4, 1, 111),
+          au9(1, 801, (5, 4, 50.0, 4.0), 2, 1, 5, -5.0, 20.0)]
+    good9 = NL.join(g9) + NL
+    c_tools = c9(0, "tools", 800, 4, 3, 60, 2, 0, 121, x=1)
+    c_iron = c9(0, "iron", 800, 4, 3, 70, -30, 7, 113)
+    c_glass = c9(0, "glass", 800, 3, 2, 40, 5, 0, 111)
+    c_wood = c9(1, "wood", 801, 4, 3, 80, -3, 8, 113)
+    bad9 = [good9.replace(c_tools, c_tools.replace("x=1", "x=0")),                                    # Probably good without x=1
+            good9.replace(c_iron, c9(0, "iron", 800, 4, 3, 70, -10, 7, 113)),                          # r=7 although -a <= cap
+            good9.replace(c_wood, c_wood.replace("r=8", "r=0")),                                       # costing option r=0 while nfi < 0
+            good9.replace(c_glass, c_glass.replace("r=0", "r=6")),                                     # r=6 no longer exists
+            good9.replace(c_wood, c9(1, "wood", 801, 4, 3, 80, -3, 8, 133)),                           # country label 3 is no candidate
+            good9.replace(c_wood, c9(1, "wood", 801, 4, 3, 80, -3, 8, 143)),                           # country label 4 is no candidate
+            good9.replace("exp=1 lab=121", "exp=0 lab=121"),                                           # experiment apply not tagged
+            good9.replace("xf=1 xc=0 nfi=10.00", "xf=0 xc=1 nfi=10.00")]                               # experiment slot fields back
+    res9 = []
+    for txt in [good9] + bad9:
+        assert txt == good9 or txt != good9
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".log", encoding="utf-8") as fh:
+            fh.write(txt)
+        s9, m9, _ = check([fh.name])
+        os.unlink(fh.name)
+        res9.append(s9["bad"])
+        if txt is good9 and s9["bad"]:
+            print("rules v9 good log:", m9)
+        if txt is not good9 and not s9["bad"]:
+            print("not caught: v9 variant", len(res9) - 2)
+    assert all(b != good9 for b in bad9)
+    caught += sum(1 for x in res9[1:] if x)
+    ok = ok and res9[0] == 0
+    broken += ["v9 variant %d" % i for i in range(len(bad9))]
     # S3 3.11.1 rules v3: a Test card (odd c) may not be a candidate
     g3 = good2.replace("rv=2", "rv=3").replace("k=0", "k=0 c=4")
     b3 = g3.replace("tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=4", "tools gen=900 L=4 to=3 w=60.00 a=5.00 r=0 chg=-1 nl=3 nd=2 dir=2 hold=-1 k=0 c=5")
