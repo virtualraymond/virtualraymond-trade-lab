@@ -2529,6 +2529,19 @@ tli_week = {
 			set_variable = { name = tli_h23_cn value = 0 }
 		}
 		if = {
+			limit = { has_variable = tli_sc_init NOT = { has_variable = tli_scf7_c } }
+			set_variable = { name = tli_scf6_c value = 0 }
+			set_variable = { name = tli_scf6_e value = 0 }
+			set_variable = { name = tli_scf6_m value = 0 }
+			set_variable = { name = tli_scf6_g value = 0 }
+			set_variable = { name = tli_scf6_b value = 0 }
+			set_variable = { name = tli_scf7_c value = 0 }
+			set_variable = { name = tli_scf7_e value = 0 }
+			set_variable = { name = tli_scf7_m value = 0 }
+			set_variable = { name = tli_scf7_g value = 0 }
+			set_variable = { name = tli_scf7_b value = 0 }
+		}
+		if = {
 			limit = { NOT = { has_variable = tli_sc_init } }
 			set_variable = { name = tli_sc_init value = 1 }
 			set_variable = { name = tli_scf0_c value = 0 }
@@ -2561,6 +2574,16 @@ tli_week = {
 			set_variable = { name = tli_scf5_m value = 0 }
 			set_variable = { name = tli_scf5_g value = 0 }
 			set_variable = { name = tli_scf5_b value = 0 }
+			set_variable = { name = tli_scf6_c value = 0 }
+			set_variable = { name = tli_scf6_e value = 0 }
+			set_variable = { name = tli_scf6_m value = 0 }
+			set_variable = { name = tli_scf6_g value = 0 }
+			set_variable = { name = tli_scf6_b value = 0 }
+			set_variable = { name = tli_scf7_c value = 0 }
+			set_variable = { name = tli_scf7_e value = 0 }
+			set_variable = { name = tli_scf7_m value = 0 }
+			set_variable = { name = tli_scf7_g value = 0 }
+			set_variable = { name = tli_scf7_b value = 0 }
 			set_variable = { name = tli_scf_dv value = 0 }
 			set_variable = { name = tli_scf_dn value = 0 }
 			set_variable = { name = tli_scf_pn value = 0 }
@@ -2680,6 +2703,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h0_end = 0 var:tli_h0_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h0_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h0_tag = 5 } NOT = { var:tli_h0_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h0_an }
+						if = {
+							limit = { var:tli_h0_end = 0 var:tli_h0_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h0_end = 0 var:tli_h0_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h0_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h0_tag = 5 } NOT = { var:tli_h0_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h0_an }
+						if = {
+							limit = { var:tli_h0_end = 0 var:tli_h0_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h0_end = 0 var:tli_h0_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -2809,6 +2866,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h1_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h1_tag = 5 } NOT = { var:tli_h1_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h1_an }
+						if = {
+							limit = { var:tli_h1_end = 0 var:tli_h1_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h1_end = 0 var:tli_h1_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h1_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h1_tag = 5 } NOT = { var:tli_h1_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h1_an }
+						if = {
+							limit = { var:tli_h1_end = 0 var:tli_h1_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h1_end = 0 var:tli_h1_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h1_tag = 5 } NOT = { var:tli_h1_tag = 6 } var:tli_h1_pk >= 1 var:tli_h1_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h1_an }
@@ -2930,6 +3021,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h2_end = 0 var:tli_h2_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h2_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h2_tag = 5 } NOT = { var:tli_h2_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h2_an }
+						if = {
+							limit = { var:tli_h2_end = 0 var:tli_h2_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h2_end = 0 var:tli_h2_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h2_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h2_tag = 5 } NOT = { var:tli_h2_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h2_an }
+						if = {
+							limit = { var:tli_h2_end = 0 var:tli_h2_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h2_end = 0 var:tli_h2_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -3059,6 +3184,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h3_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h3_tag = 5 } NOT = { var:tli_h3_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h3_an }
+						if = {
+							limit = { var:tli_h3_end = 0 var:tli_h3_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h3_end = 0 var:tli_h3_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h3_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h3_tag = 5 } NOT = { var:tli_h3_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h3_an }
+						if = {
+							limit = { var:tli_h3_end = 0 var:tli_h3_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h3_end = 0 var:tli_h3_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h3_tag = 5 } NOT = { var:tli_h3_tag = 6 } var:tli_h3_pk >= 1 var:tli_h3_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h3_an }
@@ -3180,6 +3339,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h4_end = 0 var:tli_h4_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h4_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h4_tag = 5 } NOT = { var:tli_h4_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h4_an }
+						if = {
+							limit = { var:tli_h4_end = 0 var:tli_h4_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h4_end = 0 var:tli_h4_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h4_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h4_tag = 5 } NOT = { var:tli_h4_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h4_an }
+						if = {
+							limit = { var:tli_h4_end = 0 var:tli_h4_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h4_end = 0 var:tli_h4_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -3309,6 +3502,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h5_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h5_tag = 5 } NOT = { var:tli_h5_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h5_an }
+						if = {
+							limit = { var:tli_h5_end = 0 var:tli_h5_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h5_end = 0 var:tli_h5_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h5_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h5_tag = 5 } NOT = { var:tli_h5_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h5_an }
+						if = {
+							limit = { var:tli_h5_end = 0 var:tli_h5_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h5_end = 0 var:tli_h5_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h5_tag = 5 } NOT = { var:tli_h5_tag = 6 } var:tli_h5_pk >= 1 var:tli_h5_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h5_an }
@@ -3430,6 +3657,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h6_end = 0 var:tli_h6_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h6_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h6_tag = 5 } NOT = { var:tli_h6_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h6_an }
+						if = {
+							limit = { var:tli_h6_end = 0 var:tli_h6_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h6_end = 0 var:tli_h6_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h6_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h6_tag = 5 } NOT = { var:tli_h6_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h6_an }
+						if = {
+							limit = { var:tli_h6_end = 0 var:tli_h6_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h6_end = 0 var:tli_h6_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -3559,6 +3820,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h7_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h7_tag = 5 } NOT = { var:tli_h7_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h7_an }
+						if = {
+							limit = { var:tli_h7_end = 0 var:tli_h7_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h7_end = 0 var:tli_h7_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h7_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h7_tag = 5 } NOT = { var:tli_h7_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h7_an }
+						if = {
+							limit = { var:tli_h7_end = 0 var:tli_h7_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h7_end = 0 var:tli_h7_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h7_tag = 5 } NOT = { var:tli_h7_tag = 6 } var:tli_h7_pk >= 1 var:tli_h7_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h7_an }
@@ -3680,6 +3975,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h8_end = 0 var:tli_h8_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h8_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h8_tag = 5 } NOT = { var:tli_h8_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h8_an }
+						if = {
+							limit = { var:tli_h8_end = 0 var:tli_h8_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h8_end = 0 var:tli_h8_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h8_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h8_tag = 5 } NOT = { var:tli_h8_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h8_an }
+						if = {
+							limit = { var:tli_h8_end = 0 var:tli_h8_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h8_end = 0 var:tli_h8_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -3809,6 +4138,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h9_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h9_tag = 5 } NOT = { var:tli_h9_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h9_an }
+						if = {
+							limit = { var:tli_h9_end = 0 var:tli_h9_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h9_end = 0 var:tli_h9_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h9_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h9_tag = 5 } NOT = { var:tli_h9_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h9_an }
+						if = {
+							limit = { var:tli_h9_end = 0 var:tli_h9_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h9_end = 0 var:tli_h9_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h9_tag = 5 } NOT = { var:tli_h9_tag = 6 } var:tli_h9_pk >= 1 var:tli_h9_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h9_an }
@@ -3930,6 +4293,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h10_end = 0 var:tli_h10_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h10_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h10_tag = 5 } NOT = { var:tli_h10_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h10_an }
+						if = {
+							limit = { var:tli_h10_end = 0 var:tli_h10_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h10_end = 0 var:tli_h10_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h10_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h10_tag = 5 } NOT = { var:tli_h10_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h10_an }
+						if = {
+							limit = { var:tli_h10_end = 0 var:tli_h10_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h10_end = 0 var:tli_h10_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -4059,6 +4456,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h11_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h11_tag = 5 } NOT = { var:tli_h11_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h11_an }
+						if = {
+							limit = { var:tli_h11_end = 0 var:tli_h11_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h11_end = 0 var:tli_h11_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h11_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h11_tag = 5 } NOT = { var:tli_h11_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h11_an }
+						if = {
+							limit = { var:tli_h11_end = 0 var:tli_h11_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h11_end = 0 var:tli_h11_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h11_tag = 5 } NOT = { var:tli_h11_tag = 6 } var:tli_h11_pk >= 1 var:tli_h11_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h11_an }
@@ -4180,6 +4611,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h12_end = 0 var:tli_h12_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h12_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h12_tag = 5 } NOT = { var:tli_h12_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h12_an }
+						if = {
+							limit = { var:tli_h12_end = 0 var:tli_h12_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h12_end = 0 var:tli_h12_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h12_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h12_tag = 5 } NOT = { var:tli_h12_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h12_an }
+						if = {
+							limit = { var:tli_h12_end = 0 var:tli_h12_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h12_end = 0 var:tli_h12_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -4309,6 +4774,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h13_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h13_tag = 5 } NOT = { var:tli_h13_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h13_an }
+						if = {
+							limit = { var:tli_h13_end = 0 var:tli_h13_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h13_end = 0 var:tli_h13_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h13_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h13_tag = 5 } NOT = { var:tli_h13_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h13_an }
+						if = {
+							limit = { var:tli_h13_end = 0 var:tli_h13_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h13_end = 0 var:tli_h13_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h13_tag = 5 } NOT = { var:tli_h13_tag = 6 } var:tli_h13_pk >= 1 var:tli_h13_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h13_an }
@@ -4430,6 +4929,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h14_end = 0 var:tli_h14_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h14_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h14_tag = 5 } NOT = { var:tli_h14_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h14_an }
+						if = {
+							limit = { var:tli_h14_end = 0 var:tli_h14_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h14_end = 0 var:tli_h14_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h14_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h14_tag = 5 } NOT = { var:tli_h14_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h14_an }
+						if = {
+							limit = { var:tli_h14_end = 0 var:tli_h14_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h14_end = 0 var:tli_h14_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -4559,6 +5092,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h15_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h15_tag = 5 } NOT = { var:tli_h15_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h15_an }
+						if = {
+							limit = { var:tli_h15_end = 0 var:tli_h15_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h15_end = 0 var:tli_h15_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h15_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h15_tag = 5 } NOT = { var:tli_h15_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h15_an }
+						if = {
+							limit = { var:tli_h15_end = 0 var:tli_h15_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h15_end = 0 var:tli_h15_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h15_tag = 5 } NOT = { var:tli_h15_tag = 6 } var:tli_h15_pk >= 1 var:tli_h15_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h15_an }
@@ -4680,6 +5247,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h16_end = 0 var:tli_h16_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h16_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h16_tag = 5 } NOT = { var:tli_h16_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h16_an }
+						if = {
+							limit = { var:tli_h16_end = 0 var:tli_h16_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h16_end = 0 var:tli_h16_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h16_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h16_tag = 5 } NOT = { var:tli_h16_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h16_an }
+						if = {
+							limit = { var:tli_h16_end = 0 var:tli_h16_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h16_end = 0 var:tli_h16_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -4809,6 +5410,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h17_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h17_tag = 5 } NOT = { var:tli_h17_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h17_an }
+						if = {
+							limit = { var:tli_h17_end = 0 var:tli_h17_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h17_end = 0 var:tli_h17_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h17_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h17_tag = 5 } NOT = { var:tli_h17_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h17_an }
+						if = {
+							limit = { var:tli_h17_end = 0 var:tli_h17_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h17_end = 0 var:tli_h17_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h17_tag = 5 } NOT = { var:tli_h17_tag = 6 } var:tli_h17_pk >= 1 var:tli_h17_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h17_an }
@@ -4930,6 +5565,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h18_end = 0 var:tli_h18_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h18_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h18_tag = 5 } NOT = { var:tli_h18_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h18_an }
+						if = {
+							limit = { var:tli_h18_end = 0 var:tli_h18_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h18_end = 0 var:tli_h18_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h18_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h18_tag = 5 } NOT = { var:tli_h18_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h18_an }
+						if = {
+							limit = { var:tli_h18_end = 0 var:tli_h18_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h18_end = 0 var:tli_h18_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -5059,6 +5728,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h19_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h19_tag = 5 } NOT = { var:tli_h19_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h19_an }
+						if = {
+							limit = { var:tli_h19_end = 0 var:tli_h19_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h19_end = 0 var:tli_h19_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h19_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h19_tag = 5 } NOT = { var:tli_h19_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h19_an }
+						if = {
+							limit = { var:tli_h19_end = 0 var:tli_h19_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h19_end = 0 var:tli_h19_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h19_tag = 5 } NOT = { var:tli_h19_tag = 6 } var:tli_h19_pk >= 1 var:tli_h19_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h19_an }
@@ -5180,6 +5883,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h20_end = 0 var:tli_h20_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h20_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h20_tag = 5 } NOT = { var:tli_h20_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h20_an }
+						if = {
+							limit = { var:tli_h20_end = 0 var:tli_h20_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h20_end = 0 var:tli_h20_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h20_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h20_tag = 5 } NOT = { var:tli_h20_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h20_an }
+						if = {
+							limit = { var:tli_h20_end = 0 var:tli_h20_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h20_end = 0 var:tli_h20_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -5309,6 +6046,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h21_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h21_tag = 5 } NOT = { var:tli_h21_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h21_an }
+						if = {
+							limit = { var:tli_h21_end = 0 var:tli_h21_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h21_end = 0 var:tli_h21_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h21_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h21_tag = 5 } NOT = { var:tli_h21_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h21_an }
+						if = {
+							limit = { var:tli_h21_end = 0 var:tli_h21_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h21_end = 0 var:tli_h21_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h21_tag = 5 } NOT = { var:tli_h21_tag = 6 } var:tli_h21_pk >= 1 var:tli_h21_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h21_an }
@@ -5434,6 +6205,40 @@ tli_week = {
 					}
 				}
 				if = {
+					limit = { var:tli_h22_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h22_tag = 5 } NOT = { var:tli_h22_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h22_an }
+						if = {
+							limit = { var:tli_h22_end = 0 var:tli_h22_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h22_end = 0 var:tli_h22_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h22_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h22_tag = 5 } NOT = { var:tli_h22_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h22_an }
+						if = {
+							limit = { var:tli_h22_end = 0 var:tli_h22_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h22_end = 0 var:tli_h22_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
+						}
+					}
+				}
+				if = {
 					limit = { NOT = { var:tli_h22_tag = 5 } NOT = { var:tli_h22_tag = 6 } var:tli_h22_pk >= 1 var:tli_h22_pk <= 2 }
 					change_variable = { name = tli_scf_pn add = 1 }
 					change_variable = { name = tli_scf_pm add = var:tli_h22_an }
@@ -5555,6 +6360,40 @@ tli_week = {
 						if = {
 							limit = { var:tli_h23_end = 0 var:tli_h23_tag = 3 }
 							change_variable = { name = tli_scf5_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h23_og = 6 }
+					change_variable = { name = tli_scf6_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h23_tag = 5 } NOT = { var:tli_h23_tag = 6 } }
+						change_variable = { name = tli_scf6_e add = 1 }
+						change_variable = { name = tli_scf6_m add = var:tli_h23_an }
+						if = {
+							limit = { var:tli_h23_end = 0 var:tli_h23_tag = 2 }
+							change_variable = { name = tli_scf6_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h23_end = 0 var:tli_h23_tag = 3 }
+							change_variable = { name = tli_scf6_b add = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { var:tli_h23_og = 7 }
+					change_variable = { name = tli_scf7_c add = 1 }
+					if = {
+						limit = { NOT = { var:tli_h23_tag = 5 } NOT = { var:tli_h23_tag = 6 } }
+						change_variable = { name = tli_scf7_e add = 1 }
+						change_variable = { name = tli_scf7_m add = var:tli_h23_an }
+						if = {
+							limit = { var:tli_h23_end = 0 var:tli_h23_tag = 2 }
+							change_variable = { name = tli_scf7_g add = 1 }
+						}
+						if = {
+							limit = { var:tli_h23_end = 0 var:tli_h23_tag = 3 }
+							change_variable = { name = tli_scf7_b add = 1 }
 						}
 					}
 				}
@@ -7405,6 +8244,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_ammunition_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_ammunition_adi var:tl_ammunition_adi = 6 has_variable = tl_ammunition_vta has_variable = tl_ammunition_vTa has_variable = tl_ammunition_vWa var:tl_ammunition_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_ammunition_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_ammunition_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_ammunition_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_ammunition_aud }
@@ -7423,6 +8271,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_ammunition_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_ammunition_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_ammunition_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -7597,6 +8449,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_ammunition_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_ammunition_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_ammunition_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -8119,6 +8975,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_small_arms_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_small_arms_adi var:tl_small_arms_adi = 6 has_variable = tl_small_arms_vta has_variable = tl_small_arms_vTa has_variable = tl_small_arms_vWa var:tl_small_arms_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_small_arms_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_small_arms_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_small_arms_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_small_arms_aud }
@@ -8137,6 +9002,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_small_arms_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_small_arms_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_small_arms_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -8311,6 +9180,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_small_arms_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_small_arms_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_small_arms_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -8833,6 +9706,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_artillery_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_artillery_adi var:tl_artillery_adi = 6 has_variable = tl_artillery_vta has_variable = tl_artillery_vTa has_variable = tl_artillery_vWa var:tl_artillery_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_artillery_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_artillery_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_artillery_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_artillery_aud }
@@ -8851,6 +9733,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_artillery_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_artillery_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_artillery_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -9025,6 +9911,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_artillery_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_artillery_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_artillery_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -9547,6 +10437,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_tanks_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_tanks_adi var:tl_tanks_adi = 6 has_variable = tl_tanks_vta has_variable = tl_tanks_vTa has_variable = tl_tanks_vWa var:tl_tanks_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_tanks_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_tanks_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_tanks_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tanks_aud }
@@ -9565,6 +10464,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tanks_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tanks_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tanks_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -9739,6 +10642,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tanks_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tanks_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tanks_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -10261,6 +11168,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_aeroplanes_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_aeroplanes_adi var:tl_aeroplanes_adi = 6 has_variable = tl_aeroplanes_vta has_variable = tl_aeroplanes_vTa has_variable = tl_aeroplanes_vWa var:tl_aeroplanes_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_aeroplanes_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_aeroplanes_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_aeroplanes_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_aeroplanes_aud }
@@ -10279,6 +11195,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_aeroplanes_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_aeroplanes_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_aeroplanes_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -10453,6 +11373,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_aeroplanes_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_aeroplanes_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_aeroplanes_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -10975,6 +11899,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_manowars_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_manowars_adi var:tl_manowars_adi = 6 has_variable = tl_manowars_vta has_variable = tl_manowars_vTa has_variable = tl_manowars_vWa var:tl_manowars_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_manowars_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_manowars_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_manowars_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_manowars_aud }
@@ -10993,6 +11926,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_manowars_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_manowars_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_manowars_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -11167,6 +12104,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_manowars_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_manowars_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_manowars_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -11689,6 +12630,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_ironclads_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_ironclads_adi var:tl_ironclads_adi = 6 has_variable = tl_ironclads_vta has_variable = tl_ironclads_vTa has_variable = tl_ironclads_vWa var:tl_ironclads_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_ironclads_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_ironclads_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_ironclads_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_ironclads_aud }
@@ -11707,6 +12657,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_ironclads_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_ironclads_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_ironclads_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -11881,6 +12835,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_ironclads_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_ironclads_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_ironclads_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -12403,6 +13361,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_grain_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_grain_adi var:tl_grain_adi = 6 has_variable = tl_grain_vta has_variable = tl_grain_vTa has_variable = tl_grain_vWa var:tl_grain_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_grain_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_grain_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_grain_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_grain_aud }
@@ -12421,6 +13388,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_grain_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_grain_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_grain_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -12595,6 +13566,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_grain_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_grain_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_grain_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -13117,6 +14092,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_fish_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_fish_adi var:tl_fish_adi = 6 has_variable = tl_fish_vta has_variable = tl_fish_vTa has_variable = tl_fish_vWa var:tl_fish_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_fish_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_fish_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_fish_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fish_aud }
@@ -13135,6 +14119,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fish_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fish_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fish_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -13309,6 +14297,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fish_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fish_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fish_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -13831,6 +14823,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_fabric_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_fabric_adi var:tl_fabric_adi = 6 has_variable = tl_fabric_vta has_variable = tl_fabric_vTa has_variable = tl_fabric_vWa var:tl_fabric_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_fabric_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_fabric_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_fabric_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fabric_aud }
@@ -13849,6 +14850,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fabric_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fabric_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fabric_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -14023,6 +15028,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fabric_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fabric_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fabric_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -14545,6 +15554,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_wood_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_wood_adi var:tl_wood_adi = 6 has_variable = tl_wood_vta has_variable = tl_wood_vTa has_variable = tl_wood_vWa var:tl_wood_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_wood_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_wood_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_wood_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_wood_aud }
@@ -14563,6 +15581,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_wood_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_wood_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_wood_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -14737,6 +15759,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_wood_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_wood_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_wood_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -15259,6 +16285,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_groceries_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_groceries_adi var:tl_groceries_adi = 6 has_variable = tl_groceries_vta has_variable = tl_groceries_vTa has_variable = tl_groceries_vWa var:tl_groceries_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_groceries_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_groceries_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_groceries_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_groceries_aud }
@@ -15277,6 +16312,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_groceries_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_groceries_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_groceries_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -15451,6 +16490,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_groceries_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_groceries_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_groceries_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -15973,6 +17016,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_clothes_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_clothes_adi var:tl_clothes_adi = 6 has_variable = tl_clothes_vta has_variable = tl_clothes_vTa has_variable = tl_clothes_vWa var:tl_clothes_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_clothes_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_clothes_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_clothes_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_clothes_aud }
@@ -15991,6 +17043,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_clothes_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_clothes_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_clothes_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -16165,6 +17221,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_clothes_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_clothes_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_clothes_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -16687,6 +17747,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_furniture_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_furniture_adi var:tl_furniture_adi = 6 has_variable = tl_furniture_vta has_variable = tl_furniture_vTa has_variable = tl_furniture_vWa var:tl_furniture_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_furniture_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_furniture_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_furniture_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_furniture_aud }
@@ -16705,6 +17774,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_furniture_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_furniture_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_furniture_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -16879,6 +17952,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_furniture_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_furniture_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_furniture_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -17401,6 +18478,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_paper_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_paper_adi var:tl_paper_adi = 6 has_variable = tl_paper_vta has_variable = tl_paper_vTa has_variable = tl_paper_vWa var:tl_paper_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_paper_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_paper_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_paper_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_paper_aud }
@@ -17419,6 +18505,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_paper_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_paper_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_paper_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -17593,6 +18683,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_paper_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_paper_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_paper_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -18115,6 +19209,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_merchant_marine_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_merchant_marine_adi var:tl_merchant_marine_adi = 6 has_variable = tl_merchant_marine_vta has_variable = tl_merchant_marine_vTa has_variable = tl_merchant_marine_vWa var:tl_merchant_marine_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_merchant_marine_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_merchant_marine_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_merchant_marine_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_merchant_marine_aud }
@@ -18133,6 +19236,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_merchant_marine_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_merchant_marine_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_merchant_marine_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -18307,6 +19414,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_merchant_marine_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_merchant_marine_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_merchant_marine_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -18829,6 +19940,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_clippers_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_clippers_adi var:tl_clippers_adi = 6 has_variable = tl_clippers_vta has_variable = tl_clippers_vTa has_variable = tl_clippers_vWa var:tl_clippers_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_clippers_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_clippers_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_clippers_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_clippers_aud }
@@ -18847,6 +19967,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_clippers_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_clippers_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_clippers_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -19021,6 +20145,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_clippers_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_clippers_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_clippers_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -19543,6 +20671,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_steamers_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_steamers_adi var:tl_steamers_adi = 6 has_variable = tl_steamers_vta has_variable = tl_steamers_vTa has_variable = tl_steamers_vWa var:tl_steamers_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_steamers_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_steamers_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_steamers_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_steamers_aud }
@@ -19561,6 +20698,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_steamers_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_steamers_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_steamers_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -19735,6 +20876,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_steamers_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_steamers_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_steamers_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -20257,6 +21402,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_silk_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_silk_adi var:tl_silk_adi = 6 has_variable = tl_silk_vta has_variable = tl_silk_vTa has_variable = tl_silk_vWa var:tl_silk_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_silk_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_silk_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_silk_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_silk_aud }
@@ -20275,6 +21429,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_silk_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_silk_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_silk_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -20449,6 +21607,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_silk_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_silk_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_silk_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -20971,6 +22133,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_dye_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_dye_adi var:tl_dye_adi = 6 has_variable = tl_dye_vta has_variable = tl_dye_vTa has_variable = tl_dye_vWa var:tl_dye_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_dye_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_dye_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_dye_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_dye_aud }
@@ -20989,6 +22160,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_dye_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_dye_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_dye_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -21163,6 +22338,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_dye_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_dye_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_dye_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -21685,6 +22864,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_sulfur_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_sulfur_adi var:tl_sulfur_adi = 6 has_variable = tl_sulfur_vta has_variable = tl_sulfur_vTa has_variable = tl_sulfur_vWa var:tl_sulfur_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_sulfur_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_sulfur_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_sulfur_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_sulfur_aud }
@@ -21703,6 +22891,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_sulfur_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_sulfur_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_sulfur_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -21877,6 +23069,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_sulfur_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_sulfur_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_sulfur_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -22399,6 +23595,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_coal_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_coal_adi var:tl_coal_adi = 6 has_variable = tl_coal_vta has_variable = tl_coal_vTa has_variable = tl_coal_vWa var:tl_coal_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_coal_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_coal_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_coal_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_coal_aud }
@@ -22417,6 +23622,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_coal_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_coal_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_coal_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -22591,6 +23800,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_coal_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_coal_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_coal_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -23113,6 +24326,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_iron_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_iron_adi var:tl_iron_adi = 6 has_variable = tl_iron_vta has_variable = tl_iron_vTa has_variable = tl_iron_vWa var:tl_iron_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_iron_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_iron_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_iron_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_iron_aud }
@@ -23131,6 +24353,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_iron_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_iron_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_iron_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -23305,6 +24531,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_iron_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_iron_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_iron_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -23827,6 +25057,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_lead_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_lead_adi var:tl_lead_adi = 6 has_variable = tl_lead_vta has_variable = tl_lead_vTa has_variable = tl_lead_vWa var:tl_lead_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_lead_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_lead_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_lead_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_lead_aud }
@@ -23845,6 +25084,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_lead_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_lead_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_lead_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -24019,6 +25262,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_lead_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_lead_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_lead_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -24541,6 +25788,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_copper_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_copper_adi var:tl_copper_adi = 6 has_variable = tl_copper_vta has_variable = tl_copper_vTa has_variable = tl_copper_vWa var:tl_copper_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_copper_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_copper_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_copper_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_copper_aud }
@@ -24559,6 +25815,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_copper_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_copper_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_copper_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -24733,6 +25993,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_copper_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_copper_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_copper_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -25255,6 +26519,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_hardwood_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_hardwood_adi var:tl_hardwood_adi = 6 has_variable = tl_hardwood_vta has_variable = tl_hardwood_vTa has_variable = tl_hardwood_vWa var:tl_hardwood_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_hardwood_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_hardwood_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_hardwood_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_hardwood_aud }
@@ -25273,6 +26546,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_hardwood_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_hardwood_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_hardwood_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -25447,6 +26724,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_hardwood_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_hardwood_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_hardwood_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -25969,6 +27250,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_rubber_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_rubber_adi var:tl_rubber_adi = 6 has_variable = tl_rubber_vta has_variable = tl_rubber_vTa has_variable = tl_rubber_vWa var:tl_rubber_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_rubber_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_rubber_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_rubber_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_rubber_aud }
@@ -25987,6 +27277,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_rubber_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_rubber_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_rubber_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -26161,6 +27455,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_rubber_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_rubber_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_rubber_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -26683,6 +27981,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_oil_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_oil_adi var:tl_oil_adi = 6 has_variable = tl_oil_vta has_variable = tl_oil_vTa has_variable = tl_oil_vWa var:tl_oil_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_oil_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_oil_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_oil_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_oil_aud }
@@ -26701,6 +28008,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_oil_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_oil_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_oil_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -26875,6 +28186,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_oil_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_oil_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_oil_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -27397,6 +28712,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_engines_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_engines_adi var:tl_engines_adi = 6 has_variable = tl_engines_vta has_variable = tl_engines_vTa has_variable = tl_engines_vWa var:tl_engines_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_engines_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_engines_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_engines_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_engines_aud }
@@ -27415,6 +28739,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_engines_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_engines_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_engines_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -27589,6 +28917,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_engines_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_engines_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_engines_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -28111,6 +29443,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_steel_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_steel_adi var:tl_steel_adi = 6 has_variable = tl_steel_vta has_variable = tl_steel_vTa has_variable = tl_steel_vWa var:tl_steel_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_steel_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_steel_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_steel_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_steel_aud }
@@ -28129,6 +29470,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_steel_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_steel_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_steel_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -28303,6 +29648,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_steel_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_steel_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_steel_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -28825,6 +30174,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_glass_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_glass_adi var:tl_glass_adi = 6 has_variable = tl_glass_vta has_variable = tl_glass_vTa has_variable = tl_glass_vWa var:tl_glass_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_glass_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_glass_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_glass_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_glass_aud }
@@ -28843,6 +30201,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_glass_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_glass_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_glass_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -29017,6 +30379,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_glass_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_glass_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_glass_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -29539,6 +30905,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_fertilizer_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_fertilizer_adi var:tl_fertilizer_adi = 6 has_variable = tl_fertilizer_vta has_variable = tl_fertilizer_vTa has_variable = tl_fertilizer_vWa var:tl_fertilizer_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_fertilizer_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_fertilizer_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_fertilizer_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fertilizer_aud }
@@ -29557,6 +30932,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fertilizer_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fertilizer_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fertilizer_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -29731,6 +31110,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fertilizer_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fertilizer_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fertilizer_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -30253,6 +31636,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_tools_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_tools_adi var:tl_tools_adi = 6 has_variable = tl_tools_vta has_variable = tl_tools_vTa has_variable = tl_tools_vWa var:tl_tools_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_tools_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_tools_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_tools_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tools_aud }
@@ -30271,6 +31663,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tools_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tools_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tools_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -30445,6 +31841,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tools_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tools_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tools_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -30967,6 +32367,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_explosives_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_explosives_adi var:tl_explosives_adi = 6 has_variable = tl_explosives_vta has_variable = tl_explosives_vTa has_variable = tl_explosives_vWa var:tl_explosives_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_explosives_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_explosives_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_explosives_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_explosives_aud }
@@ -30985,6 +32394,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_explosives_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_explosives_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_explosives_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -31159,6 +32572,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_explosives_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_explosives_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_explosives_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -31681,6 +33098,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_porcelain_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_porcelain_adi var:tl_porcelain_adi = 6 has_variable = tl_porcelain_vta has_variable = tl_porcelain_vTa has_variable = tl_porcelain_vWa var:tl_porcelain_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_porcelain_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_porcelain_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_porcelain_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_porcelain_aud }
@@ -31699,6 +33125,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_porcelain_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_porcelain_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_porcelain_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -31873,6 +33303,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_porcelain_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_porcelain_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_porcelain_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -32395,6 +33829,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_meat_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_meat_adi var:tl_meat_adi = 6 has_variable = tl_meat_vta has_variable = tl_meat_vTa has_variable = tl_meat_vWa var:tl_meat_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_meat_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_meat_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_meat_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_meat_aud }
@@ -32413,6 +33856,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_meat_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_meat_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_meat_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -32587,6 +34034,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_meat_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_meat_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_meat_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -33109,6 +34560,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_fruit_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_fruit_adi var:tl_fruit_adi = 6 has_variable = tl_fruit_vta has_variable = tl_fruit_vTa has_variable = tl_fruit_vWa var:tl_fruit_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_fruit_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_fruit_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_fruit_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fruit_aud }
@@ -33127,6 +34587,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fruit_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fruit_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fruit_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -33301,6 +34765,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fruit_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fruit_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fruit_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -33823,6 +35291,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_liquor_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_liquor_adi var:tl_liquor_adi = 6 has_variable = tl_liquor_vta has_variable = tl_liquor_vTa has_variable = tl_liquor_vWa var:tl_liquor_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_liquor_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_liquor_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_liquor_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_liquor_aud }
@@ -33841,6 +35318,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_liquor_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_liquor_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_liquor_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -34015,6 +35496,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_liquor_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_liquor_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_liquor_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -34537,6 +36022,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_wine_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_wine_adi var:tl_wine_adi = 6 has_variable = tl_wine_vta has_variable = tl_wine_vTa has_variable = tl_wine_vWa var:tl_wine_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_wine_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_wine_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_wine_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_wine_aud }
@@ -34555,6 +36049,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_wine_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_wine_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_wine_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -34729,6 +36227,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_wine_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_wine_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_wine_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -35251,6 +36753,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_tea_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_tea_adi var:tl_tea_adi = 6 has_variable = tl_tea_vta has_variable = tl_tea_vTa has_variable = tl_tea_vWa var:tl_tea_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_tea_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_tea_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_tea_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tea_aud }
@@ -35269,6 +36780,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tea_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tea_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tea_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -35443,6 +36958,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tea_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tea_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tea_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -35965,6 +37484,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_coffee_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_coffee_adi var:tl_coffee_adi = 6 has_variable = tl_coffee_vta has_variable = tl_coffee_vTa has_variable = tl_coffee_vWa var:tl_coffee_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_coffee_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_coffee_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_coffee_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_coffee_aud }
@@ -35983,6 +37511,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_coffee_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_coffee_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_coffee_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -36157,6 +37689,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_coffee_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_coffee_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_coffee_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -36679,6 +38215,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_sugar_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_sugar_adi var:tl_sugar_adi = 6 has_variable = tl_sugar_vta has_variable = tl_sugar_vTa has_variable = tl_sugar_vWa var:tl_sugar_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_sugar_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_sugar_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_sugar_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_sugar_aud }
@@ -36697,6 +38242,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_sugar_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_sugar_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_sugar_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -36871,6 +38420,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_sugar_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_sugar_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_sugar_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -37393,6 +38946,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_tobacco_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_tobacco_adi var:tl_tobacco_adi = 6 has_variable = tl_tobacco_vta has_variable = tl_tobacco_vTa has_variable = tl_tobacco_vWa var:tl_tobacco_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_tobacco_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_tobacco_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_tobacco_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_tobacco_aud }
@@ -37411,6 +38973,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tobacco_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tobacco_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tobacco_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -37585,6 +39151,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_tobacco_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_tobacco_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_tobacco_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -38107,6 +39677,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_opium_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_opium_adi var:tl_opium_adi = 6 has_variable = tl_opium_vta has_variable = tl_opium_vTa has_variable = tl_opium_vWa var:tl_opium_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_opium_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_opium_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_opium_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_opium_aud }
@@ -38125,6 +39704,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_opium_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_opium_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_opium_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -38299,6 +39882,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_opium_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_opium_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_opium_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -38821,6 +40408,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_automobiles_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_automobiles_adi var:tl_automobiles_adi = 6 has_variable = tl_automobiles_vta has_variable = tl_automobiles_vTa has_variable = tl_automobiles_vWa var:tl_automobiles_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_automobiles_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_automobiles_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_automobiles_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_automobiles_aud }
@@ -38839,6 +40435,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_automobiles_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_automobiles_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_automobiles_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -39013,6 +40613,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_automobiles_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_automobiles_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_automobiles_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -39535,6 +41139,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_telephones_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_telephones_adi var:tl_telephones_adi = 6 has_variable = tl_telephones_vta has_variable = tl_telephones_vTa has_variable = tl_telephones_vWa var:tl_telephones_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_telephones_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_telephones_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_telephones_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_telephones_aud }
@@ -39553,6 +41166,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_telephones_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_telephones_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_telephones_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -39727,6 +41344,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_telephones_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_telephones_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_telephones_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -40249,6 +41870,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_radios_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_radios_adi var:tl_radios_adi = 6 has_variable = tl_radios_vta has_variable = tl_radios_vTa has_variable = tl_radios_vWa var:tl_radios_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_radios_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_radios_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_radios_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_radios_aud }
@@ -40267,6 +41897,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_radios_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_radios_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_radios_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -40441,6 +42075,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_radios_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_radios_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_radios_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -40963,6 +42601,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_luxury_clothes_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_luxury_clothes_adi var:tl_luxury_clothes_adi = 6 has_variable = tl_luxury_clothes_vta has_variable = tl_luxury_clothes_vTa has_variable = tl_luxury_clothes_vWa var:tl_luxury_clothes_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_luxury_clothes_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_luxury_clothes_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_luxury_clothes_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_luxury_clothes_aud }
@@ -40981,6 +42628,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_luxury_clothes_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_luxury_clothes_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_luxury_clothes_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -41155,6 +42806,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_luxury_clothes_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_luxury_clothes_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_luxury_clothes_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -41677,6 +43332,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_luxury_furniture_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_luxury_furniture_adi var:tl_luxury_furniture_adi = 6 has_variable = tl_luxury_furniture_vta has_variable = tl_luxury_furniture_vTa has_variable = tl_luxury_furniture_vWa var:tl_luxury_furniture_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_luxury_furniture_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_luxury_furniture_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_luxury_furniture_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_luxury_furniture_aud }
@@ -41695,6 +43359,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_luxury_furniture_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_luxury_furniture_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_luxury_furniture_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -41869,6 +43537,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_luxury_furniture_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_luxury_furniture_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_luxury_furniture_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -42391,6 +44063,15 @@ tli_week = {
 						set_variable = { name = tli_pL value = var:tl_fine_art_vwl }
 					}
 					tli_pred = yes
+					if = {
+						limit = { has_variable = tl_fine_art_adi var:tl_fine_art_adi = 6 has_variable = tl_fine_art_vta has_variable = tl_fine_art_vTa has_variable = tl_fine_art_vWa var:tl_fine_art_vta = var:tli_n }
+						set_variable = { name = tli_pl value = var:tl_fine_art_vta }
+						set_variable = { name = tli_b_pk value = 2 }
+						set_variable = { name = tli_b_pt value = var:tl_fine_art_vTa }
+						set_variable = { name = tli_b_pw value = var:tl_fine_art_vWa }
+						set_variable = { name = tli_b_py value = 0 }
+						set_variable = { name = tli_b_wl value = 9999999 }
+					}
 					set_variable = { name = tli_b_au value = 0 }
 					if = {
 						limit = { has_variable = tl_fine_art_aud }
@@ -42409,6 +44090,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fine_art_adi }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fine_art_adi >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fine_art_adi }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -42583,6 +44268,10 @@ tli_week = {
 					if = {
 						limit = { has_variable = tl_fine_art_ade }
 						set_variable = { name = tli_b_og value = 2 }
+						if = {
+							limit = { var:tl_fine_art_ade >= 6 }
+							set_variable = { name = tli_b_og value = var:tl_fine_art_ade }
+						}
 					}
 					if = {
 						limit = { var:tli_b_au >= 1 }
@@ -43234,6 +44923,12 @@ tli_week = {
 		set_variable = { name = tli_sc5_c value = var:tli_scf5_c }
 		set_variable = { name = tli_sc5_e value = var:tli_scf5_e }
 		set_variable = { name = tli_sc5_m value = var:tli_scf5_m }
+		set_variable = { name = tli_sc6_c value = var:tli_scf6_c }
+		set_variable = { name = tli_sc6_e value = var:tli_scf6_e }
+		set_variable = { name = tli_sc6_m value = var:tli_scf6_m }
+		set_variable = { name = tli_sc7_c value = var:tli_scf7_c }
+		set_variable = { name = tli_sc7_e value = var:tli_scf7_e }
+		set_variable = { name = tli_sc7_m value = var:tli_scf7_m }
 		set_variable = { name = tli_sc_dv value = var:tli_scf_dv }
 		set_variable = { name = tli_sc_dn value = var:tli_scf_dn }
 		if = {
@@ -43297,6 +44992,24 @@ tli_week = {
 			}
 		}
 		if = {
+			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s1_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s1_g var:tli_s1_g > 0 has_variable = tli_s1_og var:tli_s1_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s1_tag = 5 } NOT = { var:tli_s1_tag = 6 } OR = { NOT = { has_variable = tli_s1_sh } var:tli_s1_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s1_an }
+			}
+		}
+		if = {
 			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
@@ -43354,6 +45067,24 @@ tli_week = {
 				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s2_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s2_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s2_g var:tli_s2_g > 0 has_variable = tli_s2_og var:tli_s2_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s2_tag = 5 } NOT = { var:tli_s2_tag = 6 } OR = { NOT = { has_variable = tli_s2_sh } var:tli_s2_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s2_an }
 			}
 		}
 		if = {
@@ -43417,6 +45148,24 @@ tli_week = {
 			}
 		}
 		if = {
+			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s3_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s3_g var:tli_s3_g > 0 has_variable = tli_s3_og var:tli_s3_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s3_tag = 5 } NOT = { var:tli_s3_tag = 6 } OR = { NOT = { has_variable = tli_s3_sh } var:tli_s3_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s3_an }
+			}
+		}
+		if = {
 			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
@@ -43474,6 +45223,24 @@ tli_week = {
 				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s4_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s4_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s4_g var:tli_s4_g > 0 has_variable = tli_s4_og var:tli_s4_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s4_tag = 5 } NOT = { var:tli_s4_tag = 6 } OR = { NOT = { has_variable = tli_s4_sh } var:tli_s4_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s4_an }
 			}
 		}
 		if = {
@@ -43537,6 +45304,24 @@ tli_week = {
 			}
 		}
 		if = {
+			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s5_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s5_g var:tli_s5_g > 0 has_variable = tli_s5_og var:tli_s5_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s5_tag = 5 } NOT = { var:tli_s5_tag = 6 } OR = { NOT = { has_variable = tli_s5_sh } var:tli_s5_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s5_an }
+			}
+		}
+		if = {
 			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
@@ -43594,6 +45379,24 @@ tli_week = {
 				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s6_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s6_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s6_g var:tli_s6_g > 0 has_variable = tli_s6_og var:tli_s6_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s6_tag = 5 } NOT = { var:tli_s6_tag = 6 } OR = { NOT = { has_variable = tli_s6_sh } var:tli_s6_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s6_an }
 			}
 		}
 		if = {
@@ -43657,6 +45460,24 @@ tli_week = {
 			}
 		}
 		if = {
+			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s7_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s7_g var:tli_s7_g > 0 has_variable = tli_s7_og var:tli_s7_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s7_tag = 5 } NOT = { var:tli_s7_tag = 6 } OR = { NOT = { has_variable = tli_s7_sh } var:tli_s7_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s7_an }
+			}
+		}
+		if = {
 			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
@@ -43714,6 +45535,24 @@ tli_week = {
 				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s8_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s8_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s8_g var:tli_s8_g > 0 has_variable = tli_s8_og var:tli_s8_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s8_tag = 5 } NOT = { var:tli_s8_tag = 6 } OR = { NOT = { has_variable = tli_s8_sh } var:tli_s8_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s8_an }
 			}
 		}
 		if = {
@@ -43777,6 +45616,24 @@ tli_week = {
 			}
 		}
 		if = {
+			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s9_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s9_g var:tli_s9_g > 0 has_variable = tli_s9_og var:tli_s9_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s9_tag = 5 } NOT = { var:tli_s9_tag = 6 } OR = { NOT = { has_variable = tli_s9_sh } var:tli_s9_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s9_an }
+			}
+		}
+		if = {
 			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
@@ -43834,6 +45691,24 @@ tli_week = {
 				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
 				change_variable = { name = tli_sc5_e add = 1 }
 				change_variable = { name = tli_sc5_m add = var:tli_s10_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s10_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s10_g var:tli_s10_g > 0 has_variable = tli_s10_og var:tli_s10_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s10_tag = 5 } NOT = { var:tli_s10_tag = 6 } OR = { NOT = { has_variable = tli_s10_sh } var:tli_s10_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s10_an }
 			}
 		}
 		if = {
@@ -43897,6 +45772,24 @@ tli_week = {
 			}
 		}
 		if = {
+			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s11_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s11_g var:tli_s11_g > 0 has_variable = tli_s11_og var:tli_s11_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s11_tag = 5 } NOT = { var:tli_s11_tag = 6 } OR = { NOT = { has_variable = tli_s11_sh } var:tli_s11_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s11_an }
+			}
+		}
+		if = {
 			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 0 }
 			change_variable = { name = tli_sc0_c add = 1 }
 			if = {
@@ -43956,26 +45849,54 @@ tli_week = {
 				change_variable = { name = tli_sc5_m add = var:tli_s12_an }
 			}
 		}
+		if = {
+			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 6 }
+			change_variable = { name = tli_sc6_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
+				change_variable = { name = tli_sc6_e add = 1 }
+				change_variable = { name = tli_sc6_m add = var:tli_s12_an }
+			}
+		}
+		if = {
+			limit = { has_variable = tli_s12_g var:tli_s12_g > 0 has_variable = tli_s12_og var:tli_s12_og = 7 }
+			change_variable = { name = tli_sc7_c add = 1 }
+			if = {
+				limit = { NOT = { var:tli_s12_tag = 5 } NOT = { var:tli_s12_tag = 6 } OR = { NOT = { has_variable = tli_s12_sh } var:tli_s12_sh = 0 } }
+				change_variable = { name = tli_sc7_e add = 1 }
+				change_variable = { name = tli_sc7_m add = var:tli_s12_an }
+			}
+		}
 		set_variable = { name = tli_sct_n value = 0 }
 		change_variable = { name = tli_sct_n add = var:tli_sc1_c }
 		change_variable = { name = tli_sct_n add = var:tli_sc2_c }
 		change_variable = { name = tli_sct_n add = var:tli_sc3_c }
+		change_variable = { name = tli_sct_n add = var:tli_sc6_c }
+		change_variable = { name = tli_sct_n add = var:tli_sc7_c }
 		set_variable = { name = tli_sct_e value = 0 }
 		change_variable = { name = tli_sct_e add = var:tli_sc1_e }
 		change_variable = { name = tli_sct_e add = var:tli_sc2_e }
 		change_variable = { name = tli_sct_e add = var:tli_sc3_e }
+		change_variable = { name = tli_sct_e add = var:tli_sc6_e }
+		change_variable = { name = tli_sct_e add = var:tli_sc7_e }
 		set_variable = { name = tli_sct_m value = 0 }
 		change_variable = { name = tli_sct_m add = var:tli_sc1_m }
 		change_variable = { name = tli_sct_m add = var:tli_sc2_m }
 		change_variable = { name = tli_sct_m add = var:tli_sc3_m }
+		change_variable = { name = tli_sct_m add = var:tli_sc6_m }
+		change_variable = { name = tli_sct_m add = var:tli_sc7_m }
 		set_variable = { name = tli_sct_g value = 0 }
 		change_variable = { name = tli_sct_g add = var:tli_scf1_g }
 		change_variable = { name = tli_sct_g add = var:tli_scf2_g }
 		change_variable = { name = tli_sct_g add = var:tli_scf3_g }
+		change_variable = { name = tli_sct_g add = var:tli_scf6_g }
+		change_variable = { name = tli_sct_g add = var:tli_scf7_g }
 		set_variable = { name = tli_sct_b value = 0 }
 		change_variable = { name = tli_sct_b add = var:tli_scf1_b }
 		change_variable = { name = tli_sct_b add = var:tli_scf2_b }
 		change_variable = { name = tli_sct_b add = var:tli_scf3_b }
+		change_variable = { name = tli_sct_b add = var:tli_scf6_b }
+		change_variable = { name = tli_sct_b add = var:tli_scf7_b }
 		set_variable = { name = tli_sct_a value = 0 }
 		if = {
 			limit = { var:tli_sct_e > 0 }
@@ -47331,6 +49252,40 @@ tli_hist_push = {
 			if = {
 				limit = { var:tli_end = 0 var:tli_x_tag = 3 }
 				change_variable = { name = tli_scf5_b add = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { var:tli_x_og = 6 }
+		change_variable = { name = tli_scf6_c add = 1 }
+		if = {
+			limit = { NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } }
+			change_variable = { name = tli_scf6_e add = 1 }
+			change_variable = { name = tli_scf6_m add = var:tli_x_an }
+			if = {
+				limit = { var:tli_end = 0 var:tli_x_tag = 2 }
+				change_variable = { name = tli_scf6_g add = 1 }
+			}
+			if = {
+				limit = { var:tli_end = 0 var:tli_x_tag = 3 }
+				change_variable = { name = tli_scf6_b add = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { var:tli_x_og = 7 }
+		change_variable = { name = tli_scf7_c add = 1 }
+		if = {
+			limit = { NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } }
+			change_variable = { name = tli_scf7_e add = 1 }
+			change_variable = { name = tli_scf7_m add = var:tli_x_an }
+			if = {
+				limit = { var:tli_end = 0 var:tli_x_tag = 2 }
+				change_variable = { name = tli_scf7_g add = 1 }
+			}
+			if = {
+				limit = { var:tli_end = 0 var:tli_x_tag = 3 }
+				change_variable = { name = tli_scf7_b add = 1 }
 			}
 		}
 	}
