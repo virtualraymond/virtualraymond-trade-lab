@@ -58294,11 +58294,14 @@ tli_fx02 = {
 		limit = { var:tli_x_ca >= 999 }
 		set_variable = { name = tli_q2 value = 1 }
 	}
+	set_variable = { name = tli_qr3 value = 0 }
+	set_variable = { name = tli_qr4 value = 0 }
 	if = {
 		limit = { var:tli_x_b0 >= 1 }
 		set_variable = { name = tli_qr value = var:tli_bo }
 		change_variable = { name = tli_qr subtract = var:tli_x_b0 }
 		change_variable = { name = tli_qr divide = var:tli_x_b0 }
+		set_variable = { name = tli_qr3 value = var:tli_qr }
 		set_variable = { name = tli_qa value = var:tli_qr }
 		if = {
 			limit = { var:tli_qa < 0 }
@@ -58318,6 +58321,7 @@ tli_fx02 = {
 		set_variable = { name = tli_qr value = var:tli_prod }
 		change_variable = { name = tli_qr subtract = var:tli_x_q0 }
 		change_variable = { name = tli_qr divide = var:tli_x_q0 }
+		set_variable = { name = tli_qr4 value = var:tli_qr }
 		set_variable = { name = tli_qa value = var:tli_qr }
 		if = {
 			limit = { var:tli_qa < 0 }
@@ -58360,6 +58364,7 @@ tli_fx02 = {
 			set_variable = { name = tli_q7 value = 1 }
 		}
 	}
+	set_variable = { name = tli_qz6 value = var:tli_q6 }
 	if = {
 		limit = { var:tli_x_lim >= 1 }
 		set_variable = { name = tli_q6 value = 1 }
@@ -58372,101 +58377,114 @@ tli_fx02 = {
 	set_variable = { name = tli_x_f2 value = 0 }
 	if = {
 		limit = { var:tli_q1 = 1 }
+		set_variable = { name = tli_qc value = 1 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 1 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 1 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q2 = 1 }
+		set_variable = { name = tli_qc value = 2 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 2 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 2 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q3 = 1 }
+		set_variable = { name = tli_qc value = 3 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 3 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 3 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q4 = 1 }
+		set_variable = { name = tli_qc value = 4 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 4 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 4 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q5 = 1 }
+		set_variable = { name = tli_qc value = 5 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 5 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 5 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q6 = 1 }
+		set_variable = { name = tli_qc value = 6 }
+		if = {
+			limit = { var:tli_qz6 = 0 }
+			set_variable = { name = tli_qc value = 10 }
+		}
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 6 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 6 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q7 = 1 }
+		set_variable = { name = tli_qc value = 7 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 7 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 7 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q8 = 1 }
+		set_variable = { name = tli_qc value = 8 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 8 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 8 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q9 = 1 }
+		set_variable = { name = tli_qc value = 9 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 9 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 9 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	set_variable = { name = tli_x_cz value = 0 }
@@ -58475,6 +58493,11 @@ tli_fx02 = {
 	if = {
 		limit = { var:tli_qa < 0 }
 		change_variable = { name = tli_qa multiply = -1 }
+	}
+	set_variable = { name = tli_qpa value = var:tli_x_pw }
+	if = {
+		limit = { var:tli_qpa < 0 }
+		change_variable = { name = tli_qpa multiply = -1 }
 	}
 	set_variable = { name = tli_qw value = 0 }
 	if = {
@@ -58500,8 +58523,12 @@ tli_fx02 = {
 		set_variable = { name = tli_x_cz value = 1 }
 	}
 	else_if = {
-		limit = { var:tli_qa < var:tli_qf }
+		limit = { var:tli_qa < var:tli_qf var:tli_qp = 0 }
 		set_variable = { name = tli_x_cz value = 42 }
+	}
+	else_if = {
+		limit = { var:tli_qa < var:tli_qf var:tli_qpa < var:tli_qf }
+		set_variable = { name = tli_x_cz value = 43 }
 	}
 	else_if = {
 		limit = { var:tli_qo = 1 var:tli_q2 = 1 }
@@ -58510,10 +58537,12 @@ tli_fx02 = {
 	else_if = {
 		limit = { var:tli_qo = 1 var:tli_q3 = 1 }
 		set_variable = { name = tli_x_cz value = 10 }
+		set_variable = { name = tli_x_cx value = var:tli_qr3 }
 	}
 	else_if = {
 		limit = { var:tli_qo = 1 var:tli_q4 = 1 }
 		set_variable = { name = tli_x_cz value = 11 }
+		set_variable = { name = tli_x_cx value = var:tli_qr4 }
 	}
 	else_if = {
 		limit = { var:tli_qp = 0 }
@@ -69059,8 +69088,13 @@ tli_fx07 = {
 	set_variable = { name = tli_qm value = var:tli_x_pn }
 	change_variable = { name = tli_qm subtract = var:tli_x_pb }
 	set_variable = { name = tli_qt value = 0 }
+	set_variable = { name = tli_qa value = var:tli_x_an }
 	if = {
-		limit = { has_variable = tli_x_sy var:tli_x_sy >= 1 NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } var:tli_end <= 2 var:tli_x_wk >= 4 NOT = { var:tli_x_cz = 42 } NOT = { var:tli_x_cz = 1 } }
+		limit = { var:tli_qa < 0 }
+		change_variable = { name = tli_qa multiply = -1 }
+	}
+	if = {
+		limit = { has_variable = tli_x_sy var:tli_x_sy >= 1 NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } var:tli_end <= 2 var:tli_x_wk >= 4 var:tli_qa >= var:tli_qf NOT = { var:tli_x_cz = 1 } }
 		set_variable = { name = tli_qt value = 1 }
 		if = {
 			limit = { var:tli_x_sy = 1 }
