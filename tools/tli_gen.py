@@ -21,7 +21,7 @@ import os, re, sys
 # I 0.7.0 (external review H13): (e) verdict NO EFFECT when |net per week since the change| < 1 (was the direct transfer |T| / wk);
 #   (f) co-intervention: a change on a good while the other direction of the SAME good is open marks both slots cannot-attribute (ca = 999);
 #   (g) a steady pre-change trend in the baseline ring (3 same-sign steps, |newest - oldest| >= tq) marks the new slot cannot-attribute.
-BUILD = "I 0.11.0"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.11.1"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -1607,10 +1607,12 @@ SY_NAMES = {1: "subsidy up, hub has room", 2: "subsidy up, full hub", 3: "subsid
 CAUSES = {0: "too early", 1: "cannot judge", 2: "no history", 10: "outside: demand moved", 11: "outside: production moved",
           12: "outside: another change on this good", 20: "hub space taken", 21: "traders never came", 22: "imports moved more", 26: "imports moved less",
           23: "price rose, government paid", 24: "trade could not shrink yet", 25: "short at the cap", 31: "unexplained: earnings", 32: "unexplained: imports",
-          33: "unexplained: price", 34: "unexplained: money", 40: "as forecast", 41: "worked, other reason", 42: "about even", 44: "no forecast, cost money",
+          33: "unexplained: price", 34: "unexplained: money", 40: "as forecast", 41: "worked, other reason", 42: "about even, no forecast",
+          43: "small, as forecast", 44: "no forecast, cost money",
           45: "no forecast, worked"}
 FLAGS = {1: "market shock", 2: "another change on this good", 3: "demand moved", 4: "production moved", 5: "hub full", 6: "short at the price cap",
-         7: "government buys a lot", 8: "trade was still rising", 9: "other changes"}
+         7: "government buys a lot", 8: "trade was still rising", 9: "other changes",
+         10: "price reached the cap after the change"}   # S3 3.16.2: f1 / f2 code 10 = q6 set by the check (lim) but not at the change (fz bit 2)
 
 def absv(w, out, src):
     w.l(sv(out, src))
@@ -1730,10 +1732,13 @@ def eff_fx02():
     w.iff("var:tli_x_ca >= 999")
     w.l(sv("tli_q2", 1))
     w.c()
+    w.l(sv("tli_qr3", 0))   # S3 3.16.2: demand / production change ratios, the factor cx of causes 10 / 11 (the card says fell or rose)
+    w.l(sv("tli_qr4", 0))
     w.iff("var:tli_x_b0 >= 1")   # demand: buy orders moved > 15% (> 30% when the forecast price move explains the direction)
     w.l(sv("tli_qr", "var:tli_bo"))
     w.l("change_variable = { name = tli_qr subtract = var:tli_x_b0 }")
     w.l("change_variable = { name = tli_qr divide = var:tli_x_b0 }")
+    w.l(sv("tli_qr3", "var:tli_qr"))
     absv(w, "tli_qa", "var:tli_qr")
     w.iff("var:tli_qa > 0.15")
     w.l(sv("tli_q3", 1))
@@ -1746,6 +1751,7 @@ def eff_fx02():
     w.l(sv("tli_qr", "var:tli_prod"))
     w.l("change_variable = { name = tli_qr subtract = var:tli_x_q0 }")
     w.l("change_variable = { name = tli_qr divide = var:tli_x_q0 }")
+    w.l(sv("tli_qr4", "var:tli_qr"))
     absv(w, "tli_qa", "var:tli_qr")
     w.iff("var:tli_qa > 0.15")
     w.l(sv("tli_q4", 1))
@@ -1758,6 +1764,7 @@ def eff_fx02():
         w.l(sv("tli_q%d" % i, 1))
         w.c()
         w.c()
+    w.l(sv("tli_qz6", "var:tli_q6"))   # S3 3.16.2: 1 = short at the price cap AT the change (fz bit 2); q6 stays "at the cap, then or later" for the cause
     w.iff("var:tli_x_lim >= 1")
     w.l(sv("tli_q6", 1))
     w.c()
@@ -1768,19 +1775,26 @@ def eff_fx02():
     w.l(sv("tli_x_f2", 0))
     for i in range(1, 10):
         w.iff("var:tli_q%d = 1" % i)
+        w.l(sv("tli_qc", i))
+        if i == 6:   # S3 3.16.2: the cap was reached only after the change -> display flag 10
+            w.iff("var:tli_qz6 = 0")
+            w.l(sv("tli_qc", 10))
+            w.c()
         w.o("if")
         w.l("limit = { var:tli_x_f1 = 0 }")
-        w.l(sv("tli_x_f1", i))
+        w.l(sv("tli_x_f1", "var:tli_qc"))
         w.c()
         w.o("else_if")
         w.l("limit = { var:tli_x_f2 = 0 }")
-        w.l(sv("tli_x_f2", i))
+        w.l(sv("tli_x_f2", "var:tli_qc"))
         w.c()
         w.c()
-    # cause: cannot judge > about even > outside > as forecast > first broken step + flag > unexplained
+    # cause: cannot judge > about even (no forecast: 42; forecast also under the floor: 43) > outside > as forecast > first broken step + flag > unexplained.
+    # S3 3.16.2: about even no longer outranks the real causes when the forecast was at least the floor (signed compare via k5)
     w.l(sv("tli_x_cz", 0))
     w.l(sv("tli_x_cx", 0))
     absv(w, "tli_qa", "var:tli_x_an")
+    absv(w, "tli_qpa", "var:tli_x_pw")
     w.l(sv("tli_qw", 0))
     w.iff("OR = { var:tli_x_k2 = 2 var:tli_x_k3 = 2 var:tli_x_k4 = 2 var:tli_x_k5 = 2 }")
     w.l(sv("tli_qw", 1))
@@ -1795,10 +1809,11 @@ def eff_fx02():
     w.c()
     chain = [("var:tli_x_tag = 5", [sv("tli_x_cz", 2)]),
              ("OR = { var:tli_x_tag = 6 var:tli_q1 = 1 }", [sv("tli_x_cz", 1)]),
-             ("var:tli_qa < var:tli_qf", [sv("tli_x_cz", 42)]),
+             ("var:tli_qa < var:tli_qf var:tli_qp = 0", [sv("tli_x_cz", 42)]),
+             ("var:tli_qa < var:tli_qf var:tli_qpa < var:tli_qf", [sv("tli_x_cz", 43)]),
              ("var:tli_qo = 1 var:tli_q2 = 1", [sv("tli_x_cz", 12)]),
-             ("var:tli_qo = 1 var:tli_q3 = 1", [sv("tli_x_cz", 10)]),
-             ("var:tli_qo = 1 var:tli_q4 = 1", [sv("tli_x_cz", 11)])]
+             ("var:tli_qo = 1 var:tli_q3 = 1", [sv("tli_x_cz", 10), sv("tli_x_cx", "var:tli_qr3")]),
+             ("var:tli_qo = 1 var:tli_q4 = 1", [sv("tli_x_cz", 11), sv("tli_x_cx", "var:tli_qr4")])]
     for i, (lim, body) in enumerate(chain):
         w.o("if" if i == 0 else "else_if")
         w.l("limit = { %s }" % lim)
@@ -1905,12 +1920,13 @@ def eff_fx02():
     w.iff("var:tli_x_cx < -999")
     w.l(sv("tli_x_cx", -999))
     w.c()
-    w.l('debug_log = "tli STEP %s id=%s g=%s d=%s wk=%s e1=%s em=%s k2=%s py=%s dv=%s k3=%s pp=%s pm=%s k4=%s pw=%s an=%s pt=%s at=%s k5=%s flr=%s fl=%s f1=%s f2=%s cz=%s cx=%s pk=%s og=%s o=%s n=%s tag=%s pb=%s tq=%s"' % (
+    w.l('debug_log = "tli STEP %s id=%s g=%s d=%s wk=%s e1=%s em=%s k2=%s py=%s dv=%s k3=%s pp=%s pm=%s k4=%s pw=%s an=%s pt=%s at=%s k5=%s flr=%s fl=%s f1=%s f2=%s cz=%s cx=%s pk=%s og=%s o=%s n=%s tag=%s pb=%s tq=%s fa=%s dr=%s qr=%s rv=2"' % (
         D, V("tli_x_id", "|0"), V("tli_x_g", "|0"), V("tli_x_d", "|0"), V("tli_x_wk", "|0"), V("tli_x_e1", "|2"), V("tli_x_em", "|2"), V("tli_x_k2", "|0"),
         V("tli_x_py", "|1"), V("tli_qd", "|1"), V("tli_x_k3", "|0"), V("tli_x_pp", "|3"), V("tli_qm", "|3"), V("tli_x_k4", "|0"),
         V("tli_x_pw", "|2"), V("tli_x_an", "|2"), V("tli_x_pt", "|2"), V("tli_x_at", "|2"), V("tli_x_k5", "|0"), V("tli_qf", "|0"),
         "".join(V("tli_q%d" % i, "|0") for i in range(1, 10)), V("tli_x_f1", "|0"), V("tli_x_f2", "|0"), V("tli_x_cz", "|0"), V("tli_x_cx", "|2"),
-        V("tli_x_pk", "|0"), V("tli_x_og", "|0"), V("tli_x_o", "|0"), V("tli_x_n", "|0"), V("tli_x_tag", "|0"), V("tli_x_pb", "|3"), V("tli_tq", "|2")))
+        V("tli_x_pk", "|0"), V("tli_x_og", "|0"), V("tli_x_o", "|0"), V("tli_x_n", "|0"), V("tli_x_tag", "|0"), V("tli_x_pb", "|3"), V("tli_tq", "|2"),
+        V("tli_qz6", "|0"), V("tli_qr3", "|3"), V("tli_qr4", "|3")))
     w.c()
     return w.text()
 
@@ -2104,8 +2120,9 @@ def eff_fx07():
     w.l(sv("tli_qm", "var:tli_x_pn"))
     w.l("change_variable = { name = tli_qm subtract = var:tli_x_pb }")
     w.l(sv("tli_qt", 0))
+    absv(w, "tli_qa", "var:tli_x_an")   # S3 3.16.2: about even = |Net| under the floor (whatever the cause says), left out
     w.iff("has_variable = tli_x_sy var:tli_x_sy >= 1 NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } var:tli_end <= 2 var:tli_x_wk >= 4 "
-          "NOT = { var:tli_x_cz = 42 } NOT = { var:tli_x_cz = 1 }")
+          "var:tli_qa >= var:tli_qf NOT = { var:tli_x_cz = 1 }")
     w.l(sv("tli_qt", 1))
     for t in range(1, 11):
         T = "tli_tr%d_" % t
@@ -2128,7 +2145,7 @@ def eff_fx07():
         w.c()
         w.c()
     w.c()
-    w.l('debug_log = "tli WHY %s id=%s g=%s d=%s o=%s n=%s og=%s au=%s sy=%s yr=%s mo=%s wk=%s end=%s tag=%s pk=%s e1=%s em=%s k2=%s py=%s dv=%s k3=%s pp=%s pm=%s k4=%s pw=%s an=%s pt=%s at=%s k5=%s fz=%s oc=%s sh=%s f1=%s f2=%s cz=%s cx=%s flr=%s track=%s"' % (
+    w.l('debug_log = "tli WHY %s id=%s g=%s d=%s o=%s n=%s og=%s au=%s sy=%s yr=%s mo=%s wk=%s end=%s tag=%s pk=%s e1=%s em=%s k2=%s py=%s dv=%s k3=%s pp=%s pm=%s k4=%s pw=%s an=%s pt=%s at=%s k5=%s fz=%s oc=%s sh=%s f1=%s f2=%s cz=%s cx=%s flr=%s track=%s rv=2"' % (
         D, V("tli_x_id", "|0"), V("tli_x_g", "|0"), V("tli_x_d", "|0"), V("tli_x_o", "|0"), V("tli_x_n", "|0"), V("tli_x_og", "|0"), V("tli_x_au", "|0"),
         V("tli_x_sy", "|0"), V("tli_x_yr", "|0"), V("tli_x_mo", "|0"), V("tli_x_wk", "|0"), V("tli_end", "|0"), V("tli_x_tag", "|0"), V("tli_x_pk", "|0"),
         V("tli_x_e1", "|2"), V("tli_x_em", "|2"), V("tli_x_k2", "|0"), V("tli_x_py", "|1"), V("tli_qd", "|1"), V("tli_x_k3", "|0"),
@@ -2949,29 +2966,352 @@ def why_steps(P, hist):
     o.append(tb(P + "cause", fs=16))
     return "\n".join(o)
 
+# ======================= S3 3.16.2: clearer change cards (mock-up artboard 4 "Finished2", owner Dec 7 2026) =======================
+# Folded row: line 1 badge, good, old -> new level, one outcome tag (coloured box); line 2 date, weeks, Net against the forecast, the forecast
+# check (as forecast / a short reason / no forecast / too early; never the outcome again) and Show / Hide (the game font has no triangle glyph).
+# Open card: one plain sentence from the data, one per-week table (Forecast | Wk 4 | Wk 9 | Wk 13 | Wk 26 / End / Now), a grey facts line,
+# the steps with units, a context line, "Why:". Money: sign, @money! (the game's pound icon), thousands separators; K only on totals >= 100,000.
+def EX(e): return e if "(" in e or "." in e else JV(e)
+def GTe(e, k): return "GreaterThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (e, k)
+def LTe(e, k): return "LessThan_CFixedPoint(%s, '(CFixedPoint)%s')" % (e, k)
+def SUB(a, b): return "Subtract_CFixedPoint(%s, %s)" % (a, b)
+def NEGe(e): return "Multiply_CFixedPoint(%s, '(CFixedPoint)-1')" % e
+def SL(c, a, b): return "SelectLocalization(%s, '%s', '%s')" % (c, a, b)
+def SLx(c, a, rest): return "SelectLocalization(%s, '%s', %s)" % (c, a, rest)
+def m_sign(key, e, col=True, suf=""):
+    """+@money!1,050 / -@money!711 / @money!0 (sign before the pound icon, as vanilla COMPANY_TREND_PROFIT_BELOW_PEAK)"""
+    p, n = ("#P ", "#!") if col else ("", "")
+    q, r = ("#N ", "#!") if col else ("", "")
+    LOC[key + "_p"] = "%s+@money![%s|0]%s%s" % (p, e, suf, n)
+    LOC[key + "_n"] = "%s-@money![%s|0]%s%s" % (q, NEGe(e), suf, r)
+    LOC[key + "_z"] = "@money!0%s" % suf
+    return "[%s]" % SLx(GTe(e, 0.5), key + "_p", SL(LTe(e, -0.5), key + "_n", key + "_z"))
+def m_abs(key, e):
+    """@money!711 (no sign: the words say which way)"""
+    LOC[key + "_p"] = "@money![%s|0]" % e
+    LOC[key + "_n"] = "@money![%s|0]" % NEGe(e)
+    return "[%s]" % SL(LTe(e, 0), key + "_n", key + "_p")
+def m_total(key, e):
+    """a total: thousands separators, K from 100,000 (keeps the mock-up's -18,400 in full)"""
+    LOC[key + "_p"] = "#P +@money![%s|0]#!" % e
+    LOC[key + "_n"] = "#N -@money![%s|0]#!" % NEGe(e)
+    LOC[key + "_P"] = "#P +@money![%s|K]#!" % e
+    LOC[key + "_N"] = "#N -@money![%s|K]#!" % NEGe(e)
+    LOC[key + "_z"] = "@money!0"
+    return "[%s]" % SLx(GTe(e, 99999.5), key + "_P", SLx(GTe(e, 0.5), key + "_p", SLx(LTe(e, -99999.5), key + "_N", SL(LTe(e, -0.5), key + "_n", key + "_z"))))
+def n_abs(key, e):
+    LOC[key + "_p"] = "[%s|0]" % e
+    LOC[key + "_n"] = "[%s|0]" % NEGe(e)
+    return "[%s]" % SL(LTe(e, 0), key + "_n", key + "_p")
+
+TAGS2 = {"gd": ("GOOD", (0.122, 0.290, 0.165), (0.624, 0.878, 0.627)), "gs": ("GOOD SO FAR", (0.122, 0.290, 0.165), (0.624, 0.878, 0.627)),
+         "ab": ("ABOUT EVEN", (0.204, 0.212, 0.231), (0.784, 0.784, 0.784)), "cm": ("COST MONEY", (0.227, 0.149, 0.149), (0.941, 0.627, 0.565)),
+         "te": ("TOO EARLY", (0.204, 0.212, 0.231), (0.784, 0.784, 0.784)), "cj": ("CANNOT JUDGE", (0.204, 0.212, 0.231), (0.784, 0.784, 0.784)),
+         "ca": ("CHANGED AGAIN", (0.204, 0.212, 0.231), (0.784, 0.784, 0.784))}
+TW = 120          # outcome tag box; it ends 6 px inside the row (was a right-anchored textbox that clipped)
+TX = 488 - 6 - TW
+def outcome_conds(P, hist):
+    """the outcome of verdict() as one GUI condition per tag (the same rules)"""
+    even = AND(JVV(P + "an", FLR, "LessThan_CFixedPoint"), "GreaterThan_CFixedPoint(%s, %s)" % (JV(P + "an"), NEG(FLR)))
+    if hist:
+        cj = OR(OR(EQ(P + "cz", 1), EQ(P + "cz", 2)), OR(GT(P + "end", 2.5), OR(EQ(P + "tag", 5), EQ(P + "tag", 6))))
+        ca = AND(NOT(cj), EQ(P + "end", 1))
+        te = AND(AND(NOT(cj), NOT(EQ(P + "end", 1))), LTq(P + "wk", 3.5))
+    else:
+        cj = OR(OR(EQ(P + "tag", 5), EQ(P + "tag", 6)), GT(P + "sh", 0.5))
+        ca = None
+        te = AND(NOT(cj), LTq(P + "wk", 3.5))
+    money = AND(NOT(cj), NOT(OR(te, ca) if ca else te))
+    c = {"cj": cj, "te": te, "ab": AND(money, even), "gd" if hist else "gs": AND(money, AND(NOT(even), GT(P + "an", 0))),
+         "cm": AND(money, AND(NOT(even), NOT(GT(P + "an", 0))))}
+    if ca:
+        c["ca"] = ca
+    return c
+def tagbox(vis, which):
+    t, bg, fg = TAGS2[which]
+    return ("widget = {\n\tvisible = \"[%s]\"\n\tposition = { %d 3 }\n\tsize = { %d 20 }\n\talwaystransparent = yes\n" % (vis, TX, TW) +
+            "\ticon = {\n\t\tsize = { 100%% 100%% }\n\t\talwaystransparent = yes\n\t\ttexture = \"gfx/interface/backgrounds/white.dds\"\n\t\tcolor = { %.3f %.3f %.3f 1 }\n\t}\n" % bg +
+            "\ttextbox = {\n\t\tsize = { 100%% 100%% }\n\t\talwaystransparent = yes\n\t\talign = center|nobaseline\n\t\tfontsize = 13\n\t\tfontsize_min = 10\n\t\telide = right\n\t\tcolor = { %.3f %.3f %.3f 1 }\n\t\traw_text = \"#b %s#!\"\n\t}\n}" % (fg + (t,)))
+def rule_line(w=488):
+    return ("widget = {\n\tsize = { %d 1 }\n\ticon = {\n\t\tsize = { 100%% 100%% }\n\t\ttexture = \"gfx/interface/backgrounds/white.dds\"\n"
+            "\t\tcolor = { 0.231 0.247 0.278 1 }\n\t}\n}" % w)
+
+LOC["tli_show"] = "#grey Show#!"
+LOC["tli_hide"] = "#grey Hide#!"
+LOC["tli_fc_early"] = " · #grey too early#!"
+LOC["tli_fc_none"] = " · #grey – no forecast#!"
+LOC["tli_fc_ok"] = " · @green_checkmark! as forecast"
+LOC["tli_fc_small"] = " · @green_checkmark! small, as forecast"
+FC_SHORT = {12: "mixed with another change", 20: "hub space taken by other goods", 21: "traders never came", 23: "price rose, the government paid more",
+            24: "trade could not shrink yet", 25: "short at the price cap", 31: "traders' earnings off the forecast", 33: "price off the forecast",
+            41: "good, but not for the forecast's reason", 22: "%s [%s|1]x the forecast", 26: "%s moved less than forecast", 32: "%s off the forecast"}
+VOLC = (20, 22, 26, 32)   # volume causes: with no change forecast, the card says "imports fell, not forecast"
+def dv_e(P): return SUB(JV(P + "imp"), JV(P + "i0"))
+def nofc_vol(P): return AND(LTq(P + "py", 0.5), GT(P + "py", -0.5))
+def fc_check(P):
+    """line 2 forecast check: as forecast / a short reason / no forecast / too early; empty for cannot judge and rows from before the update"""
+    for c, t in FC_SHORT.items():
+        LOC["%sfx%d" % (P, c)] = " · @red_cross! " + ((t % (dirword(P + "d", "c"), JV(P + "cx"))) if c == 22 else (t % dirword(P + "d", "c")) if c in (26, 32) else t)
+    LOC[P + "fx10"] = " · @red_cross! [%s]" % SL(GT(P + "cx", 0), "tli_dm_up", "tli_dm_dn")
+    LOC[P + "fx11"] = " · @red_cross! [%s]" % SL(GT(P + "cx", 0), "tli_pr_up", "tli_pr_dn")
+    LOC[P + "fx34"] = " · @red_cross! missed by %s" % m_abs(P + "fx34m", SUB(JV(P + "an"), JV(P + "pw")))
+    LOC[P + "fxnv"] = " · @red_cross! %s [%s], not forecast" % (dirword(P + "d", "c"), SL(GTe(dv_e(P), 0), "tli_w_rose", "tli_w_fell"))
+    reasons = "'tli_empty'"
+    for c in sorted(FC_SHORT) + [10, 11, 34]:
+        k = "%sfx%d" % (P, c)
+        if c in VOLC:
+            LOC[k + "v"] = "[%s]" % SL(nofc_vol(P), P + "fxnv", k)
+            k = k + "v"
+        reasons = SLx(EQ(P + "cz", c), k, reasons)
+    LOC[P + "fxr"] = "[%s]" % reasons
+    cj = OR(EQ(P + "cz", 1), EQ(P + "cz", 2))
+    expr = SLx(LTq(P + "wk", 3.5), "tli_fc_early", SLx(OR(cj, EQ(P + "cz", 0)), "tli_empty", SLx(NOT(HASPRED(P)), "tli_fc_none",
+           SLx(EQ(P + "cz", 40), "tli_fc_ok", SLx(EQ(P + "cz", 43), "tli_fc_small", "'%sfxr'" % P)))))
+    return "[%s]" % expr
+LOC["tli_dm_up"] = "demand rose"
+LOC["tli_dm_dn"] = "demand fell"
+LOC["tli_pr_up"] = "home production rose"
+LOC["tli_pr_dn"] = "home production fell"
+LOC["tli_w_rose"] = "rose"
+LOC["tli_w_fell"] = "fell"
+
+# ---- open card ----
+LOC["tli_t_pw"] = "#grey Per week#!"
+LOC["tli_t_fc"] = "#grey Forecast#!"
+LOC["tli_t_tre"] = "Treasury"
+LOC["tli_t_buy"] = "Buyers"
+LOC["tli_t_pro"] = "Producers"
+LOC["tli_t_net"] = "#b Net#!"
+LOC["tli_t_zero"] = "#grey 0#!"
+TBW = (88, 80, 80, 80, 80, 80)   # label + 5 columns = 488; cells shrink to 11 then elide (a 7-digit Net "+1,234,567" is ~80 px at 16)
+TBFS = 16
+def tcell(text, wd, right, bold=False):
+    return "\n".join(["widget = {", "\tsize = { %d 24 }" % wd, "\ttextbox = {", "\t\tsize = { 100% 100% }", "\t\tfontsize = %d" % TBFS,
+                      "\t\tfontsize_min = 11", "\t\telide = right", "\t\talign = %s" % ("right|nobaseline" if right else "left|nobaseline"),
+                      "\t\ttext = \"%s\"" % text, "\t}", "}"])
+def trow(cells):
+    return "flowcontainer = {\n" + "\n".join(ind(tcell(c, wd, i > 0)) for i, (c, wd) in enumerate(zip(cells, TBW))) + "\n}"
+def pnow_e(P): return SUB(SUB(JV(P + "an"), JV(P + "at")), JV(P + "ab"))
+def week_table(P, hist):
+    def reached(X):
+        return AND(GT(P + "wk", X - 0.5), LTq(P + "cf", X - 0.5))
+    def v(key, e, cond=None, fmt="0+", bold=False):
+        LOC[key + "_v"] = ("#b [%s|%s]#!" if bold else "[%s|%s]") % (e, fmt)
+        if cond is None:
+            return key + "_v"
+        LOC[key] = "[%s]" % SL(cond, key + "_v", "tli_dash")
+        return key
+    hp = HASPRED(P)
+    eqbp = AND(hp, AND(LTe(SUB(JV(P + "pw"), JV(P + "pt")), 0.5), GTe(SUB(JV(P + "pw"), JV(P + "pt")), -0.5)))
+    LOC[P + "tfb"] = "[%s]" % SL(eqbp, "tli_t_zero", "tli_dash")
+    fc = {"t": v(P + "tft", JV(P + "pt"), hp), "b": P + "tfb", "p": P + "tfb", "n": v(P + "tfn", JV(P + "pw"), hp, bold=True),
+          "d": v(P + "tfd", JV(P + "py"), AND(hp, NOT(EQ(P + "og", 6))))}
+    last = {"t": JV(P + "at"), "b": JV(P + "ab"), "p": pnow_e(P), "n": JV(P + "an"), "d": dv_e(P)}
+    LOC[P + "t_d"] = dirword(P + "d", "c")
+    labels = {"t": "tli_t_tre", "b": "tli_t_buy", "p": "tli_t_pro", "n": "tli_t_net", "d": P + "t_d"}
+    rows = {}
+    for r in "tbpnd":
+        cells = [labels[r], fc[r]]
+        f = "d" if r == "d" else r
+        for X in CKPTS:
+            var = P + "c%d%s" % (X, f)
+            cond = AND(reached(X), NOT(ISNA(var))) if r in "bp" else reached(X)
+            cells.append(v(P + "tc%d%s" % (X, r), JV(var), cond, bold=(r == "n")))
+        lc = NOT(ISNA(P + "ab")) if r in "bp" else None
+        cells.append(v(P + "tl" + r, last[r], lc, bold=(r == "n")))
+        rows[r] = cells
+    if hist:
+        LOC[P + "t_last"] = "[%s]" % SL(GT(P + "wk", WEEKS - 0.5), "tli_ck_h26", "tli_ck_hend")
+        lasth = P + "t_last"
+    else:
+        lasth = "tli_ck_hnow"
+    head = ["tli_t_pw", "tli_t_fc", "tli_ck_h4", "tli_ck_h9", "tli_ck_h13", lasth]
+    body = [trow(head), trow(rows["t"]), trow(rows["b"]), trow(rows["p"]), rule_line(), trow(rows["n"]), trow(rows["d"])]
+    return ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n" % NOT(EQ(P + "tag", 5)) + "\n".join(ind(b_) for b_ in body) + "\n}")
+
+def sentence(P):
+    """B1: 'The treasury saved X/wk, as forecast. But imports fell by 57 when no change was expected, so buyers paid Y/wk more and producers
+    earned Z/wk more. The country lost W/wk.' Templates chosen by the data and the volume step."""
+    hp = HASPRED(P)
+    at, pt, an, ab = JV(P + "at"), JV(P + "pt"), JV(P + "an"), JV(P + "ab")
+    LOC[P + "s_t1"] = "The treasury saved %s/wk" % m_abs(P + "s_ta", at)
+    LOC[P + "s_t2"] = "The treasury paid %s/wk" % m_abs(P + "s_tb", at)
+    LOC["tli_s_t3"] = "The treasury did not change"
+    LOC[P + "s_t"] = "[%s]" % SLx(GTe(at, 0.5), P + "s_t1", SL(LTe(at, -0.5), P + "s_t2", "tli_s_t3"))
+    d = SUB(at, pt)
+    within = AND("LessThan_CFixedPoint(%s, %s)" % (d, JV(FLR)), "GreaterThan_CFixedPoint(%s, %s)" % (d, NEG(FLR)))
+    LOC["tli_s_asfc"] = ", as forecast. "
+    LOC[P + "s_tfc"] = " (forecast %s/wk). " % m_sign(P + "s_tfm", pt, col=False)
+    LOC["tli_s_dot"] = ". "
+    LOC[P + "s_tf"] = "[%s]" % SLx(NOT(hp), "tli_s_dot", SL(within, "tli_s_asfc", P + "s_tfc"))
+    # volume clause
+    dv = dv_e(P)
+    LOC[P + "s_v0"] = "%s" % dirword(P + "d", "c")
+    LOC[P + "s_vb"] = "But %s" % dirword(P + "d")
+    LOC[P + "s_vw"] = "[%s]" % SL(AND(hp, EQ(P + "k3", 2)), P + "s_vb", P + "s_v0")
+    LOC[P + "s_vr"] = " rose by %s" % n_abs(P + "s_vrn", dv)
+    LOC[P + "s_vf"] = " fell by %s" % n_abs(P + "s_vfn", dv)
+    LOC["tli_s_vn"] = " did not move"
+    LOC[P + "s_vm"] = "[%s]" % SLx(GTe(dv, 0.5), P + "s_vr", SL(LTe(dv, -0.5), P + "s_vf", "tli_s_vn"))
+    LOC["tli_s_nofc"] = " when no change was expected"
+    LOC[P + "s_vfc"] = " (forecast [%s|0+])" % JV(P + "py")
+    vfc_ok = AND(hp, NOT(EQ(P + "og", 6)))
+    LOC[P + "s_vx"] = "[%s]" % SLx(NOT(vfc_ok), "tli_empty", SL(nofc_vol(P), "tli_s_nofc", P + "s_vfc"))
+    # buyers / producers
+    pe = pnow_e(P)
+    LOC[P + "s_b1"] = "buyers paid %s/wk more" % m_abs(P + "s_b1m", ab)
+    LOC[P + "s_b2"] = "buyers saved %s/wk" % m_abs(P + "s_b2m", ab)
+    LOC[P + "s_p1"] = "producers earned %s/wk more" % m_abs(P + "s_p1m", pe)
+    LOC[P + "s_p2"] = "producers earned %s/wk less" % m_abs(P + "s_p2m", pe)
+    bz = AND(LTe(ab, 0.5), GTe(ab, -0.5))
+    pz = AND(LTe(pe, 0.5), GTe(pe, -0.5))
+    LOC[P + "s_b"] = "[%s]" % SL(LTe(ab, -0.5), P + "s_b1", P + "s_b2")
+    LOC[P + "s_p"] = "[%s]" % SL(GTe(pe, 0.5), P + "s_p1", P + "s_p2")
+    moved = OR(GTe(dv, 0.5), LTe(dv, -0.5))
+    LOC["tli_s_so"] = ", so "
+    LOC["tli_s_but"] = ", but "
+    LOC[P + "s_cn"] = "[%s]" % SL(moved, "tli_s_so", "tli_s_but")
+    LOC[P + "s_bp"] = "%s%s and %s. " % (LOC[P + "s_cn"], LOC[P + "s_b"], LOC[P + "s_p"])
+    LOC[P + "s_bo"] = "%s%s. " % (LOC[P + "s_cn"], LOC[P + "s_b"])
+    LOC[P + "s_po"] = "%s%s. " % (LOC[P + "s_cn"], LOC[P + "s_p"])
+    LOC[P + "s_bpx"] = "[%s]" % SLx(ISNA(P + "ab"), "tli_s_dot", SLx(AND(NOT(bz), NOT(pz)), P + "s_bp", SLx(NOT(bz), P + "s_bo", SL(NOT(pz), P + "s_po", "tli_s_dot"))))
+    LOC[P + "s_n1"] = "The country gained %s/wk." % m_abs(P + "s_n1m", an)
+    LOC[P + "s_n2"] = "The country lost %s/wk." % m_abs(P + "s_n2m", an)
+    LOC["tli_s_n3"] = "The country came out even."
+    LOC[P + "s_n"] = "[%s]" % SLx(GTe(an, 0.5), P + "s_n1", SL(LTe(an, -0.5), P + "s_n2", "tli_s_n3"))
+    LOC[P + "sent"] = "%s%s%s%s%s%s%s" % (LOC[P + "s_t"], LOC[P + "s_tf"], LOC[P + "s_vw"], LOC[P + "s_vm"], LOC[P + "s_vx"], LOC[P + "s_bpx"], LOC[P + "s_n"])
+    return tb(P + "sent", fs=17, vis=NOT(EQ(P + "tag", 5)))
+
+def facts_line(P, hist):
+    tot = JV(P + ("net" if hist else "sn"))
+    LOC[P + "fl2"] = "#grey %s [%s|0] → [%s|0] · price @money![%s|1] → @money![%s|1] · total over [%s|0] weeks: Net#! %s" % (
+        dirword(P + "d", "c"), JV(P + "i0"), JV(P + "imp"), JV(P + "pb"), JV(P + "pn"), JV(P + "wk"), m_total(P + "fl2t", tot))
+    return tb(P + "fl2", fs=15, vis=NOT(EQ(P + "tag", 5)))
+
+LOC["tli_st_h"] = "#grey What happened, step by step#!"
+LOC["tli_e_lo"] = "Under 25, so traders leave."
+LOC["tli_e_mid"] = "Between 25 and 50: trade stays but does not grow."
+LOC["tli_e_hi"] = "Over 50, so traders can add more."
+LOC["tli_nofc"] = "no forecast"
+LOC["tli_nochg"] = "forecast no change"
+def steps2(P, hist):
+    o = [tb("tli_st_h", fs=15)]
+    if hist:
+        LOC[P + "z1ok"] = "@green_checkmark! Level stayed at %s" % lvl_col(P + "n")
+        LOC[P + "z1ch"] = "@red_cross! Level changed again after [%s|0] weeks" % JV(P + "wk")
+        LOC[P + "z1lw"] = "@red_cross! The trade law or the market owner changed"
+        LOC[P + "z1"] = "[SelectLocalization(%s, '%sz1ch', SelectLocalization(%s, '%sz1lw', '%sz1ok'))]" % (
+            EQ(P + "end", 1), P, OR(EQ(P + "end", 3), EQ(P + "end", 4)), P, P)
+    else:
+        LOC[P + "z1"] = "@green_checkmark! Level stays at %s" % lvl_col(P + "n")
+    o.append(tb(P + "z1", fs=16))
+    # earnings
+    em, e1 = JV(P + "em"), JV(P + "e1")
+    LOC[P + "z2f"] = " (forecast [%s|0])" % e1
+    LOC[P + "z2fx"] = "[%s]" % SL(GT(P + "e1", FNA - 1), "tli_empty", P + "z2f")
+    LOC[P + "z2z"] = "[%s]" % SLx(LTq(P + "em", 25), "tli_e_lo", SL(LTq(P + "em", 50), "tli_e_mid", "tli_e_hi"))
+    LOC[P + "z2"] = "%s Traders' earnings: [%s|0] per lot%s. %s" % (mark(P, "k2"), em, LOC[P + "z2fx"], LOC[P + "z2z"])
+    LOC[P + "z2n"] = "#grey –#! Traders' earnings: not measured yet"
+    o.append(tb(P + "z2", fs=16, vis=NOT(GT(P + "em", FNA - 1))))
+    o.append(tb(P + "z2n", fs=16, vis=GT(P + "em", FNA - 1)))
+    # volume
+    LOC[P + "z3f"] = "forecast [%s|0+]" % JV(P + "py")
+    LOC[P + "z3fx"] = "[%s]" % SLx(OR(NOT(HASPRED(P)), EQ(P + "og", 6)), "tli_nofc", SL(nofc_vol(P), "tli_nochg", P + "z3f"))
+    LOC[P + "z3"] = "%s %s: [%s|0+] (%s)" % (mark(P, "k3"), dirword(P + "d", "c"), dv_e(P), LOC[P + "z3fx"])
+    o.append(tb(P + "z3", fs=16))
+    # home price in %
+    pb = JV(P + "pb")
+    LOC[P + "z4m"] = "[Divide_CFixedPoint(%s, %s)|%%1+]" % (SUB(JV(P + "pn"), pb), pb)
+    LOC[P + "z4p"] = "forecast [Divide_CFixedPoint(%s, %s)|%%1+]" % (JV(P + "pp"), pb)
+    LOC[P + "z4fx"] = "[%s]" % SLx(GT(P + "pp", FNA - 1), "tli_nofc", SL(AND(LTq(P + "pp", 0.005), GT(P + "pp", -0.005)), "tli_nochg", P + "z4p"))
+    LOC[P + "z4"] = "%s Home price: [%s] (%s)" % (mark(P, "k4"), SL(GT(P + "pb", 0.001), P + "z4m", "tli_dash"), LOC[P + "z4fx"])
+    o.append(tb(P + "z4", fs=16))
+    # money
+    LOC[P + "z5"] = "%s Net: %s/wk (forecast %s/wk)" % (mark(P, "k5"), m_sign(P + "z5a", JV(P + "an")), m_sign(P + "z5b", JV(P + "pw")))
+    LOC[P + "z5n"] = "#grey –#! Net: %s/wk (no forecast)" % m_sign(P + "z5c", JV(P + "an"))
+    o.append(tb(P + "z5", fs=16, vis=HASPRED(P)))
+    o.append(tb(P + "z5n", fs=16, vis=NOT(HASPRED(P))))
+    return "\n".join(o)
+
+ORIGIN_CTX = {0: "Made before origins were recorded", 1: "Automatic", 2: "You pressed Apply", 3: "Set by hand as advised", 4: "Your call: another level than advised", 5: "No advice for it",
+              6: "Trade-off, treasury pick", 7: "Trade-off, country pick"}
+for _o, _t in ORIGIN_CTX.items():
+    LOC["tli_oc_og%d" % _o] = _t
+LOC["tli_oc_au1"] = "Taken as Good"
+LOC["tli_oc_au2"] = "Experiment (Probably good)"
+FLAG_TXT[5] = "hub full at the change"
+FLAG_TXT[6] = "short at the price cap at the change"
+FLAG_TXT[8] = "trade was still rising at the change (a cut can wait 8 weeks)"
+FLAG_TXT[10] = "price reached the cap after the change"
+for _f, _t in FLAG_TXT.items():
+    LOC["tli_fl%d" % _f] = _t
+LOC["tli_oc_one"] = " · 1 other change during the check"
+LOC["tli_cut2"] = " · cut short to make room"
+def context2(P, hist):
+    fl = lambda k: chain(P + k, [(f, "tli_fl%d" % f) for f in FLAG_TXT], "tli_empty")
+    LOC[P + "x_f2"] = " · %s" % fl("f2")
+    LOC[P + "x_f"] = "%s[%s] · " % (fl("f1"), SL(GT(P + "f2", 0.5), P + "x_f2", "tli_empty"))
+    who = chain(P + "og", [(o, "tli_oc_og%d" % o) for o in sorted(ORIGIN_CTX)], "tli_empty")
+    LOC[P + "x_who"] = "[%s]" % SLx(EQ(P + "au", 1), "tli_oc_au1", SL(EQ(P + "au", 2), "tli_oc_au2", P + "x_whoo"))
+    LOC[P + "x_whoo"] = who
+    LOC[P + "x_sw"] = " · settled for [%s|0] weeks" % JV(P + "sw")
+    LOC[P + "x_ocn"] = " · [%s|0] other changes during the check" % JV(P + "oc")
+    tail = "[%s][%s]" % (SL(GT(P + "sw", 7.5), P + "x_sw", "tli_empty"), SLx(EQ(P + "oc", 1), "tli_oc_one", SL(GT(P + "oc", 1.5), P + "x_ocn", "tli_empty")))
+    if hist:
+        tail += "[%s]" % SL(EQ(P + "end", 2), "tli_cut2", "tli_empty")
+    LOC[P + "ctx3"] = "#grey Context: [%s]%s%s#!" % (SL(GT(P + "f1", 0.5), P + "x_f", "tli_empty"), LOC[P + "x_who"], tail)
+    return tb(P + "ctx3", fs=15)
+
+CAUSE_LONG[10] = "Outside cause: demand for this good moved more than the change explains."
+CAUSE_LONG[42] = "About even, and there was no forecast to compare."
+CAUSE_LONG[43] = "Small, as forecast: the forecast and the result are both under the small-change floor."
+CAUSE_SHORT[42] = "about even, no forecast"
+CAUSE_SHORT[43] = "small, as forecast"
+def why2(P):
+    LOC[P + "w10u"] = "Outside cause: demand for this good rose by [%s|%%0], more than the change explains." % JV(P + "cx")
+    LOC[P + "w10d"] = "Outside cause: demand for this good fell by [%s|%%0], more than the change explains." % NEG(P + "cx")
+    LOC[P + "w11u"] = "Outside cause: home production of this good rose by [%s|%%0]." % JV(P + "cx")
+    LOC[P + "w11d"] = "Outside cause: home production of this good fell by [%s|%%0]." % NEG(P + "cx")
+    LOC[P + "wnv"] = "%s [%s] by %s though the forecast expected no change." % (dirword(P + "d", "c"), SL(GTe(dv_e(P), 0), "tli_w_rose", "tli_w_fell"), n_abs(P + "wnvn", dv_e(P)))
+    base = cause_key(P, False)   # sets P + cl<c>
+    for c in VOLC:
+        LOC["%scl%dv" % (P, c)] = "[%s]" % SL(nofc_vol(P), P + "wnv", "%scl%d" % (P, c))
+    LOC["%scl10v" % P] = "[%s]" % SLx(GT(P + "cx", 0.001), P + "w10u", SL(LT_(P + "cx", -0.001), P + "w10d", "%scl10" % P))
+    LOC["%scl11v" % P] = "[%s]" % SLx(GT(P + "cx", 0.001), P + "w11u", SL(LT_(P + "cx", -0.001), P + "w11d", "%scl11" % P))
+    keys = [(c, "%scl%d%s" % (P, c, "v" if c in VOLC + (10, 11) else "")) for c in sorted(CAUSE_LONG)]
+    LOC[P + "why2"] = "#b Why:#! %s" % chain(P + "cz", keys, "tli_empty")
+    return tb(P + "why2", fs=16)
+def LT_(n, k): return LTq(n, k)
+
+def open_card(P, hist, auto_tab):
+    LOC[P + "nohist2"] = "#grey There was no history before this change, so it cannot be measured.#!"
+    parts = [sentence(P), week_table(P, hist), facts_line(P, hist), tb(P + "nohist2", vis=EQ(P + "tag", 5)), adv_line(P),
+             steps2(P, hist), context2(P, hist)]
+    if hist:
+        parts.append(tb("tli_pre37", vis=GT(P + "cf", 98.5)))
+    parts.append(why2(P))
+    return "\n".join(parts)
+
 def row_card(P, chipk, hist, detail, vis, auto_tab):
-    """a folded change: two lines in a button (badge, good, levels, verdict / date, week, Net against the forecast, short cause); opened in place
-    while its id is tli_oid"""
+    """a folded change (S3 3.16.2 layout): line 1 badge, good, levels, outcome tag; line 2 date, weeks, Net vs forecast, forecast check, Show / Hide.
+    Opened in place while its id is tli_oid."""
     wkl = ("[%s|0] weeks" % JV(P + "wk")) if hist else ("week [%s|0] of %d" % (JV(P + "wk"), WEEKS))
     LOC[P + "l1"] = "#b %s#! %s  %s → #b %s#!" % (name_of(P + "g"), dirword(P + "d", "col"), lvl_col(P + "o"), lvl_col(P + "n"))
-    LOC[P + "said"] = " #grey (said [%s|0+])#!" % JV(P + "pw")
-    LOC[P + "l2"] = "#grey %s · %s · Net#! [%s|0+]#grey /wk#![SelectLocalization(%s, '%ssaid', 'tli_empty')] #grey · %s#!%s" % (
-        LOC[date_key(P)], wkl, JV(P + "an"), HASPRED(P), P, cause_key(P, True),
-        ("[SelectLocalization(%s, 'tli_cut', 'tli_empty')]" % EQ(P + "end", 2)) if hist else "")
-    LOC[P + "vd"] = verdict(P, hist)
-    badges = [badge(P, "auto")] if auto_tab else [badge(P, b_) for b_ in ("applied", "advised", "call", "none")]
-    btn = ("button = {\n\tsize = { 488 50 }\n\tusing = default_button_action\n\ttooltip = \"tli_row_tip\"\n" +
-           "\tonclick = \"[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)%d')).End)]\"\n" % chipk +
-           "\n".join(ind(b_) for b_ in badges) + "\n" +
-           ind("textbox = {\n\tposition = { %d 0 }\n\tsize = { %d 26 }\n\talwaystransparent = yes\n\tfontsize = 18\n\tfontsize_min = 12\n\telide = right\n\talign = left|nobaseline\n\ttext = \"%sl1\"\n}" % (BW + 6, 488 - BW - 6 - 150, P)) + "\n" +
-           ind("textbox = {\n\tparentanchor = right\n\tsize = { 150 26 }\n\talwaystransparent = yes\n\tfontsize = 15\n\tfontsize_min = 11\n\telide = right\n\talign = right|nobaseline\n\ttext = \"%svd\"\n}" % P) + "\n" +
-           ind("textbox = {\n\tposition = { 0 25 }\n\tsize = { 488 24 }\n\talwaystransparent = yes\n\tfontsize = 15\n\tfontsize_min = 11\n\telide = right\n\talign = left|nobaseline\n\ttext = \"%sl2\"\n}" % P) + "\n}")
+    LOC[P + "fcs"] = ", forecast %s" % m_sign(P + "fcm", JV(P + "pw"))
+    LOC[P + "l2"] = "#grey %s · %s · Net#! %s#grey /wk#![SelectLocalization(%s, '%sfcs', 'tli_empty')]%s" % (
+        LOC[date_key(P)], wkl, m_sign(P + "l2n", JV(P + "an")), HASPRED(P), P, fc_check(P))
     opened = AND(GT(P + "id", 0.5), JVV(P + "id", "tli_oid", "EqualTo_CFixedPoint"))
-    extra = []
-    if auto_tab:
-        extra = [tb("tli_exp1", fs=16, vis=EQ(P + "au", 1)), tb("tli_exp2", fs=16, vis=EQ(P + "au", 2))]
-    det = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n\tignoreinvisible = yes\n\tspacing = 2\n" % opened +
-           ind("\n".join(extra + [why_steps(P, hist), detail])) + "\n}")
+    LOC[P + "sh"] = "[%s]" % SL(opened, "tli_hide", "tli_show")
+    badges = [badge(P, "auto")] if auto_tab else [badge(P, b_) for b_ in ("applied", "advised", "call", "none")]
+    tags = [tagbox(c, k) for k, c in outcome_conds(P, hist).items()]
+    btn = ("button = {\n\tsize = { 488 52 }\n\tusing = default_button_action\n\ttooltip = \"tli_row_tip\"\n" +
+           "\tonclick = \"[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)%d')).End)]\"\n" % chipk +
+           "\n".join(ind(b_) for b_ in badges + tags) + "\n" +
+           ind("textbox = {\n\tposition = { %d 0 }\n\tsize = { %d 26 }\n\talwaystransparent = yes\n\tfontsize = 18\n\tfontsize_min = 12\n\telide = right\n\talign = left|nobaseline\n\ttext = \"%sl1\"\n}" % (BW + 6, TX - BW - 6 - 6, P)) + "\n" +
+           ind("textbox = {\n\tposition = { 6 26 }\n\tsize = { %d 24 }\n\talwaystransparent = yes\n\tfontsize = 15\n\tfontsize_min = 11\n\telide = right\n\talign = left|nobaseline\n\ttext = \"%sl2\"\n}" % (488 - 6 - 46 - 6, P)) + "\n" +
+           ind("textbox = {\n\tposition = { %d 26 }\n\tsize = { 46 24 }\n\talwaystransparent = yes\n\tfontsize = 15\n\talign = right|nobaseline\n\ttext = \"%ssh\"\n}" % (488 - 6 - 46, P)) + "\n}")
+    det = ("flowcontainer = {\n\tvisible = \"[%s]\"\n\tdirection = vertical\n\tignoreinvisible = yes\n\tspacing = 3\n" % opened +
+           ind(open_card(P, hist, auto_tab)) + "\n}")
     return card(vis, btn + "\n" + det)
 
 LOC["tli_meas_h"] = "#b Being measured ([%s|0])#!"

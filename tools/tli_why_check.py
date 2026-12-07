@@ -12,7 +12,11 @@ tl_capture.log; several logs oldest first are fine).
         cx is compared within 0.02 + 0.5 %.
   WHY   (one per finished evaluation): must agree with the last STEP of the same id (k2..k5, f1, f2, cz, cx), except
         tag 5 -> cz must be 2 (the game sets it last), else end >= 3 or tag 6 -> cz must be 1. No earlier STEP for the id -> comparison skipped
-        ("no step"). track is recomputed: 1 iff sy >= 1, tag not 5 / 6, end <= 2, wk >= 4 and cz not 42 / 1.
+        ("no step"). track is recomputed: 1 iff sy >= 1, tag not 5 / 6, end <= 2, wk >= 4 and cz not 42 / 1
+        (lines with rv=2, S3 3.16.2: |an| >= flr and cz not 1).
+  rv=2 lines (S3 3.16.2): about even outranks the chain only without a forecast (42) or with a forecast also under the floor (43);
+        cx of causes 10 / 11 = the demand / production ratio dr / qr; display flag 10 replaces 6 when fa = 0 (the cap was reached
+        only after the change). Lines without rv are checked by the old rules.
   FRZ   (at the change): counted; sy is 0 when n == o, else 1..10, and (sy odd) iff (fz even) when sy > 0.
 FNA = 9999999 ("no forecast / not measured"): any value >= 9999998.
 
@@ -89,6 +93,7 @@ def cause(v, k, q):
     an, flr, dv, py, pm, pp, pw = v["an"], v["flr"], v["dv"], v["py"], v["pm"], v["pp"], v["pw"]
     n, o, tag = v["n"], v["o"], v["tag"]
     qa = abs(an)
+    new = v.get("rv", 0) >= 2
     qw = 1 if 2 in k else 0
     qp = 1 if v["pk"] in (1, 2) else 0
     qo = 1 if (qw or (qp == 0 and an < 0)) else 0
@@ -100,14 +105,18 @@ def cause(v, k, q):
         cz = 2
     elif tag == 6 or q1:
         cz = 1
-    elif qa < flr:
+    elif qa < flr and (not new or qp == 0):
         cz = 42
+    elif new and qa < flr and abs(pw) < flr:
+        cz = 43
     elif qo and q2:
         cz = 12
     elif qo and q3:
         cz = 10
+        cx = v.get("dr", 0.0) if new else 0
     elif qo and q4:
         cz = 11
+        cx = v.get("qr", 0.0) if new else 0
     elif qp == 0:
         if an > 0:
             cz = 45
@@ -173,6 +182,7 @@ def perturbed(v, eps, fields):
 MARK_IN = {"k2": ("e1", "em"), "k3": ("dv", "py", "tq"), "k4": ("pm", "pp", "pb"),
            "k5": ("an", "pw", "at", "pt", "flr")}
 CAUSE_IN = ("an", "flr", "dv", "py", "pm", "pp", "pw", "e1", "em")
+WHY_TRACK_IN = ("an", "flr")
 
 
 class Report:
@@ -205,6 +215,8 @@ def do_step(rep, date, rest):
     q = [int(c) for c in fl]
     q += [0] * (9 - len(q))
     idx = [i + 1 for i, x in enumerate(q) if x == 1]
+    if v.get("rv", 0) >= 2 and v.get("fa", 1) == 0:   # S3 3.16.2: at the cap only after the change
+        idx = [10 if i == 6 else i for i in idx]
     f1, f2 = (idx + [0, 0])[:2]
     bad = border = 0
     rk = marks(v)
@@ -275,8 +287,14 @@ def do_why(rep, date, rest):
             elif not cx_close(v["cx"], st["cx"]):
                 bad += 1
                 rep.add(date, ident, "cx vs STEP", "%.2f" % v["cx"], "%.2f" % st["cx"])
-    track = 1 if (v["sy"] >= 1 and v["tag"] not in (5, 6) and v["end"] <= 2 and v["wk"] >= 4
-                  and v["cz"] not in (42, 1)) else 0
+    def track_of(w):
+        base = w["sy"] >= 1 and w["tag"] not in (5, 6) and w["end"] <= 2 and w["wk"] >= 4 and w["cz"] != 1
+        if w.get("rv", 0) >= 2:
+            return 1 if (base and abs(w["an"]) >= w["flr"]) else 0
+        return 1 if (base and w["cz"] != 42) else 0
+    track = track_of(v)
+    if v["track"] != track and any(track_of(w) == v["track"] for w in perturbed(v, {f: eps_of(rest, f) for f in WHY_TRACK_IN}, WHY_TRACK_IN)):
+        track = v["track"]   # border: |an| within rounding distance of the floor
     if v["track"] != track:
         bad += 1
         rep.add(date, ident, "track", fmt(v["track"]), track)
@@ -362,8 +380,8 @@ def main(argv):
 
 PFX = "[12:00:00][jomini_effect.cpp(1)]: tli "
 BASE = dict(g=1, d=1, wk=4, e1=40.0, em=40.0, py=10.0, dv=10.0, pp=1.0, pm=1.0, pw=100.0, an=100.0, pt=50.0, at=50.0,
-            flr=10.0, pk=1, og=1, o=3, n=4, tag=0, pb=1.0, tq=10.0)
-STEP_ORDER = "id g d wk e1 em k2 py dv k3 pp pm k4 pw an pt at k5 flr fl f1 f2 cz cx pk og o n tag pb tq".split()
+            flr=10.0, pk=1, og=1, o=3, n=4, tag=0, pb=1.0, tq=10.0, fa=1, dr=0.0, qr=0.0, rv=2)
+STEP_ORDER = "id g d wk e1 em k2 py dv k3 pp pm k4 pw an pt at k5 flr fl f1 f2 cz cx pk og o n tag pb tq fa dr qr rv".split()
 K1 = (1, 1, 1, 1)
 
 
@@ -375,22 +393,30 @@ def step_line(c):
     d = dict(c)
     d["fl"] = c.get("flraw") or "".join("1" if i in c["flags"] else "0" for i in range(1, 10))
     idx = sorted(c["flags"])
+    if c.get("rv", 0) >= 2 and c.get("fa", 1) == 0:
+        idx = [10 if i == 6 else i for i in idx]
     d["f1"], d["f2"] = (idx + [0, 0])[:2]
     d["k2"], d["k3"], d["k4"], d["k5"] = c["k"]
     d["cz"], d["cx"] = c["cz"], c["cx"]
-    return PFX + "STEP Mar 5, 1861 " + " ".join("%s=%s" % (k, d[k] if k == "fl" else f2s(d[k])) for k in STEP_ORDER)
+    order = STEP_ORDER if c.get("rv", 0) >= 2 else STEP_ORDER[:-4]
+    return PFX + "STEP Mar 5, 1861 " + " ".join("%s=%s" % (k, d[k] if k == "fl" else f2s(d[k])) for k in order)
 
 
 def why_line(c, **over):
     d = dict(c)
     idx = sorted(c["flags"])
+    if c.get("rv", 0) >= 2 and c.get("fa", 1) == 0:
+        idx = [10 if i == 6 else i for i in idx]
     d["f1"], d["f2"] = (idx + [0, 0])[:2]
     d["k2"], d["k3"], d["k4"], d["k5"] = c["k"]
     d.update(au=0, sy=1, yr=1861, mo=9, wk=26, end=0, fz=0, oc=0, sh=0)
-    d["track"] = 1 if (d["tag"] not in (5, 6) and d["cz"] not in (42, 1)) else 0
+    if c.get("rv", 0) >= 2:
+        d["track"] = 1 if (d["tag"] not in (5, 6) and d["cz"] != 1 and abs(d["an"]) >= d["flr"]) else 0
+    else:
+        d["track"] = 1 if (d["tag"] not in (5, 6) and d["cz"] not in (42, 1)) else 0
     d.update(over)
     order = ("id g d o n og au sy yr mo wk end tag pk e1 em k2 py dv k3 pp pm k4 pw an pt at k5 fz oc sh f1 f2 cz cx "
-             "flr track").split()
+             "flr track").split() + (["rv"] if c.get("rv", 0) >= 2 else [])
     return PFX + "WHY Sep 3, 1861 " + " ".join("%s=%s" % (k, f2s(d[k])) for k in order)
 
 
@@ -409,12 +435,19 @@ def cases():
         ("tag5", dict(tag=5), set(), K1, 2, 0),
         ("tag6", dict(tag=6), set(), K1, 1, 0),
         ("q1", {}, {1, 2}, K1, 1, 0),
-        ("small", dict(an=5.0, pw=5.0), set(), K1, 42, 0),
+        ("small", dict(an=5.0, pw=5.0), set(), K1, 43, 0),                            # S3 3.16.2: forecast also small
+        ("small_old", dict(an=5.0, pw=5.0, rv=0), set(), K1, 42, 0),                  # a line of an older build: about even first
+        ("small_nofc", dict(pk=0, an=5.0), set(), (1, 0, 1, 0), 42, 0),
+        ("small_negfc", dict(an=5.0, pw=-5.0), set(), K1, 43, 0),
+        ("even_bigfc", dict(an=5.0, pw=50.0), set(), (1, 1, 1, 2), 34, 0.1),          # forecast >= floor: the chain runs
+        ("even_bigfc_q6", dict(an=-5.0, pw=50.0, fa=0), {6}, (1, 1, 1, 2), 25, 0),     # cap reached only later: display flag 10
+        ("even_negfc", dict(an=5.0, pw=-50.0, at=50.0, pt=50.0), set(), (1, 1, 1, 2), 34, -0.1),
         ("q2", E, {2}, (2, 1, 1, 1), 12, 0),
         ("q2q3", E, {2, 3}, (2, 1, 1, 1), 12, 0),
-        ("q3", E, {3}, (2, 1, 1, 1), 10, 0),
-        ("q4q3", E, {3, 4}, (2, 1, 1, 1), 10, 0),
-        ("q4", E, {4}, (2, 1, 1, 1), 11, 0),
+        ("q3", dict(E, dr=-0.4), {3}, (2, 1, 1, 1), 10, -0.4),
+        ("q3_old", dict(E, dr=-0.4, rv=0), {3}, (2, 1, 1, 1), 10, 0),
+        ("q4q3", dict(E, dr=0.3, qr=0.5), {3, 4}, (2, 1, 1, 1), 10, 0.3),
+        ("q4", dict(E, qr=0.5), {4}, (2, 1, 1, 1), 11, 0.5),
         ("nocard_pos", NG, set(), (1, 0, 1, 0), 45, 0),
         ("nocard_q5", dict(NGN, n=2, o=3), {5}, (1, 0, 1, 0), 20, 0),
         ("nocard_q6", NGN, {6}, (1, 0, 1, 0), 25, 0),
@@ -483,7 +516,7 @@ def selftest():
     lines += [why_line(c)]
     rep = run(lines)
     print("good log:", " | ".join(summary(rep)[:3]))
-    exp_codes = {2, 1, 42, 12, 10, 11, 45, 20, 25, 44, 40, 41, 21, 31, 22, 26, 32, 24, 23, 33, 34}
+    exp_codes = {2, 1, 42, 43, 12, 10, 11, 45, 20, 25, 44, 40, 41, 21, 31, 22, 26, 32, 24, 23, 33, 34}
     got_codes = {c["cz"] for c in cs}
     got_marks = {i: {c["k"][i] for c in cs} for i in range(4)}
     if rep.msgs or rep.step["bad"] or rep.why["bad"] or rep.frz["bad"]:
@@ -531,7 +564,12 @@ def selftest():
     broken.append(("wrong f1 order", [setf(setf(step_line(two), "f1", "7"), "f2", "5")]))
     broken.append(("wrong f2", [setf(step_line(two), "f2", "0")]))
     broken.append(("wrong track", [sl, setf(wl, "track", "0")]))
-    broken.append(("wrong track (cz 42)", [step_line(byname["small"]), setf(why_line(byname["small"]), "track", "1")]))
+    broken.append(("wrong track (cz 42)", [step_line(byname["small_old"]), setf(why_line(byname["small_old"]), "track", "1")]))
+    broken.append(("wrong track (about even, rv 2)", [step_line(byname["even_bigfc"]), setf(why_line(byname["even_bigfc"]), "track", "1")]))
+    broken.append(("about even outranks a big forecast (rv 2)", [setf(step_line(byname["even_bigfc"]), "cz", "42")]))
+    broken.append(("small forecast not 43", [setf(step_line(byname["small"]), "cz", "42")]))
+    broken.append(("flag 6 kept though the cap came later", [setf(step_line(byname["even_bigfc_q6"]), "f1", "6")]))
+    broken.append(("demand factor missing", [setf(step_line(byname["q3"]), "cx", "0.00")]))
     broken.append(("WHY cz differs from last STEP", [sl, setf(wl, "cz", "25")]))
     broken.append(("WHY mark differs from last STEP", [sl, setf(wl, "k3", "2")]))
     broken.append(("WHY cx differs from last STEP", [step_line(byname["k3_22"]), setf(why_line(byname["k3_22"]), "cx", "5.00")]))

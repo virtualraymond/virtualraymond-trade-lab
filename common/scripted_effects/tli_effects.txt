@@ -54379,7 +54379,7 @@ tli_week = {
 			set_variable = { name = tli_scp_a value = { value = var:tli_scp_m divide = var:tli_scp_e } }
 		}
 		debug_log = "tli SUMM [TimeKeeper.GetCurrentDate.GetString] open_a=[THIS.GetCountry.MakeScope.Var('tli_open_a').GetValue|0] open_y=[THIS.GetCountry.MakeScope.Var('tli_open_y').GetValue|0] lw=[THIS.GetCountry.MakeScope.Var('tli_aus_lw').GetValue|0] w=[THIS.GetCountry.MakeScope.Var('tli_aus_w').GetValue|0] b=[THIS.GetCountry.MakeScope.Var('tli_aus_b').GetValue|0] e=[THIS.GetCountry.MakeScope.Var('tli_aus_e').GetValue|0] j=[THIS.GetCountry.MakeScope.Var('tli_aus_j').GetValue|0] m=[THIS.GetCountry.MakeScope.Var('tli_aus_m').GetValue|2] p=[THIS.GetCountry.MakeScope.Var('tli_aus_p').GetValue|2] scp_n=[THIS.GetCountry.MakeScope.Var('tli_scp_n').GetValue|0] scp_a=[THIS.GetCountry.MakeScope.Var('tli_scp_a').GetValue|2]"
-		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.11.0 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
+		debug_log = "tli WEEK [TimeKeeper.GetCurrentDate.GetString] I 0.11.1 wk=[THIS.GetCountry.MakeScope.Var('tli_wk').GetValue|0] law=[THIS.GetCountry.MakeScope.Var('tli_law').GetValue|0] lawchg=[THIS.GetCountry.MakeScope.Var('tli_lawchg').GetValue|0] owner=[THIS.GetCountry.MakeScope.Var('tli_ownf').GetValue|0] ownchg=[THIS.GetCountry.MakeScope.Var('tli_ownchg').GetValue|0] open=[THIS.GetCountry.MakeScope.Var('tli_open_n').GetValue|0]"
 		if = {
 			limit = { NOT = { has_variable = tli_scan_gen } }
 			set_variable = { name = tli_scan_gen value = 0 }
@@ -58525,7 +58525,7 @@ tli_open = {
 
 tli_boot = {
 	set_variable = { name = tli_booted value = 1 }
-	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.11.0"
+	debug_log = "tli BOOT [TimeKeeper.GetCurrentDate.GetString] I 0.11.1"
 }
 
 tli_pred = {
@@ -58814,11 +58814,14 @@ tli_fx02 = {
 		limit = { var:tli_x_ca >= 999 }
 		set_variable = { name = tli_q2 value = 1 }
 	}
+	set_variable = { name = tli_qr3 value = 0 }
+	set_variable = { name = tli_qr4 value = 0 }
 	if = {
 		limit = { var:tli_x_b0 >= 1 }
 		set_variable = { name = tli_qr value = var:tli_bo }
 		change_variable = { name = tli_qr subtract = var:tli_x_b0 }
 		change_variable = { name = tli_qr divide = var:tli_x_b0 }
+		set_variable = { name = tli_qr3 value = var:tli_qr }
 		set_variable = { name = tli_qa value = var:tli_qr }
 		if = {
 			limit = { var:tli_qa < 0 }
@@ -58838,6 +58841,7 @@ tli_fx02 = {
 		set_variable = { name = tli_qr value = var:tli_prod }
 		change_variable = { name = tli_qr subtract = var:tli_x_q0 }
 		change_variable = { name = tli_qr divide = var:tli_x_q0 }
+		set_variable = { name = tli_qr4 value = var:tli_qr }
 		set_variable = { name = tli_qa value = var:tli_qr }
 		if = {
 			limit = { var:tli_qa < 0 }
@@ -58880,6 +58884,7 @@ tli_fx02 = {
 			set_variable = { name = tli_q7 value = 1 }
 		}
 	}
+	set_variable = { name = tli_qz6 value = var:tli_q6 }
 	if = {
 		limit = { var:tli_x_lim >= 1 }
 		set_variable = { name = tli_q6 value = 1 }
@@ -58892,101 +58897,114 @@ tli_fx02 = {
 	set_variable = { name = tli_x_f2 value = 0 }
 	if = {
 		limit = { var:tli_q1 = 1 }
+		set_variable = { name = tli_qc value = 1 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 1 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 1 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q2 = 1 }
+		set_variable = { name = tli_qc value = 2 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 2 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 2 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q3 = 1 }
+		set_variable = { name = tli_qc value = 3 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 3 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 3 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q4 = 1 }
+		set_variable = { name = tli_qc value = 4 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 4 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 4 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q5 = 1 }
+		set_variable = { name = tli_qc value = 5 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 5 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 5 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q6 = 1 }
+		set_variable = { name = tli_qc value = 6 }
+		if = {
+			limit = { var:tli_qz6 = 0 }
+			set_variable = { name = tli_qc value = 10 }
+		}
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 6 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 6 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q7 = 1 }
+		set_variable = { name = tli_qc value = 7 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 7 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 7 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q8 = 1 }
+		set_variable = { name = tli_qc value = 8 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 8 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 8 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	if = {
 		limit = { var:tli_q9 = 1 }
+		set_variable = { name = tli_qc value = 9 }
 		if = {
 			limit = { var:tli_x_f1 = 0 }
-			set_variable = { name = tli_x_f1 value = 9 }
+			set_variable = { name = tli_x_f1 value = var:tli_qc }
 		}
 		else_if = {
 			limit = { var:tli_x_f2 = 0 }
-			set_variable = { name = tli_x_f2 value = 9 }
+			set_variable = { name = tli_x_f2 value = var:tli_qc }
 		}
 	}
 	set_variable = { name = tli_x_cz value = 0 }
@@ -58995,6 +59013,11 @@ tli_fx02 = {
 	if = {
 		limit = { var:tli_qa < 0 }
 		change_variable = { name = tli_qa multiply = -1 }
+	}
+	set_variable = { name = tli_qpa value = var:tli_x_pw }
+	if = {
+		limit = { var:tli_qpa < 0 }
+		change_variable = { name = tli_qpa multiply = -1 }
 	}
 	set_variable = { name = tli_qw value = 0 }
 	if = {
@@ -59020,8 +59043,12 @@ tli_fx02 = {
 		set_variable = { name = tli_x_cz value = 1 }
 	}
 	else_if = {
-		limit = { var:tli_qa < var:tli_qf }
+		limit = { var:tli_qa < var:tli_qf var:tli_qp = 0 }
 		set_variable = { name = tli_x_cz value = 42 }
+	}
+	else_if = {
+		limit = { var:tli_qa < var:tli_qf var:tli_qpa < var:tli_qf }
+		set_variable = { name = tli_x_cz value = 43 }
 	}
 	else_if = {
 		limit = { var:tli_qo = 1 var:tli_q2 = 1 }
@@ -59030,10 +59057,12 @@ tli_fx02 = {
 	else_if = {
 		limit = { var:tli_qo = 1 var:tli_q3 = 1 }
 		set_variable = { name = tli_x_cz value = 10 }
+		set_variable = { name = tli_x_cx value = var:tli_qr3 }
 	}
 	else_if = {
 		limit = { var:tli_qo = 1 var:tli_q4 = 1 }
 		set_variable = { name = tli_x_cz value = 11 }
+		set_variable = { name = tli_x_cx value = var:tli_qr4 }
 	}
 	else_if = {
 		limit = { var:tli_qp = 0 }
@@ -59143,7 +59172,7 @@ tli_fx02 = {
 		limit = { var:tli_x_cx < -999 }
 		set_variable = { name = tli_x_cx value = -999 }
 	}
-	debug_log = "tli STEP [TimeKeeper.GetCurrentDate.GetString] id=[THIS.GetCountry.MakeScope.Var('tli_x_id').GetValue|0] g=[THIS.GetCountry.MakeScope.Var('tli_x_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_x_d').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tli_x_wk').GetValue|0] e1=[THIS.GetCountry.MakeScope.Var('tli_x_e1').GetValue|2] em=[THIS.GetCountry.MakeScope.Var('tli_x_em').GetValue|2] k2=[THIS.GetCountry.MakeScope.Var('tli_x_k2').GetValue|0] py=[THIS.GetCountry.MakeScope.Var('tli_x_py').GetValue|1] dv=[THIS.GetCountry.MakeScope.Var('tli_qd').GetValue|1] k3=[THIS.GetCountry.MakeScope.Var('tli_x_k3').GetValue|0] pp=[THIS.GetCountry.MakeScope.Var('tli_x_pp').GetValue|3] pm=[THIS.GetCountry.MakeScope.Var('tli_qm').GetValue|3] k4=[THIS.GetCountry.MakeScope.Var('tli_x_k4').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tli_x_pw').GetValue|2] an=[THIS.GetCountry.MakeScope.Var('tli_x_an').GetValue|2] pt=[THIS.GetCountry.MakeScope.Var('tli_x_pt').GetValue|2] at=[THIS.GetCountry.MakeScope.Var('tli_x_at').GetValue|2] k5=[THIS.GetCountry.MakeScope.Var('tli_x_k5').GetValue|0] flr=[THIS.GetCountry.MakeScope.Var('tli_qf').GetValue|0] fl=[THIS.GetCountry.MakeScope.Var('tli_q1').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q2').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q3').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q4').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q5').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q6').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q7').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q8').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q9').GetValue|0] f1=[THIS.GetCountry.MakeScope.Var('tli_x_f1').GetValue|0] f2=[THIS.GetCountry.MakeScope.Var('tli_x_f2').GetValue|0] cz=[THIS.GetCountry.MakeScope.Var('tli_x_cz').GetValue|0] cx=[THIS.GetCountry.MakeScope.Var('tli_x_cx').GetValue|2] pk=[THIS.GetCountry.MakeScope.Var('tli_x_pk').GetValue|0] og=[THIS.GetCountry.MakeScope.Var('tli_x_og').GetValue|0] o=[THIS.GetCountry.MakeScope.Var('tli_x_o').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tli_x_n').GetValue|0] tag=[THIS.GetCountry.MakeScope.Var('tli_x_tag').GetValue|0] pb=[THIS.GetCountry.MakeScope.Var('tli_x_pb').GetValue|3] tq=[THIS.GetCountry.MakeScope.Var('tli_tq').GetValue|2]"
+	debug_log = "tli STEP [TimeKeeper.GetCurrentDate.GetString] id=[THIS.GetCountry.MakeScope.Var('tli_x_id').GetValue|0] g=[THIS.GetCountry.MakeScope.Var('tli_x_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_x_d').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tli_x_wk').GetValue|0] e1=[THIS.GetCountry.MakeScope.Var('tli_x_e1').GetValue|2] em=[THIS.GetCountry.MakeScope.Var('tli_x_em').GetValue|2] k2=[THIS.GetCountry.MakeScope.Var('tli_x_k2').GetValue|0] py=[THIS.GetCountry.MakeScope.Var('tli_x_py').GetValue|1] dv=[THIS.GetCountry.MakeScope.Var('tli_qd').GetValue|1] k3=[THIS.GetCountry.MakeScope.Var('tli_x_k3').GetValue|0] pp=[THIS.GetCountry.MakeScope.Var('tli_x_pp').GetValue|3] pm=[THIS.GetCountry.MakeScope.Var('tli_qm').GetValue|3] k4=[THIS.GetCountry.MakeScope.Var('tli_x_k4').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tli_x_pw').GetValue|2] an=[THIS.GetCountry.MakeScope.Var('tli_x_an').GetValue|2] pt=[THIS.GetCountry.MakeScope.Var('tli_x_pt').GetValue|2] at=[THIS.GetCountry.MakeScope.Var('tli_x_at').GetValue|2] k5=[THIS.GetCountry.MakeScope.Var('tli_x_k5').GetValue|0] flr=[THIS.GetCountry.MakeScope.Var('tli_qf').GetValue|0] fl=[THIS.GetCountry.MakeScope.Var('tli_q1').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q2').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q3').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q4').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q5').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q6').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q7').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q8').GetValue|0][THIS.GetCountry.MakeScope.Var('tli_q9').GetValue|0] f1=[THIS.GetCountry.MakeScope.Var('tli_x_f1').GetValue|0] f2=[THIS.GetCountry.MakeScope.Var('tli_x_f2').GetValue|0] cz=[THIS.GetCountry.MakeScope.Var('tli_x_cz').GetValue|0] cx=[THIS.GetCountry.MakeScope.Var('tli_x_cx').GetValue|2] pk=[THIS.GetCountry.MakeScope.Var('tli_x_pk').GetValue|0] og=[THIS.GetCountry.MakeScope.Var('tli_x_og').GetValue|0] o=[THIS.GetCountry.MakeScope.Var('tli_x_o').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tli_x_n').GetValue|0] tag=[THIS.GetCountry.MakeScope.Var('tli_x_tag').GetValue|0] pb=[THIS.GetCountry.MakeScope.Var('tli_x_pb').GetValue|3] tq=[THIS.GetCountry.MakeScope.Var('tli_tq').GetValue|2] fa=[THIS.GetCountry.MakeScope.Var('tli_qz6').GetValue|0] dr=[THIS.GetCountry.MakeScope.Var('tli_qr3').GetValue|3] qr=[THIS.GetCountry.MakeScope.Var('tli_qr4').GetValue|3] rv=2"
 }
 tli_fx03 = {
 	set_variable = { name = tli_x_yr value = var:tli_yr }
@@ -69582,8 +69611,13 @@ tli_fx07 = {
 	set_variable = { name = tli_qm value = var:tli_x_pn }
 	change_variable = { name = tli_qm subtract = var:tli_x_pb }
 	set_variable = { name = tli_qt value = 0 }
+	set_variable = { name = tli_qa value = var:tli_x_an }
 	if = {
-		limit = { has_variable = tli_x_sy var:tli_x_sy >= 1 NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } var:tli_end <= 2 var:tli_x_wk >= 4 NOT = { var:tli_x_cz = 42 } NOT = { var:tli_x_cz = 1 } }
+		limit = { var:tli_qa < 0 }
+		change_variable = { name = tli_qa multiply = -1 }
+	}
+	if = {
+		limit = { has_variable = tli_x_sy var:tli_x_sy >= 1 NOT = { var:tli_x_tag = 5 } NOT = { var:tli_x_tag = 6 } var:tli_end <= 2 var:tli_x_wk >= 4 var:tli_qa >= var:tli_qf NOT = { var:tli_x_cz = 1 } }
 		set_variable = { name = tli_qt value = 1 }
 		if = {
 			limit = { var:tli_x_sy = 1 }
@@ -69846,7 +69880,7 @@ tli_fx07 = {
 			}
 		}
 	}
-	debug_log = "tli WHY [TimeKeeper.GetCurrentDate.GetString] id=[THIS.GetCountry.MakeScope.Var('tli_x_id').GetValue|0] g=[THIS.GetCountry.MakeScope.Var('tli_x_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_x_d').GetValue|0] o=[THIS.GetCountry.MakeScope.Var('tli_x_o').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tli_x_n').GetValue|0] og=[THIS.GetCountry.MakeScope.Var('tli_x_og').GetValue|0] au=[THIS.GetCountry.MakeScope.Var('tli_x_au').GetValue|0] sy=[THIS.GetCountry.MakeScope.Var('tli_x_sy').GetValue|0] yr=[THIS.GetCountry.MakeScope.Var('tli_x_yr').GetValue|0] mo=[THIS.GetCountry.MakeScope.Var('tli_x_mo').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tli_x_wk').GetValue|0] end=[THIS.GetCountry.MakeScope.Var('tli_end').GetValue|0] tag=[THIS.GetCountry.MakeScope.Var('tli_x_tag').GetValue|0] pk=[THIS.GetCountry.MakeScope.Var('tli_x_pk').GetValue|0] e1=[THIS.GetCountry.MakeScope.Var('tli_x_e1').GetValue|2] em=[THIS.GetCountry.MakeScope.Var('tli_x_em').GetValue|2] k2=[THIS.GetCountry.MakeScope.Var('tli_x_k2').GetValue|0] py=[THIS.GetCountry.MakeScope.Var('tli_x_py').GetValue|1] dv=[THIS.GetCountry.MakeScope.Var('tli_qd').GetValue|1] k3=[THIS.GetCountry.MakeScope.Var('tli_x_k3').GetValue|0] pp=[THIS.GetCountry.MakeScope.Var('tli_x_pp').GetValue|3] pm=[THIS.GetCountry.MakeScope.Var('tli_qm').GetValue|3] k4=[THIS.GetCountry.MakeScope.Var('tli_x_k4').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tli_x_pw').GetValue|2] an=[THIS.GetCountry.MakeScope.Var('tli_x_an').GetValue|2] pt=[THIS.GetCountry.MakeScope.Var('tli_x_pt').GetValue|2] at=[THIS.GetCountry.MakeScope.Var('tli_x_at').GetValue|2] k5=[THIS.GetCountry.MakeScope.Var('tli_x_k5').GetValue|0] fz=[THIS.GetCountry.MakeScope.Var('tli_x_fz').GetValue|0] oc=[THIS.GetCountry.MakeScope.Var('tli_x_oc').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_x_sh').GetValue|0] f1=[THIS.GetCountry.MakeScope.Var('tli_x_f1').GetValue|0] f2=[THIS.GetCountry.MakeScope.Var('tli_x_f2').GetValue|0] cz=[THIS.GetCountry.MakeScope.Var('tli_x_cz').GetValue|0] cx=[THIS.GetCountry.MakeScope.Var('tli_x_cx').GetValue|2] flr=[THIS.GetCountry.MakeScope.Var('tli_qf').GetValue|0] track=[THIS.GetCountry.MakeScope.Var('tli_qt').GetValue|0]"
+	debug_log = "tli WHY [TimeKeeper.GetCurrentDate.GetString] id=[THIS.GetCountry.MakeScope.Var('tli_x_id').GetValue|0] g=[THIS.GetCountry.MakeScope.Var('tli_x_g').GetValue|0] d=[THIS.GetCountry.MakeScope.Var('tli_x_d').GetValue|0] o=[THIS.GetCountry.MakeScope.Var('tli_x_o').GetValue|0] n=[THIS.GetCountry.MakeScope.Var('tli_x_n').GetValue|0] og=[THIS.GetCountry.MakeScope.Var('tli_x_og').GetValue|0] au=[THIS.GetCountry.MakeScope.Var('tli_x_au').GetValue|0] sy=[THIS.GetCountry.MakeScope.Var('tli_x_sy').GetValue|0] yr=[THIS.GetCountry.MakeScope.Var('tli_x_yr').GetValue|0] mo=[THIS.GetCountry.MakeScope.Var('tli_x_mo').GetValue|0] wk=[THIS.GetCountry.MakeScope.Var('tli_x_wk').GetValue|0] end=[THIS.GetCountry.MakeScope.Var('tli_end').GetValue|0] tag=[THIS.GetCountry.MakeScope.Var('tli_x_tag').GetValue|0] pk=[THIS.GetCountry.MakeScope.Var('tli_x_pk').GetValue|0] e1=[THIS.GetCountry.MakeScope.Var('tli_x_e1').GetValue|2] em=[THIS.GetCountry.MakeScope.Var('tli_x_em').GetValue|2] k2=[THIS.GetCountry.MakeScope.Var('tli_x_k2').GetValue|0] py=[THIS.GetCountry.MakeScope.Var('tli_x_py').GetValue|1] dv=[THIS.GetCountry.MakeScope.Var('tli_qd').GetValue|1] k3=[THIS.GetCountry.MakeScope.Var('tli_x_k3').GetValue|0] pp=[THIS.GetCountry.MakeScope.Var('tli_x_pp').GetValue|3] pm=[THIS.GetCountry.MakeScope.Var('tli_qm').GetValue|3] k4=[THIS.GetCountry.MakeScope.Var('tli_x_k4').GetValue|0] pw=[THIS.GetCountry.MakeScope.Var('tli_x_pw').GetValue|2] an=[THIS.GetCountry.MakeScope.Var('tli_x_an').GetValue|2] pt=[THIS.GetCountry.MakeScope.Var('tli_x_pt').GetValue|2] at=[THIS.GetCountry.MakeScope.Var('tli_x_at').GetValue|2] k5=[THIS.GetCountry.MakeScope.Var('tli_x_k5').GetValue|0] fz=[THIS.GetCountry.MakeScope.Var('tli_x_fz').GetValue|0] oc=[THIS.GetCountry.MakeScope.Var('tli_x_oc').GetValue|0] sh=[THIS.GetCountry.MakeScope.Var('tli_x_sh').GetValue|0] f1=[THIS.GetCountry.MakeScope.Var('tli_x_f1').GetValue|0] f2=[THIS.GetCountry.MakeScope.Var('tli_x_f2').GetValue|0] cz=[THIS.GetCountry.MakeScope.Var('tli_x_cz').GetValue|0] cx=[THIS.GetCountry.MakeScope.Var('tli_x_cx').GetValue|2] flr=[THIS.GetCountry.MakeScope.Var('tli_qf').GetValue|0] track=[THIS.GetCountry.MakeScope.Var('tli_qt').GetValue|0] rv=2"
 }
 tli_fx08 = {
 	if = {

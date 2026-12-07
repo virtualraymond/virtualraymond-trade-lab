@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.16.1 15:16"
+BUILD = "S3 3.16.2 15:52"
 LOGFULL_AUTO = False   # S3 3.14.17 turned on, 3.14.18 off after the thread check (see gen_week)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
@@ -3891,7 +3891,7 @@ _b += tb("Measured Net [%s|0+] a week against a forecast of [%s|0+] #grey (those
          OR(gt(val("tli_aus_p"), "0.5"), lt(val("tli_aus_p"), "-0.5")), fs=16)
 _s_auto += card(isset("tli_v11"), _b)
 _LEARN = "GetVariableSystem.Exists('tli_learn')"
-_s_auto += ["	" + l for l in chip(300, 0, "[%s]" % SEL(_LEARN, Q("What Trade Lab has learned  ▾"), Q("What Trade Lab has learned  ▸")),
+_s_auto += ["	" + l for l in chip(300, 0, "[%s]" % SEL(_LEARN, Q("Hide what Trade Lab has learned"), Q("Show what Trade Lab has learned")),   # S3 3.16.2: the game font has no triangle glyph
             "Finished changes by situation since this update: how many worked (Net a week at least the small-change floor) and measured Net against the forecast. Cannot-judge and about-even changes are left out.",
             _LEARN, h=30, fs=16, click="GetVariableSystem.Toggle('tli_learn')")]
 _b = []
@@ -4061,6 +4061,8 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Track record `tli_tr<sy>_n/w/m/f/r` (finished judged, worked = Net >= floor, measured / forecast Net sums, r = 100 m / f); cannot judge, about even, pre-update and < 4 weeks are left out. Advice cards: one grey "Similar past changes" line per option (`tl_<g>_vsy`, trade-off A `vsa`). Automatic (rv=10): Good first by Net, then Probably good by fewest finished cases of its type (key `tl_<g>_auk`).
 - Screen: tabs Advice / Automatic / Yours / Settings (Fine removed; raises line to Advice, muted list to Settings). Folded rows (button, chip 100000 + slot / 100100 + row -> `tli_oid`), opened in place with "Why it went this way". Year printed as century text + small number (no thousands separator).
 - Logs: `tli FRZ` (at the change), `tli STEP` (each checkpoint), `tli WHY` (finished), `tli SUMM` (weekly summary), `tli MIG` (once). Checker: `python tools/tli_why_check.py <logs>` (`--selftest`).
+- S3 3.16.2 (tracker I 0.11.1, mock-up artboard 4 "Finished2", owner Dec 7 2026): cause rule: about even outranks the chain only without a forecast (cz 42) or with a forecast also under the floor (cz 43 "small, as forecast"); a forecast >= the floor runs the normal chain (k5 compares signed). Track record leaves out |Net| < floor (not cz 42). cx of causes 10 / 11 = demand / production ratio (tli_qr3 / tli_qr4). Display flag 10 = the price reached the cap only after the change (q6 from lim, fz bit 2 clear); q6 still feeds the cause. STEP adds `fa dr qr rv=2`, WHY `rv=2`; tli_why_check applies the new rules to rv=2 lines only.
+- Cards (tli_gen row_card / open_card): line 1 badge, good, levels, coloured outcome box (TAGS2); line 2 date · weeks · Net vs forecast · forecast check (fc_check) and Show / Hide (no triangle glyph in the game font, also the learned toggle). Open: sentence, per-week table (Forecast | Wk 4 | Wk 9 | Wk 13 | Wk 26 / End / Now), grey facts line, steps with units (price in %, Divide_CFixedPoint), context line (flags + who + settled / other changes / cut short), Why. Money: sign + @money! + separators, K from 100,000 on totals. slot_block / hist_block / why_steps are no longer on screen (TAB_GUI unused).
 """
 
 files[".gitignore"] = "__pycache__/\n*.pyc\n"
