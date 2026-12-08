@@ -21,7 +21,7 @@ import os, re, sys
 # I 0.7.0 (external review H13): (e) verdict NO EFFECT when |net per week since the change| < 1 (was the direct transfer |T| / wk);
 #   (f) co-intervention: a change on a good while the other direction of the SAME good is open marks both slots cannot-attribute (ca = 999);
 #   (g) a steady pre-change trend in the baseline ring (3 same-sign steps, |newest - oldest| >= tq) marks the new slot cannot-attribute.
-BUILD = "I 0.11.1"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
+BUILD = "I 0.11.2"   # tracker version in the tli WEEK line; the Trade Lab build stamp is BUILD in generate.py
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
 GAME = getattr(sys.modules.get("__main__"), "GAME", None) or DEFAULT_GAME   # generate.py --game
 
@@ -866,6 +866,16 @@ def dir_block(w, g, X):
     w.l("var:%s%s != var:%s" % (P, X["il"], X["lv"]))
     w.l("NOT = { has_variable = tli_not_owner }")
     w.c()
+    # S3 3.16.3: a level that moved in the week the trade law itself changed (lawchg 1) was reset by the law (Japan, Sakoku -> protectionism
+    # Sep 5 1839: 35 levels at once filled every slot with "no history" rows); no evaluation is opened, the week is logged as LAWSKIP.
+    # A hand change in that same week cannot be told apart and is skipped too.
+    w.o("if")
+    w.l("limit = { var:tli_lawchg = 1 }")
+    if X["d"] == 0:
+        w.l(sv("tli_dcg", 1))
+    w.l('debug_log = "tli LAWSKIP %s %s %s %s -> %s"' % (D, g, X["tok"], V("%s%s" % (P, X["il"]), "|0"), V(X["lv"], "|0")))
+    w.c()
+    w.o("else")
     # a running slot on this good and direction closes first (end 1: changed again)
     w.o("if")
     w.l("limit = { var:%s > 0 }" % SL)
@@ -978,6 +988,7 @@ def dir_block(w, g, X):
             V("tli_x_wl", "|2") if _have else "na"))   # x_oc = the new slot's starting count (tli_decn was already advanced)
         w.c()
     w.c()
+    w.c()   # S3 3.16.3: end of the not-a-law-reset branch
     # ---- weekly update of this good's open slot in this direction (I 0.6.2: only with a readable level; line 0 would read as a lost tariff)
     w.o("if")
     w.l("limit = { var:%s > 0 var:%s >= 0 }" % (SL, X["lv"]))
