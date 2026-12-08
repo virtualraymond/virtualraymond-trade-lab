@@ -39,7 +39,7 @@ import os, re, sys
 
 LOGDIR = os.path.expanduser(r"~/OneDrive/Documents/Paradox Interactive/Victoria 3/logs")
 FULL_D = 100   # S3 3.14.17 full-hub stopgap bar (generate.py AU_FULL_D)
-LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|AUTOAPPLY|AUTOKILL|AUTOBACK|SET|WEEK|LVL) ([A-Z][a-z]+ \d+, \d+) (.*)$")
+LINE = re.compile(r": (tli?) (AUTO|AUTOC|AUTOINIT|AUTOAPPLY|AUTOSKIP|AUTOKILL|AUTOBACK|SET|WEEK|LVL) ([A-Z][a-z]+ \d+, \d+) (.*)$")
 LVL = re.compile(r"^(\w+) imp (-?\d+) -> (-?\d+)")
 KV = re.compile(r"(\w+)=(-?[\d.]+)")
 LOCK_WK, NOFX_WK, MAX_OPEN, PAUSE_WK = 26, 52, 4, 4
@@ -62,6 +62,7 @@ def check(paths):
     tliweek = {}         # date -> kv of tli WEEK
     lvls = []            # (index, date, good, from, to) import level changes seen by the weekly level check
     cands, init, applies, kill = [], False, [], None
+    skips = []
     mchg = False         # S3 3.14.5: a chip press (tl SET) or the one-time AUTOBACK since the last AUTO line
     n = 0
     for p in paths:
@@ -88,6 +89,8 @@ def check(paths):
                 cands.append((g, kv(rest)))
             elif tag == "AUTOAPPLY":
                 applies.append((rest.split(" ", 1)[0], kv(rest)))
+            elif tag == "AUTOSKIP":   # S3 3.16.4: a live pick not applied because the real level was changed by hand since the weekly check
+                skips.append((rest.split(" ", 1)[0], kv(rest)))
             elif tag == "AUTOKILL":
                 kill = date + " " + rest
             elif tag in ("SET", "AUTOBACK"):
@@ -96,8 +99,9 @@ def check(paths):
                 a = kv(rest)
                 a["_mchg"] = 1 if mchg else 0
                 weeks.append((date, a, [c for c in cands if c[1].get("gen") == a.get("gen")], init,
-                              [x for x in applies if x[1].get("gen") == a.get("gen")], kill, n))
-                cands, init, applies, kill, mchg = [], False, [], None, False
+                              [x for x in applies if x[1].get("gen") == a.get("gen")], kill, n,
+                              [g for g, x in skips if x.get("gen") == a.get("gen")]))
+                cands, init, applies, kill, mchg, skips = [], False, [], None, False, []
     st = dict(weeks=0, picks=0, bad=0, unverified=0, cand=0, applied=0, lvl_ok=0, lvl_pending=0, kills=0)
     msgs = []
     vlock = {}           # good -> (wk, target) of picks (rehearsal and live)
@@ -107,7 +111,7 @@ def check(paths):
     prev_ks = None
     prev_md = None
     xw = None            # S3 3.14.19 rules v8: week of the open experimental full-hub cut (None = unknown / none seen)
-    for date, a, cs, init_seen, aps, kill, idx in weeks:
+    for date, a, cs, init_seen, aps, kill, idx, skipped in weeks:
         gen, wk = int(a["gen"]), int(a["wk"])
         if last_gen is not None and gen <= last_gen:      # reload: the save's locks are unknown
             vlock, known, since, prev_ks, prev_md = {}, False, 0, None, None
@@ -278,10 +282,11 @@ def check(paths):
                 bad.append("pick fields differ from %s's candidate line" % pick)
         # S3 3.9.0 live apply
         if why == 0 and md >= 2 and rv >= 6:
-            if [g for g, x in aps] != picks:
-                bad.append("AUTOAPPLY %s, expected %s" % (",".join(g for g, x in aps) or "-", ",".join(picks)))
+            if [g for g, x in aps] != [g for g in picks if g not in skipped]:
+                bad.append("AUTOAPPLY %s, expected %s" % (",".join(g for g, x in aps) or "-", ",".join(g for g in picks if g not in skipped)))
             else:
-                for k, (g, x) in enumerate(aps):
+                for g, x in aps:
+                    k = picks.index(g)   # S3 3.16.4: k counts the picks, skipped ones included
                     c = dict(cs)[g]
                     st["applied"] += 1
                     if rv >= 8:

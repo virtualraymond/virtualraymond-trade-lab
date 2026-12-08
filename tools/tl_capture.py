@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Trade Lab log capture. Polls the game's rotating debug*.log / error*.log every 2 s and appends every
-Trade Lab runtime line (debug_log lines tagged ' tl ') plus non-warning error lines that mention our files
+Trade Lab runtime line (debug_log lines tagged ' tl ' / ' tli ') plus non-warning error lines that mention our files
 to logs/tl_capture.log, so log rotation (512 KB x 6, flooded by reload warnings) cannot lose evidence.
-Run detached: pythonw tools/tl_capture.py [logs_dir]. Single instance via a lock file; stops after 12 h idle."""
+Run detached: pythonw tools/tl_capture.py [logs_dir]. Single instance via a lock file (logs/tl_capture.lock, holds the pid).
+Hardened 8 Dec 2026 (review): it no longer stops after 12 idle hours; duplicates are checked against the tail of the
+capture file and the lines now in the game's logs (not the whole file in memory); a failed write is retried at the next
+poll; logs/tl_capture.heartbeat is rewritten every minute (pid, time, lines written) so "is it running" is one look;
+at ROLL_BYTES the file is renamed tl_capture_<date>.log and a new tl_capture.log starts."""
 import glob, os, re, sys, time
 
 LOGS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
@@ -31,25 +35,50 @@ def pid_alive(pid):
     except OSError:
         return False
 
+HEART = os.path.join(LOGS, "tl_capture.heartbeat")
+TAIL_BYTES = 32 * 1024 * 1024      # the game's logs hold at most ~6 MB, so anything they can still show is within this tail
+ROLL_BYTES = 1536 * 1024 * 1024    # tl_capture.log is renamed at this size (tools take the log path as an argument)
+
+def tail_lines(path, nbytes):
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            size = f.tell()
+            f.seek(max(0, size - nbytes))
+            data = f.read()
+    except OSError:
+        return set()
+    lines = data.decode("utf-8", errors="replace").split("\n")
+    if size > nbytes:
+        lines = lines[1:]   # first piece is a cut line
+    return set(l.rstrip("\r") for l in lines)
+
+def heartbeat(written, pending):
+    try:
+        with open(HEART, "w", encoding="utf-8") as f:
+            f.write("pid=%d time=%s lines_written=%d waiting=%d\n" % (os.getpid(), time.strftime("%Y-%m-%d %H:%M:%S"), written, pending))
+    except OSError:
+        pass
+
 def main():
     # single instance: lock holds a pid; stale if that pid is gone
     if os.path.exists(LOCK):
         try:
             pid = int(open(LOCK).read().strip())
-            if pid_alive(pid):
+            if pid != os.getpid() and pid_alive(pid):
                 return  # already running
         except Exception:
             pass
     open(LOCK, "w").write(str(os.getpid()))
-    seen = set()
-    if os.path.exists(OUT):
-        with open(OUT, encoding="utf-8", errors="replace") as f:
-            seen.update(l.rstrip("\n") for l in f)
+    seed = tail_lines(OUT, TAIL_BYTES)   # lines already captured that the game's logs may still show
+    infile = {}                          # path -> set of our lines in that file at its last read
     stamp = {}
-    last_new = time.time()
+    pending = []                         # lines not yet written (a write failed, e.g. the file was locked by a sync)
+    written, beat = 0, 0
     try:
-        while time.time() - last_new < 12 * 3600:
-            new = []
+        while True:
+            new, fresh = [], set()
+            seen_now = set().union(*infile.values()) if infile else set()
             for p in sorted(glob.glob(os.path.join(LOGS, "debug*.log")) + glob.glob(os.path.join(LOGS, "error*.log"))):
                 try:
                     st = os.stat(p)
@@ -60,6 +89,7 @@ def main():
                     continue
                 stamp[p] = key
                 is_err = os.path.basename(p).startswith("error")
+                mine = set()
                 try:
                     with open(p, encoding="utf-8", errors="replace") as f:
                         raw = f.readlines()
@@ -91,15 +121,31 @@ def main():
                                 l = "ERRLOG %s [%s] %s" % (os.path.basename(p), ts or "?", " | ".join(prev + [l.strip()]))
                         elif not TL.search(l):
                             continue
-                        if l not in seen:
-                            seen.add(l)
+                        mine.add(l)
+                        if l not in seed and l not in seen_now and l not in fresh:
+                            fresh.add(l)
                             new.append(l)
                 except OSError:
+                    stamp[p] = None
                     continue
-            if new:
-                last_new = time.time()
-                with open(OUT, "a", encoding="utf-8") as f:
-                    f.write("\n".join(new) + "\n")
+                infile[p] = mine
+            pending.extend(new)
+            if pending:
+                try:
+                    if os.path.exists(OUT) and os.path.getsize(OUT) > ROLL_BYTES:
+                        os.replace(OUT, os.path.join(LOGS, "tl_capture_%s.log" % time.strftime("%Y%m%d_%H%M%S")))
+                    with open(OUT, "a", encoding="utf-8") as f:
+                        f.write("\n".join(pending) + "\n")
+                    written += len(pending)
+                    seed.update(pending)     # stays small: trimmed below
+                    pending = []
+                except OSError:
+                    pass                     # retried at the next poll; the lines stay in pending
+            if len(seed) > 600000:           # keep memory flat: the tail of the file is all that can repeat
+                seed = tail_lines(OUT, TAIL_BYTES) | set(pending)
+            if time.time() - beat >= 60:
+                heartbeat(written, len(pending))
+                beat = time.time()
             time.sleep(2)
     finally:
         try:

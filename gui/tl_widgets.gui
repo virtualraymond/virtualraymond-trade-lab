@@ -79652,7 +79652,7 @@ flowcontainer = {
 				blockoverride "chip_font" { fontsize = 18 }
 				blockoverride "chip_size" { size = { 150 34 } }
 				blockoverride "chip_click" { onclick = "[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)8')).End)]" }
-				blockoverride "chip_tip" { raw_tooltip = "Each week Trade Lab picks the one change it would make on its own and shows it on the Your changes tab. It changes nothing. Applies at the next weekly check." }
+				blockoverride "chip_tip" { raw_tooltip = "Each week Trade Lab picks the changes it would make on its own (up to 8 open) and shows the first one on the Automatic tab. It changes nothing. Applies at the next weekly check." }
 				blockoverride "chip_text" { raw_text = "Rehearsal" }
 				blockoverride "chip_hl" { visible = "[And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)16'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32')))]" }
 			}
@@ -79660,7 +79660,7 @@ flowcontainer = {
 				blockoverride "chip_font" { fontsize = 18 }
 				blockoverride "chip_size" { size = { 110 34 } }
 				blockoverride "chip_click" { onclick = "[GetScriptedGui('tl_set_chip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('k', MakeScopeValue('(CFixedPoint)9')).End)]" }
-				blockoverride "chip_tip" { raw_tooltip = "Up to 8 open changes at a time, best Net first: import changes labelled Good for the country, and Probably good ones as experiments. Never a trade-off card (you pick those). A change that costs the treasury must fit the cost limit above, and while your weekly balance is negative only changes that do not cost the treasury are made. Never on a good changed in the last 26 weeks. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check." }
+				blockoverride "chip_tip" { raw_tooltip = "Up to 8 open changes at a time, best Net first: import changes labelled Good for the country, and Probably good ones as experiments. Never a trade-off card (you pick those). A change that costs the treasury must fit the cost limit above, and while your weekly balance is negative only changes that do not cost the treasury are made. Never on a good changed in the last 26 weeks. Each change is checked on the Automatic tab and marked Auto. Applies at the next weekly check." }
 				blockoverride "chip_text" { raw_text = "Live" }
 				blockoverride "chip_hl" { visible = "[And(JournalEntry.GetCountry.MakeScope.Var('tl_set').IsSet, And(GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)32'), LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('tl_set').GetValue, '(CFixedPoint)64')))]" }
 			}
@@ -79707,7 +79707,7 @@ flowcontainer = {
 			spacing = 1
 	
 		tl_row = {
-			blockoverride "row_text" { raw_text = "Trade Lab S3 3.16.3 16:13" }
+			blockoverride "row_text" { raw_text = "Trade Lab S3 3.16.4 11:02" }
 		}
 		tl_row = {
 			blockoverride "row_text" { raw_text = "Law index: [JournalEntry.GetCountry.MakeScope.Var('tl_law').GetValue|0]    Watched goods: [JournalEntry.GetCountry.MakeScope.Var('tl_wn').GetValue|0]    Week: [JournalEntry.GetCountry.MakeScope.Var('tl_wk').GetValue|0]" }

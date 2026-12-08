@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tl_eval_ir as EV      # Stage 2 step 1: evaluator IR (emitted as script here, simulated by tl_eval_sim.py)
 import tl_eval_sim as SIM    # case -> scratch mapping and SELF log fields shared with the offline simulator/checker
 
-BUILD = "S3 3.16.3 16:13"
+BUILD = "S3 3.16.4 11:02"
 LOGFULL_AUTO = False   # S3 3.14.17 turned on, 3.14.18 off after the thread check (see gen_week)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game"
@@ -97,7 +97,7 @@ def cv(name, add):
     return "change_variable = { name = %s add = %s }" % (name, add)
 
 # S3 3.14.14 C (owner, perf): bulky research log lines are written only while the global variable tl_logfull is set
-# (console: effect set_global_variable = { name = tl_logfull value = 1 }; off: effect remove_global_variable = tl_logfull).
+# (The console cannot run effects, and since S3 3.14.18 tl_week removes tl_logfull every week: full logging needs LOGFULL_AUTO = True and a rebuild.)
 # Kept always: WEEK, ROW (tli_check oracle), SELFCHK, CAND, WHY, ADV, scan summaries, errors.
 QUIET_TAGS = ("WMKT", "HUBP", "DES", "SPRICE", "WORLD", "SCANROW", "GROW", "CAND", "WHY")   # S3 3.14.19: CAND / WHY detail lines only with full logging (SELFCHK stays)
 _QUIET_RE = re.compile(r'^debug_log = "tl (%s) ' % "|".join(QUIET_TAGS))
@@ -139,7 +139,7 @@ RAW = {".metadata/metadata.json"}  # written without BOM
 files[".metadata/metadata.json"] = json.dumps({
     "name": "Trade Lab", "id": "raymond.trade_lab", "version": "1.0.0",
     "supported_game_version": "1.15.*",
-    "short_description": "Tariff/subvention observatory (read-only)",
+    "short_description": "Tariff and subsidy advice for imports, with optional automatic changes",
     "tags": ["Utilities"],
     "relationships": [
         {"rel_type": "load_after", "id": "3357811223", "display_name": "Supply Chain Semi-Auto Builder", "resource_type": "mod"},
@@ -504,7 +504,8 @@ def gen_week():
     w.c()
     w.o("if")   # S3 3.14.15: last week's advice chain still open (screen steps did not finish) -> finish it now, before the lists change
     w.l("limit = { has_variable = tl_adv_k }")
-    w.l('debug_log = "tl ADVSYNC %s step=%s"' % (D, V("tl_adv_k", "|0")))
+    w.l("set_variable = { name = tl_adv_dn value = { value = var:tl_adv_k subtract = 1 } }")   # S3 3.16.4: steps finished by the screen before the week changed
+    w.l('debug_log = "tl ADVSYNC %%s step=%%s chain finished %%s of %d steps before the week changed"' % (2 * ADV_NB + 2) % (D, V("tl_adv_k", "|0"), V("tl_adv_dn", "|0")))
     w.l("tl_fx39 = yes")
     w.c()
     w.l("clear_global_variable_list = tl_watch")
@@ -2287,6 +2288,9 @@ gadd_call = _ex("tl_g_add", _ROOT + ".AddScope('g', Goods.MakeScope)"
     ".AddScope('v', MakeScopeValue(Building.GetConsumption(Goods.Self)))"
     ".AddScope('b', Building.MakeScope).End")
 # S3 3.14.15: advice step widgets: one per step value of tl_adv_k (exists only while tl_adv_k = k); each calls tl_scan_rearm, which runs tl_fx38 (one step).
+# S3 3.16.4 (review 8 Dec 2026): step timer 0.03 -> 0.01 s. At the owner's speed the chain was cut by the next week in 69% of weeks (tl ADVSYNC), and automatic
+# changes see no card in a cut week. A timer above 0 still ends on a later frame than the one that created the widget, so every step keeps its own frame
+# (on_start was not used: nothing proves the next step's widget would wait for a new frame).
 ADV_WIDGETS = "".join("""
 		flowcontainer = {
 			datamodel = "%s"
@@ -2297,7 +2301,7 @@ ADV_WIDGETS = "".join("""
 					state = {
 						name = tl_adv_s%d
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "%s"
 					}
 				}
@@ -3862,8 +3866,8 @@ _s_set += tb("Automatic changes: [%s]" % SEL(AUTO_LIVE, Q("On (up to 8 open chan
 # S3 3.14.5: no kill-switch notice (the kill switch no longer changes the mode)
 _s_set += ["\tflowcontainer = {", "\t\tspacing = 3"]
 _s_set += chip(110, 7, "Off", "Trade Lab makes no automatic changes. Changes already made stay and keep being checked. Applies at the next weekly check.", AND(NOT(AUTO_REH), NOT(AUTO_LIVE)), h=34, fs=18)
-_s_set += chip(150, 8, "Rehearsal", "Each week Trade Lab picks the one change it would make on its own and shows it on the Your changes tab. It changes nothing. Applies at the next weekly check.", AUTO_REH, h=34, fs=18)
-_s_set += chip(110, 9, "Live", "Up to 8 open changes at a time, best Net first: import changes labelled Good for the country, and Probably good ones as experiments. Never a trade-off card (you pick those). A change that costs the treasury must fit the cost limit above, and while your weekly balance is negative only changes that do not cost the treasury are made. Never on a good changed in the last 26 weeks. Each change is checked on the Your changes tab and marked Auto. Applies at the next weekly check.", AUTO_LIVE, h=34, fs=18)
+_s_set += chip(150, 8, "Rehearsal", "Each week Trade Lab picks the changes it would make on its own (up to 8 open) and shows the first one on the Automatic tab. It changes nothing. Applies at the next weekly check.", AUTO_REH, h=34, fs=18)
+_s_set += chip(110, 9, "Live", "Up to 8 open changes at a time, best Net first: import changes labelled Good for the country, and Probably good ones as experiments. Never a trade-off card (you pick those). A change that costs the treasury must fit the cost limit above, and while your weekly balance is negative only changes that do not cost the treasury are made. Never on a good changed in the last 26 weeks. Each change is checked on the Automatic tab and marked Auto. Applies at the next weekly check.", AUTO_LIVE, h=34, fs=18)
 _s_set += chip(108, 11, "[%s]" % SEL(isset("tl_off"), Q("Trade Lab: off"), Q("Trade Lab: on")), "Off: Trade Lab stops all weekly work (checks, cards, automatic changes, tracking) and costs no speed. Your saved data and tariff levels stay. Turning it back on starts fresh: changes still being measured end as cannot judge, and automatic changes wait one week. Applies at the next weekly check.", NOT(isset("tl_off")), h=34, fs=15)   # S3 3.14.9 (fits the 488-px row: 110+150+110+108+3x3)
 _s_set += ["\t}"]
 _s_set += chip(300, 0, "[%s]" % SEL(_DET, Q("Hide detailed numbers"), Q("Show detailed numbers")),
@@ -3985,17 +3989,18 @@ AU_LOC = "".join(' %s:0 "%s"\n' % (k, v.replace('"', '\\"')) for k, v in AU_LOCD
 files["localization/english/tl_l_english.yml"] = (
     "l_english:\n"
     " je_tl_lab:0 \"Trade Lab\"\n"
-    " je_tl_lab_reason:0 \"Trade Lab changes a tariff or subsidy when you press Apply, or on its own (at most one import change a week, experiments included) while Automatic changes are on in Settings. Build %s.\"\n" % BUILD + TT_LOC + CT_LOC + AU_LOC)
+    " je_tl_lab_reason:0 \"Trade Lab changes a tariff or subsidy when you press Apply, or on its own (up to 8 open import changes, experiments included) while Automatic changes are on in Settings. Build %s.\"\n" % BUILD + TT_LOC + CT_LOC + AU_LOC)
 
 # ---------------- repo docs ----------------
 files["README.md"] = """# Trade Lab
-Victoria 3 (1.15.3) tariff/subvention observatory mod (read-only so far). Adds a pinned journal entry whose weekly pulse
-samples the player's market and tariff levels and writes `tl ` lines to `debug.log`.
+Victoria 3 (1.15.3) tariff / subsidy advisor for imports. A pinned journal entry shows weekly advice cards (Apply buttons), can make
+import changes on its own (Automatic, Settings) and measures every change for 26 weeks (tracker, `tli_` names). Main build writes `tl ` / `tli ` lines to `debug.log`.
 Install: add the folder (Documents/Paradox Interactive/Victoria 3/mod/trade_lab) to a playset. Load after SCSAB, GORA UI+ and
 Smart Treaties (metadata load_after). Disable the Stage-0 probe mod (`trade_lab_probe`): it shares gui file names.
 Files: `.metadata/metadata.json`, `common/journal_entries/tl_journal.txt`, `common/script_values/tl_values.txt`,
 `common/scripted_triggers/tl_triggers.txt`, `common/scripted_effects/tl_effects.txt`, `common/scripted_guis/tl_sguis.txt`,
-`gui/0000_tl_hud.gui`, `gui/000_tl_level_bar.gui`, `gui/tl_widgets.gui`, `localization/english/tl_l_english.yml`.
+`gui/0000_tl_hud.gui`, `gui/000_tl_level_bar.gui`, `gui/tl_widgets.gui`, `localization/english/tl_l_english.yml`, plus the tracker's `tli_` files
+(`common/.../tli_*.txt`, `gui/0000_tli_hud.gui`, `localization/english/tli_l_english.yml`).
 Everything is generated by `python tools\\generate.py`; analyze logs with `python tools\\tl_analyze.py [logs_dir]`.
 Build: %s
 """ % BUILD
@@ -4017,7 +4022,7 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - **Goods-scope variables don't exist** ("This scope doesn't support variables. Scope: Goods"). There is no goods-from-key GUI accessor. Per-good values are player variables `tl_<good>_<field>`; the GUI reads them via script values on the goods scope (`this = g:<key>` 54-way chains).
 - **GUI loc rule:** data functions see the widget's datacontext only when the key is used as `tooltip = "KEY"` / `text = "KEY"` or nested via `SelectLocalization(cond, 'A', 'B')` / `AddLocalizationIf(cond, 'KEY')`. `Localize('KEY')` LOSES the context (blank `[Goods.GetName]`). A pair of `£` in loc is an icon marker — write amounts as plain numbers.
 - **CFixedPoint:** 5 decimals, truncates; safe to 1e13, wraps at 1e14; literals ≥ 1e14 fail to parse ("Failed to parse wild card … Link: MISSING"). Money order is mandatory: `((G×P0×0.75)/S0) × (B/S1) × x` (self-test anchor: paper break-even 396 ± 1).
-- **Variable budget is full** (≈2,478 of 2,480 at 32 watched goods). Don't add persistent variables; pack digits into existing ones.
+- **Variables:** the old ceiling (≈2,480 at 32 watched goods) is long gone; the generator prints the current upper bound at the end of a run (8,470 per player country in S3 3.16.3, tracker included). Still prefer packing digits into existing variables over new per-good ones.
 - Scorecard rows are hard-coded per good (no goods datacontext); the tariff bar has a Goods context.
 - Evaluator changes: edit `tools/tl_eval_ir.py` (one op list → script + fixed-point simulator), keep `tools/tl_reference_model.py` (oracle = spec) and `tools/tl_cases.json` in sync; `python tools/tl_eval_sim.py` must pass all cases before building; then one in-game self-test click and `python tools/tl_selfcheck.py --logs <logs dir>`.
 - error.log is rewritten on every hot reload (compare timestamps, not size). Ignore jomini "set but never used / used but never set" lint.
@@ -4032,6 +4037,8 @@ files["CLAUDE.md"] = """# Trade Lab repo rules
 - Logs: `tli DEC / W / CKPT / HIST / WEEK / SCAN` (tl_capture.py captures them). Checks: `python tools/tli_check.py <log>` (script vs offline math, 0 mismatches), `python tools/tli_score.py <log>` (predicted vs measured), oracle `python tools/tl_track.py --impact`.
 
 ## Automatic changes (S3 3.8.0 rehearsal, S3 3.9.0 live, S3 3.11.0 decisive)
+- **Current rules = the \"Two labels\" section below (AUTO rv=10).** Retired since the notes in this section were written: one change a week (3.14.16: every eligible card, up to 8 open), the kill switch changing the mode (3.14.5: it only logs `AUTOKILL would_fire=1`), the reversal locks and chip 10 (3.11.0; `tl_<g>_auk` is now the order key).
+- S3 3.16.4 (review 8 Dec 2026): `tl_fx35` does nothing while `tl_off` is set; a live apply first tests that the real level still equals the stored level (`tl AUTOSKIP` otherwise; the 26-week mark is still set, counts and the AUTO line are unchanged). Advice step timer 0.03 -> 0.01 s; `tl ADVSYNC` says how many of the 20 steps finished before the week changed. Known (not fixed, owner's call): in a week cut by ADVSYNC the automatic step sees no candidate (`rd = tl_wk` fails after the week counter moved) and logs why=1.
 - S3 3.11.0 (Raymond: "you need to make decisions. it's just a game"): Live = mode 3: Go and admitted Test import cards with Net >= 0; limits only 1 a week, 8 open, the 26-week lock per good after any change (AUTOC r 1, or r 3 a pick younger than 26 weeks), IsValid, the 4-week law / owner pause, and the kill switch, which now moves live to rehearsal for 13 weeks (`tl_au_kret`, AUTOKILL / AUTOBACK). No two-week hold, no no-effect lock, no reversal lock (another change of an auto-changed good: AUTOOTHER). Saves in mode 2 move to 3 once (`tl_au_m3`). AUTO lines carry `rv=2`. S3 3.11.1: Test cards held back from auto (Go cards only) until the external review's C01 / C02 are fixed; AUTOC lines carry `c=` (card code), AUTO lines `rv=3`. S3 3.12.3: experiments back (C01 / C02 fixed in 3.12.0), AUTO lines `rv=4`. The notes below describe 3.8.0 - 3.9.0.
 - `tl_fx35` (end of `tl_adv_run`): each published scan picks at most one import change. Mode = floor(`tl_set` / 16) mod 4: 0 off, 1 rehearsal (decides, changes nothing), 2 live safe only (calls set_import_tariff_level like the Apply button and marks the card stale). Mode 3 (experiments) is not built: it acts as off. Settings chips 7 Off / 8 Rehearsal / 9 Live / 10 clear the reversal locks.
 - One-time flags: `tl_au_init` (first run: mode 1), `tl_au_m2` (3.9.0 first run: a stored mode 1 becomes 2; any mode chip sets it so the choice sticks). Rehearsal's virtual locks (`tl_<g>_auv`) carry over as real 26-week locks.
@@ -5994,6 +6001,7 @@ files["common/scripted_effects/tl_effects.txt"] += (
     "\n# ======== S3 3.3.2 / 3.4.0: v2 engine (tl_fx07..tl_fx29; IR procs of tools/tl_v2_ir.py + hand-written effects); drives the import cards ========\n" + V2I.build_text() + "\n" + _V2_EFF_TXT)
 
 # ---------------- S3 3.8.0 / 3.9.0: automatic changes, rehearsal and live (design https://claude.ai/artifact/W7nir2BHwddzaT17d5xt8d section 4, Build B) ----------------
+# NOTE (S3 3.16.4): the comment lines below describe the 3.8.0 rehearsal build and are history. Current rules (rv=10): CLAUDE.md, "Two labels" section, and the code of gen_auto.
 # tl_fx35 runs at the end of tl_adv_run (once per published, non-stale scan; after the advisor wrote the cards and after this week's tracker run in tl_week).
 # It decides every week which single import change it WOULD make and never calls set_import_tariff_level / set_export_tariff_level (rehearsal).
 # Mode = floor(tl_set / 16) mod 4: 0 off, 1 rehearsal (2 live safe, 3 live safe + experiments are NOT reachable in this build: any mode other than 1 acts as off).
@@ -6016,6 +6024,7 @@ def gen_auto():
     w.o("if")
     w.o("limit")
     w.l("has_variable = tl_scan_run")
+    w.l("NOT = { has_variable = tl_off }")   # S3 3.16.4: Trade Lab switched off while this week's advice chain was running: no automatic step
     w.o("OR")
     w.l("NOT = { has_variable = tl_au_gen }")
     w.l("var:tl_au_gen != var:tl_scan_run")
@@ -6372,8 +6381,21 @@ def gen_auto():
         w.l("remove_variable = %sauh" % P)
         w.c()
         # S3 3.9.0 live (mode 2): the same game effect as the Apply button, then the card goes stale (as after Apply) until the next weekly check
+        # S3 3.16.4 (review 8 Dec 2026): the real level right now (the weekly level check's trigger, level_block) must still be the stored level the
+        # card was made for; a hand change since that check is never overwritten (tl AUTOSKIP; the 26-week mark above stays, the next level check sees his change)
+        w.l(sv("tl_au_rl", 0))
+        for lv in range(7):
+            w.o("if")
+            w.l("limit = { var:tl_au_pf = %d capital = { sg:%s = { import_tariff_level = %s } } }" % (lv, g, _LVKEY[lv]))
+            w.l(sv("tl_au_rl", 1))
+            w.c()
         w.o("if")
-        w.l("limit = { var:tl_au_md >= 2 }")
+        w.l("limit = { var:tl_au_md >= 2 var:tl_au_rl = 0 }")
+        w.l('debug_log = "tl AUTOSKIP %s %s i from=%s lvl=%s gen=%s k=%s the level was changed by hand since the weekly check"' % (
+            D, g, V("tl_au_pf", "|0"), V("tl_au_pt", "|0"), V("tl_scan_run", "|0"), V("tl_au_nap", "|0")))
+        w.c()
+        w.o("if")
+        w.l("limit = { var:tl_au_md >= 2 var:tl_au_rl = 1 }")
         for lv in range(7):
             w.o("if" if lv == 0 else "else_if")
             w.l("limit = { var:tl_au_pt = %d }" % lv)

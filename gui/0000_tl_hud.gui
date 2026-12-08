@@ -230,7 +230,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s1
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -245,7 +245,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s2
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -260,7 +260,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s3
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -275,7 +275,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s4
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -290,7 +290,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s5
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -305,7 +305,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s6
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -320,7 +320,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s7
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -335,7 +335,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s8
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -350,7 +350,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s9
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -365,7 +365,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s10
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -380,7 +380,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s11
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -395,7 +395,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s12
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -410,7 +410,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s13
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -425,7 +425,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s14
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -440,7 +440,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s15
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -455,7 +455,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s16
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -470,7 +470,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s17
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -485,7 +485,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s18
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -500,7 +500,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s19
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
@@ -515,7 +515,7 @@ types tl_hud_types
 					state = {
 						name = tl_adv_s20
 						trigger_on_create = yes
-						duration = 0.03
+						duration = 0.01
 						on_finish = "[GetScriptedGui('tl_scan_rearm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					}
 				}
